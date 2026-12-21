@@ -72,6 +72,8 @@ def main():
     finished = graph_post("/" + PAGE_ID + "/video_reels", upload_phase="finish",
                           video_id=video_id, video_state="PUBLISHED",
                           description=caption, access_token=page_token)
+    report = {"facebook": {"published": True, "video_id": video_id}, "instagram": {"published": False}}
+    (OUT / "publication-result.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("FACEBOOK_REEL_PUBLISHED", video_id, json.dumps(finished)[:800], flush=True)
 
     # Instagram requires a fetchable video URL. Keep the Supabase object private and short-lived.
@@ -120,13 +122,16 @@ def main():
         published = graph_post("/" + IG_ID + "/media_publish", creation_id=creation_id, access_token=page_token)
         media_id = str(published.get("id", "")).strip()
         if not media_id: raise RuntimeError("Instagram publish returned no media ID.")
-        print("INSTAGRAM_REEL_PUBLISHED", media_id, "@" + IG_USERNAME, flush=True)
+        report["instagram"] = {"published": True, "media_id": media_id, "username": IG_USERNAME}
+        (OUT / "publication-result.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         (ROOT / "data/published_reels.json").write_text(json.dumps({"published":[{
             "facebook_video_id":video_id, "instagram_media_id":media_id,
             "instagram_username":IG_USERNAME, "published_at_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         }]}, indent=2), encoding="utf-8")
     finally:
         deleted = session.delete(object_url, headers=storage_headers, timeout=(20,90))
+        report["supabase_cleanup"] = {"success": deleted.status_code in (200,204,404), "http_status": deleted.status_code}
+        (OUT / "publication-result.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         if deleted.status_code not in (200,204,404):
             raise RuntimeError(f"Instagram step ended but Supabase cleanup failed: HTTP {deleted.status_code} {deleted.text[:800]}")
         print("SUPABASE_TEMP_VIDEO_CLEANUP_OK", flush=True)

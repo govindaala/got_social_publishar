@@ -1,0 +1,12 @@
+{
+  "facebook_page": {
+    "name": "चार्वाक",
+    "id": "116287034717040"
+  },
+  "instagram": {
+    "username": "sciencewala479",
+    "id": "17841440365887391"
+  },
+  "graph_api_version": "v27.0",
+  "supabase_bucket": "science-reels-temp"
+}

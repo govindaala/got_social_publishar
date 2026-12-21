@@ -82,7 +82,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: social-publish-report-${{ github.run_number }}
-          path: data/published_reels.json
+          path: |
+            diagnostics/publication-result.json
+            data/published_reels.json
           if-no-files-found: ignore
           retention-days: 30
   not-confirmed:

@@ -40,4 +40,4 @@ The final Instagram post is not deleted when the temporary Supabase object is re
 
 ## 5. Current status
 
-The repository scaffold and read-only Meta audit are being separated first. The standalone publish worker must be validated before it is used for real posts. No publishing workflow is enabled by this setup document.
+The repository now contains a manual publish workflow and a separate read-only Meta token/account audit. The publisher has not yet been tested against a real Meta upload in this repository. Do not run a real publish until the secrets are configured and the audit has passed.

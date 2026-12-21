@@ -1,0 +1,765 @@
+{
+  "published": [
+    {
+      "topic": "physics",
+      "title": "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड",
+      "published_at": "2026-12-17T00:45:01.558490+00:00",
+      "facebook_video_id": "1194528336882178",
+      "source_urls": [
+        "https://www.nature.com/articles/s41586-026-11437-z",
+        "https://www.nature.com/articles/d41586-026-04102-y"
+      ]
+    },
+    {
+      "topic": "asteroid bennu polyphosphates",
+      "title": "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत",
+      "published_at": "2026-12-17T02:33:13.556805+00:00",
+      "facebook_video_id": "1856390772361419",
+      "source_urls": [
+        "https://www.nature.com/articles/s41550-026-03037-8",
+        "https://www.nature.com/articles/s41586-026-11329-2"
+      ]
+    },
+    {
+      "topic": "space-science",
+      "title": "पृथ्वी जैसे रहने योग्य ग्रह की खोज",
+      "published_at": "2026-12-17T03:05:58.473736+00:00",
+      "facebook_video_id": "1932908324216210",
+      "source_urls": [
+        "https://www.nature.com/articles/s41586-026-11395-6"
+      ]
+    },
+    {
+      "topic": "biology",
+      "title": "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल",
+      "published_at": "2026-12-17T03:17:54.516574+00:00",
+      "facebook_video_id": "1197473369515400",
+      "source_urls": [
+        "https://www.nature.com/articles/d41586-026-04042-7"
+      ]
+    },
+    {
+      "topic": "materials-science",
+      "title": "पानी के जमने के तापमान पर अतिचालकता",
+      "published_at": "2026-12-17T03:57:48.886407+00:00",
+      "facebook_video_id": "1220633293955909",
+      "source_urls": [
+        "https://www.nature.com/articles/s41586-026-11438-y",
+        "https://www.nature.com/articles/d41586-026-04102-y",
+        "https://www.nature.com/articles/d41586-026-03861-y"
+      ]
+    },
+    {
+      "topic": "artificial-intelligence",
+      "title": "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप",
+      "published_at": "2026-12-17T08:52:06.773547+00:00",
+      "facebook_video_id": "4720458061615670",
+      "source_urls": [
+        "https://www.nature.com/articles/d41586-026-04042-7"
+      ]
+    },
+    {
+      "topic": "tuberculosis-antibiotic-discovery",
+      "title": "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक",
+      "published_at": "2026-12-17T15:22:25.211859+00:00",
+      "facebook_video_id": "1165895743032357",
+      "source_urls": [
+        "https://www.nature.com/news"
+      ]
+    },
+    {
+      "topic": "seawater-electrolysis-hydrogen",
+      "title": "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक",
+      "published_at": "2026-12-17T16:26:46.916701+00:00",
+      "facebook_video_id": "1719929002908134",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80731-1"
+      ]
+    },
+    {
+      "topic": "जैविक पेसमेकर और हृदय रोग उपचार",
+      "title": "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर",
+      "published_at": "2026-12-18T01:52:27.503686+00:00",
+      "facebook_video_id": "1159037486925126",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-79370-3"
+      ]
+    },
+    {
+      "topic": "मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य",
+      "title": "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले",
+      "published_at": "2026-12-18T03:31:18.663280+00:00",
+      "facebook_video_id": "1519672553414415",
+      "source_urls": [
+        "https://www.nature.com/articles/s41586-026-11386-7"
+      ]
+    },
+    {
+      "topic": "underwater 3d concrete printing",
+      "title": "समुद्र के भीतर कंक्रीट छापने की नई तकनीक",
+      "published_at": "2026-12-18T05:59:57.855661+00:00",
+      "facebook_video_id": "1235591852474187",
+      "source_urls": [
+        "https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/"
+      ]
+    },
+    {
+      "topic": "क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन",
+      "title": "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन",
+      "published_at": "2026-12-18T07:57:17.838801+00:00",
+      "facebook_video_id": "1188423007210466",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/sciadv.aef9880"
+      ]
+    },
+    {
+      "topic": "रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन",
+      "title": "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन",
+      "published_at": "2026-12-18T08:58:08.861011+00:00",
+      "facebook_video_id": "1485611662958002",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80038-1"
+      ]
+    },
+    {
+      "topic": "क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान",
+      "title": "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी",
+      "published_at": "2026-12-18T15:11:20.672884+00:00",
+      "facebook_video_id": "29051291311215693",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/"
+      ]
+    },
+    {
+      "topic": "मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग",
+      "title": "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड",
+      "published_at": "2026-12-18T17:21:26.334367+00:00",
+      "facebook_video_id": "1798470081221138",
+      "source_urls": [
+        "https://www.nature.com/articles/s41567-026-03537-4"
+      ]
+    },
+    {
+      "topic": "पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान",
+      "title": "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं",
+      "published_at": "2026-12-19T00:26:46.770906+00:00",
+      "facebook_video_id": "1481998644055238",
+      "source_urls": [
+        "https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer"
+      ]
+    },
+    {
+      "topic": "गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज",
+      "title": "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज",
+      "published_at": "2026-12-19T01:04:21.558053+00:00",
+      "facebook_video_id": "30494790356775728",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/"
+      ]
+    },
+    {
+      "topic": "बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज",
+      "title": "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स",
+      "published_at": "2026-12-19T03:06:58.584775+00:00",
+      "facebook_video_id": "1737840624666137",
+      "source_urls": [
+        "https://www.science.org/doi/full/10.1126/sciadv.aeh4397"
+      ]
+    },
+    {
+      "topic": "पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण",
+      "title": "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज",
+      "published_at": "2026-12-19T04:13:02.285964+00:00",
+      "facebook_video_id": "1500019852232061",
+      "source_urls": [
+        "https://www.pnas.org/doi/full/10.1073/pnas.2615680124"
+      ]
+    },
+    {
+      "topic": "फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज",
+      "title": "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज",
+      "published_at": "2026-12-19T05:10:58.207758+00:00",
+      "facebook_video_id": "4671577616451616",
+      "source_urls": [
+        "https://www.nature.com/articles/s41559-026-03253-5"
+      ]
+    },
+    {
+      "topic": "3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग",
+      "title": "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट",
+      "published_at": "2026-12-19T06:20:21.710446+00:00",
+      "facebook_video_id": "4296022414022204",
+      "source_urls": [
+        "https://www.science.org/doi/full/10.1126/sciadv.ael0460"
+      ]
+    },
+    {
+      "topic": "गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज",
+      "title": "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला",
+      "published_at": "2026-12-19T06:55:09.107234+00:00",
+      "facebook_video_id": "1161542690096922",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/sciadv.aeh5542"
+      ]
+    },
+    {
+      "topic": "बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव",
+      "title": "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा",
+      "published_at": "2026-12-19T11:34:46.561661+00:00",
+      "facebook_video_id": "1196903132818127",
+      "source_urls": [
+        "https://www.nature.com/articles/s44271-026-00592-8"
+      ]
+    },
+    {
+      "topic": "बुलिंग की कहानियों में भाषा और प्रस्तुति का सामाजिक संवेदनशीलता पर प्रभाव",
+      "title": "शब्दों का असर: कहानियों में किसी की पीड़ा कम आंकना मदद की भावना घटाता है",
+      "published_at": "2026-12-20T13:48:07.264633+00:00",
+      "facebook_video_id": "1487293382818437",
+      "source_urls": [
+        "https://www.tandfonline.com/doi/full/10.1080/01463373.2026.2773328"
+      ]
+    }
+  ],
+  "generated": [
+    {
+      "topic": "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला",
+      "topic_category": "materials-science",
+      "title": "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला",
+      "selected_at": "2026-12-17T14:30:52.741223+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41563-026-02819-9",
+        "https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक",
+      "topic_category": "tuberculosis-antibiotic-discovery",
+      "title": "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक",
+      "selected_at": "2026-12-17T15:04:36.792856+00:00",
+      "source_urls": [
+        "https://www.nature.com/news"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक",
+      "topic_category": "seawater-electrolysis-hydrogen",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "हाइड्रोजन ऊर्जा",
+      "title": "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक",
+      "selected_at": "2026-12-17T16:07:54.653123+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80731-1"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता",
+      "topic_category": "materials-science-ai-world-model",
+      "title": "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता",
+      "selected_at": "2026-12-18T00:46:10.529671+00:00",
+      "source_urls": [
+        "https://arxiv.org/abs/2612.24987"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर",
+      "topic_category": "जैविक पेसमेकर और हृदय रोग उपचार",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "हृदय विज्ञान",
+      "title": "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर",
+      "selected_at": "2026-12-18T01:35:37.041447+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-79370-3"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले",
+      "topic_category": "मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य",
+      "science_branch_id": "social_behavioral_sciences",
+      "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+      "science_subbranch": "विज्ञान इतिहास",
+      "title": "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले",
+      "selected_at": "2026-12-18T03:13:54.435107+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41586-026-11386-7"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क",
+      "topic_category": "स्मार्ट ग्रिड स्थिरता के लिए ग्राफ न्यूरल नेटवर्क",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "स्मार्ट ग्रिड",
+      "title": "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क",
+      "selected_at": "2026-12-18T04:44:06.929691+00:00",
+      "source_urls": [
+        "https://link.springer.com/article/10.1007/s42835-026-03023-0"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "समुद्र के भीतर कंक्रीट छापने की नई तकनीक",
+      "topic_category": "underwater 3d concrete printing",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "भू-अभियांत्रिकी",
+      "title": "समुद्र के भीतर कंक्रीट छापने की नई तकनीक",
+      "selected_at": "2026-12-18T05:40:42.531716+00:00",
+      "source_urls": [
+        "https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गेहूं प्रजनन में नई वैज्ञानिक सफलता",
+      "topic_category": "गेहूं प्रजनन में बेबी बूम जीन से बिना निषेचन बीज निर्माण",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "बीज विज्ञान",
+      "title": "गेहूं प्रजनन में नई वैज्ञानिक सफलता",
+      "selected_at": "2026-12-18T07:10:28.570968+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41477-026-02477-4"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन",
+      "topic_category": "क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "ऊष्मागतिकी",
+      "title": "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन",
+      "selected_at": "2026-12-18T07:38:09.627232+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/sciadv.aef9880"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल",
+      "topic_category": "कम नाइट्रोजन वाली मिट्टी में पौधों की मदद करने वाला सूक्ष्मजीव नेटवर्क",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "कृषि जैव प्रौद्योगिकी",
+      "title": "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल",
+      "selected_at": "2026-12-18T08:29:36.992443+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41586-026-11358-x"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन",
+      "topic_category": "रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "पुनर्योजी चिकित्सा",
+      "title": "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन",
+      "selected_at": "2026-12-18T08:37:56.638963+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80038-1"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट",
+      "topic_category": "पवन टरबाइन बेयरिंग और विद्युत सुरक्षा तकनीक",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "पवन ऊर्जा",
+      "title": "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट",
+      "selected_at": "2026-12-18T11:55:44.222143+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s44172-026-00832-z"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव",
+      "topic_category": "मुक्त इलेक्ट्रॉन और प्रकाश कणों के बीच क्वांटम उलझाव",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "क्वांटम सूचना विज्ञान",
+      "title": "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव",
+      "selected_at": "2026-12-18T13:45:32.389730+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41567-026-03508-9"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी",
+      "topic_category": "क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "संज्ञानात्मक तंत्रिका विज्ञान",
+      "title": "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी",
+      "selected_at": "2026-12-18T14:44:36.235214+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड",
+      "topic_category": "मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "शास्त्रीय यांत्रिकी",
+      "title": "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड",
+      "selected_at": "2026-12-18T17:04:46.371695+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41567-026-03537-4"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं",
+      "topic_category": "पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "जैव चिकित्सा विज्ञान",
+      "title": "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं",
+      "selected_at": "2026-12-19T00:08:00.775631+00:00",
+      "source_urls": [
+        "https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज",
+      "topic_category": "गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "गणितीय मॉडलिंग",
+      "title": "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज",
+      "selected_at": "2026-12-19T00:46:40.210402+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स",
+      "topic_category": "बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "सिस्टम बायोलॉजी",
+      "title": "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स",
+      "selected_at": "2026-12-19T02:43:57.886775+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/full/10.1126/sciadv.aeh4397"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज",
+      "topic_category": "पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "कीट विज्ञान",
+      "title": "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज",
+      "selected_at": "2026-12-19T03:55:55.370053+00:00",
+      "source_urls": [
+        "https://www.pnas.org/doi/full/10.1073/pnas.2615680124"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज",
+      "topic_category": "फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "जैव विविधता",
+      "title": "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज",
+      "selected_at": "2026-12-19T04:49:57.026393+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41559-026-03253-5"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट",
+      "topic_category": "3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "तंत्रिका विज्ञान",
+      "title": "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट",
+      "selected_at": "2026-12-19T05:54:22.874530+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/full/10.1126/sciadv.ael0460"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला",
+      "topic_category": "गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "संभाव्यता",
+      "title": "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला",
+      "selected_at": "2026-12-19T06:37:47.529932+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/sciadv.aeh5542"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति",
+      "topic_category": "कोशिका के भीतर काम करने वाला 10-पिकोलीटर सूक्ष्म बायोसेंसर चिप",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "इलेक्ट्रॉनिक्स",
+      "title": "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति",
+      "selected_at": "2026-12-19T07:44:21.199174+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/full/10.1126/sciadv.adw1292"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण",
+      "topic_category": "अग्न्याशय कैंसर के जोखिम को रोकने के लिए म्यूटेंट के-आरएएस वैक्सीन का पहला मानव परीक्षण",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "कैंसर विज्ञान",
+      "title": "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण",
+      "selected_at": "2026-12-19T08:27:31.780520+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा",
+      "topic_category": "शहरी भूगोल और मानव गतिशीलता की अदृश्य सीमाएं",
+      "science_branch_id": "social_behavioral_sciences",
+      "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+      "science_subbranch": "भूगोल",
+      "title": "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा",
+      "selected_at": "2026-12-19T09:22:33.411033+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध",
+      "topic_category": "विभिन्न फसलों के संयोजन से मुख्य खाद्य फसलों की पैदावार में वृद्धि",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "कृषि विज्ञान",
+      "title": "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध",
+      "selected_at": "2026-12-19T10:16:55.852758+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80236-x"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा",
+      "topic_category": "बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव",
+      "science_branch_id": "social_behavioral_sciences",
+      "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+      "science_subbranch": "विज्ञान एवं समाज",
+      "title": "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा",
+      "selected_at": "2026-12-19T11:00:45.216265+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s44271-026-00592-8"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार",
+      "topic_category": "तोबा सुपरज्वालामुखी के नीचे पिघले मैग्मा के भंडार की खोज",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "ज्वालामुखी विज्ञान",
+      "title": "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार",
+      "selected_at": "2026-12-19T12:07:25.901981+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/science.aeg9760",
+        "https://www.nature.com/articles/d41586-026-03983-3"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध",
+      "topic_category": "खतरे के समय सही फैसले लेने में अल्ट्रासाउंड तरंगों की मदद",
+      "science_branch_id": "social_behavioral_sciences",
+      "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+      "science_subbranch": "व्यवहार विज्ञान",
+      "title": "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध",
+      "selected_at": "2026-12-19T12:24:40.865593+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80657-8"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव",
+      "topic_category": "जिंक बायोफोर्टिफाइड मक्का और आंत माइक्रोबायोम पर नया शोध",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "पोषण एवं आहार विज्ञान",
+      "title": "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव",
+      "selected_at": "2026-12-19T13:28:48.921016+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41522-026-01194-2"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन",
+      "topic_category": "प्लास्टिक अपसाइक्लिंग और कार्बन डाइऑक्साइड से ईंधन निर्माण",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "फोटोकेमिस्ट्री",
+      "title": "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन",
+      "selected_at": "2026-12-19T15:59:34.799016+00:00",
+      "source_urls": [
+        "https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा",
+      "topic_category": "सोशल नेटवर्क में जटिल सामाजिक प्रसार और विचारों के एकतरफा प्रवाह की खोज",
+      "science_branch_id": "social_behavioral_sciences",
+      "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+      "science_subbranch": "विज्ञान एवं समाज",
+      "title": "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा",
+      "selected_at": "2026-12-20T00:27:52.038917+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-79967-8"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन",
+      "topic_category": "कठिन निर्णय समस्याओं को हल करने वाली पाँच-कोर सिलिकॉन आइसिंग मशीन",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "निर्णय विज्ञान",
+      "title": "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन",
+      "selected_at": "2026-12-20T01:26:42.060616+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41928-026-01755-5"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज",
+      "topic_category": "नेकेड मोल रैट के दिल में एमाइलेज एंजाइम और ऑक्सीजन की कमी से बचाव",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "हृदय विज्ञान",
+      "title": "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज",
+      "selected_at": "2026-12-20T03:55:04.267359+00:00",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/43197851/"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज",
+      "topic_category": "टू-डी सामग्री में कमरे के तापमान पर क्वांटम एंटैंगलमेंट",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "क्वांटम सूचना विज्ञान",
+      "title": "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज",
+      "selected_at": "2026-12-20T04:52:28.411152+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41563-026-02805-1"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध",
+      "topic_category": "मानव और एआई के मिश्रित समाज में रचनात्मकता और विविधता",
+      "science_branch_id": "social_behavioral_sciences",
+      "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+      "science_subbranch": "विज्ञान एवं समाज",
+      "title": "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध",
+      "selected_at": "2026-12-20T05:10:59.596626+00:00",
+      "source_urls": [
+        "https://www.pnas.org/doi/full/10.1073/pnas.2610278123"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ",
+      "topic_category": "लगातार समुद्री हीटवेव से बदलती कोरल रीफ की दुनिया",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "पारिस्थितिकी",
+      "title": "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ",
+      "selected_at": "2026-12-20T05:42:35.736419+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-81180-6"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक",
+      "topic_category": "सूखे इलाकों में गेहूं की खेती के लिए क्यारीदार सिंचाई और जैविक मल्चिंग का नया तरीका",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "सिंचाई विज्ञान",
+      "title": "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक",
+      "selected_at": "2026-12-20T09:01:36.555916+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41598-026-80608-9"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम",
+      "topic_category": "नेटवर्क संरचना और गतिशीलता की एक साथ पहचान के लिए गणितीय ढांचा",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "नेटवर्क विज्ञान",
+      "title": "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम",
+      "selected_at": "2026-12-20T09:34:39.052315+00:00",
+      "source_urls": [
+        "https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु",
+      "topic_category": "अंतरिक्ष में तारे के जन्म से पहले जटिल कार्बनिक अणु बेंजोनाइट्राइल की खोज",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "ग्रह रक्षा",
+      "title": "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु",
+      "selected_at": "2026-12-20T10:40:59.683739+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41550-026-03022-1"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "शब्दों का असर: कहानियों में किसी की पीड़ा कम आंकना मदद की भावना घटाता है",
+      "topic_category": "बुलिंग की कहानियों में भाषा और प्रस्तुति का सामाजिक संवेदनशीलता पर प्रभाव",
+      "science_branch_id": "social_behavioral_sciences",
+      "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+      "science_subbranch": "संचार विज्ञान",
+      "title": "शब्दों का असर: कहानियों में किसी की पीड़ा कम आंकना मदद की भावना घटाता है",
+      "selected_at": "2026-12-20T13:06:01.245987+00:00",
+      "source_urls": [
+        "https://www.tandfonline.com/doi/full/10.1080/01463373.2026.2773328"
+      ],
+      "status": "generated_not_yet_published"
+    }
+  ]
+}

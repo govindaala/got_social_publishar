@@ -12,7 +12,7 @@ This repository handles **publishing and account diagnostics only**. It does not
 - `config/targets.json` — non-secret Meta Page and Instagram target IDs.
 - `scripts/` — publishing and validation code.
 - `docs/` — setup, secrets, and operating instructions.
-- `data/` — publication ledger and duplicate-prevention state.
+- `data/` — machine-readable publication result output.
 
 ## Safety defaults
 

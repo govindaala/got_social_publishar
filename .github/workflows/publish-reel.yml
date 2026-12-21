@@ -1,0 +1,92 @@
+name: Publish one Reel to Facebook + Instagram
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: HTTPS URL of the already-rendered MP4 (must be fetchable by GitHub Actions)
+        required: true
+        type: string
+      caption:
+        description: Reel caption
+        required: true
+        type: string
+      hashtags:
+        description: Space-separated hashtags
+        required: false
+        type: string
+      confirm_publish:
+        description: Confirm real publishing to both social accounts
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: got-social-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ inputs.confirm_publish == true }}
+    runs-on: ubuntu-latest
+    environment: META_PUBLISH
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Download and validate source Reel
+        env:
+          VIDEO_URL: ${{ inputs.video_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p input
+          python - <<'PY'
+          import os, pathlib, requests
+          url=os.environ["VIDEO_URL"].strip()
+          if not url.startswith("https://"): raise SystemExit("Only HTTPS video URLs are accepted.")
+          with requests.get(url,stream=True,timeout=(20,300)) as r:
+              r.raise_for_status()
+              ctype=r.headers.get("content-type","").lower()
+              if "video" not in ctype and "octet-stream" not in ctype:
+                  raise SystemExit("URL did not return a video/octet-stream response: "+ctype)
+              out=pathlib.Path("input/reel.mp4")
+              total=0
+              with out.open("wb") as f:
+                  for chunk in r.iter_content(1024*1024):
+                      if chunk: total+=len(chunk); f.write(chunk)
+              if total<100000: raise SystemExit("Downloaded MP4 is smaller than 100 KB.")
+          print("VIDEO_DOWNLOAD_OK bytes=",total)
+          PY
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of json input/reel.mp4
+      - name: Publish to configured Facebook Page and Instagram account
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_API_KEY: ${{ secrets.SUPABASE_API_KEY }}
+          CAPTION: ${{ inputs.caption }}
+          HASHTAGS: ${{ inputs.hashtags }}
+          VIDEO_PATH: input/reel.mp4
+        run: python scripts/publish_reel.py
+      - name: Upload publication report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-publish-report-${{ github.run_number }}
+          path: data/published_reels.json
+          if-no-files-found: ignore
+          retention-days: 30
+  not-confirmed:
+    if: ${{ inputs.confirm_publish != true }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::notice::Nothing was published. Re-run and set confirm_publish=true to authorize a real post."

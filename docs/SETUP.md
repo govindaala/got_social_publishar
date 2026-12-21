@@ -1,43 +1,44 @@
 # Setup and operation
 
-## 1. GitHub Actions environment
+## 1. Production environment
 
-Create an Actions environment named `META_PUBLISH`. Add the following repository/environment secrets:
+Create a GitHub Actions Environment named `YT_TOKEN_ID`. Add these Environment secrets:
 
-| Secret | Purpose |
-|---|---|
-| `FB_TOKEN` | Meta user access token used to resolve the Page Access Token |
-| `SUPABASE_URL` | Supabase project URL used for temporary Instagram video hosting |
-| `SUPABASE_API_KEY` | Supabase key with permission to upload and delete objects |
-| `META_APP_ID` | Optional; enables exact token-expiry diagnostics |
-| `META_APP_SECRET` | Optional; enables exact token-expiry diagnostics |
+| Secret | Required | Used for |
+|---|---:|---|
+| `EXA_AI` | Yes | Current science research and topic discovery |
+| `GEMINI_API_KEY` | Yes | Research review, Hindi script and storyboard |
+| `KAGGLE_USERNAME` | Yes | Kaggle account |
+| `KAGGLE_KEY1` | Yes | Kaggle API key or access token |
+| `FB_TOKEN` | Only when publishing | Meta user token used to resolve the Page token |
+| `SUPABASE_URL` | Only when publishing | Supabase project URL for temporary Instagram video hosting |
+| `SUPABASE_API_KEY` | Only when publishing | Supabase key with permission to upload and delete temporary video objects |
 
-Never put token values in workflow inputs, source files, README, or logs.
+The copied production workflow currently uses Exa and Gemini. It does **not** call an NVIDIA API, so an NVIDIA API key is not required by this workflow. FLUX.2 Klein and Chatterbox run through Kaggle notebooks; they are not API-key credentials in this workflow.
 
-## 2. Configured social accounts
+Do not paste secrets into chat, workflow inputs, source files, or logs.
 
-The initial target is the Facebook Page **चार्वाक** and Instagram account **@sciencewala479**. Their IDs are in `config/targets.json`. The workflow must validate the live Page-to-Instagram link rather than trusting IDs alone.
+## 2. Publishing environment
 
-## 3. Publishing architecture
+The standalone publisher and Meta token audit use a separate GitHub Environment named `META_PUBLISH`. Add `FB_TOKEN`, `SUPABASE_URL`, and `SUPABASE_API_KEY` there as well. `META_APP_ID` and `META_APP_SECRET` are optional and are used for additional token-expiry diagnostics.
 
-1. Supply an already-rendered MP4 and its caption.
-2. Validate the file before upload.
-3. Resolve the Page Access Token from `FB_TOKEN` and verify Page publishing tasks.
-4. Publish the Reel to the configured Facebook Page.
-5. Upload a temporary copy to private Supabase Storage and create a short-lived signed URL.
-6. Create and process the Instagram Reel container, then publish it.
-7. Delete the temporary Supabase object in cleanup, including after a failed Instagram attempt.
+## 3. Run production safely
 
-The final Instagram post is not deleted when the temporary Supabase object is removed.
+Open **Actions → GOT Science Reel — Parallel Image + Voice + Render → Run workflow**.
 
-## 4. Operational rules
+- Keep `publish=false` for the first validation run. This generates the script, images, voice and final MP4 but does not post it.
+- Only set `publish=true` when you explicitly authorize publication. The workflow then publishes to the configured Facebook Page and, after Facebook succeeds, to the linked Instagram account.
+- The workflow uses Kaggle GPU for FLUX.2 Klein and Chatterbox. Do not start it merely to test Meta credentials.
 
-- Start with diagnostics; do not use a real publish as a token test.
-- Do not retry a publish blindly if Meta may already have accepted it. Check the platform and publication ledger first.
-- If Facebook succeeds but Instagram fails, record the Facebook result and recover Instagram separately; do not repost Facebook automatically.
-- Keep workflow logs and diagnostic reports, but never include access tokens or signed URL query strings.
-- This repository intentionally does not trigger workflows in `got-project`.
+## 4. Configured social accounts
 
-## 5. Current status
+The copied production workflow currently targets Facebook Page ID `116287034717040` and Instagram account `sciencewala479` (ID `17841440365887391`). The standalone publisher also validates the live Page-to-Instagram link before upload.
 
-The repository now contains a manual publish workflow and a separate read-only Meta token/account audit. The publisher has not yet been tested against a real Meta upload in this repository. Do not run a real publish until the secrets are configured and the audit has passed.
+## 5. Important operational notes
+
+- Production is manually triggered; no automatic schedule is enabled.
+- The first run should be checked for narration quality, visual relevance and final MP4 integrity.
+- The workflow uses the first 12 seconds of repository file `aavaj.mp3` as the Chatterbox voice reference.
+- Instagram publishing uploads a temporary MP4 to Supabase Storage and deletes that temporary object after the Instagram processing attempt.
+- The production workflow has not yet been executed in this new repository. Do not assume the secrets or GitHub Environments have been copied; GitHub does not copy secret values when files are copied.
+- A failed Facebook or Instagram publish should be checked before retrying, to avoid duplicate posts.

@@ -385,8 +385,8 @@ jobs:
           path: space_reels_output
       - name: Upload the same rendered Reel to private Supabase Storage and publish to Instagram
         env:
-          SUPABASE_URL: 'https://ogzrrejtjueeqfedtecv.supabase.co'
-          SUPABASE_API_KEY: ${{ secrets.SUPABAS_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_API_KEY: ${{ secrets.SUPABASE_API_KEY }}
           SUPABASE_BUCKET: 'science-reels-temp'
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '116287034717040'
@@ -394,7 +394,7 @@ jobs:
           IG_USERNAME: 'sciencewala479'
         run: |
           set -euo pipefail
-          test -n "$SUPABASE_API_KEY" || (echo "::error::SUPABAS_API_KEY missing from repository secrets" && exit 1)
+          test -n "$SUPABASE_API_KEY" || (echo "::error::SUPABASE_API_KEY missing in YT_TOKEN_ID" && exit 1)
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
           python -m pip install --disable-pip-version-check requests
           python - <<'PY'

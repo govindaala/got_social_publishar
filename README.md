@@ -1,26 +1,27 @@
-# GOT Social Publisher
+# GOT Science Reel — standalone production
 
-A standalone repository for publishing already-created Reels to the configured Facebook Page and Instagram professional account.
+This repository contains an independent copy of the **GOT Science Reel** production pipeline only. It does not copy unrelated GOT projects or their workflows, and it does not modify `govindaala/got-project`.
 
-## Scope
+## Production stages
 
-This repository handles **publishing and account diagnostics only**. It does not contain the GOT science research, Gemini scripting, FLUX image generation, Chatterbox voice generation, Kaggle notebooks, or video rendering pipeline.
+1. Exa discovers current science research and topics.
+2. Gemini reviews the supplied research, prepares the Hindi narration/script and visual storyboard.
+3. FLUX.2 Klein generates the storyboard images on Kaggle GPU.
+4. Chatterbox generates Hindi narration on Kaggle GPU in a separate parallel job.
+5. GitHub Actions downloads both outputs and renders the vertical Reel with FFmpeg.
+6. Optional publishing sends the rendered Reel to the configured Facebook Page and then Instagram account, using temporary Supabase Storage for Instagram's video URL.
 
-## Repository layout
+The active production workflow is **GOT Science Reel — Parallel Image + Voice + Render**:
+`.github/workflows/space-reels-parallel-production.yml`
 
-- `.github/workflows/` — manually triggered publishing and read-only audit workflows.
-- `config/targets.json` — non-secret Meta Page and Instagram target IDs.
-- `scripts/` — publishing and validation code.
-- `docs/` — setup, secrets, and operating instructions.
-- `data/` — machine-readable publication result output.
+## Safety
 
-## Safety defaults
+- Production is manual only; no schedule is enabled.
+- The workflow's `publish` input defaults to **false**. A normal run generates and renders a Reel without posting it.
+- Set `publish=true` only when you explicitly want the finished Reel published.
+- The separate manual publisher and read-only Meta token audit remain available.
+- API keys belong in GitHub Environment secrets, never in repository files.
 
-- Workflows are manual (`workflow_dispatch`); no automatic posting schedule is enabled.
-- A publish action must be explicitly confirmed.
-- Tokens are read only from GitHub Actions secrets and are never committed.
-- The publisher verifies the configured Facebook Page and its linked Instagram account before upload.
-- Temporary Supabase video objects are deleted in a cleanup step after Instagram processing.
-- A successful Facebook post is not treated as proof that Instagram publishing succeeded.
+## Setup
 
-See [Setup and operation](docs/SETUP.md) before running any workflow.
+See [docs/SETUP.md](docs/SETUP.md) for the required GitHub Environments and secrets. The copied workflow has not yet been run in this new repository; successful file copying does not prove that credentials, Kaggle resources, or Meta publishing are configured.

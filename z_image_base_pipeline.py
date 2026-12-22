@@ -198,7 +198,12 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                     client = _gemini_client()
                     result = client.models.generate_content(
                         model=model, contents=prompt,
-                        config=types.GenerateContentConfig(response_mime_type="application/json"),
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            # Evidence review, narrative synthesis, visual planning and QA
+                            # are multi-step tasks; use Gemini 3.5's highest thinking level.
+                            thinking_config=types.ThinkingConfig(thinking_level="high"),
+                        ),
                     )
                     raw = (result.text or "").strip()
                     if not raw:

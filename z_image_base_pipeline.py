@@ -307,8 +307,8 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             obj,model=_generate_json(prompt,"SCRIPT",task="narration")
             if any(not str(obj.get(k,"")).strip() for k in ("topic","title","narration","caption")): raise ValueError("Required script fields missing.")
             if len(obj["narration"].split())<200: raise ValueError("Political satire narration must contain at least 200 words.")
-            sentences=[x.strip() for x in re.split(r"(?<=[।?!])\\s*",obj["narration"]) if x.strip()]
-            if not sentences or not re.search(r"[?？]\\s*$",sentences[0]): raise ValueError("Narration must begin with a topic-specific question.")
+            sentences=[x.strip() for x in re.split(r"(?<=[।?!])\s*",obj["narration"]) if x.strip()]
+            if not sentences or not re.search(r"[?？]\s*$",sentences[0]): raise ValueError("Narration must begin with a topic-specific question.")
             allowed={x.get("url") for x in research.get("results",[]) if isinstance(x,dict)}
             obj["source_urls"]=[u for u in (obj.get("source_urls") or []) if u in allowed]
             obj["research_scope"]=research.get("selected_branch",{}).get("research_scope","BJP-led governments")
@@ -322,7 +322,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
 def _fallback_visual_plan(script: dict, research: dict) -> dict:
     """Create a useful, shot-level fallback storyboard without model access."""
     narration = str(script.get("narration", "")).strip()
-    sentences = [x.strip() for x in re.split(r"(?<=[।?!])\\s*", narration) if x.strip()]
+    sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", narration) if x.strip()]
     if not sentences:
         sentences = [narration or str(script.get("title", "Science discovery"))]
     topic = str(script.get("topic") or script.get("title") or "science research").strip()

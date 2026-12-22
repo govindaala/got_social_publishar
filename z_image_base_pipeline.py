@@ -336,12 +336,12 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
         query=f"{topic} {title} scientific research"
         scenes.append({
             "scene_no":i+1,"narration_excerpt":excerpt,"asset_type":kind,
-            "visual_description":f"Science visual directly illustrating: {excerpt[:220]}",
+            "visual_description":f"Illustrative political/editorial visual directly explaining: {excerpt[:220]}",
             "duration_seconds":6,"illustrative":True,
             "shots":[{
                 "shot_id":f"{i+1:02d}A","script_text":excerpt,"duration_seconds":6,
-                "asset_type":kind,"visual_description":f"Clear, literal visual for {excerpt[:180]}",
-                "search_queries":[query, f"{topic} laboratory research visual", f"{topic} scientific illustration"],
+                "asset_type":kind,"visual_description":f"Clear, literal political/editorial visual for {excerpt[:180]}",
+                "search_queries":[query, f"{topic} public administration illustration", f"{topic} public policy infographic"],
                 "preferred_sources":["Wikimedia Commons","Openverse","Pexels","Pixabay","NIH"],
                 "fallback_queries":[f"{topic} educational animation",f"{topic} microscopy"],
                 "motion":"slow_zoom_in" if kind=="image" else "steady_motion",
@@ -350,7 +350,7 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
         })
     return {"scenes":scenes,"image_search_queries":[x["shots"][0]["search_queries"][0] for x in scenes if x["asset_type"]=="image"],
             "video_search_queries":[x["shots"][0]["search_queries"][0] for x in scenes if x["asset_type"]=="video"],
-            "fallback_search_queries":[f"{topic} scientific research photographs",f"{topic} laboratory",f"{topic} scientific illustration"],
+            "fallback_search_queries":[f"{topic} government policy editorial visuals",f"{topic} public infrastructure",f"{topic} scientific illustration"],
             "model_used":"local_storyboard_fallback","fallback_reason":"Gemini storyboard unavailable or invalid"}
 
 
@@ -410,13 +410,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         print("VISUAL_PLAN_SKIPPED: completed checkpoint already exists", flush=True)
         return cached
     prompt = (
-        "आप हिंदी राजनीतिक व्यंग्य Reel के visual director और media researcher हैं। स्वीकृत narration बदले बिना 9:16 storyboard बनाएं। हर scene के लिए वास्तविक विदेशी मीडिया लेख/टीवी चर्चा के सीमित, साफ और पढ़ने योग्य स्रोत-साक्ष्य स्क्रीनशॉट, संबंधित सार्वजनिक व्यक्ति की वास्तविक स्रोत-फोटो, या स्पष्ट रूप से illustrative FLUX concept-art में से उपयुक्त विकल्प चुनें। AI चित्र को वास्तविक घटना/फोटो की तरह प्रस्तुत न करें। "
-        "हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। हर scene में scene_no, narration_excerpt, shots और article_screenshot_collage दें। "
-        "हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image/video), visual_description, "
-        "search_queries (2-4 छोटे और अलग English queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), "
-        "motion और overlay_text. एक scene के shots अलग-अलग दृश्य/कैमरा एंगल दिखाएँ। पहले सटीक वास्तविक फोटो/वीडियो खोजें; "
-        "शोध का वास्तविक प्रमाण न मिले तो illustrative=true रखें और concept art को वास्तविक फोटो न बताएं। "
-        "JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
+        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; captions और source attribution बाद में GitHub render में जोड़े जाएंगे। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
         "\\nResearch: " + json.dumps(research, ensure_ascii=False) +
         (("\\nSchema correction: " + correction) if correction else "")
     )

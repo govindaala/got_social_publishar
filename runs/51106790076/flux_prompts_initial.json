@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain consistent matte surface textures, an educational color palette featuring soft blues, neutral grays, and muted teal accents, and isometric 3D proportions across all shots to ensure a cohesive scientific infographic aesthetic.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "A clean 3D educational isometric diagram showing an artificial intelligence neural network with glowing nodes and pulsing connection pathways floating against a solid neutral light gray background. The foreground features interconnected spherical nodes transmitting subtle pulses of light, while the midground displays complex layered network webs, and the background remains a featureless matte surface. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. The palette is restrained with soft teal and white tones on matte surfaces. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, labels, or UI elements."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh2",
+        "image_prompt": "A clean 3D educational split-screen isometric diagram comparing a biological human brain structure on the left with glowing digital neural nodes on the right against a solid neutral background. The foreground displays distinct synaptic gaps and digital wireframe links, the midground bridges both systems with harmonized glowing pulses, and the background is a matte light gray surface. Simple even explanatory lighting casts soft diffuse illumination across all components. The color palette relies on muted blues and soft grays with matte finishes. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels of any kind."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "A clean 3D educational isometric infographic interface representing a scientific research publication platform with abstract document geometry and structured abstract layouts against a solid matte background. The foreground shows layered geometric sheets representing publication pages, the midground displays structured data blocks and abstract graphical summaries, and the background is a clean neutral surface. Simple even explanatory lighting ensures clarity across all flat matte surfaces. The palette uses restrained slate gray and muted blue tones. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, numbers, or watermarks."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh2",
+        "image_prompt": "A clean 3D educational isometric cutaway cross-section showing complex neural network architectures dynamically reorganizing into an orderly critical state against a solid neutral background. The foreground presents scattered nodes shifting position, the midground displays elements locking into a balanced structural matrix, and the background consists of a matte gray wall. Simple even explanatory lighting provides clear visibility into the internal reconfiguration process. The color palette is restrained with matte teal, gray, and white materials. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "A clean 3D educational isometric diagram of a massive data center server rack array processing heavy workloads against a solid neutral background. The foreground features structured server chassis blocks, the midground displays densely stacked processing units with subtle operational indicator lights, and the background is a clean matte surface. Simple even explanatory lighting evenly illuminates the entire hardware assembly without harsh specular highlights. The color palette utilizes restrained charcoal grays, soft blues, and matte metallic finishes. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh2",
+        "image_prompt": "A clean 3D educational isometric diagram depicting abstract data nodes fluctuating with high energy consumption patterns and structural instability against a solid neutral background. The foreground shows oscillating connection lines, the midground displays pulsing unstable network clusters with muted warning indicators, and the background is a clean matte surface. Simple even explanatory lighting illuminates the erratic nodes uniformly. The color palette features restrained matte grays with muted amber and blue accents. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "A clean 3D educational isometric cutaway cross-section of a human brain functioning smoothly with balanced internal activity zones against a solid neutral background. The foreground presents a clean anatomical cross-section profile, the midground displays harmoniously glowing neural pathways, and the background is a matte light gray surface. Simple even explanatory lighting provides clear, shadowless visibility across all internal anatomical structures. The color palette consists of soft matte pinks, muted blues, and neutral grays. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh2",
+        "image_prompt": "A clean 3D educational isometric graph illustrating a scientific phase transition curve showing balanced critical state dynamics against a solid neutral background. The foreground displays structured coordinate axes without numbers, the midground shows a smooth curve transitioning through a critical threshold point, and the background is a matte surface. Simple even explanatory lighting ensures the entire graph geometry is clearly visible. The color palette utilizes restrained matte grays, white, and a soft teal curve line. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, numbers, or labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "A clean 3D educational isometric timeline graph spanning a decade, showing artificial intelligence models evolving toward a critical threshold curve against a solid neutral background. The foreground features sequential temporal markers, the midground displays ascending network evolution nodes converging on a central threshold boundary, and the background is a matte surface. Simple even explanatory lighting provides even illumination across the temporal progression. The color palette features restrained matte grays and soft blue gradient pathways. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh2",
+        "image_prompt": "A clean 3D educational isometric diagram of high-performing neural network nodes glowing brightly in perfect synchronization against a solid neutral background. The foreground shows interconnected spherical nodes, the midground displays a densely woven network matrix pulsing with unified harmonious light patterns, and the background is a matte gray surface. Simple even explanatory lighting illuminates the synchronized structure evenly. The color palette consists of matte grays and bright yet soft teal illumination. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh1",
+        "image_prompt": "A clean 3D educational isometric training pipeline visualization displaying incoming critical framework parameters flowing into a machine learning architecture against a solid neutral background. The foreground features structured data input blocks, the midground shows sequential processing layers integrating critical parameters, and the background is a clean matte surface. Simple even explanatory lighting highlights the modular pipeline components. The color palette relies on restrained matte grays, blues, and soft white surfaces. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, or numbers."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh2",
+        "image_prompt": "A clean 3D educational isometric performance metrics dashboard visualization showing surging learning speed indicators and structural accuracy geometries against a solid neutral background. The foreground presents ascending trend bars, the midground displays structured optimization gauges, and the background is a matte surface. Simple even explanatory lighting evenly illuminates all geometric indicators without glare. The color palette utilizes restrained matte grays with soft teal and muted blue highlights. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh1",
+        "image_prompt": "A clean 3D educational isometric diagram depicting synthetic data generation with streams of structured digital patterns flowing into a central neural network against a solid neutral background. The foreground displays cascading geometric data packets, the midground shows streams merging into a core neural processing matrix, and the background is a clean matte surface. Simple even explanatory lighting provides clear visibility of the data flow. The color palette features restrained matte grays and soft cyan accents. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh2",
+        "image_prompt": "A clean 3D educational isometric diagram showing the stabilization of a flickering, collapsing digital grid into a secure structured state against a solid neutral background. The foreground presents fragmented grid elements locking into place, the midground displays a fully reorganized and reinforced lattice structure, and the background is a matte surface. Simple even explanatory lighting ensures every structural connection is clearly visible. The color palette utilizes restrained matte grays and solid structural white tones. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_sh1",
+        "image_prompt": "A clean 3D educational isometric laboratory setting featuring research monitors displaying glowing neural wireframes against a solid neutral background. The foreground shows analytical workstation geometry, the midground displays structural monitors and exploratory network models, and the background is a clean matte surface. Simple even explanatory lighting provides uniform illumination across all equipment models. The color palette consists of restrained matte grays, slate blue, and soft white. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_sh2",
+        "image_prompt": "A clean 3D educational isometric diagram showing researchers analyzing complex quantum data structures and scientific equations represented as abstract geometric shapes against a solid neutral background. The foreground presents modular analytical instruments, the midground displays complex structural wireframes, and the background is a matte surface. Simple even explanatory lighting illuminates the analytical setup evenly. The color palette features restrained matte grays and muted teal highlights. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_sh1",
+        "image_prompt": "A clean 3D educational isometric diagram of a futuristic stable artificial intelligence system architecture glowing with secure, harmonized pathways against a solid neutral background. The foreground shows foundational core blocks, the midground displays multi-layered stable network tiers with balanced interconnections, and the background is a clean matte surface. Simple even explanatory lighting provides clear visibility of all structural components. The color palette utilizes restrained matte grays and soft blue illumination. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_sh2",
+        "image_prompt": "A clean 3D educational isometric diagram of a glowing AI neural network expanding gracefully into a vast, organized digital universe against a solid neutral background. The foreground features a dense core neural cluster, the midground shows expanding harmonious network branches reaching outward in an orderly fashion, and the background is a clean matte surface. Simple even explanatory lighting ensures a clear, shadowless view of the expansive network. The color palette consists of restrained matte grays and soft teal and white light. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

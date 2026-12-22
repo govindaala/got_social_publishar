@@ -1710,7 +1710,7 @@ def render(script: dict, media: list[dict], audio_path: Path):
                 units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
     article_collage = next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")), None)
     if article_collage:
-        units.insert(0, (ROOT/article_collage["file"], True, 4.8, {"article_source_collage": True}))
+        units.insert(0, (ROOT/article_collage["file"], False, 4.8, {"article_source_collage": True}))
         print("ARTICLE_COLLAGE_OPENING_BEAT_ENABLED: gentle motion and smooth transition", flush=True)
     if not units:
         units=[(ROOT/x["file"],x.get("media_type")=="image",5.0,{}) for x in media if x.get("media_type") in {"image","video"}]
@@ -1732,7 +1732,7 @@ def render(script: dict, media: list[dict], audio_path: Path):
     filters=[]; labels=[]
     for i,(_,_,duration,shot) in enumerate(sequence):
         if shot.get("article_source_collage"):
-            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z=1+min(on*0.0007\,0.055):d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         else:
             filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")

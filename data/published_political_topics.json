@@ -1,4 +1,20 @@
 {
   "published": [],
-  "generated": []
+  "generated": [
+    {
+      "topic": "वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी",
+      "topic_category": "Immigration and Foreigners (Second Amendment) Order 2026 banning foreign nationals and OCI cardholders from participating in anti-government protests",
+      "research_scope_id": "",
+      "research_scope": "foreign media coverage of Indian central government policies, decisions and administration",
+      "research_subscope": "",
+      "title": "वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी",
+      "selected_at": "2026-12-22T18:05:46.171293+00:00",
+      "source_urls": [
+        "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+        "https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527",
+        "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+      ],
+      "status": "generated_not_yet_published"
+    }
+  ]
 }

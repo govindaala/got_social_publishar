@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Research science topics and build Hindi Reels from downloaded original media files."""
+"""Research foreign coverage of BJP-led governments and create Hindi political satire Reels."""
 from __future__ import annotations
 import argparse, json, os, re, sys, time, random
 from datetime import date, datetime, timezone
@@ -15,11 +15,11 @@ NASA_SEARCH = "https://images-api.nasa.gov/search"
 NASA_ASSET = "https://images-api.nasa.gov/asset/"
 EXA_SEARCH = "https://api.exa.ai/search"
 BRAVE_WEB_SEARCH = "https://search.brave.com"
-SCIENCE_TAXONOMY_PATH = ROOT / "data" / "science_taxonomy.json"
+POLITICAL_HISTORY_FILE = "data/published_political_topics.json"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and education)"})
 
-CHECKPOINT_BRANCH = os.getenv("GITHUB_CHECKPOINT_BRANCH", "science-reel-checkpoints").strip()
+CHECKPOINT_BRANCH = os.getenv("GITHUB_CHECKPOINT_BRANCH", "political-reel-checkpoints").strip()
 CHECKPOINT_RUN_ID = os.getenv("GITHUB_RUN_ID", "").strip()
 
 def _checkpoint_local_path(name: str) -> Path:
@@ -125,61 +125,41 @@ def get_json(url: str, **kwargs):
     raise RuntimeError(f"GET failed after 3 attempts: {url}") from last
 
 
-def choose_science_branch(history: list[dict], attempted: set[str] | None = None) -> dict:
-    """Choose a random main branch, avoiding the previous run's branch."""
-    taxonomy = json.loads(SCIENCE_TAXONOMY_PATH.read_text(encoding="utf-8"))
-    branches = taxonomy.get("branches", {})
-    recent = []
-    for item in history:
-        if isinstance(item, dict):
-            branch_id = str(item.get("science_branch_id") or item.get("branch_id") or "")
-            if branch_id: recent.append(branch_id)
-    blocked = set(attempted or set())
-    if recent: blocked.add(recent[-1])
-    eligible = [key for key in branches if key not in blocked]
-    if not eligible:
-        eligible = [key for key in branches if key not in set(attempted or set())]
-    if not eligible:
-        eligible = list(branches)
-    branch_id = random.SystemRandom().choice(eligible)
-    branch = branches[branch_id]
-    subgroups = branch.get("subbranches", {})
-    subgroup_id = random.SystemRandom().choice(list(subgroups))
-    subbranch = random.SystemRandom().choice(subgroups[subgroup_id])
-    return {"science_branch_id": branch_id, "science_branch": branch.get("name_hi", branch_id),
-            "science_subbranch_group": subgroup_id, "science_subbranch": subbranch,
-            "all_subbranches": subgroups}
+def choose_political_scope(history: list[dict] | None = None) -> dict:
+    """Rotate political issue areas; opposition parties and leaders are out of scope."""
+    areas = [
+        "foreign media coverage of Indian central government policies, decisions and administration",
+        "foreign reporting on BJP-governed state government policies, controversies and administration",
+        "foreign editorials, satire, cartoons and TV discussions about BJP-led governments",
+        "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy",
+    ]
+    recent = [str(x.get("research_scope", "")) for x in (history or []) if isinstance(x, dict)]
+    eligible = [x for x in areas if not recent or x != recent[-1]]
+    return {"research_scope": random.SystemRandom().choice(eligible or areas)}
 
 def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | None = None) -> dict:
     key = os.getenv("EXA_AI", "").strip()
-    if not key: raise RuntimeError("EXA_AI is missing; Exa is required for current science-topic discovery.")
-    excluded = []
+    if not key: raise RuntimeError("EXA_AI is missing; Exa is required for political-media research.")
+    excluded=[]
     for item in (excluded_topics or []):
-        if isinstance(item, dict):
-            title = str(item.get("title") or "").strip()
-            topic = str(item.get("topic") or "").strip()
-            urls = [str(x).strip() for x in (item.get("source_urls") or []) if str(x).strip()]
-            descriptor = " | ".join(x for x in [title, topic, *urls[:3]] if x)
-        else:
-            descriptor = str(item).strip()
-        if descriptor: excluded.append(descriptor)
-    excluded = excluded[-80:]
-    branch = selected_branch or {}
-    focus = f"{branch.get('science_branch', 'science')} / {branch.get('science_subbranch', 'new research')}"
-    payload = {"query": f"latest important trending scientific discoveries and primary research specifically in {focus}; prioritize credible recent reporting; {date.today():%B %Y}. Do not repeat previously published stories, titles, or source articles, even with reworded titles: " + "; ".join(excluded[-30:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
-    last = None
+        if isinstance(item,dict):
+            excluded.append(" | ".join(str(v) for v in [item.get("title",""),item.get("topic",""),*(item.get("source_urls") or [])[:3]] if v))
+        else: excluded.append(str(item))
+    scope=(selected_branch or {}).get("research_scope","foreign coverage of BJP-led governments in India")
+    query=(f"Find recent foreign media coverage about {scope}. Focus ONLY on BJP-led Union government and BJP-governed Indian state governments: policies, decisions, announcements, political events, claims, administration and controversies. Include foreign newspapers, broadcasters, editorials, interviews, TV discussions, political cartoons and satire, plus remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy. EXCLUDE Indian opposition parties and opposition leaders as research subjects; do not make them the story. Prefer original reporting and primary statements. Preserve outlet, author, publication date and direct URL. Distinguish reporting, opinion, satire and official remarks. Current date: "+date.today().isoformat()+". Do not repeat these topics or URLs: "+"; ".join(excluded[-35:]))
+    payload={"query":query,"type":"auto","numResults":12,"contents":{"text":{"maxCharacters":2200}}}
+    last=None
     for attempt in range(3):
         try:
-            response = SESSION.post(EXA_SEARCH, json=payload, headers={"x-api-key": key, "Content-Type": "application/json"}, timeout=60)
+            response=SESSION.post(EXA_SEARCH,json=payload,headers={"x-api-key":key,"Content-Type":"application/json"},timeout=60)
             response.raise_for_status()
-            results = response.json().get("results", [])
-            if not results: raise RuntimeError("Exa returned no current science results.")
-            return {"results": [{"title": x.get("title",""), "url": x.get("url",""), "published_date": x.get("publishedDate"), "text": (x.get("text") or "")[:1600]} for x in results[:10]], "excluded_recent_topics": excluded[-30:], "selected_branch": {k:v for k,v in branch.items() if k != "all_subbranches"}}
+            results=response.json().get("results",[])
+            if not results: raise RuntimeError("Exa returned no relevant foreign-media results.")
+            return {"results":[{"title":x.get("title",""),"url":x.get("url",""),"published_date":x.get("publishedDate"),"text":(x.get("text") or "")[:2200]} for x in results[:12]],"excluded_recent_topics":excluded[-35:],"selected_branch":selected_branch or {},"editorial_scope":"BJP-led central and state governments only; opposition excluded"}
         except Exception as exc:
-            last = exc; print("EXA_TOPIC_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
-            if attempt < 2: time.sleep(10)
-    raise RuntimeError("Exa science-topic discovery failed after 3 attempts.") from last
-
+            last=exc; print("EXA_POLITICAL_RESEARCH_RETRY:",attempt+1,type(exc).__name__,str(exc)[:180],flush=True)
+            if attempt<2: time.sleep(10)
+    raise RuntimeError("Exa political-media research failed after 3 attempts.") from last
 
 def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -248,27 +228,16 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
             print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
 
 def review_research(research: dict) -> dict:
-    """Review Exa evidence and flag uncertainty without adding unsupported facts."""
-    prompt = (
-        "You are a careful science-research editor. Review ONLY the supplied Exa results. "
-        "Do not browse, invent facts, infer missing measurements, or treat headlines as proof. "
-        "Separate claims directly supported by the supplied source text from claims that need "
-        "verification. Note publication-date gaps, weak/secondary sourcing, disagreements, and "
-        "limitations. If the evidence is insufficient, say so plainly. Return strict JSON only "
-        "with keys: supported_findings (array of concise strings), uncertain_or_unverified "
-        "(array), source_quality_notes (array), contradictions (array), safe_topic_angle (string). "
-        "Every statement must be traceable to the supplied result title, URL, date, or text.\n"
-        "EXA RESULTS:\n" + json.dumps(research, ensure_ascii=False)
+    """Review foreign-media evidence, source type, context and government response."""
+    prompt=(
+      "You are a rigorous Hindi political fact-checking editor. Review ONLY supplied Exa results. Do not browse or invent facts, quotes, dates, motives or responses. Classify sources as reporting, editorial/opinion, satire/cartoon, interview/TV discussion, foreign official statement or international-organisation statement. Separate supported facts from commentary. Check outlet, author, date, direct URL, context, corroboration, exact quote attribution and whether the government/subject response is present. Mark missing responses as unavailable; never invent them. Flag uncertainty and contradictions. Do not turn opposition parties/leaders into research subjects. Return strict JSON with supported_findings, uncertain_or_unverified, source_quality_notes, contradictions, source_classification, government_response_notes, safe_topic_angle. Every statement must map to supplied title, URL, date or text.\nEXA RESULTS:\n"+json.dumps(research,ensure_ascii=False)
     )
-    review, model = _generate_json(prompt, "RESEARCH_REVIEW", task="research_review")
-    for key in ("supported_findings", "uncertain_or_unverified", "source_quality_notes", "contradictions"):
-        if not isinstance(review.get(key), list):
-            raise ValueError(f"Research review field {key} must be a list.")
-    review["model_used"] = model
-    research["model_review"] = review
-    print("RESEARCH_REVIEW_VALIDATED:", model, flush=True)
+    review,model=_generate_json(prompt,"RESEARCH_REVIEW",task="research_review")
+    for key in ("supported_findings","uncertain_or_unverified","source_quality_notes","contradictions"):
+        if not isinstance(review.get(key),list): raise ValueError(f"Research review field {key} must be a list.")
+    review["model_used"]=model; research["model_review"]=review
+    print("POLITICAL_RESEARCH_REVIEW_VALIDATED:",model,flush=True)
     return research
-
 
 def _normal_topic(value: str) -> str:
     stopwords = {
@@ -326,57 +295,29 @@ def _topic_is_duplicate(topic: str, history: list[dict] | list[str],
 
 
 def make_script(research: dict, published_history: list[dict] | None = None) -> dict:
-    history = published_history or []
-    excluded = [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-                 "source_urls": x.get("source_urls", [])}
-                for x in history if isinstance(x, dict)]
-    prompt = (
-        "आप अनुभवी हिंदी विज्ञान पत्रकार, SEO संपादक और Chatterbox-अनुकूल कथावाचक हैं। निर्धारित विज्ञान शाखा और उपशाखा के भीतर से एक विशिष्ट, सीमित और स्पष्ट वैज्ञानिक खोज/घटना चुनें; केवल physics, biology या space जैसे सामान्य क्षेत्र को topic न बनाएं। उसी खोज को शीर्षक बदलकर दोबारा न लें। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
-        "Chatterbox के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 200 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। वाक्यों की कोई निश्चित शब्द-सीमा न रखें; हर वाक्य की लंबाई उसके विचार, वैज्ञानिक स्पष्टता और स्वाभाविक बोलचाल के अनुसार स्वयं तय करें। एक वाक्य में जहाँ संभव हो एक मुख्य विचार रखें; जरूरत पड़ने पर जटिल बात को छोटे, सहज वाक्यों में बाँटें। Chatterbox में साफ उच्चारण के लिए सरल देवनागरी शब्द, स्वाभाविक विराम और उचित पूर्णविराम/अल्पविराम रखें। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
-        "स्थापित तथ्य, वैज्ञानिक सिद्धांत, परिकल्पना और शुरुआती/अप्रमाणित शोध को स्पष्ट रूप से अलग करें; hypothesis को सिद्ध तथ्य न बताएं। शोध से बाहर तथ्य न गढ़ें। "
-        "NARRATION की शुरुआत अनिवार्य रूप से एक स्वाभाविक, विषय-विशिष्ट दर्शक-प्रश्न से करें, जैसे ‘क्या आप जानते हैं...?’ या ‘क्या आपको पता है...?’। पहला वाक्य प्रश्न होना चाहिए और उसका उत्तर आगे narration में स्पष्ट रूप से देना चाहिए। प्रश्न उपलब्ध शोध और स्रोतों पर आधारित हो; भ्रामक, अतिरंजित या clickbait दावा न हो। हर Reel में शुरुआती प्रश्न का ढाँचा और शब्दावली बदलें; एक ही template बार-बार न दोहराएँ। शीर्षक या caption से narration शुरू न करें। सरल व्याख्या और यादगार निष्कर्ष रखें। "
-        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। Facebook Reel के लिए caption SEO-अनुकूल हो: मुख्य वैज्ञानिक कीवर्ड शुरुआती पंक्ति में, खोज/खबर का स्पष्ट लाभ, सरल हिंदी, स्वाभाविक प्रश्न या चर्चा आमंत्रण, अनावश्यक keyword stuffing नहीं। hashtags में 5-8 टैग हों: विषय-विशिष्ट हिंदी/अंग्रेज़ी टैग, शाखा टैग और व्यापक विज्ञान/रील टैग का संतुलन; केवल संबंधित और प्रचलित विज्ञान टैग, असंबंधित वायरल टैग नहीं। caption और hashtags पोस्ट के लिए हों, narration में नहीं। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 200 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
-        + json.dumps(research, ensure_ascii=False) + "\nपहले प्रकाशित विषय: " + json.dumps(excluded[-80:], ensure_ascii=False)
+    history=published_history or []
+    excluded=[{"topic":x.get("topic",""),"title":x.get("title",""),"source_urls":x.get("source_urls",[])} for x in history if isinstance(x,dict)]
+    prompt=(
+      "आप अनुभवी हिंदी राजनीतिक व्यंग्यकार, तथ्य-जाँच संपादक और Chatterbox कथावाचक हैं। उद्देश्य सत्ता को आईना दिखाना है। लेख हास्य-व्यंग्य हो: तीखी विडंबना, बुद्धिमान कटाक्ष, असरदार punchlines और आम नागरिक की समझ वाली भाषा। केवल खबर का सार या तटस्थ समाचार-वाचन न लिखें। व्यंग्य का निशाना BJP-नेतृत्व वाली केंद्र सरकार और BJP-शासित राज्य सरकारों की नीतियाँ, फैसले, घोषणाएँ, दावे, प्रशासनिक विरोधाभास और सत्ता का आचरण हों। विपक्षी दलों या विपक्षी नेताओं को शोध-विषय, मुख्य पात्र या कहानी का केंद्र बिल्कुल न बनाएं। केवल दिए गए शोध और review पर निर्भर रहें। तथ्य, विदेशी मीडिया की राय, व्यंग्य/कार्टून और विदेशी नेताओं के कथन अलग रखें। कोई quote, घटना, आँकड़ा, मंशा या जवाब न गढ़ें। Editorial की राय को सिद्ध तथ्य न कहें। उपलब्ध हो तो सरकार/संबंधित पक्ष का जवाब संदर्भ सहित दें; उपलब्ध न हो तो साफ बताएं। व्यंग्य तीखा हो सकता है लेकिन तथ्य विकृत या भ्रामक न हों। कम से कम 200 शब्द की स्वाभाविक हिंदी narration लिखें; कोई अधिकतम सीमा नहीं। शुरुआत मौलिक विषय-विशिष्ट सवाल से हो और अंत यादगार punchline या नागरिक-केंद्रित सवाल से। आसान देवनागरी और बोलने योग्य वाक्य रखें। JSON लौटाएँ: topic, title, narration, caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल supplied URLs), research_scope. Research: "
+      +json.dumps(research,ensure_ascii=False)+"\nPreviously used topics: "+json.dumps(excluded[-80:],ensure_ascii=False)
     )
-    last = None
+    last=None
     for correction in range(3):
         try:
-            obj, model = _generate_json(prompt, "SCRIPT", task="narration")
-            if any(not str(obj.get(k, "")).strip() for k in ("topic", "title", "narration", "caption")):
-                raise ValueError("Gemini script JSON is missing required fields.")
-            words = len(obj["narration"].split())
-            if words < 200: raise ValueError(f"Chatterbox narration must contain at least 200 words; got {words}. There is no maximum word limit.")
-            sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
-            if not sentences or not re.search(r"[?？]\s*$", sentences[0]):
-                raise ValueError("Narration must begin with a clear, topic-specific question ending in ?; answer it later in the narration.")
-            longest_sentence = max((len(x.split()) for x in sentences), default=0)
-            # No sentence-length ceiling: short sentences are a narration style preference only.
-            if _topic_is_duplicate(obj["topic"], history, obj.get("title", ""), obj.get("source_urls", [])): raise ValueError("Gemini selected a previously generated, published, or near-duplicate story. Choose a different scientific event and different source article.")
-            if not isinstance(obj.get("hashtags"), list) or not 5 <= len(obj["hashtags"]) <= 8:
-                raise ValueError("hashtags must contain 5-8 topic-relevant tags.")
-            tags = []
-            for tag in obj["hashtags"]:
-                clean = re.sub(r"[^\w]", "", str(tag).lstrip("#"))
-                if clean and ("#" + clean) not in tags: tags.append("#" + clean)
-            if len(tags) < 5: raise ValueError("At least five valid topic-related hashtags are required.")
-            obj["hashtags"] = tags[:8]
-            keywords = obj.get("seo_keywords", [])
-            obj["seo_keywords"] = [str(x).strip() for x in keywords if str(x).strip()][:8] if isinstance(keywords, list) else []
-            branch = research.get("selected_branch", {})
-            obj["science_branch_id"] = branch.get("science_branch_id", "")
-            obj["science_branch"] = branch.get("science_branch", "")
-            obj["science_subbranch"] = branch.get("science_subbranch", "")
-            obj["model_used"] = model
-            obj["narration_word_count"] = words
-            obj["tts_style"] = "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words"
-            print("SCRIPT_VALIDATED:", words, "words; model:", model, flush=True)
+            obj,model=_generate_json(prompt,"SCRIPT",task="narration")
+            if any(not str(obj.get(k,"")).strip() for k in ("topic","title","narration","caption")): raise ValueError("Required script fields missing.")
+            if len(obj["narration"].split())<200: raise ValueError("Political satire narration must contain at least 200 words.")
+            sentences=[x.strip() for x in re.split(r"(?<=[।?!])\\s*",obj["narration"]) if x.strip()]
+            if not sentences or not re.search(r"[?？]\\s*$",sentences[0]): raise ValueError("Narration must begin with a topic-specific question.")
+            allowed={x.get("url") for x in research.get("results",[]) if isinstance(x,dict)}
+            obj["source_urls"]=[u for u in (obj.get("source_urls") or []) if u in allowed]
+            obj["research_scope"]=research.get("selected_branch",{}).get("research_scope","BJP-led governments")
+            obj["model_used"]=model
+            print("POLITICAL_SATIRE_SCRIPT_GENERATED:",model,"words",len(obj["narration"].split()),flush=True)
             return obj
         except Exception as exc:
-            last = exc; print("SCRIPT_VALIDATION_RETRY:", correction + 1, type(exc).__name__, str(exc)[:200], flush=True)
-            prompt += "\nपिछला उत्तर स्वीकार नहीं हुआ: " + str(exc)[:240] + ". उसी शोध से सही JSON और कम से कम 200 शब्द की आसान Chatterbox narration फिर से दें। narration का पहला वाक्य विषय-विशिष्ट प्रश्न होना चाहिए और आगे उसका उत्तर देना चाहिए। कोई अधिकतम शब्द-सीमा नहीं है।"
-            # Retry the corrected prompt immediately; do not add model wait time.
-    raise RuntimeError("Gemini could not produce a valid, non-duplicate Chatterbox script after 3 correction attempts.") from last
-
+            last=exc; prompt+="\nCorrection: return evidence-grounded political satire JSON satisfying all requirements. "+str(exc)[:250]
+    raise RuntimeError("Gemini failed to produce a valid political satire script after 3 correction prompts.") from last
 
 def _fallback_visual_plan(script: dict, research: dict) -> dict:
     """Create a useful, shot-level fallback storyboard without model access."""
@@ -469,7 +410,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         print("VISUAL_PLAN_SKIPPED: completed checkpoint already exists", flush=True)
         return cached
     prompt = (
-        "आप science Reel के visual director और media researcher हैं। स्वीकृत हिंदी narration बदले बिना 9:16 वीडियो का machine-readable storyboard बनाएं। "
+        "आप हिंदी राजनीतिक व्यंग्य Reel के visual director और media researcher हैं। स्वीकृत narration बदले बिना 9:16 storyboard बनाएं। हर scene के लिए वास्तविक विदेशी मीडिया लेख/टीवी चर्चा के सीमित, साफ और पढ़ने योग्य स्रोत-साक्ष्य स्क्रीनशॉट, संबंधित सार्वजनिक व्यक्ति की वास्तविक स्रोत-फोटो, या स्पष्ट रूप से illustrative FLUX concept-art में से उपयुक्त विकल्प चुनें। AI चित्र को वास्तविक घटना/फोटो की तरह प्रस्तुत न करें। "
         "हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। हर scene में scene_no, narration_excerpt, shots और article_screenshot_collage दें। "
         "हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image/video), visual_description, "
         "search_queries (2-4 छोटे और अलग English queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), "
@@ -497,11 +438,11 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
 
 def load_published_history() -> list[dict]:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
     if not token:
         raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
-    response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history")}, timeout=30)
+    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
+    response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
     if response.status_code == 404:
         history = []
     else:
@@ -550,14 +491,14 @@ def load_published_history() -> list[dict]:
 def record_topic_selection(script: dict) -> None:
     """Persist every accepted topic before rendering, even when Facebook publishing is disabled."""
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
     if not token:
         raise RuntimeError("GITHUB_TOKEN is required to persist generated-topic history.")
     import base64
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     for attempt in range(3):
-        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history")}, timeout=30)
+        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
         if current.status_code == 404:
             state, sha = {"published": [], "generated": []}, None
         else:
@@ -573,9 +514,9 @@ def record_topic_selection(script: dict) -> None:
         generated.append({
             "topic": title or str(script.get("topic", "")),
             "topic_category": str(script.get("topic", "")),
-            "science_branch_id": script.get("science_branch_id", ""),
-            "science_branch": script.get("science_branch", ""),
-            "science_subbranch": script.get("science_subbranch", ""),
+            "research_scope_id": script.get("research_scope_id", ""),
+            "research_scope": script.get("research_scope", ""),
+            "research_subscope": script.get("research_subscope", ""),
             "title": title,
             "selected_at": datetime.now(timezone.utc).isoformat(),
             "source_urls": source_urls,
@@ -585,7 +526,7 @@ def record_topic_selection(script: dict) -> None:
         body = {
             "message": "Record generated science Reel topic before rendering",
             "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"),
-            "branch": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history"),
+            "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history"),
         }
         if sha:
             body["sha"] = sha
@@ -602,13 +543,13 @@ def record_topic_selection(script: dict) -> None:
 
 def record_published_topic(script: dict, facebook_video_id: str) -> None:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
     if not token: raise RuntimeError("GITHUB_TOKEN is required to save published-topic history.")
     import base64
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     for attempt in range(3):
-        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history")}, timeout=30)
+        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
         if current.status_code == 404:
             state, sha = {"published": []}, None
         else:
@@ -625,12 +566,12 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "published_at": datetime.now(timezone.utc).isoformat(),
             "facebook_video_id": facebook_video_id,
             "source_urls": script.get("source_urls", []),
-            "science_branch_id": script.get("science_branch_id", ""),
-            "science_branch": script.get("science_branch", ""),
-            "science_subbranch": script.get("science_subbranch", "")
+            "research_scope_id": script.get("research_scope_id", ""),
+            "research_scope": script.get("research_scope", ""),
+            "research_subscope": script.get("research_subscope", "")
         })
         state["published"] = history
-        body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history")}
+        body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}
         if sha: body["sha"] = sha
         saved = requests.put(url, headers=headers, json=body, timeout=30)
         if saved.status_code in (409, 422) and attempt < 2:
@@ -644,40 +585,26 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
 
 
 def qa_script(script: dict, research: dict) -> dict:
-    """Run a separate final evidence and narration QA pass before topic persistence."""
-    prompt = (
-        "You are the final factual and editorial QA reviewer for a Hindi science Reel. "
-        "Audit the supplied script ONLY against the supplied Exa research and its research review. "
-        "Check that factual claims are supported, uncertainty is not overstated, the opening "
-        "question is answered, the Hindi narration is coherent and understandable, and the title "
-        "and caption do not exaggerate. Do not rewrite the script or add facts. Return strict JSON "
-        "only: approved (boolean), issues (array of concise strings), unsupported_claims (array), "
-        "and verdict (short string). Set approved=false if any material factual claim is unsupported "
-        "or if the script misrepresents uncertain evidence. If no material issue exists, approve.\n"
-        "RESEARCH:\n" + json.dumps(research, ensure_ascii=False) +
-        "\nSCRIPT:\n" + json.dumps(script, ensure_ascii=False)
+    """Final evidence, satire and attribution QA before persistence."""
+    prompt=(
+      "You are final factual and editorial QA for a Hindi political satire Reel. Audit ONLY supplied research and script. Check every factual claim, exact quote, person/outlet attribution, publication date and context. Confirm media opinion, satire/cartoon and verified reporting are not conflated. Check whether relevant government/subject response is accurately represented or explicitly unavailable. Reject invented claims, quotes, statistics, motives, events or responses; reject unsupported allegations and misleading source-photo claims. Verify satire targets BJP-led central/state government decisions, policies, claims, administration and power—not opposition parties or leaders. Check that it is witty and satirical rather than a neutral news summary. Return strict JSON: approved boolean, issues array, unsupported_claims array, attribution_issues array, verdict string. Reject material factual, attribution or context errors.\nRESEARCH:\n"+json.dumps(research,ensure_ascii=False)+"\nSCRIPT:\n"+json.dumps(script,ensure_ascii=False)
     )
-    report, model = _generate_json(prompt, "FINAL_QA", task="qa")
-    if not isinstance(report.get("approved"), bool):
-        raise ValueError("Final QA response must contain a boolean approved field.")
-    if not isinstance(report.get("issues"), list) or not isinstance(report.get("unsupported_claims"), list):
-        raise ValueError("Final QA response must contain issues and unsupported_claims arrays.")
-    script["final_qa"] = {**report, "model_used": model}
-    print("FINAL_SCRIPT_QA:", "approved" if report["approved"] else "rejected",
-          "model", model, "issues", len(report["issues"]), flush=True)
-    if not report["approved"]:
-        raise ValueError("Final model QA rejected the script: " + "; ".join(str(x) for x in report["issues"][:5]))
+    report,model=_generate_json(prompt,"FINAL_QA",task="qa")
+    if not isinstance(report.get("approved"),bool): raise ValueError("Final QA requires boolean approved.")
+    if not isinstance(report.get("issues"),list) or not isinstance(report.get("unsupported_claims"),list): raise ValueError("Final QA arrays missing.")
+    script["final_qa"]={**report,"model_used":model}
+    print("POLITICAL_SATIRE_QA:", "approved" if report["approved"] else "rejected","model",model,flush=True)
+    if not report["approved"]: raise ValueError("Final political satire QA rejected script: "+"; ".join(str(x) for x in report["issues"][:5]))
     return script
-
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
     """Resume the exact current run at its last completed research/script stage."""
     history = published_history or []
     research = load_checkpoint("exa_research")
     if research is None:
-        selected_branch = choose_science_branch(history)
-        print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/",
-              selected_branch["science_subbranch"], flush=True)
+        selected_branch = choose_political_scope(history)
+        print("SCIENCE_BRANCH_SELECTED:", selected_branch["research_scope"], "/",
+              selected_branch["research_subscope"], flush=True)
         research = exa_topic(
             [{"topic": x.get("topic", ""), "title": x.get("title", ""),
               "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],

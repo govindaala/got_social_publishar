@@ -16,8 +16,8 @@ class FluxPromptFramingTests(unittest.TestCase):
         result = pipeline._enforce_educational_style("A plant root system in soil, isometric view.")
         lowered = result.casefold()
         for required in (
-            "3d educational infographic",
-            "isometric educational diagram",
+            "3d editorial illustration",
+            "isometric explanatory composition",
             "3d cutaway cross-section",
             "matte surfaces",
             "clean uncluttered background",
@@ -39,7 +39,7 @@ class FluxPromptFramingTests(unittest.TestCase):
         for forbidden in ("cinematic", "photorealistic", "dramatic rim", "film grain", "lens flare"):
             self.assertNotIn(forbidden, cleaned_source)
         self.assertIn("simple explanatory lighting", cleaned_source)
-        self.assertIn("3d educational infographic", result)
+        self.assertIn("3d editorial illustration", result)
 
     def test_does_not_duplicate_existing_framing(self):
         source = (
@@ -92,8 +92,8 @@ class FluxPromptFramingTests(unittest.TestCase):
         import inspect
         source = inspect.getsource(pipeline.build)
         for required in (
-            "3D educational infographic",
-            "isometric educational diagrams",
+            "3D editorial illustration",
+            "isometric explanatory compositions",
             "3D cutaway cross-sections",
             "matte surfaces",
             "clean background",

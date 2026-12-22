@@ -1,0 +1,1469 @@
+{
+  "script": {
+    "topic": "कृत्रिम बुद्धिमत्ता में क्रिटिकलिटी और जटिल नेटवर्क की गतिशीलता",
+    "title": "क्या एआई मॉडल इंसानी दिमाग की तरह सीख सकते हैं?",
+    "narration": "क्या आपको पता है कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल भी अब इंसानी दिमाग की तरह काम करने की राह पर हैं? हाल ही में नेचर कम्युनिकेशंस में छपी एक शोध रिपोर्ट के अनुसार वैज्ञानिकों ने कृत्रिम तंत्रिका नेटवर्क की संरचना और उसकी कार्यप्रणाली को बेहतर बनाने के लिए एक नया ढांचा तैयार किया है जिसे क्रिटिकलिटी कहा जाता है। पारंपरिक रूप से एआई मॉडल बड़े डेटा और क्षमता के बल पर आगे बढ़ते रहे हैं लेकिन उनकी आंतरिक गतिशीलता पर कम ध्यान देने के कारण कई बार मॉडल की मजबूती और ऊर्जा दक्षता पर असर पड़ता है। इसके विपरीत इंसानी दिमाग एक खास अवस्था के करीब रहकर इन कमियों से बचाता है जिसे क्रिटिकल फेज ट्रांजिशन कहा जाता है। इस नए शोध में यह देखा गया कि पिछले एक दशक में एआई मॉडल अनजाने में इसी क्रांतिक अवस्था के करीब पहुंचे हैं और जो मॉडल इस स्थिति के जितने करीब हैं उनका प्रदर्शन उतना ही बेहतर रहा है। शोधकर्ताओं ने पाया कि जब इस सैद्धांतिक ढांचे को सीधे प्रशिक्षण प्रक्रिया में शामिल किया जाता है तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है। इसके अलावा जब मॉडल को कृत्रिम डेटा पर प्रशिक्षित किया जाता है तो आने वाली समस्याओं और मॉडल कोलैप्स जैसी स्थितियों से निपटने में भी यह दृष्टिकोण मददगार साबित हो सकता है। हालांकि यह तकनीक अभी शुरुआती दौर में है और इसके व्यापक उपयोग के लिए और अधिक शोध की आवश्यकता है। फिर भी यह अध्ययन भविष्य के उन्नत और स्थिर एआई सिस्टम के विकास की दिशा में एक महत्वपूर्ण कदम है।",
+    "caption": "क्या एआई मॉडल इंसानी दिमाग की तरह सुरक्षित और सटीक हो सकते हैं? जानिए हाल ही में सामने आए नए वैज्ञानिक दृष्टिकोण के बारे में जो कृत्रिम बुद्धिमत्ता की दुनिया में बदलाव ला रहा है। विज्ञान से जुड़ी ऐसी ही रोचक और ताज़ा खबरों के लिए जुड़ें रहें। #ArtificialIntelligence #DeepLearning #ScienceNews #TechTrends #MachineLearning #NeuralNetworks",
+    "hashtags": [
+      "#ArtificialIntelligence",
+      "#DeepLearning",
+      "#ScienceNews",
+      "#TechTrends",
+      "#MachineLearning",
+      "#NeuralNetworks",
+      "#वजञन",
+      "#तकनक"
+    ],
+    "seo_keywords": [
+      "critical dynamics deep learning",
+      "AI model performance",
+      "neural network criticality",
+      "artificial intelligence research",
+      "डिप लर्निंग",
+      "कृत्रिम बुद्धिमत्ता",
+      "एआई शोध"
+    ],
+    "source_notes": "Nature Communications में अठारह दिसंबर दो हज़ार छब्बीस को प्रकाशित शोध पर आधारित, जिसमें डीप लर्निंग में क्रिटिकलिटी के प्रभाव और मॉडल के प्रदर्शन का अध्ययन किया गया है।",
+    "source_urls": [
+      "https://www.nature.com/articles/s41467-026-79645-9"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "formal_sciences",
+    "science_branch": "औपचारिक विज्ञान",
+    "science_subbranch": "सिस्टम विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 262,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script accurately and faithfully represents the provided research article regarding criticality in deep learning from Nature Communications (December 18, 2026). The opening question is addressed, the Hindi narration is coherent and natural, uncertainty is appropriately acknowledged, and the title and caption are free of exaggeration.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_pending": true,
+    "topic_history_error": "HTTPError: 404 Client Error: Not Found for url: https://api.github.com/repos/govindaala/got_social_publishar/contents/data/published_science_topics.json",
+    "visual_plan": {
+      "topic": "कृत्रिम बुद्धिमत्ता में क्रिटिकलिटी और जटिल नेटवर्क की गतिशीलता",
+      "title": "क्या एआई मॉडल इंसानी दिमाग की तरह सीख सकते हैं?",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल भी अब इंसानी दिमाग की तरह काम करने की राह पर हैं?",
+          "shots": [
+            {
+              "shot_id": "s1_sh1",
+              "script_text": "क्या आपको पता है कि कृत्रिम बुद्धिमत्ता",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Futuristic AI neural network nodes glowing and pulsing with data connections.",
+              "search_queries": [
+                "futuristic neural network glow",
+                "artificial intelligence data stream",
+                "deep learning visualization"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "ai background motion",
+                "neural network animation"
+              ],
+              "motion": "zoom-in",
+              "overlay_text": "क्या एआई सीखेगा दिमाग की तरह?",
+              "image_prompt": "A clean 3D educational isometric diagram showing an artificial intelligence neural network with glowing nodes and pulsing connection pathways floating against a solid neutral light gray background. The foreground features interconnected spherical nodes transmitting subtle pulses of light, while the midground displays complex layered network webs, and the background remains a featureless matte surface. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. The palette is restrained with soft teal and white tones on matte surfaces. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, labels, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_sh2",
+              "script_text": "और डीप लर्निंग मॉडल भी अब इंसानी दिमाग की तरह काम करने की राह पर हैं?",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Split screen animation comparing human brain synapses with glowing digital neural nodes.",
+              "search_queries": [
+                "brain and ai connection",
+                "human brain digital overlay",
+                "neural network human brain"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "brain synapse animation",
+                "artificial brain concept"
+              ],
+              "motion": "pan-right",
+              "overlay_text": "इंसानी दिमाग जैसी कार्यप्रणाली",
+              "image_prompt": "A clean 3D educational split-screen isometric diagram comparing a biological human brain structure on the left with glowing digital neural nodes on the right against a solid neutral background. The foreground displays distinct synaptic gaps and digital wireframe links, the midground bridges both systems with harmonized glowing pulses, and the background is a matte light gray surface. Simple even explanatory lighting casts soft diffuse illumination across all components. The color palette relies on muted blues and soft grays with matte finishes. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "video",
+          "search_query": "futuristic neural network glow",
+          "alternate_search_queries": [
+            "artificial intelligence data stream",
+            "deep learning visualization"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में नेचर कम्युनिकेशंस में छपी एक शोध रिपोर्ट के अनुसार वैज्ञानिकों ने कृत्रिम तंत्रिका नेटवर्क की संरचना और उसकी कार्यप्रणाली को बेहतर बनाने के लिए एक नया ढांचा तैयार किया है जिसे क्रिटिकलिटी कहा जाता है।",
+          "shots": [
+            {
+              "shot_id": "s2_sh1",
+              "script_text": "हाल ही में नेचर कम्युनिकेशंस में छपी एक शोध रिपोर्ट के अनुसार",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Nature Communications scientific journal interface displaying research article title and abstract.",
+              "search_queries": [
+                "Nature Communications journal article",
+                "scientific research publication screen",
+                "academic paper digital view"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Official Journal Portal"
+              ],
+              "fallback_queries": [
+                "science journal website",
+                "research paper screenshot"
+              ],
+              "motion": "zoom-in",
+              "overlay_text": "Nature Communications शोध",
+              "image_prompt": "A clean 3D educational isometric infographic interface representing a scientific research publication platform with abstract document geometry and structured abstract layouts against a solid matte background. The foreground shows layered geometric sheets representing publication pages, the midground displays structured data blocks and abstract graphical summaries, and the background is a clean neutral surface. Simple even explanatory lighting ensures clarity across all flat matte surfaces. The palette uses restrained slate gray and muted blue tones. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, numbers, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_sh2",
+              "script_text": "वैज्ञानिकों ने कृत्रिम तंत्रिका नेटवर्क की संरचना और उसकी कार्यप्रणाली को बेहतर बनाने के लिए एक नया ढांचा तैयार किया है जिसे क्रिटिकलिटी कहा जाता है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Complex neural network architecture restructuring dynamically into an organized critical state.",
+              "search_queries": [
+                "neural network structure animation",
+                "critical dynamics deep learning",
+                "artificial neural framework"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Envato Elements"
+              ],
+              "fallback_queries": [
+                "network nodes connection physics",
+                "data network dynamics"
+              ],
+              "motion": "pan-left",
+              "overlay_text": "क्रिटिकलिटी फ्रेमवर्क",
+              "image_prompt": "A clean 3D educational isometric cutaway cross-section showing complex neural network architectures dynamically reorganizing into an orderly critical state against a solid neutral background. The foreground presents scattered nodes shifting position, the midground displays elements locking into a balanced structural matrix, and the background consists of a matte gray wall. Simple even explanatory lighting provides clear visibility into the internal reconfiguration process. The color palette is restrained with matte teal, gray, and white materials. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "image",
+          "search_query": "Nature Communications journal article",
+          "alternate_search_queries": [
+            "scientific research publication screen",
+            "academic paper digital view"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "पारंपरिक रूप से एआई मॉडल बड़े डेटा और क्षमता के बल पर आगे बढ़ते रहे हैं लेकिन उनकी आंतरिक गतिशीलता पर कम ध्यान देने के कारण कई बार मॉडल की मजबूती और ऊर्जा दक्षता पर असर पड़ता है।",
+          "shots": [
+            {
+              "shot_id": "s3_sh1",
+              "script_text": "पारंपरिक रूप से एआई मॉडल बड़े डेटा और क्षमता के बल पर आगे बढ़ते रहे हैं",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Massive server racks processing heavy data workloads in a modern data center.",
+              "search_queries": [
+                "server racks data center",
+                "large scale data processing",
+                "supercomputer servers computing"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "server farm animation",
+                "datacenter technology"
+              ],
+              "motion": "zoom-out",
+              "overlay_text": "बड़ा डेटा और कंप्यूटिंग",
+              "image_prompt": "A clean 3D educational isometric diagram of a massive data center server rack array processing heavy workloads against a solid neutral background. The foreground features structured server chassis blocks, the midground displays densely stacked processing units with subtle operational indicator lights, and the background is a clean matte surface. Simple even explanatory lighting evenly illuminates the entire hardware assembly without harsh specular highlights. The color palette utilizes restrained charcoal grays, soft blues, and matte metallic finishes. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_sh2",
+              "script_text": "लेकिन उनकी आंतरिक गतिशीलता पर कम ध्यान देने के कारण कई बार मॉडल की मजबूती और ऊर्जा दक्षता पर असर पड़ता है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Abstract data nodes fluctuating with high energy consumption warnings and instability.",
+              "search_queries": [
+                "energy consumption high tech server",
+                "system instability data visualization",
+                "network robustness failure"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "computer error system glitch",
+                "energy efficiency abstract"
+              ],
+              "motion": "pan-right",
+              "overlay_text": "ऊर्जा दक्षता और मजबूती की चुनौती",
+              "image_prompt": "A clean 3D educational isometric diagram depicting abstract data nodes fluctuating with high energy consumption patterns and structural instability against a solid neutral background. The foreground shows oscillating connection lines, the midground displays pulsing unstable network clusters with muted warning indicators, and the background is a clean matte surface. Simple even explanatory lighting illuminates the erratic nodes uniformly. The color palette features restrained matte grays with muted amber and blue accents. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "video",
+          "search_query": "server racks data center",
+          "alternate_search_queries": [
+            "large scale data processing",
+            "supercomputer servers computing"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इसके विपरीत इंसानी दिमाग एक खास अवस्था के करीब रहकर इन कमियों से बचाता है जिसे क्रिटिकल फेज ट्रांजिशन कहा जाता है।",
+          "shots": [
+            {
+              "shot_id": "s4_sh1",
+              "script_text": "इसके विपरीत इंसानी दिमाग एक खास अवस्था के करीब रहकर इन कमियों से बचाता है",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Cinematic glowing MRI scan style animation of the human brain functioning smoothly.",
+              "search_queries": [
+                "human brain functional mri animation",
+                "brain neural activity glowing",
+                "neurological state visualization"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "brain waves activity",
+                "neural firing animation"
+              ],
+              "motion": "zoom-in",
+              "overlay_text": "इंसानी दिमाग की कार्यप्रणाली",
+              "image_prompt": "A clean 3D educational isometric cutaway cross-section of a human brain functioning smoothly with balanced internal activity zones against a solid neutral background. The foreground presents a clean anatomical cross-section profile, the midground displays harmoniously glowing neural pathways, and the background is a matte light gray surface. Simple even explanatory lighting provides clear, shadowless visibility across all internal anatomical structures. The color palette consists of soft matte pinks, muted blues, and neutral grays. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_sh2",
+              "script_text": "जिसे क्रिटिकल फेज ट्रांजिशन कहा जाता है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Scientific phase transition graph showing balanced critical state dynamics.",
+              "search_queries": [
+                "phase transition physics animation",
+                "critical point graph dynamics",
+                "system criticality transition"
+              ],
+              "preferred_sources": [
+                "Envato Elements",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "scientific graph animation",
+                "physics phase change"
+              ],
+              "motion": "pan-left",
+              "overlay_text": "क्रिटिकल फेज ट्रांजिशन",
+              "image_prompt": "A clean 3D educational isometric graph illustrating a scientific phase transition curve showing balanced critical state dynamics against a solid neutral background. The foreground displays structured coordinate axes without numbers, the midground shows a smooth curve transitioning through a critical threshold point, and the background is a matte surface. Simple even explanatory lighting ensures the entire graph geometry is clearly visible. The color palette utilizes restrained matte grays, white, and a soft teal curve line. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "video",
+          "search_query": "human brain functional mri animation",
+          "alternate_search_queries": [
+            "brain neural activity glowing",
+            "neurological state visualization"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इस नए शोध में यह देखा गया कि पिछले एक दशक में एआई मॉडल अनजाने में इसी क्रांतिक अवस्था के करीब पहुंचे हैं और जो मॉडल इस स्थिति के जितने करीब हैं उनका प्रदर्शन उतना ही बेहतर रहा है।",
+          "shots": [
+            {
+              "shot_id": "s5_sh1",
+              "script_text": "इस नए शोध में यह देखा गया कि पिछले एक दशक में एआई मॉडल अनजाने में इसी क्रांतिक अवस्था के करीब पहुंचे हैं",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Timeline graph over a decade showing AI models evolving towards a critical threshold curve.",
+              "search_queries": [
+                "ai model evolution timeline graph",
+                "decade progress artificial intelligence",
+                "criticality proximity chart"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "data growth analytics chart",
+                "tech progress graph"
+              ],
+              "motion": "zoom-out",
+              "overlay_text": "एक दशक की प्रगति",
+              "image_prompt": "A clean 3D educational isometric timeline graph spanning a decade, showing artificial intelligence models evolving toward a critical threshold curve against a solid neutral background. The foreground features sequential temporal markers, the midground displays ascending network evolution nodes converging on a central threshold boundary, and the background is a matte surface. Simple even explanatory lighting provides even illumination across the temporal progression. The color palette features restrained matte grays and soft blue gradient pathways. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_sh2",
+              "script_text": "और जो मॉडल इस स्थिति के जितने करीब हैं उनका प्रदर्शन उतना ही बेहतर रहा है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "High-performing neural network nodes glowing brightly in perfect synchronization.",
+              "search_queries": [
+                "high performing neural network",
+                "synchronized artificial intelligence nodes",
+                "optimized machine learning model"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Envato Elements"
+              ],
+              "fallback_queries": [
+                "neural network optimization",
+                "glowing data nodes sync"
+              ],
+              "motion": "pan-right",
+              "overlay_text": "बेहतर प्रदर्शन और सटीकता",
+              "image_prompt": "A clean 3D educational isometric diagram of high-performing neural network nodes glowing brightly in perfect synchronization against a solid neutral background. The foreground shows interconnected spherical nodes, the midground displays a densely woven network matrix pulsing with unified harmonious light patterns, and the background is a matte gray surface. Simple even explanatory lighting illuminates the synchronized structure evenly. The color palette consists of matte grays and bright yet soft teal illumination. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "video",
+          "search_query": "ai model evolution timeline graph",
+          "alternate_search_queries": [
+            "decade progress artificial intelligence",
+            "criticality proximity chart"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "शोधकर्ताओं ने पाया कि जब इस सैद्धांतिक ढांचे को सीधे प्रशिक्षण प्रक्रिया में शामिल किया जाता है तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+          "shots": [
+            {
+              "shot_id": "s6_sh1",
+              "script_text": "शोधकर्ताओं ने पाया कि जब इस सैद्धांतिक ढांचे को सीधे प्रशिक्षण प्रक्रिया में शामिल किया जाता है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Machine learning training pipeline visualization with incoming critical framework parameters.",
+              "search_queries": [
+                "machine learning training pipeline",
+                "neural network training process",
+                "algorithm training visualization"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "ai training code screen",
+                "data processing pipeline"
+              ],
+              "motion": "zoom-in",
+              "overlay_text": "प्रशिक्षण प्रक्रिया में सुधार",
+              "image_prompt": "A clean 3D educational isometric training pipeline visualization displaying incoming critical framework parameters flowing into a machine learning architecture against a solid neutral background. The foreground features structured data input blocks, the midground shows sequential processing layers integrating critical parameters, and the background is a clean matte surface. Simple even explanatory lighting highlights the modular pipeline components. The color palette relies on restrained matte grays, blues, and soft white surfaces. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_sh2",
+              "script_text": "तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Performance metrics dashboard showing surging learning speed and high accuracy rates.",
+              "search_queries": [
+                "performance metrics dashboard ai",
+                "learning speed accuracy chart",
+                "high accuracy graph animation"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Envato Elements"
+              ],
+              "fallback_queries": [
+                "analytics dashboard progress",
+                "data success metrics"
+              ],
+              "motion": "pan-left",
+              "overlay_text": "बेहतर गति और सटीकता",
+              "image_prompt": "A clean 3D educational isometric performance metrics dashboard visualization showing surging learning speed indicators and structural accuracy geometries against a solid neutral background. The foreground presents ascending trend bars, the midground displays structured optimization gauges, and the background is a matte surface. Simple even explanatory lighting evenly illuminates all geometric indicators without glare. The color palette utilizes restrained matte grays with soft teal and muted blue highlights. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "video",
+          "search_query": "machine learning training pipeline",
+          "alternate_search_queries": [
+            "neural network training process",
+            "algorithm training visualization"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "इसके अलावा जब मॉडल को कृत्रिम डेटा पर प्रशिक्षित किया जाता है तो आने वाली समस्याओं और मॉडल कोलैप्स जैसी स्थितियों से निपटने में भी यह दृष्टिकोण मददगार साबित हो सकता है।",
+          "shots": [
+            {
+              "shot_id": "s7_sh1",
+              "script_text": "इसके अलावा जब मॉडल को कृत्रिम डेटा पर प्रशिक्षित किया जाता है",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Synthetic data generation visualization with streams of digital patterns flowing into a neural net.",
+              "search_queries": [
+                "synthetic data generation ai",
+                "artificial data training stream",
+                "neural network data flow"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "digital data generation",
+                "synthetic intelligence stream"
+              ],
+              "motion": "zoom-out",
+              "overlay_text": "कृत्रिम डेटा पर प्रशिक्षण",
+              "image_prompt": "A clean 3D educational isometric diagram depicting synthetic data generation with streams of structured digital patterns flowing into a central neural network against a solid neutral background. The foreground displays cascading geometric data packets, the midground shows streams merging into a core neural processing matrix, and the background is a clean matte surface. Simple even explanatory lighting provides clear visibility of the data flow. The color palette features restrained matte grays and soft cyan accents. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_sh2",
+              "script_text": "तो आने वाली समस्याओं और मॉडल कोलैप्स जैसी स्थितियों से निपटने में भी यह दृष्टिकोण मददगार साबित हो सकता है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Stabilization of a flickering, collapsing digital grid into a secure structured state.",
+              "search_queries": [
+                "preventing model collapse ai",
+                "stable network structure recovery",
+                "system stabilization animation"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Envato Elements"
+              ],
+              "fallback_queries": [
+                "network stability correction",
+                "error prevention technology"
+              ],
+              "motion": "pan-right",
+              "overlay_text": "मॉडल कोलैप्स से बचाव",
+              "image_prompt": "A clean 3D educational isometric diagram showing the stabilization of a flickering, collapsing digital grid into a secure structured state against a solid neutral background. The foreground presents fragmented grid elements locking into place, the midground displays a fully reorganized and reinforced lattice structure, and the background is a matte surface. Simple even explanatory lighting ensures every structural connection is clearly visible. The color palette utilizes restrained matte grays and solid structural white tones. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "video",
+          "search_query": "synthetic data generation ai",
+          "alternate_search_queries": [
+            "artificial data training stream",
+            "neural network data flow"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "हालांकि यह तकनीक अभी शुरुआती दौर में है और इसके व्यापक उपयोग के लिए और अधिक शोध की आवश्यकता है।",
+          "shots": [
+            {
+              "shot_id": "s8_sh1",
+              "script_text": "हालांकि यह तकनीक अभी शुरुआती दौर में है",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Early-stage scientific laboratory setting with research monitors and glowing neural wireframes.",
+              "search_queries": [
+                "scientific research lab futuristic",
+                "early stage technology development",
+                "ai research laboratory"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "lab research technology",
+                "science experiment interface"
+              ],
+              "motion": "zoom-in",
+              "overlay_text": "शुरुआती चरण की तकनीक",
+              "image_prompt": "A clean 3D educational isometric laboratory setting featuring research monitors displaying glowing neural wireframes against a solid neutral background. The foreground shows analytical workstation geometry, the midground displays structural monitors and exploratory network models, and the background is a clean matte surface. Simple even explanatory lighting provides uniform illumination across all equipment models. The color palette consists of restrained matte grays, slate blue, and soft white. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s8_sh2",
+              "script_text": "और इसके व्यापक उपयोग के लिए और अधिक शोध की आवश्यकता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Researchers analyzing complex quantum data structures and scientific equations on screens.",
+              "search_queries": [
+                "scientists analyzing data screens",
+                "advanced research computing lab",
+                "quantum data analysis interface"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "researchers working on computer",
+                "advanced technology study"
+              ],
+              "motion": "pan-left",
+              "overlay_text": "और अधिक शोध की आवश्यकता",
+              "image_prompt": "A clean 3D educational isometric diagram showing researchers analyzing complex quantum data structures and scientific equations represented as abstract geometric shapes against a solid neutral background. The foreground presents modular analytical instruments, the midground displays complex structural wireframes, and the background is a matte surface. Simple even explanatory lighting illuminates the analytical setup evenly. The color palette features restrained matte grays and muted teal highlights. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "video",
+          "search_query": "scientific research lab futuristic",
+          "alternate_search_queries": [
+            "early stage technology development",
+            "ai research laboratory"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "फिर भी यह अध्ययन भविष्य के उन्नत और स्थिर एआई सिस्टम के विकास की दिशा में एक महत्वपूर्ण कदम है।",
+          "shots": [
+            {
+              "shot_id": "s9_sh1",
+              "script_text": "फिर भी यह अध्ययन भविष्य के उन्नत और स्थिर एआई सिस्टम के विकास की दिशा में",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Futuristic stable AI system architecture glowing with secure, harmonized pathways.",
+              "search_queries": [
+                "advanced stable ai system",
+                "future artificial intelligence architecture",
+                "secure neural network structure"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Envato Elements"
+              ],
+              "fallback_queries": [
+                "future ai technology concept",
+                "stable network glowing"
+              ],
+              "motion": "zoom-in",
+              "overlay_text": "भविष्य का उन्नत एआई",
+              "image_prompt": "A clean 3D educational isometric diagram of a futuristic stable artificial intelligence system architecture glowing with secure, harmonized pathways against a solid neutral background. The foreground shows foundational core blocks, the midground displays multi-layered stable network tiers with balanced interconnections, and the background is a clean matte surface. Simple even explanatory lighting provides clear visibility of all structural components. The color palette utilizes restrained matte grays and soft blue illumination. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s9_sh2",
+              "script_text": "एक महत्वपूर्ण कदम है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Cinematic closing shot of a glowing AI neural network expanding into a vast digital universe.",
+              "search_queries": [
+                "ai network expansion future",
+                "digital universe neural network",
+                "technology milestone animation"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "neural network glowing universe",
+                "futuristic technology breakthrough"
+              ],
+              "motion": "zoom-out",
+              "overlay_text": "एक महत्वपूर्ण कदम",
+              "image_prompt": "A clean 3D educational isometric diagram of a glowing AI neural network expanding gracefully into a vast, organized digital universe against a solid neutral background. The foreground features a dense core neural cluster, the midground shows expanding harmonious network branches reaching outward in an orderly fashion, and the background is a clean matte surface. Simple even explanatory lighting ensures a clear, shadowless view of the expansive network. The color palette consists of restrained matte grays and soft teal and white light. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41467-026-79645-9"
+          ],
+          "asset_type": "video",
+          "search_query": "advanced stable ai system",
+          "alternate_search_queries": [
+            "future artificial intelligence architecture",
+            "secure neural network structure"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "Nature Communications journal article"
+      ],
+      "video_search_queries": [
+        "futuristic neural network glow",
+        "brain and ai connection",
+        "neural network structure animation",
+        "server racks data center",
+        "energy consumption high tech server",
+        "human brain functional mri animation",
+        "phase transition physics animation",
+        "ai model evolution timeline graph",
+        "high performing neural network",
+        "machine learning training pipeline",
+        "performance metrics dashboard ai",
+        "synthetic data generation ai",
+        "preventing model collapse ai",
+        "scientific research lab futuristic",
+        "scientists analyzing data screens",
+        "advanced stable ai system",
+        "ai network expansion future"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain consistent matte surface textures, an educational color palette featuring soft blues, neutral grays, and muted teal accents, and isometric 3D proportions across all shots to ensure a cohesive scientific infographic aesthetic.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Critical dynamics governs deep learning, enhancing performance, enabling continual learning and mitigating model collapse | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79645-9",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "Critical dynamics governs deep learning, enhancing performance, enabling continual learning and mitigating model collapse | Nature Communications\n\n- Article\n- Open access\n- Published: 18 December 2026\n\n# Critical dynamics governs deep learning, enhancing performance, enabling continual learning and mitigating model collapse\n\n- Simon Vock<sup>1, 2, 3, 4</sup> & \n- Christian Meisel ORCID: orcid.org/0000-0003-2984-5480<sup>1, 2, 4, 5</sup>\n\n## Abstract\n\nArtificial intelligence advances have largely been driven by scaling deep neural networks in size, data and compute. Yet any network’s performance ultimately depends on its dynamics, whose limited consideration in deep learning contributes to poor robustness, suboptimal performance, high energy use and failures in continual and synthetic-data learning. The human brain appears to avoid these problems, with converging evidence linking these benefits to dynamics poised near a critical phase transition. Inspired by this, we propose criticality as a framework linking structure, dynamics and performance also in deep neural networks. First, across more than 80 pretrained models, a decade of progress has implicitly moved networks toward criticality, with closer proximity associated with higher performance. Second, explicitly incorporating criticality into training improves learning speed and accuracy. Third, performance degradation in continual learning and model collapse during training on artificial intelligence-generated data is accompanied by departures from critical dynamics, while maintaining near-critical dynamics mitigates thes"
+      },
+      {
+        "title": "Generalized saddle-node ghosts and their composite structures in dynamical systems | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79676-2",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Generalized saddle-node ghosts and their composite structures in dynamical systems | Nature Communications\n\n- Article\n- Open access\n- Published: 16 December 2026\n\n# Generalized saddle-node ghosts and their composite structures in dynamical systems\n\n- Daniel Koch ORCID: orcid.org/0000-0002-4893-1774<sup>1, 2</sup> & \n- Akhilesh Nandan<sup>3, 4</sup>\n\n## Abstract\n\nDynamical systems research is largely focused on asymptotic dynamics: how invariant sets such as fixed points and other types of attractors change their properties as parameters vary. More recently, the importance of transient dynamics, especially of long transients and transitions between them, has been increasingly recognized in fields like ecology, neuroscience, and cell biology. Yet far fewer theoretical concepts and numerical tools exist for studying transient dynamics. Here, we develop new theoretical and numerical approaches for studying ghost attractors, an important cause of long transients. After formally defining ghosts of fixed points with a higher-dimensional center manifold, we introduce algorithms to identify and characterize them. Using models of living and climate systems as examples, we apply our approach to describe new transient dynamics phenomena, such as bifurcations involving ghosts, and explore the role of ghosts in neuronal information processing and in the tipping duration of climate elements.\n\n## Introduction\n\nMuch of dynamical systems research focuses on understanding a system of interest through the lens of asymptotic dynamics, i.e., by studying how invariant sets such as fixed points, l"
+      },
+      {
+        "title": "Using multi-agent reinforcement learning to infer virtual cell models representing cell dynamics and interactions with CellTRIP | Nature Computational Science",
+        "url": "https://www.nature.com/articles/s43588-026-01102-w",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Using multi-agent reinforcement learning to infer virtual cell models representing cell dynamics and interactions with CellTRIP | Nature Computational Science\n\n- Article\n- Published: 21 December 2026\n\n# Using multi-agent reinforcement learning to infer virtual cell models representing cell dynamics and interactions with CellTRIP\n\n- Noah Cohen Kalafut ORCID: orcid.org/0000-0003-1421-0829<sup>1, 2</sup>, \n- Chenfeng He ORCID: orcid.org/0000-0002-5128-4424<sup>1, 3</sup>, \n- Jie Sheng ORCID: orcid.org/0009-0006-0398-5089<sup>1, 3</sup>, \n- Pramod Bharadwaj Chandrashekar ORCID: orcid.org/0000-0002-0175-0423<sup>1, 3</sup>, \n- Jerome Choi ORCID: orcid.org/0009-0008-7206-5758<sup>1, 4</sup> & \n- …\n- Daifeng Wang ORCID: orcid.org/0000-0001-9190-3704<sup>1, 2, 3</sup>\n\n Nature Computational Science volume 6, pages 1380–1395 (2026) Cite this article \n\nA preprint version of the article is available at bioRxiv.\n\n## Abstract\n\nCells and cell environments are highly dynamic. Recent single-cell-scale gene expression data capture changes across conditions, temporally or spatially. Emerging approaches such as virtual cells use these datasets to learn useful representations of individual cells, but their representations are typically static and overlook underlying cell dynamics. Here, to address this, we developed CellTRIP, a multi-agent reinforcement learning method that infers a virtual cell model to simulate the cell dynamics underlying single-cell data. It models cells as individual agents in a reinforcement learning environment, optimized through self-attention and targeted rewards. We "
+      },
+      {
+        "title": "Electron-affinity difference distributions as an organizing principle for superconductivity and the discovery of PtPb3Bi | Nature Materials",
+        "url": "https://www.nature.com/articles/s41563-026-02819-9",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Electron-affinity difference distributions as an organizing principle for superconductivity and the discovery of PtPb3Bi | Nature Materials\n\n- Article\n- Open access\n- Published: 16 December 2026\n\n# Electron-affinity difference distributions as an organizing principle for superconductivity and the discovery of PtPb<sub>3</sub>Bi\n\n- Omri Lesser<sup>1</sup><sup> na1</sup>, \n- Yanjun Liu ORCID: orcid.org/0000-0002-3431-6236<sup>1</sup><sup> na1</sup>, \n- Natalie Maus<sup>2</sup><sup> na1</sup>, \n- Aaditya Panigrahi ORCID: orcid.org/0000-0002-6616-891X<sup>1</sup><sup> na1</sup>, \n- Krishnanand Mallayya<sup>1</sup>, \n- Albert Gong ORCID: orcid.org/0009-0005-1687-0240<sup>3</sup>, \n- Anmol Kabra ORCID: orcid.org/0000-0002-9655-9647<sup>3</sup>, \n- Scott B. Lee ORCID: orcid.org/0000-0003-0709-935X<sup>4</sup>, \n- Sudipta Chatterjee ORCID: orcid.org/0000-0002-8776-6169<sup>4</sup>, \n- Amira Merino<sup>4, 5</sup>, \n- Kilian Q. Weinberger<sup>3</sup>, \n- Leslie M. Schoop ORCID: orcid.org/0000-0003-3459-4241<sup>4</sup>, \n- Jacob R. Gardner<sup>2</sup> & \n- …\n- Eun-Ah Kim ORCID: orcid.org/0000-0002-9554-4443<sup>1, 6</sup>\n\n## Abstract\n\nPredicting the superconducting transition temperature (T<sub>c</sub>) from crystal structure and composition remains a central challenge. Here we introduce GP- T<sub>c</sub>, an interpretable Gaussian process model that predicts T<sub>c</sub> with quantified uncertainty from experimentally accessible inputs. Encoding local bonding environments as graphlet histograms, we find a compact set of descriptors: the distribution of electron-affinity difference"
+      },
+      {
+        "title": "Physical Review X - Accepted Paper: Simultaneous inference of network structure and dynamics: How much data is needed?",
+        "url": "https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+        "published_date": "2026-12-16T03:08:01.000Z",
+        "text": "Physical Review X - Accepted Paper: Simultaneous inference of network structure and dynamics: How much data is needed?\n\n- Accepted Paper\n\n# Simultaneous inference of network structure and dynamics: How much data is needed?\n\nYi-Ting Sun, Ting-Ting Gao, and Gang Yan\n\nPhys. Rev. X - Accepted 15 December, 2026\n\n## Abstract\n\nUnderstanding complex systems requires knowledge of both their network structure, which captures the interactions among components, and their dynamical mechanisms, which govern system evolution. While recent advances have enabled data-driven inference of either network topology or governing equations, an approach capable of recovering both simultaneously has remained elusive. Equally unresolved is the fundamental question of how much data is required to achieve reliable inference. Here we present a unified framework that jointly infers both network topology and governing equations directly from time-series data, providing a foundation for investigating the finite-data limits of simultaneous discovery. Applying this framework to coupled dynamical systems, we uncover fundamental limits on data requirements and identify a sharp transition from inferable to non-inferable regimes as system size increases. Through validations on biological connectomes and empirical epidemiological data, we confirm that the theoretically predicted phase diagram, characterized by a non-monotonic crossover between dynamics-limited and structure-limited regimes, acts as a general bottleneck for simultaneous discovery of real systems. We further quantify the effective information conte"
+      },
+      {
+        "title": "Tracking and distinguishing slime mold solutions to traveling salesperson problem instances through synchronized amplification in the nonequilibrium steady state | Science Advances",
+        "url": "https://www.science.org/doi/10.1126/sciadv.aeh5542",
+        "published_date": "2026-12-11T00:00:00.000Z",
+        "text": "Tracking and distinguishing slime mold solutions to traveling salesperson problem instances through synchronized amplification in the nonequilibrium steady state | Science Advances\n\n# Tracking and distinguishing slime mold solutions to traveling salesperson problem instances through synchronized amplification in the nonequilibrium steady state\n\nSuyash Bajpai https://orcid.org/0000-0002-4980-0987, Masashi Aono https://orcid.org/0000-0001-8676-9643, and Philip Kurian https://orcid.org/0000-0002-4160-6434 Authors Info & Affiliations\n\nScience Advances 11 Dec 2026 Vol 12, Issue 50 DOI: 10.1126/sciadv.aeh5542\n\n## Abstract\n\nThe plasmodium of the true slime mold Physarum polycephalum—an ancient, unicellular, aneural organism—serves as a platform for studying the information-processing capacities of active matter. Previous experiments used Physarum’s intricate morphological dynamics and photoavoidance in stellate chips to solve N-city traveling salesperson problems (TSPs) of up to eight cities, scaling linearly in time with TSP size. Optical feedback controlled by a modified Hopfield network illuminated specific lanes at regular intervals, prompting Physarum to elongate or retract selected branches. When the illumination pattern stabilized in a nonequilibrium steady state, branches bifurcated reproducibly into solution and nonsolution groups, with the former exhibiting lower-frequency, higher-amplitude, and more synchronized oscillations than the latter across 41 trials with valid TSP solutions. Physarum’s synchronization dynamics efficiently predict 100% of selected solutions by th"
+      },
+      {
+        "title": "Early warning signals to anticipate critical transitions in high-dimensional systems | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79852-4",
+        "published_date": "2026-12-07T00:00:00.000Z",
+        "text": "Early warning signals to anticipate critical transitions in high-dimensional systems | Nature Communications\n\n- Article\n- Open access\n- Published: 07 December 2026\n\n# Early warning signals to anticipate critical transitions in high-dimensional systems\n\n- Koushik Garain<sup>1, 2</sup>, \n- Chao-Jui Chang ORCID: orcid.org/0000-0002-3392-2701<sup>3</sup>, \n- Jer-Horng Wu ORCID: orcid.org/0000-0003-4926-2995<sup>3</sup>, \n- Hsiao-Pei Lu ORCID: orcid.org/0000-0001-7427-6163<sup>4</sup>, \n- Arndt Telschow ORCID: orcid.org/0000-0003-4072-9368<sup>5, 6</sup>, \n- Chun-Wei Chang ORCID: orcid.org/0000-0002-9817-2956<sup>7</sup> & \n- …\n- Chih-hao Hsieh ORCID: orcid.org/0000-0001-5935-7272<sup>2, 8, 9, 10</sup>\n\n## Abstract\n\nPredicting critical transitions in complex systems remains a fundamental challenge. Most existing early warning signals (EWSs) target the variable of interest, overlooking the high-dimensional nature of real-world systems, where interdependent nodes create information redundancy and bifurcations often emerge locally within specific nodes. To overcome these limitations, we extend the Dynamical Eigenvalue (DEV) method, a univariate EWS for anticipating the timing and type of critical transition, into a high-dimensional framework. Our approach, Manifold-projected Multivariate DEV (MM-DEV), integrates (1) nonlinear manifold learning via ISOMAP to project high-dimensional data onto a lower-dimensional space, and (2) a multivariate extension of DEV method. MM-DEV accurately detects both the timing and bifurcation types of critical transitions in theoretical models. For emp"
+      },
+      {
+        "title": "Decoding cell signaling via optimal transport and information theory | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79873-z",
+        "published_date": "2026-12-15T00:00:00.000Z",
+        "text": "Decoding cell signaling via optimal transport and information theory | Nature Communications\n\n- Article\n- Open access\n- Published: 15 December 2026\n\n# Decoding cell signaling via optimal transport and information theory\n\n- Mintu Nandi ORCID: orcid.org/0000-0002-7720-2693<sup>1</sup> & \n- Sosuke Ito ORCID: orcid.org/0000-0001-6954-1321<sup>1, 2</sup>\n\n## Abstract\n\nCellular signal processing performs reliably despite molecular noise. Mutual information (MI) is widely used to quantify signaling fidelity, capturing how well outputs discriminate input states. However, it fails to capture whether the output preserves the statistical structure of the input, a property crucial in morphogen patterning and dose-dependent signaling. To address this gap, we introduce the 2-Wasserstein distance (2-WD), which provides a geometric basis for comparing input and output distributions. We define MI as informational fidelity (INF) and the inverse of the 2-WD as geometric fidelity (GMF). Applying this dual-fidelity framework to canonical regulatory motifs under a Gaussian channel approximation reveals topology-dependent trade-offs: coherent feed-forward loops can perform well in both dimensions, whereas feedback architectures reduce INF to enhance GMF. Experimental analysis of tumor necrosis factor signaling reveals dual-fidelity behavior qualitatively consistent with feedback regulation. RAS-MAPK data analysis further shows that jointly considering INF and GMF better characterizes intracellular signal relay than INF alone. Our results thus indicate that these signaling behaviors are not fully "
+      },
+      {
+        "title": "Designing biochemical circuits with tree search | eLife",
+        "url": "https://elifesciences.org/articles/106497v1",
+        "published_date": "2026-12-07T00:00:00.000Z",
+        "text": "Designing biochemical circuits with tree search | eLife\n\nVisit our privacy policy page to learn more on how we use your data and how we keep it confidential. For all queries relating to personal data and privacy, please contact us at data@elifesciences.org. \n\n# Designing biochemical circuits with tree search\n\n1. Pranav S Bhamidipati\n2. Matt Thomson\n\n1. Division of Biology and Biological Engineering, California Institute of Technology, United States; \n2. Keck School of Medicine, University of Southern California, United States; \n3. Department of Computing and Mathematical Sciences, California Institute of Technology, United States; \n4. Beckman Center for Single-cell Profiling and Engineering, United States; \n\n Dec 7, 2026 \n\nVersion of Record\n: December 7, 2026 Read the peer reviews\n\nReviewed Preprint\n: v2 August 12, 2026\n\nReviewed Preprint\n: v1 June 24, 2025\n\nAltmetric provides a collated score for online attention across various platforms and media. See more details \n\n1. Pranav S Bhamidipati\n2. Matt Thomson\n\n(2026)\n\nDesigning biochemical circuits with tree search\n\n## eLife Assessment\n\nThis manuscript presents a valuable computational tool for identifying 3–5 gene regulatory network topologies capable of generating oscillatory dynamics. The application of Monte Carlo tree search to circuit design is novel and effectively expands the scale at which nonlinear behaviors can be explored in silico. The efficiency of the proposed algorithm is convincing, and the work will be of interest to the systems and synthetic biology communities. While the generality of the identified circui"
+      },
+      {
+        "title": "Adaptation to complex environments reveals pervasive trade-offs and genetic targets with pleiotropic effects | Nature Ecology & Evolution",
+        "url": "https://www.nature.com/articles/s41559-026-03250-8",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Adaptation to complex environments reveals pervasive trade-offs and genetic targets with pleiotropic effects | Nature Ecology & Evolution\n\n- Article\n- Open access\n- Published: 16 December 2026\n\n# Adaptation to complex environments reveals pervasive trade-offs and genetic targets with pleiotropic effects\n\n- Alexandre Rêgo ORCID: orcid.org/0000-0003-2737-1859<sup>1, 2</sup><sup> na1</sup>, \n- Dragan Stajic<sup>2, 3, 4</sup><sup> na1</sup>, \n- Carla Bautista ORCID: orcid.org/0000-0003-3456-6566<sup>5, 6</sup>, \n- Sofia Rouot ORCID: orcid.org/0009-0001-9447-6418<sup>7</sup>, \n- Carolin Gierer<sup>2</sup>, \n- Maria de la Paz Celorio-Mancera ORCID: orcid.org/0000-0003-0296-0577<sup>8</sup> & \n- …\n- Rike Stelkens ORCID: orcid.org/0000-0002-8530-0656<sup>2</sup>\n\n## Abstract\n\nMuch of our knowledge on the dynamics of adaptation comes from experimental evolution studies that expose populations to a single selective pressure. Yet natural populations rarely face a single stressor at a time; instead, they encounter many co-occurring biotic and abiotic factors that form complex selective environments. Here we investigate adaptation under simultaneous stressors by experimentally evolving populations of the yeast Saccharomyces cerevisiae in a full-factorial combination of 4 stressors over 85 generations, tracking fitness and genomic change through time. Fitness increased rapidly through mutations in genes and pathways linked to specific stressors, but adaptation was pervaded by trade-offs whose order was set primarily by the mutational accessibility of resistance to each stressor. Accounti"
+      }
+    ],
+    "excluded_recent_topics": [],
+    "selected_branch": {
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch_group": "systems",
+      "science_subbranch": "सिस्टम विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "A study published in Nature Communications on December 18, 2026, proposes criticality as a framework linking structure, dynamics, and performance in deep neural networks, showing that pretrained models have implicitly moved toward criticality over a decade of progress (https://www.nature.com/articles/s41467-026-79645-9).",
+        "Research published in Nature Communications on December 16, 2026, develops theoretical and numerical approaches for studying ghost attractors as an important cause of long transients in dynamical systems (https://www.nature.com/articles/s41467-026-79676-2).",
+        "A Nature Computational Science article from December 21, 2026, introduces CellTRIP, a multi-agent reinforcement learning method that infers virtual cell models to simulate cell dynamics from single-cell data (https://www.nature.com/articles/s43588-026-01102-w).",
+        "A Physical Review X accepted paper from December 16, 2026, presents a unified framework that jointly infers network topology and governing equations from time-series data, uncovering finite-data limits and a phase transition between inferable and non-inferable regimes (https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg)."
+      ],
+      "uncertain_or_unverified": [
+        "External replication, long-term industry validation, or independent peer assessment of the specific algorithms and framework claims beyond the text provided in the source abstracts."
+      ],
+      "source_quality_notes": [
+        "All supplied results come from prominent peer-reviewed journals or official pre-publication portals (e.g., Nature Communications, Nature Computational Science, Physical Review X, Science Advances, eLife).",
+        "The publication dates are tightly clustered around December 2026, indicating very recent scientific literature."
+      ],
+      "contradictions": [
+        "No explicit contradictions or disagreements are present across the supplied source texts."
+      ],
+      "safe_topic_angle": "Reviewing recent computational and theoretical advancements in complex systems, network dynamics, and machine learning architectures based strictly on the provided December 2026 research abstracts.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "कृत्रिम बुद्धिमत्ता में क्रिटिकलिटी और जटिल नेटवर्क की गतिशीलता",
+    "title": "क्या एआई मॉडल इंसानी दिमाग की तरह सीख सकते हैं?",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल भी अब इंसानी दिमाग की तरह काम करने की राह पर हैं?",
+        "shots": [
+          {
+            "shot_id": "s1_sh1",
+            "script_text": "क्या आपको पता है कि कृत्रिम बुद्धिमत्ता",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Futuristic AI neural network nodes glowing and pulsing with data connections.",
+            "search_queries": [
+              "futuristic neural network glow",
+              "artificial intelligence data stream",
+              "deep learning visualization"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "ai background motion",
+              "neural network animation"
+            ],
+            "motion": "zoom-in",
+            "overlay_text": "क्या एआई सीखेगा दिमाग की तरह?",
+            "image_prompt": "A clean 3D educational isometric diagram showing an artificial intelligence neural network with glowing nodes and pulsing connection pathways floating against a solid neutral light gray background. The foreground features interconnected spherical nodes transmitting subtle pulses of light, while the midground displays complex layered network webs, and the background remains a featureless matte surface. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. The palette is restrained with soft teal and white tones on matte surfaces. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, labels, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_sh2",
+            "script_text": "और डीप लर्निंग मॉडल भी अब इंसानी दिमाग की तरह काम करने की राह पर हैं?",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Split screen animation comparing human brain synapses with glowing digital neural nodes.",
+            "search_queries": [
+              "brain and ai connection",
+              "human brain digital overlay",
+              "neural network human brain"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "brain synapse animation",
+              "artificial brain concept"
+            ],
+            "motion": "pan-right",
+            "overlay_text": "इंसानी दिमाग जैसी कार्यप्रणाली",
+            "image_prompt": "A clean 3D educational split-screen isometric diagram comparing a biological human brain structure on the left with glowing digital neural nodes on the right against a solid neutral background. The foreground displays distinct synaptic gaps and digital wireframe links, the midground bridges both systems with harmonized glowing pulses, and the background is a matte light gray surface. Simple even explanatory lighting casts soft diffuse illumination across all components. The color palette relies on muted blues and soft grays with matte finishes. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "video",
+        "search_query": "futuristic neural network glow",
+        "alternate_search_queries": [
+          "artificial intelligence data stream",
+          "deep learning visualization"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में नेचर कम्युनिकेशंस में छपी एक शोध रिपोर्ट के अनुसार वैज्ञानिकों ने कृत्रिम तंत्रिका नेटवर्क की संरचना और उसकी कार्यप्रणाली को बेहतर बनाने के लिए एक नया ढांचा तैयार किया है जिसे क्रिटिकलिटी कहा जाता है।",
+        "shots": [
+          {
+            "shot_id": "s2_sh1",
+            "script_text": "हाल ही में नेचर कम्युनिकेशंस में छपी एक शोध रिपोर्ट के अनुसार",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Nature Communications scientific journal interface displaying research article title and abstract.",
+            "search_queries": [
+              "Nature Communications journal article",
+              "scientific research publication screen",
+              "academic paper digital view"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Official Journal Portal"
+            ],
+            "fallback_queries": [
+              "science journal website",
+              "research paper screenshot"
+            ],
+            "motion": "zoom-in",
+            "overlay_text": "Nature Communications शोध",
+            "image_prompt": "A clean 3D educational isometric infographic interface representing a scientific research publication platform with abstract document geometry and structured abstract layouts against a solid matte background. The foreground shows layered geometric sheets representing publication pages, the midground displays structured data blocks and abstract graphical summaries, and the background is a clean neutral surface. Simple even explanatory lighting ensures clarity across all flat matte surfaces. The palette uses restrained slate gray and muted blue tones. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, numbers, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_sh2",
+            "script_text": "वैज्ञानिकों ने कृत्रिम तंत्रिका नेटवर्क की संरचना और उसकी कार्यप्रणाली को बेहतर बनाने के लिए एक नया ढांचा तैयार किया है जिसे क्रिटिकलिटी कहा जाता है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Complex neural network architecture restructuring dynamically into an organized critical state.",
+            "search_queries": [
+              "neural network structure animation",
+              "critical dynamics deep learning",
+              "artificial neural framework"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Envato Elements"
+            ],
+            "fallback_queries": [
+              "network nodes connection physics",
+              "data network dynamics"
+            ],
+            "motion": "pan-left",
+            "overlay_text": "क्रिटिकलिटी फ्रेमवर्क",
+            "image_prompt": "A clean 3D educational isometric cutaway cross-section showing complex neural network architectures dynamically reorganizing into an orderly critical state against a solid neutral background. The foreground presents scattered nodes shifting position, the midground displays elements locking into a balanced structural matrix, and the background consists of a matte gray wall. Simple even explanatory lighting provides clear visibility into the internal reconfiguration process. The color palette is restrained with matte teal, gray, and white materials. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "image",
+        "search_query": "Nature Communications journal article",
+        "alternate_search_queries": [
+          "scientific research publication screen",
+          "academic paper digital view"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "पारंपरिक रूप से एआई मॉडल बड़े डेटा और क्षमता के बल पर आगे बढ़ते रहे हैं लेकिन उनकी आंतरिक गतिशीलता पर कम ध्यान देने के कारण कई बार मॉडल की मजबूती और ऊर्जा दक्षता पर असर पड़ता है।",
+        "shots": [
+          {
+            "shot_id": "s3_sh1",
+            "script_text": "पारंपरिक रूप से एआई मॉडल बड़े डेटा और क्षमता के बल पर आगे बढ़ते रहे हैं",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Massive server racks processing heavy data workloads in a modern data center.",
+            "search_queries": [
+              "server racks data center",
+              "large scale data processing",
+              "supercomputer servers computing"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "server farm animation",
+              "datacenter technology"
+            ],
+            "motion": "zoom-out",
+            "overlay_text": "बड़ा डेटा और कंप्यूटिंग",
+            "image_prompt": "A clean 3D educational isometric diagram of a massive data center server rack array processing heavy workloads against a solid neutral background. The foreground features structured server chassis blocks, the midground displays densely stacked processing units with subtle operational indicator lights, and the background is a clean matte surface. Simple even explanatory lighting evenly illuminates the entire hardware assembly without harsh specular highlights. The color palette utilizes restrained charcoal grays, soft blues, and matte metallic finishes. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_sh2",
+            "script_text": "लेकिन उनकी आंतरिक गतिशीलता पर कम ध्यान देने के कारण कई बार मॉडल की मजबूती और ऊर्जा दक्षता पर असर पड़ता है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Abstract data nodes fluctuating with high energy consumption warnings and instability.",
+            "search_queries": [
+              "energy consumption high tech server",
+              "system instability data visualization",
+              "network robustness failure"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "computer error system glitch",
+              "energy efficiency abstract"
+            ],
+            "motion": "pan-right",
+            "overlay_text": "ऊर्जा दक्षता और मजबूती की चुनौती",
+            "image_prompt": "A clean 3D educational isometric diagram depicting abstract data nodes fluctuating with high energy consumption patterns and structural instability against a solid neutral background. The foreground shows oscillating connection lines, the midground displays pulsing unstable network clusters with muted warning indicators, and the background is a clean matte surface. Simple even explanatory lighting illuminates the erratic nodes uniformly. The color palette features restrained matte grays with muted amber and blue accents. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "video",
+        "search_query": "server racks data center",
+        "alternate_search_queries": [
+          "large scale data processing",
+          "supercomputer servers computing"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इसके विपरीत इंसानी दिमाग एक खास अवस्था के करीब रहकर इन कमियों से बचाता है जिसे क्रिटिकल फेज ट्रांजिशन कहा जाता है।",
+        "shots": [
+          {
+            "shot_id": "s4_sh1",
+            "script_text": "इसके विपरीत इंसानी दिमाग एक खास अवस्था के करीब रहकर इन कमियों से बचाता है",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Cinematic glowing MRI scan style animation of the human brain functioning smoothly.",
+            "search_queries": [
+              "human brain functional mri animation",
+              "brain neural activity glowing",
+              "neurological state visualization"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "brain waves activity",
+              "neural firing animation"
+            ],
+            "motion": "zoom-in",
+            "overlay_text": "इंसानी दिमाग की कार्यप्रणाली",
+            "image_prompt": "A clean 3D educational isometric cutaway cross-section of a human brain functioning smoothly with balanced internal activity zones against a solid neutral background. The foreground presents a clean anatomical cross-section profile, the midground displays harmoniously glowing neural pathways, and the background is a matte light gray surface. Simple even explanatory lighting provides clear, shadowless visibility across all internal anatomical structures. The color palette consists of soft matte pinks, muted blues, and neutral grays. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_sh2",
+            "script_text": "जिसे क्रिटिकल फेज ट्रांजिशन कहा जाता है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Scientific phase transition graph showing balanced critical state dynamics.",
+            "search_queries": [
+              "phase transition physics animation",
+              "critical point graph dynamics",
+              "system criticality transition"
+            ],
+            "preferred_sources": [
+              "Envato Elements",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "scientific graph animation",
+              "physics phase change"
+            ],
+            "motion": "pan-left",
+            "overlay_text": "क्रिटिकल फेज ट्रांजिशन",
+            "image_prompt": "A clean 3D educational isometric graph illustrating a scientific phase transition curve showing balanced critical state dynamics against a solid neutral background. The foreground displays structured coordinate axes without numbers, the midground shows a smooth curve transitioning through a critical threshold point, and the background is a matte surface. Simple even explanatory lighting ensures the entire graph geometry is clearly visible. The color palette utilizes restrained matte grays, white, and a soft teal curve line. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "video",
+        "search_query": "human brain functional mri animation",
+        "alternate_search_queries": [
+          "brain neural activity glowing",
+          "neurological state visualization"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इस नए शोध में यह देखा गया कि पिछले एक दशक में एआई मॉडल अनजाने में इसी क्रांतिक अवस्था के करीब पहुंचे हैं और जो मॉडल इस स्थिति के जितने करीब हैं उनका प्रदर्शन उतना ही बेहतर रहा है।",
+        "shots": [
+          {
+            "shot_id": "s5_sh1",
+            "script_text": "इस नए शोध में यह देखा गया कि पिछले एक दशक में एआई मॉडल अनजाने में इसी क्रांतिक अवस्था के करीब पहुंचे हैं",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Timeline graph over a decade showing AI models evolving towards a critical threshold curve.",
+            "search_queries": [
+              "ai model evolution timeline graph",
+              "decade progress artificial intelligence",
+              "criticality proximity chart"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "data growth analytics chart",
+              "tech progress graph"
+            ],
+            "motion": "zoom-out",
+            "overlay_text": "एक दशक की प्रगति",
+            "image_prompt": "A clean 3D educational isometric timeline graph spanning a decade, showing artificial intelligence models evolving toward a critical threshold curve against a solid neutral background. The foreground features sequential temporal markers, the midground displays ascending network evolution nodes converging on a central threshold boundary, and the background is a matte surface. Simple even explanatory lighting provides even illumination across the temporal progression. The color palette features restrained matte grays and soft blue gradient pathways. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_sh2",
+            "script_text": "और जो मॉडल इस स्थिति के जितने करीब हैं उनका प्रदर्शन उतना ही बेहतर रहा है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "High-performing neural network nodes glowing brightly in perfect synchronization.",
+            "search_queries": [
+              "high performing neural network",
+              "synchronized artificial intelligence nodes",
+              "optimized machine learning model"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Envato Elements"
+            ],
+            "fallback_queries": [
+              "neural network optimization",
+              "glowing data nodes sync"
+            ],
+            "motion": "pan-right",
+            "overlay_text": "बेहतर प्रदर्शन और सटीकता",
+            "image_prompt": "A clean 3D educational isometric diagram of high-performing neural network nodes glowing brightly in perfect synchronization against a solid neutral background. The foreground shows interconnected spherical nodes, the midground displays a densely woven network matrix pulsing with unified harmonious light patterns, and the background is a matte gray surface. Simple even explanatory lighting illuminates the synchronized structure evenly. The color palette consists of matte grays and bright yet soft teal illumination. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "video",
+        "search_query": "ai model evolution timeline graph",
+        "alternate_search_queries": [
+          "decade progress artificial intelligence",
+          "criticality proximity chart"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "शोधकर्ताओं ने पाया कि जब इस सैद्धांतिक ढांचे को सीधे प्रशिक्षण प्रक्रिया में शामिल किया जाता है तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+        "shots": [
+          {
+            "shot_id": "s6_sh1",
+            "script_text": "शोधकर्ताओं ने पाया कि जब इस सैद्धांतिक ढांचे को सीधे प्रशिक्षण प्रक्रिया में शामिल किया जाता है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Machine learning training pipeline visualization with incoming critical framework parameters.",
+            "search_queries": [
+              "machine learning training pipeline",
+              "neural network training process",
+              "algorithm training visualization"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "ai training code screen",
+              "data processing pipeline"
+            ],
+            "motion": "zoom-in",
+            "overlay_text": "प्रशिक्षण प्रक्रिया में सुधार",
+            "image_prompt": "A clean 3D educational isometric training pipeline visualization displaying incoming critical framework parameters flowing into a machine learning architecture against a solid neutral background. The foreground features structured data input blocks, the midground shows sequential processing layers integrating critical parameters, and the background is a clean matte surface. Simple even explanatory lighting highlights the modular pipeline components. The color palette relies on restrained matte grays, blues, and soft white surfaces. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_sh2",
+            "script_text": "तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Performance metrics dashboard showing surging learning speed and high accuracy rates.",
+            "search_queries": [
+              "performance metrics dashboard ai",
+              "learning speed accuracy chart",
+              "high accuracy graph animation"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Envato Elements"
+            ],
+            "fallback_queries": [
+              "analytics dashboard progress",
+              "data success metrics"
+            ],
+            "motion": "pan-left",
+            "overlay_text": "बेहतर गति और सटीकता",
+            "image_prompt": "A clean 3D educational isometric performance metrics dashboard visualization showing surging learning speed indicators and structural accuracy geometries against a solid neutral background. The foreground presents ascending trend bars, the midground displays structured optimization gauges, and the background is a matte surface. Simple even explanatory lighting evenly illuminates all geometric indicators without glare. The color palette utilizes restrained matte grays with soft teal and muted blue highlights. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "video",
+        "search_query": "machine learning training pipeline",
+        "alternate_search_queries": [
+          "neural network training process",
+          "algorithm training visualization"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "इसके अलावा जब मॉडल को कृत्रिम डेटा पर प्रशिक्षित किया जाता है तो आने वाली समस्याओं और मॉडल कोलैप्स जैसी स्थितियों से निपटने में भी यह दृष्टिकोण मददगार साबित हो सकता है।",
+        "shots": [
+          {
+            "shot_id": "s7_sh1",
+            "script_text": "इसके अलावा जब मॉडल को कृत्रिम डेटा पर प्रशिक्षित किया जाता है",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Synthetic data generation visualization with streams of digital patterns flowing into a neural net.",
+            "search_queries": [
+              "synthetic data generation ai",
+              "artificial data training stream",
+              "neural network data flow"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "digital data generation",
+              "synthetic intelligence stream"
+            ],
+            "motion": "zoom-out",
+            "overlay_text": "कृत्रिम डेटा पर प्रशिक्षण",
+            "image_prompt": "A clean 3D educational isometric diagram depicting synthetic data generation with streams of structured digital patterns flowing into a central neural network against a solid neutral background. The foreground displays cascading geometric data packets, the midground shows streams merging into a core neural processing matrix, and the background is a clean matte surface. Simple even explanatory lighting provides clear visibility of the data flow. The color palette features restrained matte grays and soft cyan accents. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_sh2",
+            "script_text": "तो आने वाली समस्याओं और मॉडल कोलैप्स जैसी स्थितियों से निपटने में भी यह दृष्टिकोण मददगार साबित हो सकता है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Stabilization of a flickering, collapsing digital grid into a secure structured state.",
+            "search_queries": [
+              "preventing model collapse ai",
+              "stable network structure recovery",
+              "system stabilization animation"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Envato Elements"
+            ],
+            "fallback_queries": [
+              "network stability correction",
+              "error prevention technology"
+            ],
+            "motion": "pan-right",
+            "overlay_text": "मॉडल कोलैप्स से बचाव",
+            "image_prompt": "A clean 3D educational isometric diagram showing the stabilization of a flickering, collapsing digital grid into a secure structured state against a solid neutral background. The foreground presents fragmented grid elements locking into place, the midground displays a fully reorganized and reinforced lattice structure, and the background is a matte surface. Simple even explanatory lighting ensures every structural connection is clearly visible. The color palette utilizes restrained matte grays and solid structural white tones. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "video",
+        "search_query": "synthetic data generation ai",
+        "alternate_search_queries": [
+          "artificial data training stream",
+          "neural network data flow"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "हालांकि यह तकनीक अभी शुरुआती दौर में है और इसके व्यापक उपयोग के लिए और अधिक शोध की आवश्यकता है।",
+        "shots": [
+          {
+            "shot_id": "s8_sh1",
+            "script_text": "हालांकि यह तकनीक अभी शुरुआती दौर में है",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Early-stage scientific laboratory setting with research monitors and glowing neural wireframes.",
+            "search_queries": [
+              "scientific research lab futuristic",
+              "early stage technology development",
+              "ai research laboratory"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "lab research technology",
+              "science experiment interface"
+            ],
+            "motion": "zoom-in",
+            "overlay_text": "शुरुआती चरण की तकनीक",
+            "image_prompt": "A clean 3D educational isometric laboratory setting featuring research monitors displaying glowing neural wireframes against a solid neutral background. The foreground shows analytical workstation geometry, the midground displays structural monitors and exploratory network models, and the background is a clean matte surface. Simple even explanatory lighting provides uniform illumination across all equipment models. The color palette consists of restrained matte grays, slate blue, and soft white. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s8_sh2",
+            "script_text": "और इसके व्यापक उपयोग के लिए और अधिक शोध की आवश्यकता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Researchers analyzing complex quantum data structures and scientific equations on screens.",
+            "search_queries": [
+              "scientists analyzing data screens",
+              "advanced research computing lab",
+              "quantum data analysis interface"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "researchers working on computer",
+              "advanced technology study"
+            ],
+            "motion": "pan-left",
+            "overlay_text": "और अधिक शोध की आवश्यकता",
+            "image_prompt": "A clean 3D educational isometric diagram showing researchers analyzing complex quantum data structures and scientific equations represented as abstract geometric shapes against a solid neutral background. The foreground presents modular analytical instruments, the midground displays complex structural wireframes, and the background is a matte surface. Simple even explanatory lighting illuminates the analytical setup evenly. The color palette features restrained matte grays and muted teal highlights. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "video",
+        "search_query": "scientific research lab futuristic",
+        "alternate_search_queries": [
+          "early stage technology development",
+          "ai research laboratory"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "फिर भी यह अध्ययन भविष्य के उन्नत और स्थिर एआई सिस्टम के विकास की दिशा में एक महत्वपूर्ण कदम है।",
+        "shots": [
+          {
+            "shot_id": "s9_sh1",
+            "script_text": "फिर भी यह अध्ययन भविष्य के उन्नत और स्थिर एआई सिस्टम के विकास की दिशा में",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Futuristic stable AI system architecture glowing with secure, harmonized pathways.",
+            "search_queries": [
+              "advanced stable ai system",
+              "future artificial intelligence architecture",
+              "secure neural network structure"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Envato Elements"
+            ],
+            "fallback_queries": [
+              "future ai technology concept",
+              "stable network glowing"
+            ],
+            "motion": "zoom-in",
+            "overlay_text": "भविष्य का उन्नत एआई",
+            "image_prompt": "A clean 3D educational isometric diagram of a futuristic stable artificial intelligence system architecture glowing with secure, harmonized pathways against a solid neutral background. The foreground shows foundational core blocks, the midground displays multi-layered stable network tiers with balanced interconnections, and the background is a clean matte surface. Simple even explanatory lighting provides clear visibility of all structural components. The color palette utilizes restrained matte grays and soft blue illumination. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s9_sh2",
+            "script_text": "एक महत्वपूर्ण कदम है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Cinematic closing shot of a glowing AI neural network expanding into a vast digital universe.",
+            "search_queries": [
+              "ai network expansion future",
+              "digital universe neural network",
+              "technology milestone animation"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "neural network glowing universe",
+              "futuristic technology breakthrough"
+            ],
+            "motion": "zoom-out",
+            "overlay_text": "एक महत्वपूर्ण कदम",
+            "image_prompt": "A clean 3D educational isometric diagram of a glowing AI neural network expanding gracefully into a vast, organized digital universe against a solid neutral background. The foreground features a dense core neural cluster, the midground shows expanding harmonious network branches reaching outward in an orderly fashion, and the background is a clean matte surface. Simple even explanatory lighting ensures a clear, shadowless view of the expansive network. The color palette consists of restrained matte grays and soft teal and white light. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41467-026-79645-9"
+        ],
+        "asset_type": "video",
+        "search_query": "advanced stable ai system",
+        "alternate_search_queries": [
+          "future artificial intelligence architecture",
+          "secure neural network structure"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "Nature Communications journal article"
+    ],
+    "video_search_queries": [
+      "futuristic neural network glow",
+      "brain and ai connection",
+      "neural network structure animation",
+      "server racks data center",
+      "energy consumption high tech server",
+      "human brain functional mri animation",
+      "phase transition physics animation",
+      "ai model evolution timeline graph",
+      "high performing neural network",
+      "machine learning training pipeline",
+      "performance metrics dashboard ai",
+      "synthetic data generation ai",
+      "preventing model collapse ai",
+      "scientific research lab futuristic",
+      "scientists analyzing data screens",
+      "advanced stable ai system",
+      "ai network expansion future"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain consistent matte surface textures, an educational color palette featuring soft blues, neutral grays, and muted teal accents, and isometric 3D proportions across all shots to ensure a cohesive scientific infographic aesthetic.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_sh1",
+      "image_prompt": "A clean 3D educational isometric diagram showing an artificial intelligence neural network with glowing nodes and pulsing connection pathways floating against a solid neutral light gray background. The foreground features interconnected spherical nodes transmitting subtle pulses of light, while the midground displays complex layered network webs, and the background remains a featureless matte surface. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. The palette is restrained with soft teal and white tones on matte surfaces. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, labels, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि कृत्रिम बुद्धिमत्ता",
+      "visual_description": "Futuristic AI neural network nodes glowing and pulsing with data connections.",
+      "duration_seconds": 3.0,
+      "motion": "zoom-in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_sh2",
+      "image_prompt": "A clean 3D educational split-screen isometric diagram comparing a biological human brain structure on the left with glowing digital neural nodes on the right against a solid neutral background. The foreground displays distinct synaptic gaps and digital wireframe links, the midground bridges both systems with harmonized glowing pulses, and the background is a matte light gray surface. Simple even explanatory lighting casts soft diffuse illumination across all components. The color palette relies on muted blues and soft grays with matte finishes. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और डीप लर्निंग मॉडल भी अब इंसानी दिमाग की तरह काम करने की राह पर हैं?",
+      "visual_description": "Split screen animation comparing human brain synapses with glowing digital neural nodes.",
+      "duration_seconds": 3.5,
+      "motion": "pan-right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_sh1",
+      "image_prompt": "A clean 3D educational isometric infographic interface representing a scientific research publication platform with abstract document geometry and structured abstract layouts against a solid matte background. The foreground shows layered geometric sheets representing publication pages, the midground displays structured data blocks and abstract graphical summaries, and the background is a clean neutral surface. Simple even explanatory lighting ensures clarity across all flat matte surfaces. The palette uses restrained slate gray and muted blue tones. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, numbers, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में नेचर कम्युनिकेशंस में छपी एक शोध रिपोर्ट के अनुसार",
+      "visual_description": "Nature Communications scientific journal interface displaying research article title and abstract.",
+      "duration_seconds": 3.5,
+      "motion": "zoom-in"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_sh2",
+      "image_prompt": "A clean 3D educational isometric cutaway cross-section showing complex neural network architectures dynamically reorganizing into an orderly critical state against a solid neutral background. The foreground presents scattered nodes shifting position, the midground displays elements locking into a balanced structural matrix, and the background consists of a matte gray wall. Simple even explanatory lighting provides clear visibility into the internal reconfiguration process. The color palette is restrained with matte teal, gray, and white materials. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने कृत्रिम तंत्रिका नेटवर्क की संरचना और उसकी कार्यप्रणाली को बेहतर बनाने के लिए एक नया ढांचा तैयार किया है जिसे क्रिटिकलिटी कहा जाता है।",
+      "visual_description": "Complex neural network architecture restructuring dynamically into an organized critical state.",
+      "duration_seconds": 5.0,
+      "motion": "pan-left"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_sh1",
+      "image_prompt": "A clean 3D educational isometric diagram of a massive data center server rack array processing heavy workloads against a solid neutral background. The foreground features structured server chassis blocks, the midground displays densely stacked processing units with subtle operational indicator lights, and the background is a clean matte surface. Simple even explanatory lighting evenly illuminates the entire hardware assembly without harsh specular highlights. The color palette utilizes restrained charcoal grays, soft blues, and matte metallic finishes. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "पारंपरिक रूप से एआई मॉडल बड़े डेटा और क्षमता के बल पर आगे बढ़ते रहे हैं",
+      "visual_description": "Massive server racks processing heavy data workloads in a modern data center.",
+      "duration_seconds": 4.0,
+      "motion": "zoom-out"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_sh2",
+      "image_prompt": "A clean 3D educational isometric diagram depicting abstract data nodes fluctuating with high energy consumption patterns and structural instability against a solid neutral background. The foreground shows oscillating connection lines, the midground displays pulsing unstable network clusters with muted warning indicators, and the background is a clean matte surface. Simple even explanatory lighting illuminates the erratic nodes uniformly. The color palette features restrained matte grays with muted amber and blue accents. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन उनकी आंतरिक गतिशीलता पर कम ध्यान देने के कारण कई बार मॉडल की मजबूती और ऊर्जा दक्षता पर असर पड़ता है।",
+      "visual_description": "Abstract data nodes fluctuating with high energy consumption warnings and instability.",
+      "duration_seconds": 4.5,
+      "motion": "pan-right"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_sh1",
+      "image_prompt": "A clean 3D educational isometric cutaway cross-section of a human brain functioning smoothly with balanced internal activity zones against a solid neutral background. The foreground presents a clean anatomical cross-section profile, the midground displays harmoniously glowing neural pathways, and the background is a matte light gray surface. Simple even explanatory lighting provides clear, shadowless visibility across all internal anatomical structures. The color palette consists of soft matte pinks, muted blues, and neutral grays. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके विपरीत इंसानी दिमाग एक खास अवस्था के करीब रहकर इन कमियों से बचाता है",
+      "visual_description": "Cinematic glowing MRI scan style animation of the human brain functioning smoothly.",
+      "duration_seconds": 4.0,
+      "motion": "zoom-in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_sh2",
+      "image_prompt": "A clean 3D educational isometric graph illustrating a scientific phase transition curve showing balanced critical state dynamics against a solid neutral background. The foreground displays structured coordinate axes without numbers, the midground shows a smooth curve transitioning through a critical threshold point, and the background is a matte surface. Simple even explanatory lighting ensures the entire graph geometry is clearly visible. The color palette utilizes restrained matte grays, white, and a soft teal curve line. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जिसे क्रिटिकल फेज ट्रांजिशन कहा जाता है।",
+      "visual_description": "Scientific phase transition graph showing balanced critical state dynamics.",
+      "duration_seconds": 3.0,
+      "motion": "pan-left"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_sh1",
+      "image_prompt": "A clean 3D educational isometric timeline graph spanning a decade, showing artificial intelligence models evolving toward a critical threshold curve against a solid neutral background. The foreground features sequential temporal markers, the midground displays ascending network evolution nodes converging on a central threshold boundary, and the background is a matte surface. Simple even explanatory lighting provides even illumination across the temporal progression. The color palette features restrained matte grays and soft blue gradient pathways. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस नए शोध में यह देखा गया कि पिछले एक दशक में एआई मॉडल अनजाने में इसी क्रांतिक अवस्था के करीब पहुंचे हैं",
+      "visual_description": "Timeline graph over a decade showing AI models evolving towards a critical threshold curve.",
+      "duration_seconds": 4.5,
+      "motion": "zoom-out"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_sh2",
+      "image_prompt": "A clean 3D educational isometric diagram of high-performing neural network nodes glowing brightly in perfect synchronization against a solid neutral background. The foreground shows interconnected spherical nodes, the midground displays a densely woven network matrix pulsing with unified harmonious light patterns, and the background is a matte gray surface. Simple even explanatory lighting illuminates the synchronized structure evenly. The color palette consists of matte grays and bright yet soft teal illumination. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और जो मॉडल इस स्थिति के जितने करीब हैं उनका प्रदर्शन उतना ही बेहतर रहा है।",
+      "visual_description": "High-performing neural network nodes glowing brightly in perfect synchronization.",
+      "duration_seconds": 4.0,
+      "motion": "pan-right"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_sh1",
+      "image_prompt": "A clean 3D educational isometric training pipeline visualization displaying incoming critical framework parameters flowing into a machine learning architecture against a solid neutral background. The foreground features structured data input blocks, the midground shows sequential processing layers integrating critical parameters, and the background is a clean matte surface. Simple even explanatory lighting highlights the modular pipeline components. The color palette relies on restrained matte grays, blues, and soft white surfaces. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, letters, or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने पाया कि जब इस सैद्धांतिक ढांचे को सीधे प्रशिक्षण प्रक्रिया में शामिल किया जाता है",
+      "visual_description": "Machine learning training pipeline visualization with incoming critical framework parameters.",
+      "duration_seconds": 4.5,
+      "motion": "zoom-in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_sh2",
+      "image_prompt": "A clean 3D educational isometric performance metrics dashboard visualization showing surging learning speed indicators and structural accuracy geometries against a solid neutral background. The foreground presents ascending trend bars, the midground displays structured optimization gauges, and the background is a matte surface. Simple even explanatory lighting evenly illuminates all geometric indicators without glare. The color palette utilizes restrained matte grays with soft teal and muted blue highlights. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+      "visual_description": "Performance metrics dashboard showing surging learning speed and high accuracy rates.",
+      "duration_seconds": 4.0,
+      "motion": "pan-left"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_sh1",
+      "image_prompt": "A clean 3D educational isometric diagram depicting synthetic data generation with streams of structured digital patterns flowing into a central neural network against a solid neutral background. The foreground displays cascading geometric data packets, the midground shows streams merging into a core neural processing matrix, and the background is a clean matte surface. Simple even explanatory lighting provides clear visibility of the data flow. The color palette features restrained matte grays and soft cyan accents. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके अलावा जब मॉडल को कृत्रिम डेटा पर प्रशिक्षित किया जाता है",
+      "visual_description": "Synthetic data generation visualization with streams of digital patterns flowing into a neural net.",
+      "duration_seconds": 4.0,
+      "motion": "zoom-out"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_sh2",
+      "image_prompt": "A clean 3D educational isometric diagram showing the stabilization of a flickering, collapsing digital grid into a secure structured state against a solid neutral background. The foreground presents fragmented grid elements locking into place, the midground displays a fully reorganized and reinforced lattice structure, and the background is a matte surface. Simple even explanatory lighting ensures every structural connection is clearly visible. The color palette utilizes restrained matte grays and solid structural white tones. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो आने वाली समस्याओं और मॉडल कोलैप्स जैसी स्थितियों से निपटने में भी यह दृष्टिकोण मददगार साबित हो सकता है।",
+      "visual_description": "Stabilization of a flickering, collapsing digital grid into a secure structured state.",
+      "duration_seconds": 5.0,
+      "motion": "pan-right"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_sh1",
+      "image_prompt": "A clean 3D educational isometric laboratory setting featuring research monitors displaying glowing neural wireframes against a solid neutral background. The foreground shows analytical workstation geometry, the midground displays structural monitors and exploratory network models, and the background is a clean matte surface. Simple even explanatory lighting provides uniform illumination across all equipment models. The color palette consists of restrained matte grays, slate blue, and soft white. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि यह तकनीक अभी शुरुआती दौर में है",
+      "visual_description": "Early-stage scientific laboratory setting with research monitors and glowing neural wireframes.",
+      "duration_seconds": 3.5,
+      "motion": "zoom-in"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_sh2",
+      "image_prompt": "A clean 3D educational isometric diagram showing researchers analyzing complex quantum data structures and scientific equations represented as abstract geometric shapes against a solid neutral background. The foreground presents modular analytical instruments, the midground displays complex structural wireframes, and the background is a matte surface. Simple even explanatory lighting illuminates the analytical setup evenly. The color palette features restrained matte grays and muted teal highlights. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और इसके व्यापक उपयोग के लिए और अधिक शोध की आवश्यकता है।",
+      "visual_description": "Researchers analyzing complex quantum data structures and scientific equations on screens.",
+      "duration_seconds": 4.0,
+      "motion": "pan-left"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "s9_sh1",
+      "image_prompt": "A clean 3D educational isometric diagram of a futuristic stable artificial intelligence system architecture glowing with secure, harmonized pathways against a solid neutral background. The foreground shows foundational core blocks, the midground displays multi-layered stable network tiers with balanced interconnections, and the background is a clean matte surface. Simple even explanatory lighting provides clear visibility of all structural components. The color palette utilizes restrained matte grays and soft blue illumination. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "फिर भी यह अध्ययन भविष्य के उन्नत और स्थिर एआई सिस्टम के विकास की दिशा में",
+      "visual_description": "Futuristic stable AI system architecture glowing with secure, harmonized pathways.",
+      "duration_seconds": 4.0,
+      "motion": "zoom-in"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "s9_sh2",
+      "image_prompt": "A clean 3D educational isometric diagram of a glowing AI neural network expanding gracefully into a vast, organized digital universe against a solid neutral background. The foreground features a dense core neural cluster, the midground shows expanding harmonious network branches reaching outward in an orderly fashion, and the background is a clean matte surface. Simple even explanatory lighting ensures a clear, shadowless view of the expansive network. The color palette consists of restrained matte grays and soft teal and white light. The framing is a full-bleed vertical 9:16 aspect ratio, containing absolutely no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "एक महत्वपूर्ण कदम है।",
+      "visual_description": "Cinematic closing shot of a glowing AI neural network expanding into a vast digital universe.",
+      "duration_seconds": 3.0,
+      "motion": "zoom-out"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}

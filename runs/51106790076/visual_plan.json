@@ -1,0 +1,561 @@
+{
+  "topic": "कृत्रिम बुद्धिमत्ता में क्रिटिकलिटी और जटिल नेटवर्क की गतिशीलता",
+  "title": "क्या एआई मॉडल इंसानी दिमाग की तरह सीख सकते हैं?",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल भी अब इंसानी दिमाग की तरह काम करने की राह पर हैं?",
+      "shots": [
+        {
+          "shot_id": "s1_sh1",
+          "script_text": "क्या आपको पता है कि कृत्रिम बुद्धिमत्ता",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic AI neural network nodes glowing and pulsing with data connections.",
+          "search_queries": [
+            "futuristic neural network glow",
+            "artificial intelligence data stream",
+            "deep learning visualization"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "ai background motion",
+            "neural network animation"
+          ],
+          "motion": "zoom-in",
+          "overlay_text": "क्या एआई सीखेगा दिमाग की तरह?"
+        },
+        {
+          "shot_id": "s1_sh2",
+          "script_text": "और डीप लर्निंग मॉडल भी अब इंसानी दिमाग की तरह काम करने की राह पर हैं?",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Split screen animation comparing human brain synapses with glowing digital neural nodes.",
+          "search_queries": [
+            "brain and ai connection",
+            "human brain digital overlay",
+            "neural network human brain"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "brain synapse animation",
+            "artificial brain concept"
+          ],
+          "motion": "pan-right",
+          "overlay_text": "इंसानी दिमाग जैसी कार्यप्रणाली"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "video",
+      "search_query": "futuristic neural network glow",
+      "alternate_search_queries": [
+        "artificial intelligence data stream",
+        "deep learning visualization"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में नेचर कम्युनिकेशंस में छपी एक शोध रिपोर्ट के अनुसार वैज्ञानिकों ने कृत्रिम तंत्रिका नेटवर्क की संरचना और उसकी कार्यप्रणाली को बेहतर बनाने के लिए एक नया ढांचा तैयार किया है जिसे क्रिटिकलिटी कहा जाता है।",
+      "shots": [
+        {
+          "shot_id": "s2_sh1",
+          "script_text": "हाल ही में नेचर कम्युनिकेशंस में छपी एक शोध रिपोर्ट के अनुसार",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Nature Communications scientific journal interface displaying research article title and abstract.",
+          "search_queries": [
+            "Nature Communications journal article",
+            "scientific research publication screen",
+            "academic paper digital view"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Official Journal Portal"
+          ],
+          "fallback_queries": [
+            "science journal website",
+            "research paper screenshot"
+          ],
+          "motion": "zoom-in",
+          "overlay_text": "Nature Communications शोध"
+        },
+        {
+          "shot_id": "s2_sh2",
+          "script_text": "वैज्ञानिकों ने कृत्रिम तंत्रिका नेटवर्क की संरचना और उसकी कार्यप्रणाली को बेहतर बनाने के लिए एक नया ढांचा तैयार किया है जिसे क्रिटिकलिटी कहा जाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Complex neural network architecture restructuring dynamically into an organized critical state.",
+          "search_queries": [
+            "neural network structure animation",
+            "critical dynamics deep learning",
+            "artificial neural framework"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "network nodes connection physics",
+            "data network dynamics"
+          ],
+          "motion": "pan-left",
+          "overlay_text": "क्रिटिकलिटी फ्रेमवर्क"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "image",
+      "search_query": "Nature Communications journal article",
+      "alternate_search_queries": [
+        "scientific research publication screen",
+        "academic paper digital view"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "पारंपरिक रूप से एआई मॉडल बड़े डेटा और क्षमता के बल पर आगे बढ़ते रहे हैं लेकिन उनकी आंतरिक गतिशीलता पर कम ध्यान देने के कारण कई बार मॉडल की मजबूती और ऊर्जा दक्षता पर असर पड़ता है।",
+      "shots": [
+        {
+          "shot_id": "s3_sh1",
+          "script_text": "पारंपरिक रूप से एआई मॉडल बड़े डेटा और क्षमता के बल पर आगे बढ़ते रहे हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Massive server racks processing heavy data workloads in a modern data center.",
+          "search_queries": [
+            "server racks data center",
+            "large scale data processing",
+            "supercomputer servers computing"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "server farm animation",
+            "datacenter technology"
+          ],
+          "motion": "zoom-out",
+          "overlay_text": "बड़ा डेटा और कंप्यूटिंग"
+        },
+        {
+          "shot_id": "s3_sh2",
+          "script_text": "लेकिन उनकी आंतरिक गतिशीलता पर कम ध्यान देने के कारण कई बार मॉडल की मजबूती और ऊर्जा दक्षता पर असर पड़ता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Abstract data nodes fluctuating with high energy consumption warnings and instability.",
+          "search_queries": [
+            "energy consumption high tech server",
+            "system instability data visualization",
+            "network robustness failure"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "computer error system glitch",
+            "energy efficiency abstract"
+          ],
+          "motion": "pan-right",
+          "overlay_text": "ऊर्जा दक्षता और मजबूती की चुनौती"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "video",
+      "search_query": "server racks data center",
+      "alternate_search_queries": [
+        "large scale data processing",
+        "supercomputer servers computing"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके विपरीत इंसानी दिमाग एक खास अवस्था के करीब रहकर इन कमियों से बचाता है जिसे क्रिटिकल फेज ट्रांजिशन कहा जाता है।",
+      "shots": [
+        {
+          "shot_id": "s4_sh1",
+          "script_text": "इसके विपरीत इंसानी दिमाग एक खास अवस्था के करीब रहकर इन कमियों से बचाता है",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic glowing MRI scan style animation of the human brain functioning smoothly.",
+          "search_queries": [
+            "human brain functional mri animation",
+            "brain neural activity glowing",
+            "neurological state visualization"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "brain waves activity",
+            "neural firing animation"
+          ],
+          "motion": "zoom-in",
+          "overlay_text": "इंसानी दिमाग की कार्यप्रणाली"
+        },
+        {
+          "shot_id": "s4_sh2",
+          "script_text": "जिसे क्रिटिकल फेज ट्रांजिशन कहा जाता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Scientific phase transition graph showing balanced critical state dynamics.",
+          "search_queries": [
+            "phase transition physics animation",
+            "critical point graph dynamics",
+            "system criticality transition"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific graph animation",
+            "physics phase change"
+          ],
+          "motion": "pan-left",
+          "overlay_text": "क्रिटिकल फेज ट्रांजिशन"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "video",
+      "search_query": "human brain functional mri animation",
+      "alternate_search_queries": [
+        "brain neural activity glowing",
+        "neurological state visualization"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस नए शोध में यह देखा गया कि पिछले एक दशक में एआई मॉडल अनजाने में इसी क्रांतिक अवस्था के करीब पहुंचे हैं और जो मॉडल इस स्थिति के जितने करीब हैं उनका प्रदर्शन उतना ही बेहतर रहा है।",
+      "shots": [
+        {
+          "shot_id": "s5_sh1",
+          "script_text": "इस नए शोध में यह देखा गया कि पिछले एक दशक में एआई मॉडल अनजाने में इसी क्रांतिक अवस्था के करीब पहुंचे हैं",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Timeline graph over a decade showing AI models evolving towards a critical threshold curve.",
+          "search_queries": [
+            "ai model evolution timeline graph",
+            "decade progress artificial intelligence",
+            "criticality proximity chart"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "data growth analytics chart",
+            "tech progress graph"
+          ],
+          "motion": "zoom-out",
+          "overlay_text": "एक दशक की प्रगति"
+        },
+        {
+          "shot_id": "s5_sh2",
+          "script_text": "और जो मॉडल इस स्थिति के जितने करीब हैं उनका प्रदर्शन उतना ही बेहतर रहा है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "High-performing neural network nodes glowing brightly in perfect synchronization.",
+          "search_queries": [
+            "high performing neural network",
+            "synchronized artificial intelligence nodes",
+            "optimized machine learning model"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "neural network optimization",
+            "glowing data nodes sync"
+          ],
+          "motion": "pan-right",
+          "overlay_text": "बेहतर प्रदर्शन और सटीकता"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "video",
+      "search_query": "ai model evolution timeline graph",
+      "alternate_search_queries": [
+        "decade progress artificial intelligence",
+        "criticality proximity chart"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "शोधकर्ताओं ने पाया कि जब इस सैद्धांतिक ढांचे को सीधे प्रशिक्षण प्रक्रिया में शामिल किया जाता है तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+      "shots": [
+        {
+          "shot_id": "s6_sh1",
+          "script_text": "शोधकर्ताओं ने पाया कि जब इस सैद्धांतिक ढांचे को सीधे प्रशिक्षण प्रक्रिया में शामिल किया जाता है",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Machine learning training pipeline visualization with incoming critical framework parameters.",
+          "search_queries": [
+            "machine learning training pipeline",
+            "neural network training process",
+            "algorithm training visualization"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "ai training code screen",
+            "data processing pipeline"
+          ],
+          "motion": "zoom-in",
+          "overlay_text": "प्रशिक्षण प्रक्रिया में सुधार"
+        },
+        {
+          "shot_id": "s6_sh2",
+          "script_text": "तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Performance metrics dashboard showing surging learning speed and high accuracy rates.",
+          "search_queries": [
+            "performance metrics dashboard ai",
+            "learning speed accuracy chart",
+            "high accuracy graph animation"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "analytics dashboard progress",
+            "data success metrics"
+          ],
+          "motion": "pan-left",
+          "overlay_text": "बेहतर गति और सटीकता"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "video",
+      "search_query": "machine learning training pipeline",
+      "alternate_search_queries": [
+        "neural network training process",
+        "algorithm training visualization"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इसके अलावा जब मॉडल को कृत्रिम डेटा पर प्रशिक्षित किया जाता है तो आने वाली समस्याओं और मॉडल कोलैप्स जैसी स्थितियों से निपटने में भी यह दृष्टिकोण मददगार साबित हो सकता है।",
+      "shots": [
+        {
+          "shot_id": "s7_sh1",
+          "script_text": "इसके अलावा जब मॉडल को कृत्रिम डेटा पर प्रशिक्षित किया जाता है",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Synthetic data generation visualization with streams of digital patterns flowing into a neural net.",
+          "search_queries": [
+            "synthetic data generation ai",
+            "artificial data training stream",
+            "neural network data flow"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "digital data generation",
+            "synthetic intelligence stream"
+          ],
+          "motion": "zoom-out",
+          "overlay_text": "कृत्रिम डेटा पर प्रशिक्षण"
+        },
+        {
+          "shot_id": "s7_sh2",
+          "script_text": "तो आने वाली समस्याओं और मॉडल कोलैप्स जैसी स्थितियों से निपटने में भी यह दृष्टिकोण मददगार साबित हो सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Stabilization of a flickering, collapsing digital grid into a secure structured state.",
+          "search_queries": [
+            "preventing model collapse ai",
+            "stable network structure recovery",
+            "system stabilization animation"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "network stability correction",
+            "error prevention technology"
+          ],
+          "motion": "pan-right",
+          "overlay_text": "मॉडल कोलैप्स से बचाव"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "video",
+      "search_query": "synthetic data generation ai",
+      "alternate_search_queries": [
+        "artificial data training stream",
+        "neural network data flow"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "हालांकि यह तकनीक अभी शुरुआती दौर में है और इसके व्यापक उपयोग के लिए और अधिक शोध की आवश्यकता है।",
+      "shots": [
+        {
+          "shot_id": "s8_sh1",
+          "script_text": "हालांकि यह तकनीक अभी शुरुआती दौर में है",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Early-stage scientific laboratory setting with research monitors and glowing neural wireframes.",
+          "search_queries": [
+            "scientific research lab futuristic",
+            "early stage technology development",
+            "ai research laboratory"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "lab research technology",
+            "science experiment interface"
+          ],
+          "motion": "zoom-in",
+          "overlay_text": "शुरुआती चरण की तकनीक"
+        },
+        {
+          "shot_id": "s8_sh2",
+          "script_text": "और इसके व्यापक उपयोग के लिए और अधिक शोध की आवश्यकता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Researchers analyzing complex quantum data structures and scientific equations on screens.",
+          "search_queries": [
+            "scientists analyzing data screens",
+            "advanced research computing lab",
+            "quantum data analysis interface"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "researchers working on computer",
+            "advanced technology study"
+          ],
+          "motion": "pan-left",
+          "overlay_text": "और अधिक शोध की आवश्यकता"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "video",
+      "search_query": "scientific research lab futuristic",
+      "alternate_search_queries": [
+        "early stage technology development",
+        "ai research laboratory"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "फिर भी यह अध्ययन भविष्य के उन्नत और स्थिर एआई सिस्टम के विकास की दिशा में एक महत्वपूर्ण कदम है।",
+      "shots": [
+        {
+          "shot_id": "s9_sh1",
+          "script_text": "फिर भी यह अध्ययन भविष्य के उन्नत और स्थिर एआई सिस्टम के विकास की दिशा में",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic stable AI system architecture glowing with secure, harmonized pathways.",
+          "search_queries": [
+            "advanced stable ai system",
+            "future artificial intelligence architecture",
+            "secure neural network structure"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "future ai technology concept",
+            "stable network glowing"
+          ],
+          "motion": "zoom-in",
+          "overlay_text": "भविष्य का उन्नत एआई"
+        },
+        {
+          "shot_id": "s9_sh2",
+          "script_text": "एक महत्वपूर्ण कदम है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic closing shot of a glowing AI neural network expanding into a vast digital universe.",
+          "search_queries": [
+            "ai network expansion future",
+            "digital universe neural network",
+            "technology milestone animation"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "neural network glowing universe",
+            "futuristic technology breakthrough"
+          ],
+          "motion": "zoom-out",
+          "overlay_text": "एक महत्वपूर्ण कदम"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "asset_type": "video",
+      "search_query": "advanced stable ai system",
+      "alternate_search_queries": [
+        "future artificial intelligence architecture",
+        "secure neural network structure"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Nature Communications journal article"
+  ],
+  "video_search_queries": [
+    "futuristic neural network glow",
+    "brain and ai connection",
+    "neural network structure animation",
+    "server racks data center",
+    "energy consumption high tech server",
+    "human brain functional mri animation",
+    "phase transition physics animation",
+    "ai model evolution timeline graph",
+    "high performing neural network",
+    "machine learning training pipeline",
+    "performance metrics dashboard ai",
+    "synthetic data generation ai",
+    "preventing model collapse ai",
+    "scientific research lab futuristic",
+    "scientists analyzing data screens",
+    "advanced stable ai system",
+    "ai network expansion future"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

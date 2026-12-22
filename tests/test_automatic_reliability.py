@@ -47,7 +47,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         source = PIPELINE.read_text(encoding="utf-8")
         self.assertIn("GITHUB_RUN_ID", source)
         self.assertIn("temporary.replace(local)", source)
-        self.assertIn("science-reel-checkpoints", source)
+        self.assertIn("political-reel-checkpoints", source)
 
     def test_topic_history_write_failure_does_not_discard_approved_script(self):
         source = function_source("discover_unique_script")
@@ -64,7 +64,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         prepare = workflow.split("  image-generation:", 1)[0]
         self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", prepare)
         self.assertNotIn("NVIDIA_API_KEY", prepare)
-        self.assertIn("GITHUB_CHECKPOINT_BRANCH: science-reel-checkpoints", prepare)
+        self.assertIn("GITHUB_CHECKPOINT_BRANCH: political-reel-checkpoints", prepare)
         self.assertIn("GITHUB_RUN_ID: ${{ github.run_id }}", prepare)
         self.assertNotIn("timeout-minutes: 90", prepare)
 
@@ -77,3 +77,12 @@ class AutomaticReliabilityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_political_editorial_scope_excludes_opposition(self):
+        source = PIPELINE.read_text(encoding="utf-8")
+        self.assertIn("EXCLUDE Indian opposition parties and opposition leaders", source)
+        self.assertIn("हास्य-व्यंग्य", source)
+        self.assertIn("सत्ता को आईना दिखाना", source)
+        self.assertIn("published_political_topics.json", source)
+        self.assertNotIn("published_science_topics.json", source)
+

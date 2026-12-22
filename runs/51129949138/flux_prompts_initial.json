@@ -1,0 +1,105 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style, symbolic political visual metaphors, isometric explanatory compositions, matte surfaces, restrained color palette, full-bleed vertical 9:16 framing, studio lighting.",
+    "continuity_guide": "Maintain consistent 3D visual language across all scenes: stylized clay and matte resin textures, neutral slate and soft grey background tones, bold accent colors like crimson red, deep navy, and metallic gold, textless graphic elements, and smooth, shadowless studio lighting.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "Clean 3D editorial illustration in vertical 9:16 framing. Foreground features a stylized burgundy passport booklet and miniature teal travel suitcase positioned securely in the center plate. Midground shows floating geometric blank news article cards and stylized paper airplane icons arranged in a dynamic isometric pattern around the passport. Background is a soft matte gray studio backdrop. Lighting is soft, even, and diffuse, creating clear visual separation between background depth layers. The color palette relies on muted teal, burgundy, and warm grey tone surfaces. Designed as a static motion-ready plate with generous safety margins on all frame edges.",
+        "camera_angle": "three_quarter",
+        "depth_design": "Foreground passport and suitcase, midground floating blank news panels, background neutral studio wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "Isometric split 3D concept illustration in vertical 9:16 composition. On the left midground, a polished silver business briefcase and professional camera sit under a soft spotlight, symbolizing trade and tourism. On the right midground, a stylized news microphone is firmly enclosed inside a heavy matte grey padlocked cage, representing restricted speech. Foreground remains completely clear for safety margins. The background uses a flat dual-tone neutral slate and cream canvas. Simple explanatory lighting illuminates matte plastic and metal surfaces evenly without lens flare or dramatic shadows. Palette uses navy, metallic silver, warm tan, and graphite gray.",
+        "camera_angle": "eye_level",
+        "depth_design": "Left foreground briefcase, right midground padlocked microphone, clean dual-tone background wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "Isometric 3D architectural diagram in vertical 9:16 framing. The midground showcases a detailed miniature model of a modern suspension bridge and highway system. Encircling the entire infrastructure project is a high translucent crimson red barrier wall. In the foreground, stylized blank mannequin figures holding tiny passport symbols stand outside the barrier wall, unable to pass. The background is a plain matte beige backdrop. Even studio lighting highlights clean geometrical forms without harsh shadows. The muted color palette features soft grey concrete, cyan water, crimson barrier acrylic, and sandy beige tones.",
+        "camera_angle": "high_angle",
+        "depth_design": "Foreground mannequin figures, midground red barrier wall and miniature bridge model, background beige floor.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "Infographic-style 3D editorial graphic in vertical 9:16 layout. The main subject in the center midground is a sleek, matte white megaphones enclosed inside a prominent, thick matte red prohibition circle with a diagonal slash symbol. The foreground is kept empty and uncluttered for safe crop margins. The background is a seamless soft light-grey wall. Lighting is uniform and diffuse across all clean plastic surfaces. The color palette is strictly restrained to signal red, off-white, and neutral charcoal grey. Positioned carefully as a motion-ready plate with layered depth separation between backdrop and central object.",
+        "camera_angle": "eye_level",
+        "depth_design": "Uncluttered foreground, central midground prohibited megaphone icon, background flat grey surface.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "Clean 3D editorial illustration in vertical 9:16 presentation. The midground features a stylized open blank passport booklet suspended in mid-air, with a prominent matte red arrow emerging from its central crease and pointing downward. In the background depth plane, a simplified isometric airport runway complete with miniature commercial airplane silhouettes stretches across a slate-blue floor. Foreground elements are spaced out for dynamic composition. Studio lighting provides clean, even illumination across matte surfaces without glare or film grain. Color scheme includes cobalt blue, dark red, slate grey, and crisp white.",
+        "camera_angle": "three_quarter",
+        "depth_design": "Suspended midground passport with exit arrow, background isometric runway plane, clear foreground margins.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "Isometric 3D financial concept in vertical 9:16 aspect ratio. Midground depicts neatly arranged stacks of green paper currency bundles positioned right next to clean miniature architectural models of a suburban residential house and a commercial office building. Suspended over the buildings is a bright yellow matte warning triangle symbol. The foreground provides ample negative space along all frame borders. Background consists of a smooth light grey surface. Lighting is soft and shadowless, highlighting smooth plastic textures. The color palette comprises mint green, mustard yellow, off-white, and soft charcoal.",
+        "camera_angle": "high_angle",
+        "depth_design": "Foreground space, midground currency stacks and miniature buildings under floating warning icon, neutral background.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "Symbolic 3D conceptual illustration in vertical 9:16 layout. Midground displays a sleek metallic film reel intertwining with a stylized, textless official identity card badge. A soft white conical beam of spotlight projects down from above, illuminating both central objects. The foreground retains clear visual separation from the main objects. The background is a dark navy matte studio wall. Lighting is controlled and diffuse, giving smooth matte highlights to plastic and metallic textures without dramatic glare. The color palette focuses on deep navy, warm spotlight gold, silver gray, and crisp white accents.",
+        "camera_angle": "eye_level",
+        "depth_design": "Foreground safe space, central midground film reel and badge illuminated by spotlight, deep navy background.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "Minimalist 3D political graphic in vertical 9:16 composition. The foreground features a faceless grey mannequin silhouette figure holding up a blank white protest sign. Positioned directly in the midground behind the figure is a massive matte red departure arrow curving downward toward a stylized exit portal. The background consists of a plain off-white studio wall with clear depth planes separating subject from background. Illumination is bright, soft, and uniform, emphasizing matte synthetic surfaces. The restrained palette relies heavily on crimson red, neutral grey, matte black, and warm white tones.",
+        "camera_angle": "low_angle",
+        "depth_design": "Foreground mannequin figure, midground giant red exit arrow, off-white background wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "Symbolic 3D visual metaphor in vertical 9:16 layout. Center midground features a large, smooth metallic hemisphere dome shield sitting securely on a flat circular base. Several stylized red geometric arrows approach from the outer boundaries and ricochet off the dome's protective surface. Foreground frame margins are kept clean to allow cropping safety. The background is a dark slate backdrop with visible layered depth. Lighting is balanced and flat, casting subtle gradient reflections on the matte metallic dome. Color palette features steel blue, matte silver, bold red, and neutral graphite.",
+        "camera_angle": "three_quarter",
+        "depth_design": "Empty foreground, center midground metallic dome deflecting red arrows, dark slate background depth plane.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "Isometric 3D educational concept illustration in vertical 9:16 aspect ratio. On the left midground plane, a soft translucent grey cloud structure gradually transforms toward the right into a sharp, solid matte blue cube. A robust metallic padlock is clamped firmly onto the solid cube, symbolizing formal legal enforcement. Foreground has clear safe margins without edge overlapping. The background is a calm light beige canvas. Lighting is soft, even, and non-dramatic, bringing out clean geometric lines. Palette consists of atmospheric grey, deep navy blue, warm brass yellow, and soft beige.",
+        "camera_angle": "high_angle",
+        "depth_design": "Left cloud structure shifting to right padlocked blue cube in midground, clean beige background wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "Split vertical 9:16 conceptual visual art. The top-left midground presents two stylized mannequin hands engaged in a formal handshake over a polished golden globe, representing international trade deals. The bottom-right midground portrays a heavy steel padlock clamping tightly around a smooth white speech bubble icon, representing speech restrictions. Foreground remains empty to ensure crop safety. Background is a dual-tone split wall in muted charcoal and cream. Lighting is clean, bright, and even across all sculpted shapes. Palette uses warm gold, matte steel grey, slate blue, and ivory white.",
+        "camera_angle": "eye_level",
+        "depth_design": "Top-left trade handshake, bottom-right padlocked speech icon, neutral split charcoal and cream background.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "Satirical 3D political illustration in vertical 9:16 aspect ratio. Top midground depicts stylized golden coins dropping from miniature clapping hands into a large open piggy bank. In contrast, the bottom midground shows a giant heavy padlock clamped down over a speaker podium with a blank question mark cutout. Foreground margins are wide and clear. The background is a neutral warm grey studio backdrop with clear depth layer separation. Simple explanatory lighting evenly illuminates matte ceramic and metal textures. Palette combines coin gold, piggy bank teal, deep red, and neutral grey.",
+        "camera_angle": "high_angle",
+        "depth_design": "Upper midground coins and piggy bank, lower midground padlocked podium, warm grey studio backdrop.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash"
+}

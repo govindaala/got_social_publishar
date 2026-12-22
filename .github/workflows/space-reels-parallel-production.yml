@@ -93,6 +93,8 @@ jobs:
           retention-days: 2
 
   submit-kaggle:
+    permissions:
+      contents: write
     needs: prepare
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
@@ -107,24 +109,44 @@ jobs:
           name: got-political-input-${{ github.run_number }}
           path: parallel-input
       - name: Prepare isolated image and voice input folders
+        env:
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: political-topic-history
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check requests
           mkdir -p image-input voice-input
           cp parallel-input/production_input.json image-input/
           cp parallel-input/production_input.json voice-input/
           cp parallel-input/script.json voice-input/
           python - <<'PY'
-          import pathlib,random,subprocess,json
+          import pathlib,random,subprocess,json,os,base64,requests
           samples=sorted(pathlib.Path('assets/voice_samples').glob('voice_*.mp3'))
           if not samples:
               fallback=pathlib.Path('aavaj.mp3')
-              if not fallback.is_file(): raise SystemExit('No voice samples found. Add assets/voice_samples/voice_01.mp3 ... voice_05.mp3 or aavaj.mp3.')
+              if not fallback.is_file(): raise SystemExit('No voice samples found. Add 4-5 MP3 files under assets/voice_samples/.')
               samples=[fallback]
-          chosen=random.SystemRandom().choice(samples)
+          token=os.environ['GH_HISTORY_TOKEN']; repo=os.environ['GITHUB_REPOSITORY']; branch=os.environ['GITHUB_HISTORY_BRANCH']
+          api=f'https://api.github.com/repos/{repo}/contents/data/voice_rotation.json'
+          headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+          state={'last_voice_id':None}; sha=None
+          response=requests.get(api,headers=headers,params={'ref':branch},timeout=30)
+          if response.status_code==200:
+              payload=response.json(); sha=payload.get('sha')
+              state=json.loads(base64.b64decode(payload.get('content','')).decode('utf-8'))
+          elif response.status_code!=404: response.raise_for_status()
+          previous=state.get('last_voice_id')
+          eligible=[x for x in samples if x.stem!=previous] or samples
+          chosen=random.SystemRandom().choice(eligible)
           subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',str(chosen),'-ss','0','-t','12','-ac','1','-ar','24000','voice-input/voice_reference.wav'],check=True)
+          state={'last_voice_id':chosen.stem,'selected_at':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}
+          body={'message':'Rotate Chatterbox reference voice','content':base64.b64encode(json.dumps(state,indent=2).encode()).decode(),'branch':branch}
+          if sha: body['sha']=sha
+          saved=requests.put(api,headers=headers,json=body,timeout=30); saved.raise_for_status()
           pathlib.Path('voice-input/voice_selection.json').write_text(json.dumps({'voice_id':chosen.stem,'source_file':str(chosen),'sample_seconds':12,'sample_rate':24000,'channels':1},indent=2),encoding='utf-8')
-          print('CHATTERBOX_VOICE_SELECTED:',chosen.stem,flush=True)
+          print('CHATTERBOX_VOICE_SELECTED:',chosen.stem,'previous:',previous,flush=True)
           PY
           test -s image-input/production_input.json
           test -s voice-input/script.json

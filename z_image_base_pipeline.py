@@ -1419,15 +1419,43 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
                 except Exception as exc: print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:120],flush=True)
             browser.close()
         if len(shots)<2: return None
-        canvas=Image.new("RGB",(1080,1920),(12,20,34)); draw=ImageDraw.Draw(canvas)
-        try: font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",26)
+        destination=Path(destination); destination.parent.mkdir(parents=True,exist_ok=True)
+        # Build a short vertical video: source panels slide/fade into the collage one by one.
+        import subprocess
+        frame_dir=destination.parent/"article_collage_frames"
+        frame_dir.mkdir(parents=True,exist_ok=True)
+        panels=[]
+        for raw,title,host in shots:
+            im=Image.open(io.BytesIO(raw)).convert("RGB")
+            im.thumbnail((960,430))
+            panel=Image.new("RGB",(980,500),(245,247,250))
+            panel.paste(im,((980-im.width)//2,12))
+            pd=ImageDraw.Draw(panel)
+            try: small=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",19)
+            except Exception: small=ImageFont.load_default()
+            pd.text((12,455),(host+" | "+title)[:90],font=small,fill=(20,28,42))
+            panels.append(panel)
+        try: font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",30)
         except Exception: font=ImageFont.load_default()
-        draw.text((50,55),"मूल शोध और समाचार स्रोत",font=font,fill="white")
-        for i,(raw,title,host) in enumerate(shots):
-            im=Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((980,430)); y=190+i*560
-            canvas.paste(im,(50,y)); draw.text((55,y+440),(host+" | "+title)[:95],font=font,fill=(230,235,245))
-        destination=Path(destination); destination.parent.mkdir(parents=True,exist_ok=True); canvas.save(destination,quality=88)
-        return {"source":"Research article screenshot collage","title":"Original research article webpages","description":"Screenshots of source pages used in research","url":urls[0],"file":str(destination),"media_type":"image","is_article_screenshot_collage":True}
+        total_frames=105
+        for frame_no in range(total_frames):
+            canvas=Image.new("RGB",(1080,1920),(12,20,34)); draw=ImageDraw.Draw(canvas)
+            draw.text((52,55),"मूल समाचार स्रोत",font=font,fill="white")
+            draw.text((52,112),"रिपोर्ट और संदर्भ",font=font,fill=(175,195,220))
+            active=min(len(panels),1+frame_no//35)
+            for panel_index in range(active):
+                y=190+panel_index*555
+                progress=max(0.0,min(1.0,(frame_no-panel_index*35+1)/12))
+                x=int(1080-(980+50)*progress)
+                if progress>0:
+                    canvas.paste(panels[panel_index],(x,y))
+            if active==len(panels):
+                draw.rounded_rectangle((35,180,1045,1900),radius=26,outline=(100,160,210),width=3)
+            canvas.save(frame_dir/f"frame_{frame_no:04d}.jpg",quality=84)
+        video_path=destination.with_suffix(".mp4")
+        subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-framerate","30","-i",str(frame_dir/"frame_%04d.jpg"),"-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",str(video_path)],check=True)
+        print("ARTICLE_COLLAGE_BUILD_ANIMATION_CREATED:",str(video_path),flush=True)
+        return {"source":"Animated research article screenshot collage","title":"Original research article webpages","description":"Original article-page captures assembling into a vertical collage video","url":urls[0],"file":str(video_path),"media_type":"video","is_article_screenshot_collage":True}
     except Exception as exc: print("ARTICLE_SCREENSHOT_COLLAGE_FAILED:",type(exc).__name__,str(exc)[:160],flush=True); return None
 
 def _gemini_cookie_list(raw: str) -> list[dict]:

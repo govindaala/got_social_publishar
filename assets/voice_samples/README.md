@@ -1,0 +1,3 @@
+# Chatterbox voice samples
+
+Add 4–5 distinct MP3 voice-reference samples in this folder using the names `voice_01.mp3`, `voice_02.mp3`, `voice_03.mp3`, `voice_04.mp3`, and `voice_05.mp3` (any 4–5 of these are fine). Each sample should contain at least 12 seconds of clean speech from the intended speaker, without music or overlapping voices. The workflow converts the first 12 seconds to mono 24 kHz WAV for Chatterbox. It randomly selects a sample and stores the last selected voice ID in the `political-topic-history` branch to avoid choosing the same voice in consecutive runs. Until samples are added, the workflow falls back to the repository's existing `aavaj.mp3`.

@@ -1,4 +1,4 @@
-name: GOT Science Reel — Parallel Image + Voice + Render
+name: Political Satire Reel — Parallel Image + Voice + Render
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: got-parallel-science-reel-${{ github.ref }}
+  group: got-parallel-political-satire-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   prepare:
@@ -59,8 +59,8 @@ jobs:
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_HISTORY_BRANCH: science-topic-history
-          GITHUB_CHECKPOINT_BRANCH: science-reel-checkpoints
+          GITHUB_HISTORY_BRANCH: political-topic-history
+          GITHUB_CHECKPOINT_BRANCH: political-reel-checkpoints
           GITHUB_RUN_ID: ${{ github.run_id }}
           CHATTERBOX_ENABLED: 'false'
         run: |
@@ -88,11 +88,13 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: got-parallel-input-${{ github.run_number }}
+          name: got-political-input-${{ github.run_number }}
           path: parallel_input/
           retention-days: 2
 
   submit-kaggle:
+    permissions:
+      contents: write
     needs: prepare
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
@@ -104,17 +106,48 @@ jobs:
           python-version: '3.11'
       - uses: actions/download-artifact@v4
         with:
-          name: got-parallel-input-${{ github.run_number }}
+          name: got-political-input-${{ github.run_number }}
           path: parallel-input
       - name: Prepare isolated image and voice input folders
+        env:
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: political-topic-history
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check requests
           mkdir -p image-input voice-input
           cp parallel-input/production_input.json image-input/
           cp parallel-input/production_input.json voice-input/
           cp parallel-input/script.json voice-input/
-          ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 voice-input/voice_reference.wav
+          python - <<'PY'
+          import pathlib,random,subprocess,json,os,base64,requests
+          samples=sorted(pathlib.Path('assets/voice_samples').glob('voice_*.mp3'))
+          if not samples:
+              fallback=pathlib.Path('aavaj.mp3')
+              if not fallback.is_file(): raise SystemExit('No voice samples found. Add 4-5 MP3 files under assets/voice_samples/.')
+              samples=[fallback]
+          token=os.environ['GH_HISTORY_TOKEN']; repo=os.environ['GITHUB_REPOSITORY']; branch=os.environ['GITHUB_HISTORY_BRANCH']
+          api=f'https://api.github.com/repos/{repo}/contents/data/voice_rotation.json'
+          headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+          state={'last_voice_id':None}; sha=None
+          response=requests.get(api,headers=headers,params={'ref':branch},timeout=30)
+          if response.status_code==200:
+              payload=response.json(); sha=payload.get('sha')
+              state=json.loads(base64.b64decode(payload.get('content','')).decode('utf-8'))
+          elif response.status_code!=404: response.raise_for_status()
+          previous=state.get('last_voice_id')
+          eligible=[x for x in samples if x.stem!=previous] or samples
+          chosen=random.SystemRandom().choice(eligible)
+          subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',str(chosen),'-ss','0','-t','12','-ac','1','-ar','24000','voice-input/voice_reference.wav'],check=True)
+          state={'last_voice_id':chosen.stem,'selected_at':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}
+          body={'message':'Rotate Chatterbox reference voice','content':base64.b64encode(json.dumps(state,indent=2).encode()).decode(),'branch':branch}
+          if sha: body['sha']=sha
+          saved=requests.put(api,headers=headers,json=body,timeout=30); saved.raise_for_status()
+          pathlib.Path('voice-input/voice_selection.json').write_text(json.dumps({'voice_id':chosen.stem,'source_file':str(chosen),'sample_seconds':12,'sample_rate':24000,'channels':1},indent=2),encoding='utf-8')
+          print('CHATTERBOX_VOICE_SELECTED:',chosen.stem,'previous:',previous,flush=True)
+          PY
           test -s image-input/production_input.json
           test -s voice-input/script.json
           test -s voice-input/voice_reference.wav
@@ -146,7 +179,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-generation --title "GOT FLUX2 Image Generation" --submit-only
+          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-generation --title "Political Satire FLUX2 Image Generation" --submit-only
       - name: Submit Chatterbox kernel second (after FLUX submission is accepted)
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -154,7 +187,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-space-reel-chatterbox-input --kernel-slug got-science-reel-chatterbox --title "GOT Science Reel Chatterbox" --submit-only
+          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-political-satire-chatterbox-input --kernel-slug got-political-satire-chatterbox --title "Political Satire Reel Chatterbox" --submit-only
 
   image-generation:
     needs: [prepare, submit-kaggle]
@@ -194,11 +227,11 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-generation --title "GOT FLUX2 Image Generation" --wait-only
+          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-generation --title "Political Satire FLUX2 Image Generation" --wait-only
           test -n "$(find image-output -name z_image_manifest.json -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
-          name: got-parallel-images-${{ github.run_number }}
+          name: got-political-images-${{ github.run_number }}
           path: image-output/
           retention-days: 2
 
@@ -240,13 +273,13 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-space-reel-chatterbox-input --kernel-slug got-science-reel-chatterbox --title "GOT Science Reel Chatterbox" --wait-only
+          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-political-satire-chatterbox-input --kernel-slug got-political-satire-chatterbox --title "Political Satire Reel Chatterbox" --wait-only
           test -n "$(find voice-output -name narration.wav -print -quit)"
           test -n "$(find voice-output -name narration.srt -print -quit)"
           test -n "$(find voice-output -name audio_manifest.json -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
-          name: got-parallel-voice-${{ github.run_number }}
+          name: got-political-voice-${{ github.run_number }}
           path: voice-output/
           retention-days: 2
 
@@ -258,15 +291,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: got-parallel-input-${{ github.run_number }}
+          name: got-political-input-${{ github.run_number }}
           path: parallel-input
       - uses: actions/download-artifact@v4
         with:
-          name: got-parallel-images-${{ github.run_number }}
+          name: got-political-images-${{ github.run_number }}
           path: image-output
       - uses: actions/download-artifact@v4
         with:
-          name: got-parallel-voice-${{ github.run_number }}
+          name: got-political-voice-${{ github.run_number }}
           path: voice-output
       - name: Install renderer
         run: |
@@ -312,7 +345,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: got-parallel-final-${{ github.run_number }}
+          name: got-political-final-${{ github.run_number }}
           path: space_reels_output/
           retention-days: 30
 
@@ -326,7 +359,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: got-parallel-final-${{ github.run_number }}
+          name: got-political-final-${{ github.run_number }}
           path: space_reels_output
       - name: Publish completed Reel to configured Facebook Page
         env:
@@ -381,13 +414,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: got-parallel-final-${{ github.run_number }}
+          name: got-political-final-${{ github.run_number }}
           path: space_reels_output
       - name: Upload the same rendered Reel to private Supabase Storage and publish to Instagram
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_API_KEY: ${{ secrets.SUPABASE_API_KEY }}
-          SUPABASE_BUCKET: 'science-reels-temp'
+          SUPABASE_BUCKET: 'political-reels-temp'
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '116287034717040'
           IG_USER_ID: '17841440365887391'
@@ -523,7 +556,7 @@ jobs:
           INSTAGRAM_RESULT: ${{ needs.publish-instagram-sciencewala.result }}
         run: |
           {
-            echo "## GOT Science Reel — automatic run report"
+            echo "## Political Satire Reel — automatic run report"
             echo "| Stage | Result |"
             echo "|---|---|"
             echo "| Research and storyboard | $PREPARE_RESULT |"

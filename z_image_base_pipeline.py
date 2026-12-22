@@ -237,7 +237,8 @@ def review_research(research: dict) -> dict:
     prompt=(
       "You are the evidence editor for a Hindi political-satire newsroom. Use ONLY the supplied Exa results; never browse, fill gaps from memory, or invent facts, figures, dates, quotations, motives, reactions or government replies. The editorial subject is the BJP-led Union government and BJP-governed state governments: their policies, decisions, announcements, public claims, administration and exercise of power. Do not make Indian opposition parties or opposition leaders a research subject, protagonist, counter-target or storyline. Classify every source accurately as straight reporting, editorial/opinion, satire/cartoon, interview/TV discussion, foreign-government/leader statement, or international-organisation statement. Separate verifiable events and attributed claims from an outlet’s opinion, humour and speculation. Check the exact outlet, author where supplied, publication date, direct URL, context, quote attribution and whether a relevant government/subject response is actually present. Treat one outlet’s allegation as an allegation, not an established fact; identify corroboration gaps, contradictions and missing context. Mark an unavailable response as unavailable; never manufacture a “both sides” quote. Return strict JSON with supported_findings, uncertain_or_unverified, source_quality_notes, contradictions, source_classification, government_response_notes and safe_topic_angle. Each finding must be traceable to the supplied source title, URL, date or text.\nEXA RESULTS:\n"+json.dumps(research,ensure_ascii=False)
     )
-    review,model=    prompt += "\nWORKFLOW QUALITY RULES: Process the supplied payload in a fixed order: source inventory; source-type classification; claim extraction; corroboration and contradiction check; uncertainty register; editorial angle. Never infer source credibility from country or outlet reputation alone. Do not count duplicated wire copies as separate corroboration. For every supported finding, preserve a traceable URL and date. If the source text is insufficient, mark the claim uncertain rather than completing it from memory. Output concise evidence records, not hidden reasoning.\n_generate_json(prompt,"RESEARCH_REVIEW",task="research_review")
+    prompt += "\nWORKFLOW QUALITY RULES: Process the supplied payload in a fixed order: source inventory; source-type classification; claim extraction; corroboration and contradiction check; uncertainty register; editorial angle. Never infer source credibility from country or outlet reputation alone. Do not count duplicated wire copies as separate corroboration. For every supported finding, preserve a traceable URL and date. If the source text is insufficient, mark the claim uncertain rather than completing it from memory. Output concise evidence records, not hidden reasoning.\n;
+            review,model = _generate_json(prompt,"RESEARCH_REVIEW",task="research_review")
     for key in ("supported_findings","uncertain_or_unverified","source_quality_notes","contradictions"):
         if not isinstance(review.get(key),list): raise ValueError(f"Research review field {key} must be a list.")
     review["model_used"]=model; research["model_review"]=review
@@ -308,7 +309,8 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
     last=None
     for correction in range(3):
         try:
-            obj,model=    prompt += "\nWRITING QUALITY CONTROL: Before drafting, internally identify the strongest documented contradiction, the central public-interest consequence actually supported by evidence, and the single most memorable satirical metaphor. Draft from those anchors; do not expose private chain-of-thought. Use a natural spoken-Hindi rhythm: varied sentence lengths, concrete verbs, smooth transitions, restrained irony, and no bureaucratic phrasing. Do not pad to reach 200 words by repeating the same point. Prefer a coherent narrative arc over bullet-like facts. The first sentence must be declarative, specific to this story, and witty without distorting the evidence. If the evidence is weak or one-sided, narrow the claim rather than making the satire louder.\n_generate_json(prompt,"SCRIPT",task="narration")
+            prompt += "\nWRITING QUALITY CONTROL: Before drafting, internally identify the strongest documented contradiction, the central public-interest consequence actually supported by evidence, and the single most memorable satirical metaphor. Draft from those anchors; do not expose private chain-of-thought. Use a natural spoken-Hindi rhythm: varied sentence lengths, concrete verbs, smooth transitions, restrained irony, and no bureaucratic phrasing. Do not pad to reach 200 words by repeating the same point. Prefer a coherent narrative arc over bullet-like facts. The first sentence must be declarative, specific to this story, and witty without distorting the evidence. If the evidence is weak or one-sided, narrow the claim rather than making the satire louder.\n;
+            obj,model = _generate_json(prompt,"SCRIPT",task="narration")
             if any(not str(obj.get(k,"")).strip() for k in ("topic","title","narration","caption")): raise ValueError("Required script fields missing.")
             if len(obj["narration"].split())<200: raise ValueError("Political satire narration must contain at least 200 words.")
             sentences=[x.strip() for x in re.split(r"(?<=[।?!])\s*",obj["narration"]) if x.strip()]
@@ -415,14 +417,15 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         print("VISUAL_PLAN_SKIPPED: completed checkpoint already exists", flush=True)
         return cached
     prompt = (
-        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; captions और source attribution बाद में GitHub render में जोड़े जाएंगे। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
+        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; captions और source attribution बाद में GitHub render में जोड़े जाएंगे। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। मूल समाचार/लेख स्रोतों का collage वीडियो की शुरुआत में opening visual beat के रूप में रखें; render में gentle zoom/pan और smooth transition से इसे जीवंत बनाएं। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
         "\\nResearch: " + json.dumps(research, ensure_ascii=False) +
         (("\\nSchema correction: " + correction) if correction else "")
     )
     last = None
     for attempt in range(1, 4):
         try:
-            raw, model =     prompt += "\nVISUAL DIRECTOR CHECKLIST: Plan visuals in narration order. For each shot, identify the exact spoken beat, the main subject, what the viewer should understand in one glance, and a fresh composition. Prefer explanatory diagrams and symbolic editorial visuals over generic stock-photo descriptions. Use visual metaphors only when their meaning is clear and fair. Keep every image free of text and fabricated evidence. Ensure the first visual beat complements the article-source collage/opening sequence and does not falsely imply that an illustrative image is a real source screenshot. Do not omit any important narration beat.\n_generate_json(prompt, "VISUAL_PLAN", task="storyboard")
+            prompt += "\nVISUAL DIRECTOR CHECKLIST: Plan visuals in narration order. For each shot, identify the exact spoken beat, the main subject, what the viewer should understand in one glance, and a fresh composition. Prefer explanatory diagrams and symbolic editorial visuals over generic stock-photo descriptions. Use visual metaphors only when their meaning is clear and fair. Keep every image free of text and fabricated evidence. Ensure the first visual beat complements the article-source collage/opening sequence and does not falsely imply that an illustrative image is a real source screenshot. Do not omit any important narration beat.\n;
+            raw, model = _generate_json(prompt, "VISUAL_PLAN", task="storyboard")
             if isinstance(raw, list): raw = {"scenes": raw}
             if not isinstance(raw, dict): raise ValueError("Storyboard must be a JSON object.")
             plan = _normalize_visual_plan(raw)
@@ -588,7 +591,8 @@ def qa_script(script: dict, research: dict) -> dict:
     prompt=(
       "You are final factual and editorial QA for a Hindi political satire Reel. Audit ONLY supplied research and script. Check every factual claim, exact quote, person/outlet attribution, publication date and context. Confirm media opinion, satire/cartoon and verified reporting are not conflated. Check whether relevant government/subject response is accurately represented or explicitly unavailable. Reject invented claims, quotes, statistics, motives, events or responses; reject unsupported allegations and misleading source-photo claims. Verify satire targets BJP-led central/state government decisions, policies, claims, administration and power—not opposition parties or leaders. Check that it is witty and satirical rather than a neutral news summary. Return strict JSON: approved boolean, issues array, unsupported_claims array, attribution_issues array, verdict string. Reject material factual, attribution or context errors.\nRESEARCH:\n"+json.dumps(research,ensure_ascii=False)+"\nSCRIPT:\n"+json.dumps(script,ensure_ascii=False)
     )
-    report,model=    prompt += "\nAUDIT METHOD: Treat this as an independent pass, not a rubber stamp. Build a claim-to-source check for every material factual sentence. Distinguish unsupported, partly supported, contradicted and fully supported claims. Check whether the opening is a declarative satirical observation, not a question. Assess spoken-Hindi flow, originality, clarity, pacing, fairness and whether the punchline follows from the documented facts. Return only actionable defects and short evidence references; do not provide hidden chain-of-thought. A factual defect must cause rejection; a minor style suggestion may be recorded without rejecting an otherwise accurate script.\n_generate_json(prompt,"FINAL_QA",task="qa")
+    prompt += "\nAUDIT METHOD: Treat this as an independent pass, not a rubber stamp. Build a claim-to-source check for every material factual sentence. Distinguish unsupported, partly supported, contradicted and fully supported claims. Check whether the opening is a declarative satirical observation, not a question. Assess spoken-Hindi flow, originality, clarity, pacing, fairness and whether the punchline follows from the documented facts. Return only actionable defects and short evidence references; do not provide hidden chain-of-thought. A factual defect must cause rejection; a minor style suggestion may be recorded without rejecting an otherwise accurate script.\n;
+            report,model = _generate_json(prompt,"FINAL_QA",task="qa")
     if not isinstance(report.get("approved"),bool): raise ValueError("Final QA requires boolean approved.")
     if not isinstance(report.get("issues"),list) or not isinstance(report.get("unsupported_claims"),list): raise ValueError("Final QA arrays missing.")
     script["final_qa"]={**report,"model_used":model}
@@ -1378,36 +1382,91 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
                 item["shot_search_queries"]=queries
                 merged.append(item); accepted+=1
             print("PER_SHOT_MEDIA_SEARCH_DONE:",scene_no,shot_id,"candidates=",len(found),"unique_assets=",accepted,flush=True)
+    # Capture real source pages as an attributed opening visual; never synthesize evidence.
+    article_capture = capture_article_screenshot_collage(
+        article_urls, OUT / "media" / "article_source_captures.jpg"
+    )
+    if article_capture:
+        article_capture["scene_no"] = int(scenes[0].get("scene_no") or 1) if scenes else 1
+        first_shots = (scenes[0].get("shots") or []) if scenes else []
+        article_capture["shot_id"] = str(first_shots[0].get("shot_id") or "01A") if first_shots else "01A"
+        article_capture["downloaded_original_media"] = False
+        article_capture["captured_from_article_pages"] = True
+        merged.append(article_capture)
+        print("ARTICLE_SOURCE_CAPTURE_ADDED_TO_MEDIA_MANIFEST:", article_capture["file"], flush=True)
+    else:
+        print("ARTICLE_SOURCE_CAPTURE_NOT_AVAILABLE: individual source media remain eligible", flush=True)
     return merged
 
 def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:
+    """Capture original article content and assemble it into a short vertical opening video."""
     urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))[:3]
     if len(urls)<2: return None
     try:
         from playwright.sync_api import sync_playwright
         from PIL import Image,ImageDraw,ImageFont
-        import io
+        import io, subprocess
         shots=[]
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True)
             for url in urls:
+                page=None
                 try:
                     page=browser.new_page(viewport={"width":1280,"height":760})
-                    page.goto(url,wait_until="domcontentloaded",timeout=25000); page.wait_for_timeout(1000)
-                    shots.append((page.screenshot(type="jpeg",quality=78),str(page.title() or "")[:100],urlparse(page.url).netloc)); page.close()
-                except Exception as exc: print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:120],flush=True)
+                    page.goto(url,wait_until="domcontentloaded",timeout=35000)
+                    page.wait_for_timeout(1400)
+                    page.evaluate("window.scrollTo(0, Math.min(650, document.body.scrollHeight))")
+                    page.wait_for_timeout(500)
+                    target=page.locator("article, main, [role='main']").first
+                    if target.count() and target.is_visible():
+                        raw_capture=target.screenshot(type="jpeg",quality=82,timeout=15000)
+                    else:
+                        raw_capture=page.screenshot(type="jpeg",quality=82,full_page=False)
+                    shots.append((raw_capture,str(page.title() or "")[:100],urlparse(page.url).netloc))
+                except Exception as exc:
+                    print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:120],flush=True)
+                finally:
+                    if page is not None:
+                        try: page.close()
+                        except Exception: pass
             browser.close()
         if len(shots)<2: return None
-        canvas=Image.new("RGB",(1080,1920),(12,20,34)); draw=ImageDraw.Draw(canvas)
-        try: font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",26)
+        destination=Path(destination); destination.parent.mkdir(parents=True,exist_ok=True)
+        frame_dir=destination.parent/"article_collage_frames"
+        frame_dir.mkdir(parents=True,exist_ok=True)
+        panels=[]
+        for raw,title,host in shots:
+            im=Image.open(io.BytesIO(raw)).convert("RGB")
+            im.thumbnail((960,430))
+            panel=Image.new("RGB",(980,500),(245,247,250))
+            panel.paste(im,((980-im.width)//2,12))
+            pd=ImageDraw.Draw(panel)
+            try: small=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",19)
+            except Exception: small=ImageFont.load_default()
+            pd.text((12,455),(host+" | "+title)[:90],font=small,fill=(20,28,42))
+            panels.append(panel)
+        try: font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",30)
         except Exception: font=ImageFont.load_default()
-        draw.text((50,55),"मूल शोध और समाचार स्रोत",font=font,fill="white")
-        for i,(raw,title,host) in enumerate(shots):
-            im=Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((980,430)); y=190+i*560
-            canvas.paste(im,(50,y)); draw.text((55,y+440),(host+" | "+title)[:95],font=font,fill=(230,235,245))
-        destination=Path(destination); destination.parent.mkdir(parents=True,exist_ok=True); canvas.save(destination,quality=88)
-        return {"source":"Research article screenshot collage","title":"Original research article webpages","description":"Screenshots of source pages used in research","url":urls[0],"file":str(destination),"media_type":"image","is_article_screenshot_collage":True}
-    except Exception as exc: print("ARTICLE_SCREENSHOT_COLLAGE_FAILED:",type(exc).__name__,str(exc)[:160],flush=True); return None
+        for frame_no in range(105):
+            canvas=Image.new("RGB",(1080,1920),(12,20,34)); draw=ImageDraw.Draw(canvas)
+            draw.text((52,55),"मूल समाचार स्रोत",font=font,fill="white")
+            draw.text((52,112),"रिपोर्ट और संदर्भ",font=font,fill=(175,195,220))
+            active=min(len(panels),1+frame_no//35)
+            for panel_index in range(active):
+                yy=190+panel_index*555
+                progress=max(0.0,min(1.0,(frame_no-panel_index*35+1)/12))
+                xx=int(1080-(980+50)*progress)
+                if progress>0: canvas.paste(panels[panel_index],(xx,yy))
+            if active==len(panels):
+                draw.rounded_rectangle((35,180,1045,1900),radius=26,outline=(100,160,210),width=3)
+            canvas.save(frame_dir/f"frame_{frame_no:04d}.jpg",quality=84)
+        video_path=destination.with_suffix(".mp4")
+        subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-framerate","30","-i",str(frame_dir/"frame_%04d.jpg"),"-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",str(video_path)],check=True)
+        print("ARTICLE_COLLAGE_BUILD_ANIMATION_CREATED:",str(video_path),flush=True)
+        return {"source":"Animated research article screenshot collage","title":"Original research article webpages","description":"Original article-page captures assembling into a vertical collage video","url":urls[0],"file":str(video_path),"media_type":"video","is_article_screenshot_collage":True}
+    except Exception as exc:
+        print("ARTICLE_SCREENSHOT_COLLAGE_FAILED:",type(exc).__name__,str(exc)[:160],flush=True)
+        return None
 
 def _gemini_cookie_list(raw: str) -> list[dict]:
     """Parse browser JSON exports, Netscape cookies.txt files, or a Cookie header."""
@@ -1659,6 +1718,10 @@ def render(script: dict, media: list[dict], audio_path: Path):
                     Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
                 print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
                 units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
+    article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
+    if article_collage:
+        units.insert(0,(ROOT/article_collage["file"],False,4.8,{"article_source_collage":True}))
+        print("ARTICLE_COLLAGE_OPENING_BEAT_ENABLED: gentle motion and smooth transition",flush=True)
     if not units:
         units=[(ROOT/x["file"],x.get("media_type")=="image",5.0,{}) for x in media if x.get("media_type") in {"image","video"}]
     if not units: raise RuntimeError("No validated visual assets are available for rendering.")
@@ -1678,7 +1741,10 @@ def render(script: dict, media: list[dict], audio_path: Path):
     inputs += ["-i",str(audio_path)]
     filters=[]; labels=[]
     for i,(_,_,duration,shot) in enumerate(sequence):
-        filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+        if shot.get("article_source_collage"):
+            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+        else:
+            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")
     current=labels[0]; offset=sequence[0][2]
     transitions=["fade","smoothleft","dissolve","wipeleft","circleopen"]

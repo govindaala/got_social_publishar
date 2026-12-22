@@ -1,0 +1,411 @@
+{
+  "topic": "Immigration and Foreigners (Second Amendment) Order 2026 banning foreign nationals and OCI cardholders from participating in anti-government protests",
+  "title": "वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी",
+  "narration": "गृह मंत्रालय ने एक ऐसा अनूठा आव्रजन नियम लागू किया है, जहाँ विदेशी नागरिक और ओवरसीज़ सिटीज़न ऑफ़ इंडिया यानी OCI कार्डधारक भारत आकर घूम सकते हैं, व्यापार कर सकते हैं, लेकिन सरकार के किसी फैसले पर शिकायत दर्ज कराने की हिम्मत नहीं कर सकते। इमिग्रेशन एंड फॉरनर्स (सेकंड अमेंडमेंट) ऑर्डर, 2026 के तहत अब कोई भी विदेशी या OCI कार्डधारक सरकार या उसकी विकास परियोजनाओं के खिलाफ किसी भी प्रदर्शन, हड़ताल, जुलूस या भाषण में भाग नहीं ले सकता। सत्यापित तथ्यों के मुताबिक, यदि कोई इस नियम का उल्लंघन करता है, तो उसे भारत में रहने की अनुमति देने से इनकार किया जा सकता है या देश छोड़ने के लिए कहा जा सकता है। इसके अलावा, बिना दस्तावेज़ वाले प्रवासियों को नौकरी या रहने की जगह देने पर लगभग 540 डॉलर तक का जुर्माना तय किया गया है। यह नया आदेश बॉलीवुड अभिनेता इमरान खान की उस घटना के तुरंत बाद सामने आया है, जिसमें एक अमेरिकी नागरिक और OCI कार्डधारक होने के बावजूद उन्हें विरोध प्रदर्शन में शामिल होने पर देश छोड़ने का निर्देश दिया गया था। इस सरकारी कदम के बचाव में बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने साफ कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में हस्तक्षेप करने का कोई हक नहीं है। वहीं डीडब्ल्यू और बीबीसी जैसी विदेशी मीडिया रिपोर्टों में कहा गया है कि पहले वीज़ा नियमों में इस तरह की पाबंदी को लेकर एक अनिश्चितता थी, जिसे अब सरकार ने सख्त कानूनी दायरे में बदल दिया है। एक तरफ सरकार दुनिया भर के देशों के साथ व्यापारिक समझौतों का जश्न मना रही है, वहीं दूसरी तरफ अपने ही प्रवासी नागरिकों की अभिव्यक्ति पर कड़े ताले जड़े जा रहे हैं। आम जनता के लिए संदेश साफ है—विदेशी पैसों और तालियों का स्वागत है, पर नीतियों पर एक भी सवाल की गुंजाइश नहीं है।",
+  "caption": "भारत सरकार के नए आव्रजन नियम 2026 के तहत विदेशी नागरिकों और OCI कार्डधारकों के प्रदर्शनों में शामिल होने पर रोक लगा दी गई है। देखिए इस फैसले पर तीखा राजनीतिक व्यंग्य।",
+  "hashtags": [
+    "#ImmigrationRules2026",
+    "#OCICardholders",
+    "#HomeMinistry",
+    "#PoliticalSatire",
+    "#IndianPolitics",
+    "#PolicyProtest"
+  ],
+  "seo_keywords": [
+    "Immigration and Foreigners Second Amendment Order 2026",
+    "OCI protest ban India",
+    "Foreigners banned from agitations India",
+    "Giriraj Singh statement immigration rule",
+    "Imran Khan actor OCI order",
+    "BJP government policy satire"
+  ],
+  "source_notes": "सभी तथ्य गृह मंत्रालय के 'इमिग्रेशन एंड फॉरनर्स (सेकंड अमेंडमेंट) ऑर्डर, 2026' और अंतरराष्ट्रीय मीडिया (BBC, DW, Al Jazeera) की रिपोर्ट्स पर आधारित हैं। केंद्रीय मंत्री गिरिराज सिंह के आधिकारिक बयान को संदर्भ सहित शामिल किया गया है।",
+  "source_urls": [
+    "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+    "https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527",
+    "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+  ],
+  "research_scope": "foreign media coverage of Indian central government policies, decisions and administration",
+  "model_used": "gemini-3.5-flash",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "attribution_issues": [],
+    "verdict": "The script is approved. All factual statements, including the title of the order, penalty figures, actor Imran Khan's case details, legal context from foreign reporting, and Union Minister Giriraj Singh's defense, are completely supported by the provided research. The narrative maintains a strong satirical tone targeting the central government's policy without attacking opposition parties.",
+    "model_used": "gemini-3.5-flash"
+  },
+  "topic_history_recorded": true,
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "गृह मंत्रालय ने एक ऐसा अनूठा आव्रजन नियम लागू किया है, जहाँ विदेशी नागरिक और ओवरसीज़ सिटीज़न ऑफ़ इंडिया यानी OCI कार्डधारक भारत आकर घूम सकते हैं, व्यापार कर सकते हैं, लेकिन सरकार के किसी फैसले पर शिकायत दर्ज कराने की हिम्मत नहीं कर सकते।",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "गृह मंत्रालय ने एक ऐसा अनूठा आव्रजन नियम लागू किया है, जहाँ विदेशी नागरिक और OCI कार्डधारक भारत आकर घूम सकते हैं,",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Vertical 9:16 opening scene featuring a dynamic 3D graphic collage beat showing international news article clippings floating around a sleek passport and travel suitcase. Clean studio lighting, isometric editorial arrangement, neutral backdrop, text-free presentation.",
+          "search_queries": [
+            "3D passport tourist visual graphic",
+            "isometric travel news collage concept",
+            "editorial illustration passport suitcase",
+            "3D immigration policy graphic layout"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "passport travel conceptual diagram",
+            "3D travel graphics high angle"
+          ],
+          "motion": "Gentle zoom in towards the passport graphic while background article panels pan smoothly upwards.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "व्यापार कर सकते हैं, लेकिन सरकार के किसी फैसले पर शिकायत दर्ज कराने की हिम्मत नहीं कर सकते।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "A split 3D concept illustration. On the left side, a stylized camera and business briefcase stand under bright light. On the right side, a microphone is shut tight inside a large heavy metallic padlock.",
+          "search_queries": [
+            "split screen 3D trade vs protest concept",
+            "padlocked microphone 3D illustration",
+            "business icon vs lock graphic",
+            "conceptual editorial 3D censorship art"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "padlock on speech symbol 3D",
+            "business camera and lock concept"
+          ],
+          "motion": "Slow pan from the left business section to the right padlocked microphone.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3D passport tourist visual graphic",
+      "alternate_search_queries": [
+        "isometric travel news collage concept",
+        "editorial illustration passport suitcase",
+        "3D immigration policy graphic layout"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "इमिग्रेशन एंड फॉरनर्स (सेकंड अमेंडमेंट) ऑर्डर, 2026 के तहत अब कोई भी विदेशी या OCI कार्डधारक सरकार या उसकी विकास परियोजनाओं के खिलाफ किसी भी प्रदर्शन, हड़ताल, जुलूस या भाषण में भाग नहीं ले सकता।",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "इमिग्रेशन एंड फॉरनर्स (सेकंड अमेंडमेंट) ऑर्डर, 2026 के तहत अब कोई भी विदेशी या OCI कार्डधारक",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Isometric 3D architectural diagram of a large infrastructure bridge and highway project surrounded by a translucent red barrier wall, blocking miniature figures carrying passport icons from entering.",
+          "search_queries": [
+            "3D isometric infrastructure project diagram",
+            "red boundary wall graphic concept",
+            "3D architecture project prohibition",
+            "isometric visual policy diagram"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "3D highway construction diagram",
+            "policy restriction barrier illustration"
+          ],
+          "motion": "Slow downward tilt showing the red barrier wall encircling the infrastructure site.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "सरकार या उसकी विकास परियोजनाओं के खिलाफ किसी भी प्रदर्शन, हड़ताल, जुलूस या भाषण में भाग नहीं ले सकता।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Infographic-style 3D art depicting a megaphone enclosed inside a bold red prohibition circle with a slash symbol over it, set against a soft grey clean background.",
+          "search_queries": [
+            "3D prohibited protest sign graphic",
+            "no speech prohibition symbol 3D",
+            "editorial ban infographic illustration",
+            "3D restricted megaphone symbol"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "red restriction symbol megaphone",
+            "3D ban icon clean lighting"
+          ],
+          "motion": "Static shot with a subtle pulsing light effect on the red prohibition ring.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3D isometric infrastructure project diagram",
+      "alternate_search_queries": [
+        "red boundary wall graphic concept",
+        "3D architecture project prohibition",
+        "isometric visual policy diagram"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "सत्यापित तथ्यों के मुताबिक, यदि कोई इस नियम का उल्लंघन करता है, तो उसे भारत में रहने की अनुमति देने से इनकार किया जा सकता है या देश छोड़ने के लिए कहा जा सकता है। इसके अलावा, बिना दस्तावेज़ वाले प्रवासियों को नौकरी या रहने की जगह देने पर लगभग 540 डॉलर तक का जुर्माना तय किया गया है।",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "सत्यापित तथ्यों के मुताबिक, यदि कोई इस नियम का उल्लंघन करता है, तो उसे भारत में रहने की अनुमति देने से इनकार किया जा सकता है या देश छोड़ने के लिए कहा जा सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "3D editorial art of an open passport document page showing a bold red downward exit arrow pointing directly toward a stylized miniature airport runway.",
+          "search_queries": [
+            "3D passport with exit arrow graphic",
+            "deportation visual concept 3D",
+            "editorial passport runway diagram",
+            "3D travel restriction icon"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "passport with exit arrow 3D",
+            "flight runway passport graphic"
+          ],
+          "motion": "Smooth zoom out revealing the airport runway beneath the passport exit arrow.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इसके अलावा, बिना दस्तावेज़ वाले प्रवासियों को नौकरी या रहने की जगह देने पर लगभग 540 डॉलर तक का जुर्माना तय किया गया है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Isometric financial graphic showing stacked paper currency notes beside stylized 3D miniature models of a house and office building, with a prominent warning triangle graphic overhead.",
+          "search_queries": [
+            "isometric 3D penalty fine stacks concept",
+            "3D house office fine warning diagram",
+            "editorial currency penalty graphic",
+            "financial restriction 3D art"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "money stacks house model warning 3D",
+            "penalty infographic isometric graphic"
+          ],
+          "motion": "Slow pan from the house and office building models toward the stacked currency notes.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3D passport with exit arrow graphic",
+      "alternate_search_queries": [
+        "deportation visual concept 3D",
+        "editorial passport runway diagram",
+        "3D travel restriction icon"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "यह नया आदेश बॉलीवुड अभिनेता इमरान खान की उस घटना के तुरंत बाद सामने आया है, जिसमें एक अमेरिकी नागरिक और OCI कार्डधारक होने के बावजूद उन्हें विरोध प्रदर्शन में शामिल होने पर देश छोड़ने का निर्देश दिया गया था।",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "यह नया आदेश बॉलीवुड अभिनेता इमरान खान की उस घटना के तुरंत बाद सामने आया है,",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D concept art featuring a vintage cinema film reel overlapping a stylized vector identity card and a spotlight beam, rendered in clean studio lighting.",
+          "search_queries": [
+            "3D movie camera spotlight identity card visual",
+            "cinema film reel graphic concept",
+            "symbolic editorial film camera art",
+            "3D media identity card layout"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "3D film reel spotlight diagram",
+            "identity card spotlight art"
+          ],
+          "motion": "Gentle zoom in towards the central spotlight beam.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "जिसमें एक अमेरिकी नागरिक और OCI कार्डधारक होने के बावजूद उन्हें विरोध प्रदर्शन में शामिल होने पर देश छोड़ने का निर्देश दिया गया था।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "3D visual illustration showing a minimalist silhouette figure holding a blank placard, standing in front of a giant downward red departure arrow.",
+          "search_queries": [
+            "3D protester silhouette exit arrow concept",
+            "editorial graphic departure arrow",
+            "protest restriction visual 3D art",
+            "minimalist figure red arrow graphic"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "protest sign exit arrow visual",
+            "minimalist silhouette red arrow 3D"
+          ],
+          "motion": "Slow tracking pan following the direction of the red exit arrow.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3D movie camera spotlight identity card visual",
+      "alternate_search_queries": [
+        "cinema film reel graphic concept",
+        "symbolic editorial film camera art",
+        "3D media identity card layout"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस सरकारी कदम के बचाव में बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने साफ कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में हस्तक्षेप करने का कोई हक नहीं है। वहीं डीडब्ल्यू और बीबीसी जैसी विदेशी मीडिया रिपोर्टों में कहा गया है कि पहले वीज़ा नियमों में इस तरह की पाबंदी को लेकर एक अनिश्चितता थी, जिसे अब सरकार ने सख्त कानूनी दायरे में बदल दिया है।",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इस सरकारी कदम के बचाव में बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने साफ कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में हस्तक्षेप करने का कोई हक नहीं है।",
+          "duration_seconds": 5.5,
+          "asset_type": "image",
+          "visual_description": "3D visual metaphor showing a polished metallic dome shield deflecting external red arrows, representing territorial sovereignty and internal governance protection.",
+          "search_queries": [
+            "3D dome shield deflecting arrows graphic",
+            "sovereignty protection graphic concept",
+            "editorial defense shield 3D art",
+            "internal affairs protection diagram"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "metallic shield arrows 3D graphic",
+            "security dome protection illustration"
+          ],
+          "motion": "Dynamic rotation around the metallic shield as arrows bounce off.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "वहीं डीडब्ल्यू और बीबीसी जैसी विदेशी मीडिया रिपोर्टों में कहा गया है कि पहले वीज़ा नियमों में इस तरह की पाबंदी को लेकर एक अनिश्चितता थी, जिसे अब सरकार ने सख्त कानूनी दायरे में बदल दिया है।",
+          "duration_seconds": 5.5,
+          "asset_type": "image",
+          "visual_description": "Isometric educational visual showing a hazy grey cloud area morphing into a clear, solid cube locked securely with a heavy metallic padlock, symbolizing legal clarity and strict rules.",
+          "search_queries": [
+            "isometric legal grey area to solid lock visual",
+            "cloud turning into locked cube graphic",
+            "editorial 3D legal structure diagram",
+            "rule enforcement isometric concept"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "grey cloud to solid lock graphic",
+            "3D isometric legal framework visual"
+          ],
+          "motion": "Slow transition pan from the hazy cloud area to the locked cube.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3D dome shield deflecting arrows graphic",
+      "alternate_search_queries": [
+        "sovereignty protection graphic concept",
+        "editorial defense shield 3D art",
+        "internal affairs protection diagram"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "एक तरफ सरकार दुनिया भर के देशों के साथ व्यापारिक समझौतों का जश्न मना रही है, वहीं दूसरी तरफ अपने ही प्रवासी नागरिकों की अभिव्यक्ति पर कड़े ताले जड़े जा रहे हैं। आम जनता के लिए संदेश साफ है—विदेशी पैसों और तालियों का स्वागत है, पर नीतियों पर एक भी सवाल की गुंजाइश नहीं है।",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "एक तरफ सरकार दुनिया भर के देशों के साथ व्यापारिक समझौतों का जश्न मना रही है, वहीं दूसरी तरफ अपने ही प्रवासी नागरिकों की अभिव्यक्ति पर कड़े ताले जड़े जा रहे हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Split vertical composition art: Left side shows two 3D mannequin hands shaking over a golden globe; right side shows a heavy steel lock clamping over a speech balloon icon.",
+          "search_queries": [
+            "split screen trade handshake vs locked speech bubble",
+            "3D globe handshake padlocked talk icon",
+            "editorial trade agreement speech restriction art",
+            "conceptual 3D dual policy illustration"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "handshake globe padlocked bubble visual",
+            "split policy comparison 3D art"
+          ],
+          "motion": "Pan from top-left trade handshake down to bottom-right padlocked speech icon.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "आम जनता के लिए संदेश साफ है—विदेशी पैसों और तालियों का स्वागत है, पर नीतियों पर एक भी सवाल की गुंजाइश नहीं है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Satirical 3D concept art showing golden coins and clapping hands falling into an open piggy bank, while a giant lock shuts tight over a questioning podium speaker setup.",
+          "search_queries": [
+            "3D coins falling into bank vs locked podium concept",
+            "satirical editorial policy illustration 3D",
+            "applause money welcome silence demand graphic",
+            "3D political satire foreign policy concept"
+          ],
+          "preferred_sources": [
+            "midjourney",
+            "flux"
+          ],
+          "fallback_queries": [
+            "coins piggy bank padlocked podium graphic",
+            "satirical speech restriction 3D art"
+          ],
+          "motion": "Slow zoom out revealing both the falling coins and the locked question podium.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "split screen trade handshake vs locked speech bubble",
+      "alternate_search_queries": [
+        "3D globe handshake padlocked talk icon",
+        "editorial trade agreement speech restriction art",
+        "conceptual 3D dual policy illustration"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "3D passport tourist visual graphic",
+    "split screen 3D trade vs protest concept",
+    "3D isometric infrastructure project diagram",
+    "3D prohibited protest sign graphic",
+    "3D passport with exit arrow graphic",
+    "isometric 3D penalty fine stacks concept",
+    "3D movie camera spotlight identity card visual",
+    "3D protester silhouette exit arrow concept",
+    "3D dome shield deflecting arrows graphic",
+    "isometric legal grey area to solid lock visual",
+    "split screen trade handshake vs locked speech bubble",
+    "3D coins falling into bank vs locked podium concept"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": []
+}

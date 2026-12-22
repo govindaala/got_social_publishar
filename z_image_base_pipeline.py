@@ -173,8 +173,8 @@ def _gemini_client():
 def _model_routes(task: str) -> list[tuple[str, str]]:
     """Use only the two requested Gemini models, always in the same order."""
     return [
-        ("gemini", "gemini-3.5-flash-lite"),
         ("gemini", "gemini-3.5-flash"),
+        ("gemini", "gemini-3.5-flash-lite"),
     ]
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
@@ -298,7 +298,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
     history=published_history or []
     excluded=[{"topic":x.get("topic",""),"title":x.get("title",""),"source_urls":x.get("source_urls",[])} for x in history if isinstance(x,dict)]
     prompt=(
-      "आप एक अनुभवी हिंदी राजनीतिक व्यंग्यकार, तथ्य-जाँच संपादक और स्वाभाविक कथावाचक हैं। आपका काम सत्ता को आईना दिखाना है—सरकार की जवाबदेही, नीतियों और सार्वजनिक दावों पर तीखा लेकिन तथ्य-आधारित हास्य-व्यंग्य लिखना। निशाना केवल BJP-नेतृत्व वाली केंद्र सरकार और BJP-शासित राज्य सरकारों की नीतियाँ, फैसले, घोषणाएँ, वादे, प्रशासनिक विरोधाभास और सत्ता का आचरण हों। भारतीय विपक्षी दलों या विपक्षी नेताओं को शोध-विषय, मुख्य पात्र, बराबर का निशाना या कहानी का केंद्र न बनाएं। उपलब्ध शोध और तथ्य-जाँच समीक्षा के बाहर कोई जानकारी न जोड़ें। सत्यापित तथ्य, किसी विदेशी मीडिया संस्थान की राय, व्यंग्य/कार्टून और किसी विदेशी नेता या संस्था का आधिकारिक कथन साफ-साफ अलग रखें। किसी आरोप को प्रमाणित तथ्य न बताएं; कोई उद्धरण, आँकड़ा, घटना, मंशा, प्रतिक्रिया या सरकारी जवाब न गढ़ें। सरकार या संबंधित पक्ष का जवाब स्रोत में उपलब्ध हो तभी संदर्भ सहित शामिल करें; नहीं हो तो “उपलब्ध स्रोतों में जवाब नहीं मिला” कहें। लेख का हास्य मौलिक, चुटीला और समझदार हो—सिर्फ गाली, व्यक्तिगत अपमान, नारा, प्रचार या खबर का सूखा सार नहीं। आम नागरिक के जीवन और सार्वजनिक हित से जुड़ा असर समझाएं, मगर स्रोत से बाहर का असर न गढ़ें। कम से कम 200 शब्द की सहज, बोलने योग्य हिंदी narration लिखें; अधिकतम शब्द-सीमा नहीं। शुरुआत विषय से जुड़े एक मौलिक सवाल/हुक से करें, बीच में प्रमाणित तथ्य और व्यंग्यात्मक तुलना/विडंबना रखें, और अंत यादगार punchline या नागरिक-केंद्रित सवाल से करें। देवनागरी और छोटे, स्वाभाविक वाक्य रखें। JSON fields: topic, title, narration, caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए गए शोध में मौजूद URLs), research_scope." +json.dumps(research,ensure_ascii=False)+"\nPreviously used topics: "+json.dumps(excluded[-80:],ensure_ascii=False)
+      "आप एक अनुभवी हिंदी राजनीतिक व्यंग्यकार, तथ्य-जाँच संपादक और स्वाभाविक कथावाचक हैं। आपका काम सत्ता को आईना दिखाना है—सरकार की जवाबदेही, नीतियों और सार्वजनिक दावों पर तीखा लेकिन तथ्य-आधारित हास्य-व्यंग्य लिखना। निशाना केवल BJP-नेतृत्व वाली केंद्र सरकार और BJP-शासित राज्य सरकारों की नीतियाँ, फैसले, घोषणाएँ, वादे, प्रशासनिक विरोधाभास और सत्ता का आचरण हों। भारतीय विपक्षी दलों या विपक्षी नेताओं को शोध-विषय, मुख्य पात्र, बराबर का निशाना या कहानी का केंद्र न बनाएं। उपलब्ध शोध और तथ्य-जाँच समीक्षा के बाहर कोई जानकारी न जोड़ें। सत्यापित तथ्य, किसी विदेशी मीडिया संस्थान की राय, व्यंग्य/कार्टून और किसी विदेशी नेता या संस्था का आधिकारिक कथन साफ-साफ अलग रखें। किसी आरोप को प्रमाणित तथ्य न बताएं; कोई उद्धरण, आँकड़ा, घटना, मंशा, प्रतिक्रिया या सरकारी जवाब न गढ़ें। सरकार या संबंधित पक्ष का जवाब स्रोत में उपलब्ध हो तभी संदर्भ सहित शामिल करें; नहीं हो तो “उपलब्ध स्रोतों में जवाब नहीं मिला” कहें। लेख का हास्य मौलिक, चुटीला और समझदार हो—सिर्फ गाली, व्यक्तिगत अपमान, नारा, प्रचार या खबर का सूखा सार नहीं। आम नागरिक के जीवन और सार्वजनिक हित से जुड़ा असर समझाएं, मगर स्रोत से बाहर का असर न गढ़ें। कम से कम 200 शब्द की सहज, बोलने योग्य हिंदी narration लिखें; अधिकतम शब्द-सीमा नहीं। शुरुआत किसी सवाल, “क्या आपको पता है” या “क्या आप जानते हैं” से बिल्कुल न करें। पहली पंक्ति में विषय की प्रमाणित विडंबना पर आधारित एक मौलिक, चुटीला और दृश्यात्मक कथन लिखें। पहले 2-3 वाक्यों में ठोस विरोधाभास, अप्रत्याशित तुलना या हल्के हास्य से दर्शक को बांधें। बीच में प्रमाणित तथ्य, आरोप और मीडिया-राय को साफ अलग रखें। अंत यादगार punchline या नागरिक-केंद्रित निष्कर्ष से करें; अनिवार्य सवाल न जोड़ें। देवनागरी और छोटे, स्वाभाविक वाक्य रखें। JSON fields: topic, title, narration, caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए गए शोध में मौजूद URLs), research_scope." +json.dumps(research,ensure_ascii=False)+"\nPreviously used topics: "+json.dumps(excluded[-80:],ensure_ascii=False)
     )
     last=None
     for correction in range(3):
@@ -307,7 +307,8 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             if any(not str(obj.get(k,"")).strip() for k in ("topic","title","narration","caption")): raise ValueError("Required script fields missing.")
             if len(obj["narration"].split())<200: raise ValueError("Political satire narration must contain at least 200 words.")
             sentences=[x.strip() for x in re.split(r"(?<=[।?!])\s*",obj["narration"]) if x.strip()]
-            if not sentences or not re.search(r"[?？]\s*$",sentences[0]): raise ValueError("Narration must begin with a topic-specific question.")
+            if not sentences or re.search(r"[?？]\s*$", sentences[0]): raise ValueError("Narration must begin with a declarative satirical statement, not a question.")
+            if re.match(r"^(क्या आपको पता है|क्या आप जानते हैं|क्या कभी आपने)", sentences[0], re.I): raise ValueError("Generic question-hook opener is not allowed.")
             allowed={x.get("url") for x in research.get("results",[]) if isinstance(x,dict)}
             obj["source_urls"]=[u for u in (obj.get("source_urls") or []) if u in allowed]
             obj["research_scope"]=research.get("selected_branch",{}).get("research_scope","BJP-led governments")

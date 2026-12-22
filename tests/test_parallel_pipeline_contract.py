@@ -61,8 +61,8 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertRegex(workflow, r"render:\n\s+needs: \[prepare, image-generation, voice-generation\]")
         self.assertIn("notebooks/flux2_klein_image_only.ipynb", workflow)
         self.assertIn("notebooks/chatterbox_hindi_voice_only.ipynb", workflow)
-        self.assertIn("got-parallel-images-", workflow)
-        self.assertIn("got-parallel-voice-", workflow)
+        self.assertIn("got-political-images-", workflow)
+        self.assertIn("got-political-voice-", workflow)
 
     def test_storyboard_is_preserved_for_shot_level_renderer(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")

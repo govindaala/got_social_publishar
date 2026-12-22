@@ -457,7 +457,7 @@ def load_published_history() -> list[dict]:
     # Best-effort first-run/backfill: include Page videos already published
     # outside this workflow so old topics are not accidentally repeated.
     fb_token = os.getenv("FB_TOKEN", "").strip()
-    page_id = os.getenv("FB_PAGE_ID", "300322056968342").strip()
+    page_id = os.getenv("FB_PAGE_ID", "116287034717040").strip()
     if fb_token and page_id:
         try:
             endpoint = f"https://graph.facebook.com/v27.0/{page_id}/videos"
@@ -524,7 +524,7 @@ def record_topic_selection(script: dict) -> None:
         })
         state["generated"] = generated[-500:]
         body = {
-            "message": "Record generated science Reel topic before rendering",
+            "message": "Record generated political satire Reel topic before rendering",
             "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"),
             "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history"),
         }
@@ -571,7 +571,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "research_subscope": script.get("research_subscope", "")
         })
         state["published"] = history
-        body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}
+        body = {"message": "Record published political satire Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}
         if sha: body["sha"] = sha
         saved = requests.put(url, headers=headers, json=body, timeout=30)
         if saved.status_code in (409, 422) and attempt < 2:
@@ -603,8 +603,7 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
     research = load_checkpoint("exa_research")
     if research is None:
         selected_branch = choose_political_scope(history)
-        print("SCIENCE_BRANCH_SELECTED:", selected_branch["research_scope"], "/",
-              selected_branch["research_subscope"], flush=True)
+        print("POLITICAL_RESEARCH_SCOPE_SELECTED:", selected_branch["research_scope"], flush=True)
         research = exa_topic(
             [{"topic": x.get("topic", ""), "title": x.get("title", ""),
               "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],

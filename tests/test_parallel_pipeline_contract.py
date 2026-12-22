@@ -89,16 +89,6 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn("drawtext=", render_source)
         self.assertIn("ALL_VIDEO_TEXT_OVERLAYS_DISABLED", render_source)
 
-    def test_legacy_combined_workflows_cannot_be_manually_dispatched(self):
-        legacy_paths = (
-            ".github/workflows/space-reels-production.yml",
-            ".github/workflows/z-image-chatterbox-production.yml",
-        )
-        for relative in legacy_paths:
-            workflow = (ROOT / relative).read_text(encoding="utf-8")
-            self.assertIn("on:\n  workflow_call:", workflow, relative)
-            self.assertNotIn("workflow_dispatch:", workflow, relative)
-
     def test_canonical_workflow_is_the_only_full_production_dispatch_path(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", workflow)

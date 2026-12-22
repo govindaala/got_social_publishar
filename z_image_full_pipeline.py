@@ -63,9 +63,9 @@ def _enforce_educational_style(value: str) -> str:
         prompt = re.sub(pattern, replacement, prompt, flags=re.IGNORECASE)
     prompt = _clean(prompt)
     suffix = (
-        "Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; "
-        "use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section "
-        "for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. "
+        "Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; "
+        "use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section "
+        "only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. "
         "Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, "
         "simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, "
         "no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, "

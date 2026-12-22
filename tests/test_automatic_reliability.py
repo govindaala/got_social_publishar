@@ -74,10 +74,6 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertIn("  voice-generation:\n    needs: [prepare, submit-kaggle]", workflow)
         self.assertIn("  render:\n    needs: [prepare, image-generation, voice-generation]", workflow)
 
-
-if __name__ == "__main__":
-    unittest.main()
-
     def test_political_editorial_scope_excludes_opposition(self):
         source = PIPELINE.read_text(encoding="utf-8")
         self.assertIn("EXCLUDE Indian opposition parties and opposition leaders", source)
@@ -85,4 +81,8 @@ if __name__ == "__main__":
         self.assertIn("सत्ता को आईना दिखाना", source)
         self.assertIn("published_political_topics.json", source)
         self.assertNotIn("published_science_topics.json", source)
+
+
+if __name__ == "__main__":
+    unittest.main()
 

@@ -25,7 +25,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install research dependencies
-        run: python -m pip install --disable-pip-version-check google-genai requests pillow
+        run: |
+          python -m pip install --disable-pip-version-check google-genai requests pillow playwright
+          python -m playwright install --with-deps chromium
       - name: Preflight both isolated Kaggle notebooks and runner before any GPU request
         run: |
           set -euo pipefail

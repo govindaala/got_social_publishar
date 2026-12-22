@@ -38,7 +38,8 @@ The copied production workflow currently targets Facebook Page ID `1162870347170
 
 - Production is manually triggered; no automatic schedule is enabled.
 - The first run should be checked for narration quality, visual relevance and final MP4 integrity.
-- The workflow uses the first 12 seconds of repository file `assets/voice_samples/voice_01.mp3 etc. (falls back to aavaj.mp3)` as the Chatterbox voice reference.
+- Add 4–5 clean MP3 voice samples as `assets/voice_samples/voice_01.mp3` through `voice_05.mp3` (at least 12 seconds each). The workflow randomly selects one, avoids the previous run's selection using `data/voice_rotation.json` on the `political-topic-history` branch, and converts its first 12 seconds to mono 24 kHz WAV. Until samples are added, it falls back to the existing `aavaj.mp3`.
+- Political topic history is stored separately in `data/published_political_topics.json` on the `political-topic-history` branch; it does not reuse the science topic history.
 - Instagram publishing uploads a temporary MP4 to Supabase Storage and deletes that temporary object after the Instagram processing attempt.
 - The production workflow has not yet been executed in this new repository. Do not assume the secrets or GitHub Environments have been copied; GitHub does not copy secret values when files are copied.
 - A failed Facebook or Instagram publish should be checked before retrying, to avoid duplicate posts.

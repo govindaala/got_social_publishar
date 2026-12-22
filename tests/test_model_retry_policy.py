@@ -30,7 +30,7 @@ class ModelRetryPolicyTests(unittest.TestCase):
             client.models.generate_content.side_effect = error
             value, model = pipeline._generate_json("test", "AUTH", "storyboard")
         self.assertEqual(value, {"ok": True})
-        self.assertEqual(model, "gemini-3.5-flash-lite")
+        self.assertEqual(model, "gemini-3.5-flash")
 
     def test_gemini_client_has_no_explicit_request_timeout(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \

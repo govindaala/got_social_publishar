@@ -6,8 +6,8 @@ Create a GitHub Actions Environment named `YT_TOKEN_ID`. Add these Environment s
 
 | Secret | Required | Used for |
 |---|---:|---|
-| `EXA_AI` | Yes | Current science research and topic discovery |
-| `GEMINI_API_KEY` | Yes | Research review, Hindi script and storyboard |
+| `EXA_AI` | Yes | Foreign media research about BJP-led governments; opposition parties/leaders excluded |
+| `GEMINI_API_KEY` | Yes | Evidence review, Hindi political satire script and storyboard |
 | `KAGGLE_USERNAME` | Yes | Kaggle account |
 | `KAGGLE_KEY1` | Yes | Kaggle API key or access token |
 | `FB_TOKEN` | Only when publishing | Meta user token used to resolve the Page token |
@@ -24,7 +24,7 @@ The standalone publisher and Meta token audit use a separate GitHub Environment 
 
 ## 3. Run production safely
 
-Open **Actions → GOT Science Reel — Parallel Image + Voice + Render → Run workflow**.
+Open **Actions → Political Satire Reel — Parallel Image + Voice + Render → Run workflow**.
 
 - Keep `publish=false` for the first validation run. This generates the script, images, voice and final MP4 but does not post it.
 - Only set `publish=true` when you explicitly authorize publication. The workflow then publishes to the configured Facebook Page and, after Facebook succeeds, to the linked Instagram account.
@@ -38,7 +38,7 @@ The copied production workflow currently targets Facebook Page ID `1162870347170
 
 - Production is manually triggered; no automatic schedule is enabled.
 - The first run should be checked for narration quality, visual relevance and final MP4 integrity.
-- The workflow uses the first 12 seconds of repository file `aavaj.mp3` as the Chatterbox voice reference.
+- The workflow uses the first 12 seconds of repository file `assets/voice_samples/voice_01.mp3 etc. (falls back to aavaj.mp3)` as the Chatterbox voice reference.
 - Instagram publishing uploads a temporary MP4 to Supabase Storage and deletes that temporary object after the Instagram processing attempt.
 - The production workflow has not yet been executed in this new repository. Do not assume the secrets or GitHub Environments have been copied; GitHub does not copy secret values when files are copied.
 - A failed Facebook or Instagram publish should be checked before retrying, to avoid duplicate posts.

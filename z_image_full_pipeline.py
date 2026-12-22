@@ -185,7 +185,7 @@ def build():
                 "and MUST be at least 45 words AND 300 characters. Expand every short prompt with concrete shot-specific "
                 "subject/action, setting, camera viewpoint, spatial composition, lighting and material details; do not "
                 "use generic filler. Count and correct each prompt before returning. Use precise compact English. Return strict JSON with "
-                "visual_style, continuity_guide, prompts.\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
+                "visual_style, continuity_guide, prompts. Each prompt must retain camera_angle, depth_design and camera_motion (slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax).\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
                 + "\nORIGINAL PROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
                 + "\nINDEPENDENT QA FINDINGS:\n" + json.dumps(review["issues"], ensure_ascii=False)
             )

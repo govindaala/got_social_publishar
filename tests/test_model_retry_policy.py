@@ -5,7 +5,7 @@ import z_image_base_pipeline as pipeline
 
 
 class ModelRetryPolicyTests(unittest.TestCase):
-    def test_cycles_lite_three_times_then_flash_three_times_then_lite(self):
+    def test_cycles_flash_three_times_then_lite_three_times_then_flash(self):
         failed = MagicMock()
         failed.models.generate_content.side_effect = RuntimeError("provider overloaded")
         succeeded = MagicMock()
@@ -15,7 +15,7 @@ class ModelRetryPolicyTests(unittest.TestCase):
              patch.object(pipeline, "_gemini_client", side_effect=clients):
             value, model = pipeline._generate_json("test", "UNIT", "storyboard")
         self.assertEqual(value, {"ok": True})
-        self.assertEqual(model, "gemini-3.5-flash-lite")
+        self.assertEqual(model, "gemini-3.5-flash")
         self.assertEqual(failed.models.generate_content.call_count, 6)
         self.assertEqual(succeeded.models.generate_content.call_count, 1)
 
@@ -41,7 +41,7 @@ class ModelRetryPolicyTests(unittest.TestCase):
 
 class GeminiOnlyRoutingTests(unittest.TestCase):
     def test_every_task_uses_the_same_two_models_in_order(self):
-        expected = [("gemini", "gemini-3.5-flash-lite"), ("gemini", "gemini-3.5-flash")]
+        expected = [("gemini", "gemini-3.5-flash"), ("gemini", "gemini-3.5-flash-lite")]
         for task in ("research_review", "narration", "storyboard", "image_prompt",
                      "image_prompt_review", "image_prompt_revision", "qa"):
             with self.subTest(task=task):
@@ -50,7 +50,7 @@ class GeminiOnlyRoutingTests(unittest.TestCase):
     def test_nvidia_and_other_provider_keys_are_not_required(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "g-key", "NVIDIA_API_KEY": "", "MISTRAL_API_KEY": "m-key"}, clear=True):
             self.assertEqual(pipeline._model_routes("storyboard"),
-                [("gemini", "gemini-3.5-flash-lite"), ("gemini", "gemini-3.5-flash")])
+                [("gemini", "gemini-3.5-flash"), ("gemini", "gemini-3.5-flash-lite")])
 
 
 if __name__ == "__main__":

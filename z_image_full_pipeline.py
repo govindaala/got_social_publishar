@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a research-grounded Hindi science storyboard and precise FLUX.2 Klein shot prompts."""
+"""Build a research-grounded Hindi political-satire storyboard and motion-ready FLUX.2 Klein shot prompts."""
 import json, os, re
 from pathlib import Path
 import z_image_base_pipeline as base
@@ -63,9 +63,9 @@ def _enforce_educational_style(value: str) -> str:
         prompt = re.sub(pattern, replacement, prompt, flags=re.IGNORECASE)
     prompt = _clean(prompt)
     suffix = (
-        "Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; "
-        "use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section "
-        "for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. "
+        "Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; "
+        "use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section "
+        "only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. "
         "Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, "
         "simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, "
         "no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, "
@@ -119,7 +119,7 @@ def build():
     result = base.load_checkpoint("flux_prompts_initial")
     if not isinstance(result, dict):
         prompt = (
-            "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi science video. "
+            "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi political-satire Reel. "
             "The supplied Hindi narration is the source of truth. Translate each shot's intended meaning "
             "into one complete image-model-ready prompt in precise English. Keep wording efficient but NEVER make it too short. "
             "IMPORTANT PER-SHOT LENGTH: write 60-90 meaningful English words for EVERY image_prompt; absolute minimum "
@@ -127,16 +127,18 @@ def build():
             "Before returning JSON, count each prompt and rewrite any prompt below either minimum. "
             "Each prompt must independently describe: (1) exact visible subject and physical action, "
             "(2) scientifically supported setting and relevant details, (3) shot size and camera viewpoint, "
-            "(4) foreground, midground and background composition, (5) simple even explanatory lighting, "
-            "(6) matte surfaces and restrained palette, and (7) vertical 9:16 framing. "
+            "(4) foreground, midground and background composition with visibly separated depth planes, "
+            "(5) a deliberate camera angle (eye-level, low-angle, high-angle, overhead or three-quarter), "
+            "(6) simple even explanatory lighting, (7) matte surfaces and restrained palette, "
+            "and (8) vertical 9:16 framing with safe crop margins. "
             "Use compact technical English, but include enough concrete visual detail for FLUX.2 Klein to render "
-            "the intended shot without guessing. Use clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, "
+            "the intended shot without guessing. Compose every still as a motion-ready plate for later FFmpeg animation: keep the main subject away from frame edges, preserve clear foreground/midground/background separation, avoid tiny details, and leave enough surrounding scene for a 5-8% crop/zoom. Return camera_angle, depth_design, and camera_motion for each prompt. camera_motion must be one of slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax. Use clean 3D editorial illustration style, symbolic political visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections where relevant, matte surfaces, clean background, "
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
             "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. "
             "titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, "
             "dramatic rim lighting, film grain or lens flare. Do not invent scientific details. Ensure every prompt matches its matching narration beat. Silently correct weak prompts before returning. Return every "
             "scene_no and shot_id exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; "
-            "each prompt has scene_no, shot_id, image_prompt.\nSHOT JOBS:\n"
+            "each prompt has scene_no, shot_id, image_prompt, camera_angle, depth_design, camera_motion.\nSHOT JOBS:\n"
             + json.dumps(jobs, ensure_ascii=False)
             + "\nRESEARCH:\n" + json.dumps(research, ensure_ascii=False)
             + "\nSTORY:\n" + json.dumps({"topic": script.get("topic"), "title": script.get("title")}, ensure_ascii=False)
@@ -154,9 +156,10 @@ def build():
     review = base.load_checkpoint("flux_prompt_review")
     if not isinstance(review, dict):
         review_prompt = (
-            "You are an independent QA reviewer for FLUX educational images. Review every prompt against "
-            "its exact shot job and research. Check narration match, scientific plausibility, one clear subject/action, "
-            "camera/composition, educational 3D style, matte surfaces, clean background, no cinematic/photo styling, "
+            "You are an independent QA reviewer for FLUX political-satire visuals. Review every prompt against "
+            "its exact shot job and research. Check narration match, factual and contextual plausibility, one clear subject/action, "
+            "camera angle, foreground/midground/background separation, motion-safe crop margins, a valid camera_motion value, "
+            "educational 3D style, matte surfaces, clean background, no cinematic/photo styling, "
             "no text/logos/watermarks/UI, no unsupported detail, and prompt completeness. Flag any image_prompt under "
             "45 words or 300 characters; target 60-90 meaningful words per shot. Return strict JSON with approved boolean and issues array. "
             "If all pass, approved=true and issues=[].\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
@@ -177,12 +180,12 @@ def build():
         if not isinstance(revised, dict):
             revision_prompt = (
                 "Revise these FLUX image prompts using the QA findings. Preserve every scene_no and shot_id exactly once, "
-                "the narration beat, scientific accuracy, educational 3D diagram/cutaway style, matte surfaces, clean "
+                "the narration beat, factual accuracy, editorial 3D illustration / explanatory diagram style, matte surfaces, clean "
                 "background and absolutely no text/logos. Each image_prompt MUST be 60-90 meaningful English words, "
                 "and MUST be at least 45 words AND 300 characters. Expand every short prompt with concrete shot-specific "
                 "subject/action, setting, camera viewpoint, spatial composition, lighting and material details; do not "
                 "use generic filler. Count and correct each prompt before returning. Use precise compact English. Return strict JSON with "
-                "visual_style, continuity_guide, prompts.\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
+                "visual_style, continuity_guide, prompts. Each prompt must retain camera_angle, depth_design and camera_motion (slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax).\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
                 + "\nORIGINAL PROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
                 + "\nINDEPENDENT QA FINDINGS:\n" + json.dumps(review["issues"], ensure_ascii=False)
             )
@@ -196,7 +199,7 @@ def build():
         if not isinstance(final_review, dict):
             final_prompt = (
                 "Independently verify revised FLUX prompts against jobs and research. Return strict JSON "
-                "with approved boolean and issues array; approve only if all prompts pass scientific, visual, "
+                "with approved boolean and issues array; approve only if all prompts pass factual, contextual, visual, "
                 "composition, and no-text requirements.\nJOBS:\n" + json.dumps(jobs, ensure_ascii=False)
                 + "\nREVISED PROMPTS:\n" + json.dumps(revised["prompts"], ensure_ascii=False)
                 + "\nRESEARCH:\n" + json.dumps(research, ensure_ascii=False)
@@ -236,8 +239,14 @@ def build():
                     f"Normalized FLUX prompt is still too short: scene {no}, shot {shot['shot_id']}"
                 )
             shot["image_prompt"] = value
+            prompt_item = next(x for x in returned if int(x.get("scene_no", 0)) == no and str(x.get("shot_id", "")) == str(shot["shot_id"]))
+            shot["camera_angle"] = _clean(prompt_item.get("camera_angle")) or "eye-level three-quarter angle"
+            shot["depth_design"] = _clean(prompt_item.get("depth_design")) or "clear foreground, midground and background separation"
+            allowed_motion = {"slow_zoom_in", "slow_zoom_out", "pan_left_to_right", "pan_right_to_left", "tilt_up", "tilt_down", "subtle_parallax"}
+            requested_motion = _clean(prompt_item.get("camera_motion")).lower()
+            shot["motion"] = requested_motion if requested_motion in allowed_motion else "slow_zoom_in"
 
-    plan["visual_style"] = "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
+    plan["visual_style"] = "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
     plan["continuity_guide"] = _clean(result.get("continuity_guide")) or "Keep recurring subjects and locations visually consistent."
     plan["prompt_model"] = prompt_model
     script["visual_plan"] = plan
@@ -250,7 +259,9 @@ def build():
                 "script_text": _shot_narration(shot, scene),
                 "visual_description": shot.get("visual_description", ""),
                 "duration_seconds": float(shot.get("duration_seconds") or 6),
-                "motion": shot.get("motion", "slow_zoom_in")
+                "motion": shot.get("motion", "slow_zoom_in"),
+                "camera_angle": shot.get("camera_angle", "eye-level three-quarter angle"),
+                "depth_design": shot.get("depth_design", "clear foreground, midground and background separation")
             })
     package = {
         "script": script, "research": research, "visual_plan": plan, "jobs": final_jobs,

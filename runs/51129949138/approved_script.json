@@ -1,0 +1,39 @@
+{
+  "topic": "Immigration and Foreigners (Second Amendment) Order 2026 banning foreign nationals and OCI cardholders from participating in anti-government protests",
+  "title": "वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी",
+  "narration": "गृह मंत्रालय ने एक ऐसा अनूठा आव्रजन नियम लागू किया है, जहाँ विदेशी नागरिक और ओवरसीज़ सिटीज़न ऑफ़ इंडिया यानी OCI कार्डधारक भारत आकर घूम सकते हैं, व्यापार कर सकते हैं, लेकिन सरकार के किसी फैसले पर शिकायत दर्ज कराने की हिम्मत नहीं कर सकते। इमिग्रेशन एंड फॉरनर्स (सेकंड अमेंडमेंट) ऑर्डर, 2026 के तहत अब कोई भी विदेशी या OCI कार्डधारक सरकार या उसकी विकास परियोजनाओं के खिलाफ किसी भी प्रदर्शन, हड़ताल, जुलूस या भाषण में भाग नहीं ले सकता। सत्यापित तथ्यों के मुताबिक, यदि कोई इस नियम का उल्लंघन करता है, तो उसे भारत में रहने की अनुमति देने से इनकार किया जा सकता है या देश छोड़ने के लिए कहा जा सकता है। इसके अलावा, बिना दस्तावेज़ वाले प्रवासियों को नौकरी या रहने की जगह देने पर लगभग 540 डॉलर तक का जुर्माना तय किया गया है। यह नया आदेश बॉलीवुड अभिनेता इमरान खान की उस घटना के तुरंत बाद सामने आया है, जिसमें एक अमेरिकी नागरिक और OCI कार्डधारक होने के बावजूद उन्हें विरोध प्रदर्शन में शामिल होने पर देश छोड़ने का निर्देश दिया गया था। इस सरकारी कदम के बचाव में बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने साफ कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में हस्तक्षेप करने का कोई हक नहीं है। वहीं डीडब्ल्यू और बीबीसी जैसी विदेशी मीडिया रिपोर्टों में कहा गया है कि पहले वीज़ा नियमों में इस तरह की पाबंदी को लेकर एक अनिश्चितता थी, जिसे अब सरकार ने सख्त कानूनी दायरे में बदल दिया है। एक तरफ सरकार दुनिया भर के देशों के साथ व्यापारिक समझौतों का जश्न मना रही है, वहीं दूसरी तरफ अपने ही प्रवासी नागरिकों की अभिव्यक्ति पर कड़े ताले जड़े जा रहे हैं। आम जनता के लिए संदेश साफ है—विदेशी पैसों और तालियों का स्वागत है, पर नीतियों पर एक भी सवाल की गुंजाइश नहीं है।",
+  "caption": "भारत सरकार के नए आव्रजन नियम 2026 के तहत विदेशी नागरिकों और OCI कार्डधारकों के प्रदर्शनों में शामिल होने पर रोक लगा दी गई है। देखिए इस फैसले पर तीखा राजनीतिक व्यंग्य।",
+  "hashtags": [
+    "#ImmigrationRules2026",
+    "#OCICardholders",
+    "#HomeMinistry",
+    "#PoliticalSatire",
+    "#IndianPolitics",
+    "#PolicyProtest"
+  ],
+  "seo_keywords": [
+    "Immigration and Foreigners Second Amendment Order 2026",
+    "OCI protest ban India",
+    "Foreigners banned from agitations India",
+    "Giriraj Singh statement immigration rule",
+    "Imran Khan actor OCI order",
+    "BJP government policy satire"
+  ],
+  "source_notes": "सभी तथ्य गृह मंत्रालय के 'इमिग्रेशन एंड फॉरनर्स (सेकंड अमेंडमेंट) ऑर्डर, 2026' और अंतरराष्ट्रीय मीडिया (BBC, DW, Al Jazeera) की रिपोर्ट्स पर आधारित हैं। केंद्रीय मंत्री गिरिराज सिंह के आधिकारिक बयान को संदर्भ सहित शामिल किया गया है।",
+  "source_urls": [
+    "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+    "https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527",
+    "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+  ],
+  "research_scope": "foreign media coverage of Indian central government policies, decisions and administration",
+  "model_used": "gemini-3.5-flash",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "attribution_issues": [],
+    "verdict": "The script is approved. All factual statements, including the title of the order, penalty figures, actor Imran Khan's case details, legal context from foreign reporting, and Union Minister Giriraj Singh's defense, are completely supported by the provided research. The narrative maintains a strong satirical tone targeting the central government's policy without attacking opposition parties.",
+    "model_used": "gemini-3.5-flash"
+  },
+  "topic_history_recorded": true
+}

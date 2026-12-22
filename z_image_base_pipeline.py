@@ -1687,6 +1687,25 @@ def validate_audio(path: Path):
     return streams[0]
 
 
+def _camera_motion_filter(motion: str, duration: float) -> str:
+    """Return a bounded FFmpeg zoompan filter for a still image."""
+    frames = max(1, int(max(1.0, float(duration)) * 30))
+    motion = str(motion or "slow_zoom_in").strip().lower()
+    if motion == "slow_zoom_out":
+        return "zoompan=z='if(eq(on,1),1.08,max(1.0,zoom-0.0008))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+    if motion == "pan_left_to_right":
+        return f"zoompan=z='1.06':x='(iw-iw/zoom)*min(on/{frames},1)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+    if motion == "pan_right_to_left":
+        return f"zoompan=z='1.06':x='(iw-iw/zoom)*(1-min(on/{frames},1))':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+    if motion == "tilt_up":
+        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-min(on/{frames},1))':d=1:s=1080x1920:fps=30"
+    if motion == "tilt_down":
+        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*min(on/{frames},1)':d=1:s=1080x1920:fps=30"
+    if motion == "subtle_parallax":
+        return f"zoompan=z='1.045':x='iw/2-(iw/zoom/2)+(iw-iw/zoom)*0.08*sin(on/{frames}*PI)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+    return "zoompan=z='min(zoom+0.0008,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+
+
 def render(script: dict, media: list[dict], audio_path: Path):
     import subprocess, math
     validate_audio(audio_path)
@@ -1740,11 +1759,15 @@ def render(script: dict, media: list[dict], audio_path: Path):
         inputs += (["-loop","1","-framerate","30","-i",str(path)] if is_image else ["-stream_loop","-1","-i",str(path)])
     inputs += ["-i",str(audio_path)]
     filters=[]; labels=[]
-    for i,(_,_,duration,shot) in enumerate(sequence):
+    for i,(_,is_image,duration,shot) in enumerate(sequence):
         if shot.get("article_source_collage"):
             filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         else:
-            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            motion = _camera_motion_filter(shot.get("motion", "slow_zoom_in"), duration) if is_image else ""
+            motion_stage = f",{motion}" if motion else ""
+            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            if is_image:
+                print("FFMPEG_CAMERA_MOTION_APPLIED:", i, shot.get("motion", "slow_zoom_in"), flush=True)
         labels.append(f"[v{i}]")
     current=labels[0]; offset=sequence[0][2]
     transitions=["fade","smoothleft","dissolve","wipeleft","circleopen"]

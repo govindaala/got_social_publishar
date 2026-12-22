@@ -1372,6 +1372,21 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
                 item["shot_search_queries"]=queries
                 merged.append(item); accepted+=1
             print("PER_SHOT_MEDIA_SEARCH_DONE:",scene_no,shot_id,"candidates=",len(found),"unique_assets=",accepted,flush=True)
+    # Add a real, cropped capture of the original source pages to the media manifest.
+    # It is an attributed evidence visual, not an AI-generated reconstruction.
+    article_capture = capture_article_screenshot_collage(
+        article_urls, OUT / "media" / "article_source_captures.jpg"
+    )
+    if article_capture:
+        article_capture["scene_no"] = int(scenes[0].get("scene_no") or 1) if scenes else 1
+        first_shots = (scenes[0].get("shots") or []) if scenes else []
+        article_capture["shot_id"] = str(first_shots[0].get("shot_id") or "01A") if first_shots else "01A"
+        article_capture["downloaded_original_media"] = False
+        article_capture["captured_from_article_pages"] = True
+        merged.append(article_capture)
+        print("ARTICLE_SOURCE_CAPTURE_ADDED_TO_MEDIA_MANIFEST:", article_capture["file"], flush=True)
+    else:
+        print("ARTICLE_SOURCE_CAPTURE_NOT_AVAILABLE: individual source images remain eligible", flush=True)
     return merged
 
 def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:
@@ -1387,8 +1402,19 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
             for url in urls:
                 try:
                     page=browser.new_page(viewport={"width":1280,"height":760})
-                    page.goto(url,wait_until="domcontentloaded",timeout=25000); page.wait_for_timeout(1000)
-                    shots.append((page.screenshot(type="jpeg",quality=78),str(page.title() or "")[:100],urlparse(page.url).netloc)); page.close()
+                    page.goto(url,wait_until="domcontentloaded",timeout=35000)
+                    # Allow lazy-loaded article media to appear without waiting for every ad.
+                    page.wait_for_timeout(1400)
+                    page.evaluate("window.scrollTo(0, Math.min(650, document.body.scrollHeight))")
+                    page.wait_for_timeout(500)
+                    # Prefer the editorial content region; avoid capturing browser chrome,
+                    # navigation clutter and unrelated sidebars/ads.
+                    target = page.locator("article, main, [role='main']").first
+                    if target.count() and target.is_visible():
+                        raw_capture = target.screenshot(type="jpeg",quality=82,timeout=15000)
+                    else:
+                        raw_capture = page.screenshot(type="jpeg",quality=82,full_page=False)
+                    shots.append((raw_capture,str(page.title() or "")[:100],urlparse(page.url).netloc)); page.close()
                 except Exception as exc: print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:120],flush=True)
             browser.close()
         if len(shots)<2: return None

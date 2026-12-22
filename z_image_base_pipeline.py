@@ -173,8 +173,8 @@ def _gemini_client():
 def _model_routes(task: str) -> list[tuple[str, str]]:
     """Use only the two requested Gemini models, always in the same order."""
     return [
-        ("gemini", "gemini-3.5-flash-lite"),
         ("gemini", "gemini-3.5-flash"),
+        ("gemini", "gemini-3.5-flash-lite"),
     ]
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
@@ -198,7 +198,12 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                     client = _gemini_client()
                     result = client.models.generate_content(
                         model=model, contents=prompt,
-                        config=types.GenerateContentConfig(response_mime_type="application/json"),
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            # Evidence review, narrative synthesis, visual planning and QA
+                            # are multi-step tasks; use Gemini 3.5's highest thinking level.
+                            thinking_config=types.ThinkingConfig(thinking_level="high"),
+                        ),
                     )
                     raw = (result.text or "").strip()
                     if not raw:
@@ -232,7 +237,7 @@ def review_research(research: dict) -> dict:
     prompt=(
       "You are the evidence editor for a Hindi political-satire newsroom. Use ONLY the supplied Exa results; never browse, fill gaps from memory, or invent facts, figures, dates, quotations, motives, reactions or government replies. The editorial subject is the BJP-led Union government and BJP-governed state governments: their policies, decisions, announcements, public claims, administration and exercise of power. Do not make Indian opposition parties or opposition leaders a research subject, protagonist, counter-target or storyline. Classify every source accurately as straight reporting, editorial/opinion, satire/cartoon, interview/TV discussion, foreign-government/leader statement, or international-organisation statement. Separate verifiable events and attributed claims from an outlet’s opinion, humour and speculation. Check the exact outlet, author where supplied, publication date, direct URL, context, quote attribution and whether a relevant government/subject response is actually present. Treat one outlet’s allegation as an allegation, not an established fact; identify corroboration gaps, contradictions and missing context. Mark an unavailable response as unavailable; never manufacture a “both sides” quote. Return strict JSON with supported_findings, uncertain_or_unverified, source_quality_notes, contradictions, source_classification, government_response_notes and safe_topic_angle. Each finding must be traceable to the supplied source title, URL, date or text.\nEXA RESULTS:\n"+json.dumps(research,ensure_ascii=False)
     )
-    review,model=_generate_json(prompt,"RESEARCH_REVIEW",task="research_review")
+    review,model=    prompt += "\nWORKFLOW QUALITY RULES: Process the supplied payload in a fixed order: source inventory; source-type classification; claim extraction; corroboration and contradiction check; uncertainty register; editorial angle. Never infer source credibility from country or outlet reputation alone. Do not count duplicated wire copies as separate corroboration. For every supported finding, preserve a traceable URL and date. If the source text is insufficient, mark the claim uncertain rather than completing it from memory. Output concise evidence records, not hidden reasoning.\n_generate_json(prompt,"RESEARCH_REVIEW",task="research_review")
     for key in ("supported_findings","uncertain_or_unverified","source_quality_notes","contradictions"):
         if not isinstance(review.get(key),list): raise ValueError(f"Research review field {key} must be a list.")
     review["model_used"]=model; research["model_review"]=review
@@ -298,16 +303,17 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
     history=published_history or []
     excluded=[{"topic":x.get("topic",""),"title":x.get("title",""),"source_urls":x.get("source_urls",[])} for x in history if isinstance(x,dict)]
     prompt=(
-      "आप एक अनुभवी हिंदी राजनीतिक व्यंग्यकार, तथ्य-जाँच संपादक और स्वाभाविक कथावाचक हैं। आपका काम सत्ता को आईना दिखाना है—सरकार की जवाबदेही, नीतियों और सार्वजनिक दावों पर तीखा लेकिन तथ्य-आधारित हास्य-व्यंग्य लिखना। निशाना केवल BJP-नेतृत्व वाली केंद्र सरकार और BJP-शासित राज्य सरकारों की नीतियाँ, फैसले, घोषणाएँ, वादे, प्रशासनिक विरोधाभास और सत्ता का आचरण हों। भारतीय विपक्षी दलों या विपक्षी नेताओं को शोध-विषय, मुख्य पात्र, बराबर का निशाना या कहानी का केंद्र न बनाएं। उपलब्ध शोध और तथ्य-जाँच समीक्षा के बाहर कोई जानकारी न जोड़ें। सत्यापित तथ्य, किसी विदेशी मीडिया संस्थान की राय, व्यंग्य/कार्टून और किसी विदेशी नेता या संस्था का आधिकारिक कथन साफ-साफ अलग रखें। किसी आरोप को प्रमाणित तथ्य न बताएं; कोई उद्धरण, आँकड़ा, घटना, मंशा, प्रतिक्रिया या सरकारी जवाब न गढ़ें। सरकार या संबंधित पक्ष का जवाब स्रोत में उपलब्ध हो तभी संदर्भ सहित शामिल करें; नहीं हो तो “उपलब्ध स्रोतों में जवाब नहीं मिला” कहें। लेख का हास्य मौलिक, चुटीला और समझदार हो—सिर्फ गाली, व्यक्तिगत अपमान, नारा, प्रचार या खबर का सूखा सार नहीं। आम नागरिक के जीवन और सार्वजनिक हित से जुड़ा असर समझाएं, मगर स्रोत से बाहर का असर न गढ़ें। कम से कम 200 शब्द की सहज, बोलने योग्य हिंदी narration लिखें; अधिकतम शब्द-सीमा नहीं। शुरुआत विषय से जुड़े एक मौलिक सवाल/हुक से करें, बीच में प्रमाणित तथ्य और व्यंग्यात्मक तुलना/विडंबना रखें, और अंत यादगार punchline या नागरिक-केंद्रित सवाल से करें। देवनागरी और छोटे, स्वाभाविक वाक्य रखें। JSON fields: topic, title, narration, caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए गए शोध में मौजूद URLs), research_scope." +json.dumps(research,ensure_ascii=False)+"\nPreviously used topics: "+json.dumps(excluded[-80:],ensure_ascii=False)
+      "आप एक अनुभवी हिंदी राजनीतिक व्यंग्यकार, तथ्य-जाँच संपादक और स्वाभाविक कथावाचक हैं। आपका काम सत्ता को आईना दिखाना है—सरकार की जवाबदेही, नीतियों और सार्वजनिक दावों पर तीखा लेकिन तथ्य-आधारित हास्य-व्यंग्य लिखना। निशाना केवल BJP-नेतृत्व वाली केंद्र सरकार और BJP-शासित राज्य सरकारों की नीतियाँ, फैसले, घोषणाएँ, वादे, प्रशासनिक विरोधाभास और सत्ता का आचरण हों। भारतीय विपक्षी दलों या विपक्षी नेताओं को शोध-विषय, मुख्य पात्र, बराबर का निशाना या कहानी का केंद्र न बनाएं। उपलब्ध शोध और तथ्य-जाँच समीक्षा के बाहर कोई जानकारी न जोड़ें। सत्यापित तथ्य, किसी विदेशी मीडिया संस्थान की राय, व्यंग्य/कार्टून और किसी विदेशी नेता या संस्था का आधिकारिक कथन साफ-साफ अलग रखें। किसी आरोप को प्रमाणित तथ्य न बताएं; कोई उद्धरण, आँकड़ा, घटना, मंशा, प्रतिक्रिया या सरकारी जवाब न गढ़ें। सरकार या संबंधित पक्ष का जवाब स्रोत में उपलब्ध हो तभी संदर्भ सहित शामिल करें; नहीं हो तो “उपलब्ध स्रोतों में जवाब नहीं मिला” कहें। लेख का हास्य मौलिक, चुटीला और समझदार हो—सिर्फ गाली, व्यक्तिगत अपमान, नारा, प्रचार या खबर का सूखा सार नहीं। आम नागरिक के जीवन और सार्वजनिक हित से जुड़ा असर समझाएं, मगर स्रोत से बाहर का असर न गढ़ें। कम से कम 200 शब्द की सहज, बोलने योग्य हिंदी narration लिखें; अधिकतम शब्द-सीमा नहीं। शुरुआत किसी सवाल, “क्या आपको पता है” या “क्या आप जानते हैं” से बिल्कुल न करें। पहली पंक्ति में विषय की प्रमाणित विडंबना पर आधारित एक मौलिक, चुटीला और दृश्यात्मक कथन लिखें। पहले 2-3 वाक्यों में ठोस विरोधाभास, अप्रत्याशित तुलना या हल्के हास्य से दर्शक को बांधें। बीच में प्रमाणित तथ्य, आरोप और मीडिया-राय को साफ अलग रखें। अंत यादगार punchline या नागरिक-केंद्रित निष्कर्ष से करें; अनिवार्य सवाल न जोड़ें। देवनागरी और छोटे, स्वाभाविक वाक्य रखें। JSON fields: topic, title, narration, caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए गए शोध में मौजूद URLs), research_scope." +json.dumps(research,ensure_ascii=False)+"\nPreviously used topics: "+json.dumps(excluded[-80:],ensure_ascii=False)
     )
     last=None
     for correction in range(3):
         try:
-            obj,model=_generate_json(prompt,"SCRIPT",task="narration")
+            obj,model=    prompt += "\nWRITING QUALITY CONTROL: Before drafting, internally identify the strongest documented contradiction, the central public-interest consequence actually supported by evidence, and the single most memorable satirical metaphor. Draft from those anchors; do not expose private chain-of-thought. Use a natural spoken-Hindi rhythm: varied sentence lengths, concrete verbs, smooth transitions, restrained irony, and no bureaucratic phrasing. Do not pad to reach 200 words by repeating the same point. Prefer a coherent narrative arc over bullet-like facts. The first sentence must be declarative, specific to this story, and witty without distorting the evidence. If the evidence is weak or one-sided, narrow the claim rather than making the satire louder.\n_generate_json(prompt,"SCRIPT",task="narration")
             if any(not str(obj.get(k,"")).strip() for k in ("topic","title","narration","caption")): raise ValueError("Required script fields missing.")
             if len(obj["narration"].split())<200: raise ValueError("Political satire narration must contain at least 200 words.")
             sentences=[x.strip() for x in re.split(r"(?<=[।?!])\s*",obj["narration"]) if x.strip()]
-            if not sentences or not re.search(r"[?？]\s*$",sentences[0]): raise ValueError("Narration must begin with a topic-specific question.")
+            if not sentences or re.search(r"[?？]\s*$", sentences[0]): raise ValueError("Narration must begin with a declarative satirical statement, not a question.")
+            if re.match(r"^(क्या आपको पता है|क्या आप जानते हैं|क्या कभी आपने)", sentences[0], re.I): raise ValueError("Generic question-hook opener is not allowed.")
             allowed={x.get("url") for x in research.get("results",[]) if isinstance(x,dict)}
             obj["source_urls"]=[u for u in (obj.get("source_urls") or []) if u in allowed]
             obj["research_scope"]=research.get("selected_branch",{}).get("research_scope","BJP-led governments")
@@ -416,7 +422,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
     last = None
     for attempt in range(1, 4):
         try:
-            raw, model = _generate_json(prompt, "VISUAL_PLAN", task="storyboard")
+            raw, model =     prompt += "\nVISUAL DIRECTOR CHECKLIST: Plan visuals in narration order. For each shot, identify the exact spoken beat, the main subject, what the viewer should understand in one glance, and a fresh composition. Prefer explanatory diagrams and symbolic editorial visuals over generic stock-photo descriptions. Use visual metaphors only when their meaning is clear and fair. Keep every image free of text and fabricated evidence. Ensure the first visual beat complements the article-source collage/opening sequence and does not falsely imply that an illustrative image is a real source screenshot. Do not omit any important narration beat.\n_generate_json(prompt, "VISUAL_PLAN", task="storyboard")
             if isinstance(raw, list): raw = {"scenes": raw}
             if not isinstance(raw, dict): raise ValueError("Storyboard must be a JSON object.")
             plan = _normalize_visual_plan(raw)
@@ -582,7 +588,7 @@ def qa_script(script: dict, research: dict) -> dict:
     prompt=(
       "You are final factual and editorial QA for a Hindi political satire Reel. Audit ONLY supplied research and script. Check every factual claim, exact quote, person/outlet attribution, publication date and context. Confirm media opinion, satire/cartoon and verified reporting are not conflated. Check whether relevant government/subject response is accurately represented or explicitly unavailable. Reject invented claims, quotes, statistics, motives, events or responses; reject unsupported allegations and misleading source-photo claims. Verify satire targets BJP-led central/state government decisions, policies, claims, administration and power—not opposition parties or leaders. Check that it is witty and satirical rather than a neutral news summary. Return strict JSON: approved boolean, issues array, unsupported_claims array, attribution_issues array, verdict string. Reject material factual, attribution or context errors.\nRESEARCH:\n"+json.dumps(research,ensure_ascii=False)+"\nSCRIPT:\n"+json.dumps(script,ensure_ascii=False)
     )
-    report,model=_generate_json(prompt,"FINAL_QA",task="qa")
+    report,model=    prompt += "\nAUDIT METHOD: Treat this as an independent pass, not a rubber stamp. Build a claim-to-source check for every material factual sentence. Distinguish unsupported, partly supported, contradicted and fully supported claims. Check whether the opening is a declarative satirical observation, not a question. Assess spoken-Hindi flow, originality, clarity, pacing, fairness and whether the punchline follows from the documented facts. Return only actionable defects and short evidence references; do not provide hidden chain-of-thought. A factual defect must cause rejection; a minor style suggestion may be recorded without rejecting an otherwise accurate script.\n_generate_json(prompt,"FINAL_QA",task="qa")
     if not isinstance(report.get("approved"),bool): raise ValueError("Final QA requires boolean approved.")
     if not isinstance(report.get("issues"),list) or not isinstance(report.get("unsupported_claims"),list): raise ValueError("Final QA arrays missing.")
     script["final_qa"]={**report,"model_used":model}

@@ -67,7 +67,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
     def test_storyboard_is_preserved_for_shot_level_renderer(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("script['visual_plan']=package['visual_plan']", workflow)
-        self.assertIn("p.render(script,assets,wav)", workflow)
+        self.assertIn("p.render(script,assets,wav,editing_plan=editing_plan)", workflow)
 
     def test_preflight_joins_notebook_cells_with_real_newlines(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -77,7 +77,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_render_does_not_copy_mp4_onto_itself(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("video=p.render(script,assets,wav)", workflow)
+        self.assertIn("video=p.render(script,assets,wav,editing_plan=editing_plan)", workflow)
         self.assertIn("PARALLEL_RENDER_COMPLETE", workflow)
         self.assertNotIn("shutil.copy2(video,p.OUT/'final_space_reel.mp4')", workflow)
 
@@ -119,6 +119,30 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("SOURCE_MEDIA_PREFERRED_OVER_FLUX", render_source)
         self.assertIn("random.shuffle(transitions)", render_source)
         self.assertIn("FFMPEG_TRANSITION_SELECTED", render_source)
+
+    def test_each_run_builds_gemini_edl_from_audio_timed_transcript_and_asset_inventory(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        planner = source[source.index("def create_gemini_editing_plan("):source.index("\ndef _camera_motion_filter", source.index("def create_gemini_editing_plan("))]
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("random.SystemRandom().getrandbits(64)", planner)
+        self.assertIn("TIMESTAMPED_SPEECH_CUES_FROM_CHATTERBOX_SRT", planner)
+        self.assertIn("AUDIO_METADATA_AND_MEASURED_LOUDNESS", planner)
+        self.assertIn("ASSET_INVENTORY", planner)
+        self.assertIn("contact_bytes.getvalue()", planner)
+        self.assertIn("response_mime_type='application/json'", planner)
+        self.assertIn("transition_in", planner)
+        self.assertIn("source_start_seconds", planner)
+        self.assertIn("create_gemini_editing_plan(script,wav,assets,srt_path=srts[0])", workflow)
+        self.assertIn("gemini_editing_plan.json", workflow)
+        self.assertIn("editing_plan=editing_plan", workflow)
+
+    def test_ffmpeg_uses_gemini_source_in_points_and_transition_choices(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
+        self.assertIn('shot.get("source_start_seconds")', render_source)
+        self.assertIn('shot.get("transition_in")', render_source)
+        self.assertIn("FFMPEG_APPLYING_GEMINI_EDITING_PLAN", render_source)
+        self.assertIn("GEMINI_EDITING_PLAN_SEQUENCE_LOCKED", render_source)
 
     def test_canonical_workflow_is_the_only_full_production_dispatch_path(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")

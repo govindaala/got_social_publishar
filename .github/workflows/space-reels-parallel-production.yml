@@ -114,7 +114,7 @@ jobs:
                   continue
               target=source_dir/f'{index:04d}_{source.name}'
               shutil.copy2(source,target)
-              item['file']=str(target)
+              item['file']='parallel-input/'+str(target.relative_to(root))
               copied.append(item)
           jobs=package.get('jobs',[])
           missing=[]

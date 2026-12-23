@@ -1,0 +1,97 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style, symbolic political visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections, matte surfaces, clean backgrounds, flat vector-inspired shaded textures, full-bleed vertical 9:16 aspect ratio with safe crop margins, absolutely no text, no typography, no watermarks, no cinematic or photorealistic styling.",
+    "continuity_guide": "Consistent minimalist 3D asset library with matte surfaces, neutral grey and muted pastel backgrounds, featuring a restrained color palette of terracotta orange, slate grey, and ivory white, ensuring clear spatial separation across foreground, midground, and background.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A vertical 9:16 clean 3D editorial illustration showing an abstract architectural floor plan expanding outward on a flat matte surface. In the foreground, stylized paper documents float neatly with safe margins. In the midground, geometric structural blueprints unfold with measured grid lines. In the background, a minimalist parliamentary dome wireframe stands under simple even explanatory lighting. Three-quarter high-angle viewpoint, clean matte surfaces, restrained palette of warm beige and slate grey, vertical framing with safe crop margins.",
+        "camera_angle": "high_angle",
+        "depth_design": "Foreground features floating paper documents; midground contains unfolding geometric architectural blueprints; background displays a minimalist parliamentary dome wireframe.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "A vertical 9:16 clean 3D editorial illustration depicting a grand parliamentary building model expanding outward symmetrically. In the foreground, stylized seating rows rest on a clean podium. In the midground, modular architectural sections slide outward horizontally to accommodate increased capacity. In the background, a soft neutral gradient wall provides flat separation. Eye-level camera angle with a three-quarter perspective, simple even explanatory lighting, matte surfaces, restrained color palette of terracotta and cool grey, framed safely within vertical bounds.",
+        "camera_angle": "eye_level",
+        "depth_design": "Foreground has stylized seating rows; midground shows expanding modular architectural sections; background consists of a soft neutral gradient wall.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_3",
+        "image_prompt": "A vertical 9:16 isometric 3D explanatory composition showcasing a vertical administrative ledger side-by-side with a minimalist ceramic dining plate. In the foreground, a stack of blank registry forms rests flat. In the midground, abstract rectangular rows on the ledger fade away systematically alongside an empty fork next to the diminishing food plate. In the background, a clean solid pastel wall maintains separation. High-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained earth tones.",
+        "camera_angle": "high_angle",
+        "depth_design": "Foreground features a stack of blank registry forms; midground displays fading ledger rows and a ceramic dining plate; background has a clean solid pastel wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A vertical 9:16 clean 3D editorial illustration featuring a vertical digital ledger interface with abstract rows. In the foreground, an oversized minimalist red administrative checkmark hovers prominently. In the midground, stylized rectangular registry entries systematically disappear upward along a clean vertical column. In the background, a flat matte grey wall provides strong depth separation. Overhead three-quarter camera viewpoint, simple even explanatory lighting, matte plastic surfaces, restrained palette of slate blue and muted red.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground contains an oversized minimalist administrative checkmark; midground shows vertical disappearing registry entries; background features a flat matte grey wall.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A vertical 9:16 isometric 3D explanatory scene depicting a locked government subsidy box. In the foreground, a stylized plastic identification card slides downwards out of frame. In the midground, a heavy geometric subsidy container clicks shut with a visible physical barrier closing. In the background, an understated neutral backdrop separates the elements clearly. Eye-level camera angle, simple even explanatory lighting, matte surfaces, restrained color palette featuring mustard yellow and muted grey, safe vertical framing.",
+        "camera_angle": "eye_level",
+        "depth_design": "Foreground shows a sliding plastic identification card; midground displays a locking geometric subsidy container; background has an understated neutral backdrop.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "A vertical 9:16 clean 3D editorial illustration presenting an abstract policy podium on a raised platform. In the foreground, a smooth geometric desk edge grounds the frame. In the midground, a stylized heavy administrative stamp rests centrally on an official document prop, symbolizing policy directives. In the background, a clean vertical architectural partition stands under simple even explanatory lighting. Three-quarter low-angle viewpoint, matte surfaces, restrained color palette of deep navy and ivory.",
+        "camera_angle": "low_angle",
+        "depth_design": "Foreground features a smooth geometric desk edge; midground contains an administrative stamp on an official document prop; background presents a clean vertical architectural partition.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "A vertical 9:16 3D concept art composition showing an ordinary minimalist human silhouette carrying a towering stack of paper files. In the foreground, clean abstract office floor tiles lead into the scene. In the midground, the stylized figure navigates a long, narrow bureaucratic hallway with symmetrical partition walls. In the background, a receding geometric corridor vanishing point creates deep spatial separation. Eye-level three-quarter camera angle, simple even explanatory lighting, matte paper surfaces, restrained grey palette.",
+        "camera_angle": "three_quarter",
+        "depth_design": "Foreground consists of clean abstract office floor tiles; midground shows a stylized figure with paper files in a narrow hallway; background features a receding geometric corridor vanishing point.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A vertical 9:16 close-up vector infographic composition of a minimalist restaurant menu board. In the foreground, a thin geometric frame boundary defines safe margins. In the midground, vertical list items are displayed with specific lines blanked out cleanly in contrasting matte red blocks. In the background, a flat neutral wall panel ensures distinct depth planes. Overhead angle, simple even explanatory lighting, matte plastic and paper surfaces, restrained color palette of charcoal and muted terracotta.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground features a thin geometric frame boundary; midground displays a vertical menu list with blanked-out blocks; background consists of a flat neutral wall panel.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "A vertical 9:16 symbolic 3D art scene featuring an empty ceramic dining plate. In the foreground, a solitary matte fork rests neatly on a wooden table surface. In the midground, the clean white plate sits empty beside a small closed wooden restaurant signboard with no markings. In the background, a smooth matte vertical wall separates the planes cleanly. High-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of soft wood tones and neutral grey.",
+        "camera_angle": "high_angle",
+        "depth_design": "Foreground contains a solitary matte fork on a wooden table; midground shows an empty ceramic plate and closed restaurant signboard; background features a smooth matte vertical wall.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating grand administrative structures towering over an everyday citizen. In the foreground, a stylized minimalist citizen figure stands tangled between floating identity cards and a ration booklet. In the midground, massive vertical policy towers rise upward through stacked geometric layers. In the background, an overarching architectural framework establishes deep spatial separation. Low-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of slate and warm beige.",
+        "camera_angle": "low_angle",
+        "depth_design": "Foreground features a citizen figure tangled in identity cards and ration booklet; midground displays massive vertical policy towers; background has an overarching architectural framework.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A vertical 9:16 conceptual editorial art composition featuring grand administrative pillars dissolving into paper stacks. In the foreground, scattered individual paper sheets rest flat on the ground. In the midground, tall architectural columns slowly transition into layered stacks of blank paper files fading upward. In the background, a clean neutral gradient backdrop provides definitive depth separation. Eye-level three-quarter viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of muted terracotta and soft grey, vertical 9:16 framing.",
+        "camera_angle": "eye_level",
+        "depth_design": "Foreground shows scattered individual paper sheets; midground contains architectural columns transitioning into paper stacks; background features a clean neutral gradient backdrop.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

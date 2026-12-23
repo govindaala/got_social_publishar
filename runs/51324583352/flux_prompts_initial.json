@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with matte surfaces, restrained color palette, isometric diagrammatic visuals, visual political metaphors, cutaway cross-sections, and soft even explanatory studio lighting without photorealistic elements or text overlays.",
+    "continuity_guide": "Maintain a unified 3D editorial design aesthetic featuring smooth matte textures, earthy terracotta, sage green, dark navy, and muted sandstone tones across all scenes. Subjects and key elements are centered with wide margins suitable for 9:16 vertical motion framing.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_1",
+        "image_prompt": "Vertical 9:16 high-angle isometric view displaying floating digital news pages floating in a clean studio space. In the foreground, stylized translucent news article cards tilt sideways. The midground features layered digital news panels displaying stylized graphical newspaper layouts about parliamentary seat expansion. The background consists of a soft neutral matte backdrop with subtle geometric grid lines. Balanced studio diffuse lighting illuminates the matte paper surfaces without harsh shadows. The color palette utilizes muted teal, cream, and deep blue tone accents. All visual elements stay strictly centered with generous margin safety.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground translucent cards, midground layered news panels, background neutral matte backdrop.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_2",
+        "image_prompt": "Vertical 9:16 three-quarter camera angle shot showing an isometric architectural 3D cutaway of a parliamentary assembly hall. In the foreground, green legislative benches expand outward in concentric semicircular rows. The midground displays the central podium and speaker rostrum surrounded by multiplied seating sections, with highlighted golden seats representing female representation. The background reveals beige sandstone walls extending smoothly into neutral empty space. Flat soft lighting illuminates matte wooden textures and fabric surfaces. The color palette features sage green, warm sandstone, terracotta, and soft gold accents, keeping key subjects safe.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground expanding green benches, midground speaker rostrum and golden seats, background sandstone walls.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "scene_2_shot_1",
+        "image_prompt": "Vertical 9:16 low-angle medium shot depicting a stylized 3D editorial figure of an official spokesperson gesturing calmly at a polished wooden podium. In the foreground, a modern metallic microphone stand establishes clear depth. The midground showcases the speaker standing upright inside an official assembly room. The background features structured wood-paneled walls with simple geometric national symbols rendered in smooth 3D relief. Even daylight lamp illumination casts soft shadows across clay-texture surfaces. The color palette relies on dark navy, warm mahogany brown, and subtle off-white tones. Composition maintains wide safety margins around the main silhouette.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground metallic microphone stand, midground spokesperson at wooden podium, background wood-paneled wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "scene_2_shot_2",
+        "image_prompt": "Vertical 9:16 eye-level shot showing a 3D symbolic map illustration of India composed of interlocking electoral puzzle pieces. In the foreground, smaller Southern regional puzzle pieces rest quietly on a neutral platform. The midground features expanding Northern and Central geographic puzzle segments growing proportionally in height and size. The background shows an uncluttered studio wall with faint grid lines indicating spatial expansion. Uniform soft lighting illuminates matte clay surfaces without specular glare. The palette uses deep saffron, olive green, dusty terracotta, and muted cream tones, framed centrally with room for cropping.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground southern puzzle pieces, midground expanding northern/central segments, background uncluttered studio wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "scene_3_shot_1",
+        "image_prompt": "Vertical 9:16 eye-level conceptual illustration depicting an arching bilateral trade bridge spanning across a stylized globe surface. In the foreground, stylized miniature cargo vessels carry miniature jet engines, energy barrels, and silicon chips along bright directional blue arrows. The midground highlights two stylized landmasses representing India and the United States connected by the sleek trade bridge. The background features a clean gradient pastel sky with soft floating clouds. Flat studio lighting provides balanced clarity across matte ceramic textures. The restrained palette blends sky blue, navy, burnt orange, and smooth silver.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground cargo vessels with jet engines, midground trade bridge connecting India and US, background gradient pastel sky.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "scene_3_shot_2",
+        "image_prompt": "Vertical 9:16 high-angle isometric 3D visual presenting a balanced trade scale standing on a smooth platform. In the foreground, stylized flag symbols of India and Canada balance on dual metal pans. The midground features heavy tariff barrier walls lowering smoothly onto green open pathway pathways marked with a 95 percent icon indicator. The background presents a plain muted gray backdrop with subtle horizontal divider lines. Clean shadowless overhead lighting highlights smooth clay and matte resin textures. The color palette features forest green, soft white, crimson red, and muted silver tones.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground flag symbols on trade scale, midground lowering tariff barrier walls, background plain muted gray backdrop.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "scene_4_shot_1",
+        "image_prompt": "Vertical 9:16 eye-level shot depicting a graphic designer's digital tablet resting horizontally on a minimalist desk. In the foreground, a sleek digital stylus pen lies alongside the tablet edge. The midground displays the tablet screen featuring a satirical pencil sketch of a political character, with a prominent matte metallic digital padlock locking over the artwork. The background shows a simple soft gray studio environment with faint ambient glow. Neutral even studio lighting illuminates the smooth plastic and screen surfaces softly. The color palette utilizes charcoal gray, muted silver, pale amber, and graphite tones.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground digital stylus pen, midground tablet with political sketch and digital padlock, background minimalist gray studio environment.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "scene_4_shot_2",
+        "image_prompt": "Vertical 9:16 eye-level minimal 3D art shot portraying an artist's empty wooden drawing easel standing alone. In the foreground, a giant symbolic legal wooden gavel rests softly beside scattered graphite pencils and unused paintbrushes on a tabletop. The midground centers on the wooden easel holding a blank white canvas frame. The background features subtle dark storm clouds rendered in stylized smooth volumetric shapes. Soft diffused overcast lighting casts gentle shadows on matte wooden textures. The color palette combines deep slate blue, charcoal gray, natural pine wood, and off-white tones.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground legal wooden gavel and paintbrushes, midground wooden easel with blank canvas, background dark volumetric storm clouds.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_1",
+        "image_prompt": "Vertical 9:16 eye-level split-screen visual illustration displaying contrasting policy themes. The left foreground and midground feature a plush red carpet extending smoothly towards global cargo ships on calm blue water. The right foreground and midground feature rigid metallic security gates and chain links surrounding redrawn electoral map boundaries. The background consists of a unified neutral matte backdrop seamlessly blending both sides. Bright clear daylight illuminates smooth clay and fabric surfaces evenly. The restrained palette pairs vivid crimson red, deep ocean blue, industrial gray, and soft bronze tones.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground red carpet and security gates, midground cargo ships and redrawn map boundaries, background unified neutral backdrop.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_2",
+        "image_prompt": "Vertical 9:16 low-angle cutaway 3D concept shot depicting the interior of a massive parliamentary chamber. In the foreground, massive architectural stone walls push outward, expanding the physical hall volume. The midground shows a small, simplified silhouette of a citizen holding a small classic microphone on a raised circular floor. The background reveals a grand domed ceiling with clean geometric skylight panels letting in soft zenith light. Diffuse even illumination brightens matte sandstone walls and smooth floor tiles. The color palette focuses on beige sandstone, dark charcoal, and soft gold.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground expanding stone walls, midground small citizen silhouette with microphone, background grand domed ceiling.",
+        "camera_motion": "tilt_up"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash"
+}

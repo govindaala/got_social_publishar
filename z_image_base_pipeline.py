@@ -1842,7 +1842,7 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
                     if not isinstance(plan,dict) or not isinstance(plan.get("clips"),list) or not plan["clips"]:
                         raise ValueError("Gemini editing plan must contain a non-empty clips list.")
                     asset_ids={x["asset_id"] for x in inventory}
-                    cursor=0.0; clips=[]
+                    cursor=0.0; clips=[]; previous_transition=None
                     for order,clip in enumerate(plan["clips"],1):
                         if not isinstance(clip,dict) or clip.get("asset_id") not in asset_ids:
                             raise ValueError("Gemini selected an unknown asset_id.")
@@ -1857,6 +1857,9 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
                         transition=str(clip.get("transition_in") or "fade")
                         if motion not in allowed_motions or transition not in allowed_transitions:
                             raise ValueError("Gemini selected an unsupported FFmpeg motion or transition.")
+                        if transition==previous_transition:
+                            raise ValueError("Gemini repeated the same transition in consecutive clips.")
+                        previous_transition=transition
                         clean=dict(clip); clean.update({"order":order,"duration_seconds":duration,
                             "narration_start_seconds":cursor,"narration_end_seconds":cursor+duration,
                             "motion":motion,"transition_in":transition,
@@ -2009,7 +2012,10 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
         else:
             motion = _camera_motion_filter(shot.get("motion", "slow_zoom_in"), duration) if is_image else ""
             motion_stage = f",{motion}" if motion else ""
-            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            fit_mode=shot.get("fit_mode","contain")
+            foreground_scale=("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
+                if fit_mode=="cover" else "scale=1080:1920:force_original_aspect_ratio=decrease")
+            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]{foreground_scale}[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
             if is_image:
                 print("FFMPEG_CAMERA_MOTION_APPLIED:", i, shot.get("motion", "slow_zoom_in"), flush=True)
         labels.append(f"[v{i}]")

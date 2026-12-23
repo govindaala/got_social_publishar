@@ -1,0 +1,41 @@
+{
+  "topic": "वोटर सूची से नाम विलोपन, कल्याणकारी योजनाएं और प्रशासनिक नीतियां",
+  "title": "जब वोटर लिस्ट की कटाई से थाली और चूल्हा दोनों हो जाएं सूने",
+  "narration": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है, तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं। चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद, अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है।\n\nआधिकारिक बयानों और मीडिया रिपोर्ट्स के बीच की यह तस्वीर बेहद दिलचस्प है। एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है। वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।\n\nप्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है। स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।\n\nसत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है, तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+  "caption": "संसद के नए नक्शे से लेकर बंगाल की वोटर लिस्ट तक, प्रशासनिक कटाई और नीतियों के बीच पिसता आम नागरिक। देखिए हमारा नया राजनीतिक व्यंग्य।",
+  "hashtags": [
+    "#PoliticalSatire",
+    "#WestBengal",
+    "#VoterList",
+    "#GovernmentPolicy",
+    "#HindiSatire",
+    "#PublicInterest",
+    "#AdministrativeIrony"
+  ],
+  "seo_keywords": [
+    "वोटर लिस्ट संशोधन",
+    "पश्चिम बंगाल राजनीति",
+    "कल्याणकारी योजनाएं",
+    "गृह मंत्री अमित शाह",
+    "प्रशासनिक नीतियां",
+    "भारतीय राजनीति व्यंग्य"
+  ],
+  "source_notes": "भारतीय एक्सप्रेस, अल जजीरा, द इंडिपेंडेंट और द जापान टाइम्स की प्रकाशित रिपोर्टों पर आधारित।",
+  "source_urls": [
+    "https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/",
+    "https://www.aljazeera.com/news/2026/6/10/indias-bengal-pushes-out-muslim-bangladeshis-deepening-religious-tensions",
+    "https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html",
+    "https://www.japantimes.co.jp/news/2026/12/01/asia-pacific/politics/modi-expand-india-parliament/"
+  ],
+  "research_scope": "foreign reporting on BJP-governed state government policies, controversies and administration",
+  "model_used": "gemini-3.5-flash-lite",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "attribution_issues": [],
+    "verdict": "The script accurately and wittily integrates verified research regarding parliamentary expansion, West Bengal voter roll revisions, welfare scheme links, Amit Shah's statements, US religious panel reports, and beef menu changes under BJP administration. Targets are strictly BJP policies and governance. Fully approved.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}

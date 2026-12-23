@@ -417,7 +417,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         print("VISUAL_PLAN_SKIPPED: completed checkpoint already exists", flush=True)
         return cached
     prompt = (
-        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; captions और source attribution बाद में GitHub render में जोड़े जाएंगे। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। मूल समाचार/लेख स्रोतों का collage वीडियो की शुरुआत में opening visual beat के रूप में रखें; render में gentle zoom/pan और smooth transition से इसे जीवंत बनाएं। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
+        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; वीडियो render में भी कोई title, caption, subtitle, attribution label या अन्य text overlay न जोड़ें; स्रोत का प्रमाण केवल वास्तविक article-page screenshot के रूप में दिखाएं। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। मूल समाचार/लेख स्रोतों का collage वीडियो की शुरुआत में opening visual beat के रूप में रखें; render में gentle zoom/pan और smooth transition से इसे जीवंत बनाएं। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
         "\\nResearch: " + json.dumps(research, ensure_ascii=False) +
         (("\\nSchema correction: " + correction) if correction else "")
     )
@@ -1399,73 +1399,73 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
     return merged
 
 def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:
-    """Capture original article content and assemble it into a short vertical opening video."""
-    urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))[:3]
-    if len(urls)<1: return None
+    """Capture readable original article pages, one page per vertical slide, without added text."""
+    urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))[:8]
+    if not urls: return None
     try:
         from playwright.sync_api import sync_playwright
-        from PIL import Image,ImageDraw,ImageFont
+        from PIL import Image
         import io, subprocess
-        shots=[]
+        captures=[]
         with sync_playwright() as p:
-            browser=p.chromium.launch(headless=True)
-            for url in urls:
-                page=None
-                try:
-                    page=browser.new_page(viewport={"width":1280,"height":760})
-                    page.goto(url,wait_until="domcontentloaded",timeout=35000)
-                    page.wait_for_timeout(1400)
-                    page.evaluate("window.scrollTo(0, Math.min(650, document.body.scrollHeight))")
-                    page.wait_for_timeout(500)
-                    target=page.locator("article, main, [role='main']").first
-                    if target.count() and target.is_visible():
-                        raw_capture=target.screenshot(type="jpeg",quality=82,timeout=15000)
-                    else:
-                        raw_capture=page.screenshot(type="jpeg",quality=82,full_page=False)
-                    shots.append((raw_capture,str(page.title() or "")[:100],urlparse(page.url).netloc))
-                except Exception as exc:
-                    print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:120],flush=True)
-                finally:
-                    if page is not None:
-                        try: page.close()
-                        except Exception: pass
-            browser.close()
-        if len(shots)<1: return None
+            browser=p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+            try:
+                context=browser.new_context(viewport={"width":1440,"height":1500},device_scale_factor=1)
+                for url in urls:
+                    page=context.new_page()
+                    try:
+                        page.goto(url,wait_until="domcontentloaded",timeout=40000)
+                        page.wait_for_timeout(1100)
+                        target=page.locator("article, main, [role='main']").first
+                        if target.count() and target.is_visible():
+                            raw=target.screenshot(type="jpeg",quality=94,timeout=20000)
+                        else:
+                            raw=page.screenshot(type="jpeg",quality=94,full_page=False,timeout=20000)
+                        captures.append((raw,urlparse(page.url).netloc))
+                        print("ARTICLE_PAGE_SCREENSHOT_CAPTURED:",urlparse(page.url).netloc,"bytes=",len(raw),flush=True)
+                    except Exception as exc:
+                        print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:140],flush=True)
+                    finally:
+                        page.close()
+                context.close()
+            finally:
+                browser.close()
+        if not captures: return None
         destination=Path(destination); destination.parent.mkdir(parents=True,exist_ok=True)
-        frame_dir=destination.parent/"article_collage_frames"
+        frame_dir=destination.parent/"article_page_frames"
         frame_dir.mkdir(parents=True,exist_ok=True)
-        panels=[]
-        for raw,title,host in shots:
-            im=Image.open(io.BytesIO(raw)).convert("RGB")
-            im.thumbnail((960,430))
-            panel=Image.new("RGB",(980,500),(245,247,250))
-            panel.paste(im,((980-im.width)//2,12))
-            pd=ImageDraw.Draw(panel)
-            try: small=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",19)
-            except Exception: small=ImageFont.load_default()
-            pd.text((12,455),(host+" | "+title)[:90],font=small,fill=(20,28,42))
-            panels.append(panel)
-        try: font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",30)
-        except Exception: font=ImageFont.load_default()
-        for frame_no in range(105):
-            canvas=Image.new("RGB",(1080,1920),(12,20,34)); draw=ImageDraw.Draw(canvas)
-            draw.text((52,55),"मूल समाचार स्रोत",font=font,fill="white")
-            draw.text((52,112),"रिपोर्ट और संदर्भ",font=font,fill=(175,195,220))
-            active=min(len(panels),1+frame_no//35)
-            for panel_index in range(active):
-                yy=190+panel_index*555
-                progress=max(0.0,min(1.0,(frame_no-panel_index*35+1)/12))
-                xx=int(1080-(980+50)*progress)
-                if progress>0: canvas.paste(panels[panel_index],(xx,yy))
-            if active==len(panels):
-                draw.rounded_rectangle((35,180,1045,1900),radius=26,outline=(100,160,210),width=3)
-            canvas.save(frame_dir/f"frame_{frame_no:04d}.jpg",quality=84)
+        slide_paths=[]
+        for page_index,(raw,host) in enumerate(captures,1):
+            with Image.open(io.BytesIO(raw)) as opened:
+                page_image=opened.convert("RGB")
+                page_image.thumbnail((1000,1760),Image.Resampling.LANCZOS)
+                slide=Image.new("RGB",(1080,1920),(12,16,24))
+                slide.paste(page_image,((1080-page_image.width)//2,(1920-page_image.height)//2))
+                slide_path=frame_dir/f"page_{page_index:02d}.jpg"
+                slide.save(slide_path,quality=94,optimize=True)
+                slide_paths.append(slide_path)
+        # One full-size article screenshot per slide keeps page text readable.
+        frame_no=0
+        for slide_path in slide_paths:
+            with Image.open(slide_path) as opened:
+                base=opened.convert("RGB")
+                width,height=base.size
+                for frame in range(45):
+                    progress=frame/44
+                    zoom=1.0+0.035*progress
+                    crop_w=int(width/zoom); crop_h=int(height/zoom)
+                    left=(width-crop_w)//2; top=(height-crop_h)//2
+                    view=base.crop((left,top,left+crop_w,top+crop_h)).resize((1080,1920),Image.Resampling.LANCZOS)
+                    view.save(frame_dir/f"frame_{frame_no:05d}.jpg",quality=91,optimize=True)
+                    frame_no+=1
         video_path=destination.with_suffix(".mp4")
-        subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-framerate","30","-i",str(frame_dir/"frame_%04d.jpg"),"-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",str(video_path)],check=True)
-        print("ARTICLE_COLLAGE_BUILD_ANIMATION_CREATED:",str(video_path),flush=True)
-        return {"source":"Animated research article screenshot collage","title":"Original research article webpages","description":"Original article-page captures assembling into a vertical collage video","url":urls[0],"file":str(video_path),"media_type":"video","is_article_screenshot_collage":True}
+        subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-framerate","30","-i",str(frame_dir/"frame_%05d.jpg"),
+            "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-movflags","+faststart",str(video_path)],check=True)
+        print("ARTICLE_SCREENSHOTS_ONE_PAGE_PER_SLIDE:",len(slide_paths),"slides; no added titles or captions",flush=True)
+        return {"source":"Original article-page screenshots","title":"Research article pages","description":"Readable full-size article screenshots, one page per slide","url":urls[0],
+                "file":str(video_path.relative_to(ROOT)),"media_type":"video","is_article_screenshot_collage":True}
     except Exception as exc:
-        print("ARTICLE_SCREENSHOT_COLLAGE_FAILED:",type(exc).__name__,str(exc)[:160],flush=True)
+        print("ARTICLE_SCREENSHOT_COLLAGE_FAILED:",type(exc).__name__,str(exc)[:180],flush=True)
         return None
 
 def _gemini_cookie_list(raw: str) -> list[dict]:
@@ -1687,6 +1687,228 @@ def validate_audio(path: Path):
     return streams[0]
 
 
+
+def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict], srt_path: Path | None = None) -> dict:
+    """Ask Gemini Vision for a fresh, per-Reel edit decision list and validate it for FFmpeg."""
+    import subprocess, io, re
+    from PIL import Image, ImageDraw, ImageFont
+
+    audio_path=Path(audio_path).resolve()
+    probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(audio_path)],text=True))
+    audio_stream=next(x for x in probe.get("streams",[]) if x.get("codec_type")=="audio")
+    audio_duration=float(probe.get("format",{}).get("duration") or 0)
+    if audio_duration<=0: raise RuntimeError("Gemini edit planner received audio with no valid duration.")
+    audio_meta={"file":audio_path.name,"description":"Single-speaker Hindi Chatterbox narration; align visual cuts to the actual spoken phrases and their SRT timestamps.",
+        "duration_seconds":round(audio_duration,3),"codec":audio_stream.get("codec_name"),
+        "sample_rate_hz":int(audio_stream.get("sample_rate") or 0),"channels":audio_stream.get("channels"),
+        "bit_rate":audio_stream.get("bit_rate"),"file_bytes":audio_path.stat().st_size}
+    transcript=""
+    if srt_path and Path(srt_path).is_file():
+        raw=Path(srt_path).read_text(encoding="utf-8",errors="replace")
+        transcript=" ".join(line.strip() for line in raw.splitlines()
+            if line.strip() and not line.strip().isdigit() and "-->" not in line)
+    if not transcript:
+        transcript=str(script.get("narration") or script.get("voiceover") or script.get("script") or "")
+    if not transcript:
+        transcript=json.dumps(script,ensure_ascii=False)[:16000]
+    # Preserve word/phrase timing from Chatterbox SRT so Gemini can align every visual beat.
+    timed_cues=[]
+    if srt_path and Path(srt_path).is_file():
+        srt_text=Path(srt_path).read_text(encoding="utf-8",errors="replace")
+        for block in re.split(r"\n\s*\n",srt_text.strip()):
+            match=re.search(r"(\d{2}:\d{2}:\d{2}[,.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,.]\d{3})",block)
+            if not match: continue
+            words=" ".join(x.strip() for x in block.splitlines()[1:] if x.strip())
+            def _srt_seconds(value):
+                hh,mm,tail=value.replace(",",".").split(":")
+                return round(int(hh)*3600+int(mm)*60+float(tail),3)
+            if words: timed_cues.append({"start_seconds":_srt_seconds(match.group(1)),"end_seconds":_srt_seconds(match.group(2)),"text":words})
+    # Measure audio loudness; Gemini receives technical audio facts, not just a filename.
+    audio_meta["transcript_characters"]=len(transcript)
+    audio_meta["timed_transcript_cues"]=len(timed_cues)
+    try:
+        loudness=subprocess.run(["ffmpeg","-hide_banner","-i",str(audio_path),"-af","volumedetect","-f","null","-"],
+            text=True,capture_output=True,check=False).stderr
+        for metric in ("mean_volume","max_volume"):
+            found=re.search(metric+r":\s*(-?[0-9.]+ dB)",loudness)
+            if found: audio_meta[metric]=found.group(1)
+    except Exception as exc:
+        print("EDIT_PLAN_AUDIO_ANALYSIS_WARNING:",type(exc).__name__,flush=True)
+
+    allowed_transitions=["fade","smoothleft","smoothright","dissolve","wipeleft","wiperight","wipeup","wipedown",
+        "slideleft","slideright","slideup","slidedown","circleopen","circleclose","radial","pixelize",
+        "diagtl","diagtr","diagbl","diagbr","zoomin","fadeblack","fadewhite"]
+    allowed_motions=["slow_zoom_in","slow_zoom_out","pan_left_to_right","pan_right_to_left","tilt_up","tilt_down","subtle_parallax","static"]
+    inventory=[]
+    tile_items=[]
+    for index,item in enumerate(media,1):
+        path=ROOT/str(item.get("file",""))
+        if not path.is_file(): continue
+        asset_id=f"A{index:03d}"
+        entry={"asset_id":asset_id,"file":str(item.get("file")),"media_type":item.get("media_type"),
+            "source":item.get("source",""),"title":item.get("title",""),
+            "description":item.get("description",""),"url":item.get("url",""),
+            "ai_generated":bool(item.get("ai_generated")),"article_screenshot":bool(item.get("is_article_screenshot_collage")),
+            "width":item.get("width") or (item.get("natural_dimensions") or [None,None])[0],
+            "height":item.get("height") or (item.get("natural_dimensions") or [None,None])[1],
+            "bytes":path.stat().st_size}
+        if entry["media_type"]=="image":
+            try:
+                with Image.open(path) as im:
+                    entry["width"],entry["height"]=im.size
+                    im.thumbnail((260,360),Image.Resampling.LANCZOS)
+                    tile_items.append((asset_id,im.convert("RGB").copy(),entry["title"],entry["description"]))
+            except Exception as exc:
+                print("EDIT_PLAN_IMAGE_METADATA_WARNING:",asset_id,type(exc).__name__,flush=True)
+        elif entry["media_type"]=="video":
+            try:
+                frame=subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-ss","1","-i",str(path),
+                    "-frames:v","1","-vf","scale=260:360:force_original_aspect_ratio=decrease","-f","image2pipe","-vcodec","mjpeg","-"],
+                    check=True,capture_output=True).stdout
+                with Image.open(io.BytesIO(frame)) as im: tile_items.append((asset_id,im.convert("RGB").copy(),entry["title"],entry["description"]))
+            except Exception as exc:
+                print("EDIT_PLAN_VIDEO_THUMBNAIL_WARNING:",asset_id,type(exc).__name__,flush=True)
+        inventory.append(entry)
+    if not inventory: raise RuntimeError("Gemini edit planner has no usable media inventory.")
+    asset_summary={"total":len(inventory),
+        "images":sum(x.get("media_type")=="image" for x in inventory),
+        "videos":sum(x.get("media_type")=="video" for x in inventory),
+        "original_source_assets":sum(not x.get("ai_generated") for x in inventory),
+        "ai_generated_assets":sum(bool(x.get("ai_generated")) for x in inventory),
+        "article_screenshot_assets":sum(bool(x.get("article_screenshot")) for x in inventory)}
+    print("GEMINI_EDIT_ASSET_COUNTS:",json.dumps(asset_summary,ensure_ascii=False),flush=True)
+    # Visual contact sheet is sent to Gemini only; it is never inserted into the published Reel.
+    columns=4; cell_w,cell_h=300,430
+    rows=max(1,(len(tile_items)+columns-1)//columns)
+    sheet=Image.new("RGB",(columns*cell_w,rows*cell_h),(24,28,36))
+    draw=ImageDraw.Draw(sheet)
+    for i,(asset_id,im,title,description) in enumerate(tile_items):
+        x=(i%columns)*cell_w; y=(i//columns)*cell_h
+        sheet.paste(im,(x+(cell_w-im.width)//2,y+8))
+        draw.text((x+8,y+374),asset_id,fill=(255,235,120))
+        draw.text((x+8,y+392),str(title)[:38],fill=(245,245,245))
+        draw.text((x+8,y+410),str(description)[:38],fill=(190,200,210))
+    contact_bytes=io.BytesIO()
+    sheet.save(contact_bytes,format="JPEG",quality=82,optimize=True)
+    sheet_bytes=contact_bytes.getvalue()
+
+    # Unique per-run variation: the plan is deliberately never loaded from a prior checkpoint.
+    style=random.SystemRandom().choice([
+        "documentary newsroom pacing with restrained purposeful cuts",
+        "fast investigative montage with deliberate pauses for important evidence",
+        "visual contrast and match-cut driven editorial storytelling",
+        "measured opening evidence sequence followed by varied rhythmic scene changes",
+        "dynamic public-affairs explainer with occasional longer visual holds",
+        "character-led political editorial with purposeful reaction and context shots"])
+    nonce=f"{datetime.now(timezone.utc).isoformat()}-{random.SystemRandom().getrandbits(64):016x}"
+    prompt=(
+      "You are the lead professional video editor and visual director for this one Hindi political satire Reel. "
+      "Create a NEW editing plan for THIS run; do not reuse a generic or previous plan. The editing style brief for this run is: "+style+". "
+      "You are given the exact narration transcript, Chatterbox audio metadata, an asset inventory with descriptions and a contact sheet labelled with asset IDs. "
+      "Inspect the actual contact sheet, match every selected asset to the spoken meaning, and decide which image/video belongs at each exact narration beat. "
+      "Build a complete, chronologically ordered edit decision list for a 9:16, 1080x1920, 30 fps Reel. "
+      "Use only asset_id values present in the inventory. Prefer relevant original downloaded photographs and public footage; use FLUX/AI images only where real media does not cover the beat. "
+      "Include original article-page screenshots where useful, but keep each article page as a large readable shot, not a tiny collage. "
+      "Do not invent a photo's identity, event, date or context. Do not put any text on the published video: no titles, subtitles, captions, labels, lower-thirds, logos or watermarks. "
+      "Use varied transitions and camera motions only when they help the story; avoid repeating the same transition consecutively. "
+      "Match clip timing to the actual spoken words and keep the full audio covered. "
+      "Return ONLY valid JSON matching this schema: "
+      "{'plan_version':'1.0','run_nonce':'string','creative_direction':'string','total_audio_seconds':number,"
+      "'clips':[{'order':integer,'asset_id':'A001','duration_seconds':number,'narration_start_seconds':number,"
+      "'narration_end_seconds':number,'spoken_words':'exact short transcript excerpt','visual_reason':'string',"
+      "'motion':'slow_zoom_in|slow_zoom_out|pan_left_to_right|pan_right_to_left|tilt_up|tilt_down|subtle_parallax|static',"
+      "'transition_in':'fade|smoothleft|smoothright|dissolve|wipeleft|wiperight|wipeup|wipedown|slideleft|slideright|slideup|slidedown|circleopen|circleclose|radial|pixelize|diagtl|diagtr|diagbl|diagbr|zoomin|fadeblack|fadewhite',"
+      "'transition_seconds':number,'fit_mode':'contain|cover','source_start_seconds':number}],"
+      "'editing_notes':['string']} . "
+      "Every clip duration must be at least 1.0 second; clip list must cover the entire narration from 0 to the audio duration without gaps. "
+      "For video assets, source_start_seconds must be within the source clip if known; for images use 0. "
+      "No new images should be generated by this planning step. "
+      "RUN_NONCE: "+nonce+
+      "\nAUDIO_METADATA_AND_MEASURED_LOUDNESS:\n"+json.dumps(audio_meta,ensure_ascii=False)+
+      "\nTIMESTAMPED_SPEECH_CUES_FROM_CHATTERBOX_SRT:\n"+json.dumps(timed_cues,ensure_ascii=False)[:30000]+
+      "\nEXACT_FULL_AUDIO_TRANSCRIPT:\n"+transcript[:24000]+
+      "\nSCRIPT_AND_TOPIC:\n"+json.dumps({k:v for k,v in script.items() if k not in {"visual_plan"}},ensure_ascii=False)[:12000]+
+      "\nASSET_COUNTS:\n"+json.dumps(asset_summary,ensure_ascii=False)+
+      "\nASSET_INVENTORY_WITH_DESCRIPTIONS_AND_DIMENSIONS:\n"+json.dumps(inventory,ensure_ascii=False)[:26000]+
+      "\nALLOWED_MOTIONS:"+json.dumps(allowed_motions)+
+      "\nALLOWED_TRANSITIONS:"+json.dumps(allowed_transitions)
+    )
+    routes=_model_routes("editing_plan")
+    cycle=0
+    while True:
+        cycle+=1
+        for provider,model in routes:
+            for attempt in range(1,4):
+                client=None
+                try:
+                    client=_gemini_client()
+                    result=client.models.generate_content(model=model,
+                        contents=[prompt,types.Part.from_bytes(data=sheet_bytes,mime_type="image/jpeg")],
+                        config=types.GenerateContentConfig(response_mime_type="application/json",
+                            thinking_config=types.ThinkingConfig(thinking_level="high")))
+                    plan=json.loads((result.text or "").strip())
+                    if not isinstance(plan,dict) or not isinstance(plan.get("clips"),list) or not plan["clips"]:
+                        raise ValueError("Gemini editing plan must contain a non-empty clips list.")
+                    asset_ids={x["asset_id"] for x in inventory}
+                    cursor=0.0; clips=[]; previous_transition=None
+                    for order,clip in enumerate(plan["clips"],1):
+                        if not isinstance(clip,dict) or clip.get("asset_id") not in asset_ids:
+                            raise ValueError("Gemini selected an unknown asset_id.")
+                        duration=float(clip.get("duration_seconds") or 0)
+                        start=float(clip.get("narration_start_seconds",cursor))
+                        end=float(clip.get("narration_end_seconds",start+duration))
+                        if duration<1.0 or end<=start or abs((end-start)-duration)>0.75:
+                            raise ValueError("Gemini clip timing is invalid.")
+                        if abs(start-cursor)>0.35:
+                            raise ValueError(f"Gemini timeline gap/overlap at clip {order}: expected {cursor:.2f}, got {start:.2f}.")
+                        motion=str(clip.get("motion") or "static")
+                        transition=str(clip.get("transition_in") or "fade")
+                        if motion not in allowed_motions or transition not in allowed_transitions:
+                            raise ValueError("Gemini selected an unsupported FFmpeg motion or transition.")
+                        if transition==previous_transition:
+                            raise ValueError("Gemini repeated the same transition in consecutive clips.")
+                        previous_transition=transition
+                        transition_seconds=max(0.2,min(0.8,float(clip.get("transition_seconds") or 0.4)))
+                        # Add the incoming overlap to each clip after the first. This makes
+                        # xfade's overlap subtraction preserve the full narration duration.
+                        render_duration=duration+(transition_seconds if order>1 else 0.0)
+                        clean=dict(clip); clean.update({"order":order,"duration_seconds":duration,
+                            "render_duration_seconds":render_duration,
+                            "narration_start_seconds":cursor,"narration_end_seconds":cursor+duration,
+                            "motion":motion,"transition_in":transition,
+                            "transition_seconds":transition_seconds,
+                            "fit_mode":"contain" if clip.get("fit_mode")=="contain" else "cover",
+                            "source_start_seconds":max(0.0,float(clip.get("source_start_seconds") or 0.0))})
+                        clips.append(clean); cursor+=duration
+                    if cursor<audio_duration-0.75:
+                        raise ValueError(f"Gemini timeline is short by {audio_duration-cursor:.2f} seconds.")
+                    if cursor>audio_duration+max(5.0,len(clips)*0.8):
+                        raise ValueError("Gemini timeline is substantially longer than the narration.")
+                    if abs(cursor-audio_duration)>max(1.5,len(clips)*0.25):
+                        raise ValueError(f"Gemini timeline duration {cursor:.2f}s does not match audio {audio_duration:.2f}s.")
+                    plan.update({"plan_version":"1.0","run_nonce":nonce,"model_used":model,
+                        "creative_direction":str(plan.get("creative_direction") or style),
+                        "total_audio_seconds":audio_duration,"clips":clips,
+                        "asset_inventory":inventory,"audio_metadata":audio_meta,
+                        "transcript_source":"Chatterbox narration.srt" if srt_path and Path(srt_path).is_file() else "approved script",
+                        "timestamped_speech_cues":timed_cues})
+                    print("GEMINI_EDITING_PLAN_ACCEPTED:",model,"clips=",len(clips),
+                        "audio_seconds=",round(audio_duration,2),"style=",plan["creative_direction"],flush=True)
+                    for clip in clips:
+                        print("GEMINI_EDIT_CLIP:",clip["order"],clip["asset_id"],
+                            f"{clip['narration_start_seconds']:.2f}-{clip['narration_end_seconds']:.2f}",
+                            clip["motion"],clip["transition_in"],clip.get("spoken_words","")[:90],flush=True)
+                    return plan
+                except Exception as exc:
+                    print("GEMINI_EDITING_PLAN_RETRY:",model,"cycle",cycle,"attempt",attempt,
+                        type(exc).__name__,str(exc)[:220],flush=True)
+                finally:
+                    if client is not None:
+                        try: client.close()
+                        except Exception: pass
+        print("GEMINI_EDITING_PLAN_RESTARTING_MODEL_CYCLE:",cycle,flush=True)
+
+
 def _camera_motion_filter(motion: str, duration: float) -> str:
     """Return a bounded FFmpeg zoompan filter for a still image."""
     frames = max(1, int(max(1.0, float(duration)) * 30))
@@ -1706,59 +1928,95 @@ def _camera_motion_filter(motion: str, duration: float) -> str:
     return "zoompan=z='min(zoom+0.0008,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
 
 
-def render(script: dict, media: list[dict], audio_path: Path):
+def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict | None = None):
     import subprocess, math
     validate_audio(audio_path)
     target=OUT/"final_space_reel.mp4"
     plan_scenes=(script.get("visual_plan") or {}).get("scenes",[])
     units=[]
-    for scene_index,scene in enumerate(plan_scenes,1):
-        scene_no=int(scene.get("scene_no") or scene_index)
-        shots=scene.get("shots") if isinstance(scene.get("shots"),list) else [scene]
-        for shot_index,shot in enumerate(shots,1):
-            shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
-            kind=shot.get("asset_type") or scene.get("asset_type","image")
-            queries=shot.get("search_queries") or [shot.get("search_query") or scene.get("search_query","")]
-            candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and str(x.get("shot_id") or "")==shot_id and x.get("media_type") in {kind,"video"}]
-            if not candidates:
-                candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and x.get("media_type")==kind]
-            selected=None
-            if candidates:
-                selected=max(candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries) + (0.08 if x.get("media_type")=="video" else 0.0)))
-                if selected.get("media_type")=="video" and _relevance(selected.get("title",""),selected.get("description",""),queries)<0.18:
-                    selected=max((x for x in candidates if x.get("media_type")=="image"),key=lambda x:_relevance(x.get("title",""),x.get("description",""),queries),default=None)
-            if selected:
-                units.append((ROOT/selected["file"],selected.get("media_type")=="image",float(shot.get("duration_seconds") or 5),shot))
-            else:
-                # Never put generated text cards on screen; narration transcription is the only text layer.
-                from PIL import Image
-                fallback_dir = OUT / "media" / "visual_fallbacks"
-                fallback_dir.mkdir(parents=True, exist_ok=True)
-                card = fallback_dir / f"scene_{scene_no:03d}_shot_{shot_index:02d}_blank.png"
-                if not card.exists():
-                    Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
-                print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
-                units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
-    article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
-    if article_collage:
-        units.insert(0,(ROOT/article_collage["file"],False,4.8,{"article_source_collage":True}))
-        print("ARTICLE_COLLAGE_OPENING_BEAT_ENABLED: gentle motion and smooth transition",flush=True)
+    if editing_plan:
+        inventory=editing_plan.get("asset_inventory",[])
+        asset_map={x["asset_id"]:x for x in inventory}
+        media_by_file={str(x.get("file")):x for x in media}
+        for clip in editing_plan.get("clips",[]):
+            asset=asset_map.get(clip.get("asset_id"))
+            if not asset: raise RuntimeError("Editing plan references unknown asset: "+str(clip.get("asset_id")))
+            source=media_by_file.get(str(asset.get("file")),asset)
+            asset_path=ROOT/str(asset.get("file",""))
+            if not asset_path.is_file(): raise RuntimeError("Editing plan asset file missing: "+str(asset_path))
+            shot=dict(clip)
+            shot["motion"]=clip.get("motion","static")
+            shot["transition_in"]=clip.get("transition_in","fade")
+            shot["article_source_collage"]=bool(source.get("is_article_screenshot_collage") or asset.get("article_screenshot"))
+            units.append((asset_path,asset.get("media_type")=="image",float(clip.get("render_duration_seconds") or clip["duration_seconds"]),shot))
+        print("FFMPEG_APPLYING_GEMINI_EDITING_PLAN:",len(units),"ordered clips",flush=True)
+    else:
+        for scene_index,scene in enumerate(plan_scenes,1):
+            scene_no=int(scene.get("scene_no") or scene_index)
+            shots=scene.get("shots") if isinstance(scene.get("shots"),list) else [scene]
+            for shot_index,shot in enumerate(shots,1):
+                shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
+                kind=shot.get("asset_type") or scene.get("asset_type","image")
+                queries=shot.get("search_queries") or [shot.get("search_query") or scene.get("search_query","")]
+                candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and str(x.get("shot_id") or "")==shot_id and x.get("media_type") in {kind,"video"}]
+                if not candidates:
+                    candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and x.get("media_type")==kind]
+                selected=None
+                # Prefer relevant real-world source media over FLUX illustrations.
+                # An unrelated source asset must never displace a better-matched generated fallback.
+                candidates=[x for x in candidates if not x.get("is_article_screenshot_collage")]
+                if candidates:
+                    source_candidates=[x for x in candidates if not x.get("ai_generated")]
+                    source_best=max(source_candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries)+(0.10 if x.get("media_type")=="video" else 0.0)),default=None)
+                    source_score=_relevance(source_best.get("title",""),source_best.get("description",""),queries) if source_best else 0.0
+                    if source_best and source_score>=0.12:
+                        selected=source_best
+                        print("SOURCE_MEDIA_PREFERRED_OVER_FLUX:",scene_no,shot_id,selected.get("source",""),selected.get("media_type"),flush=True)
+                    else:
+                        selected=max(candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries)+(0.08 if x.get("media_type")=="video" else 0.0)))
+                if selected:
+                    units.append((ROOT/selected["file"],selected.get("media_type")=="image",float(shot.get("duration_seconds") or 5),shot))
+                else:
+                    # Never put generated text cards on screen; narration transcription is the only text layer.
+                    from PIL import Image
+                    fallback_dir = OUT / "media" / "visual_fallbacks"
+                    fallback_dir.mkdir(parents=True, exist_ok=True)
+                    card = fallback_dir / f"scene_{scene_no:03d}_shot_{shot_index:02d}_blank.png"
+                    if not card.exists():
+                        Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
+                    print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
+                    units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
+    if not editing_plan:
+        article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
+        if article_collage:
+            units.insert(0,(ROOT/article_collage["file"],False,4.8,{"article_source_collage":True}))
+            print("ARTICLE_COLLAGE_OPENING_BEAT_ENABLED: gentle motion and smooth transition",flush=True)
     if not units:
         units=[(ROOT/x["file"],x.get("media_type")=="image",5.0,{}) for x in media if x.get("media_type") in {"image","video"}]
     if not units: raise RuntimeError("No validated visual assets are available for rendering.")
     audio_info=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","json",str(audio_path)],text=True))
     audio_duration=float(audio_info["format"]["duration"])
     transition=.45
-    sequence=[]; timeline=0.0; cursor=0
-    while timeline < audio_duration and len(sequence)<500:
-        path,is_image,duration,shot=units[cursor%len(units)]
-        duration=max(2.0,min(20.0,duration))
-        sequence.append((path,is_image,duration,shot))
-        timeline+=duration-transition if sequence else duration
-        cursor+=1
+    sequence=[]
+    if editing_plan:
+        sequence=[(path,is_image,max(1.0,duration),shot) for path,is_image,duration,shot in units]
+        print("GEMINI_EDITING_PLAN_SEQUENCE_LOCKED: renderer will not reorder clips",flush=True)
+    else:
+        timeline=0.0; cursor=0
+        while timeline < audio_duration and len(sequence)<500:
+            path,is_image,duration,shot=units[cursor%len(units)]
+            duration=max(2.0,min(20.0,duration))
+            sequence.append((path,is_image,duration,shot))
+            timeline+=duration-transition if sequence else duration
+            cursor+=1
     inputs=[]
-    for path,is_image,_,_ in sequence:
-        inputs += (["-loop","1","-framerate","30","-i",str(path)] if is_image else ["-stream_loop","-1","-i",str(path)])
+    for path,is_image,_,shot in sequence:
+        if is_image:
+            inputs += ["-loop","1","-framerate","30","-i",str(path)]
+        else:
+            source_start=max(0.0,float(shot.get("source_start_seconds") or 0.0))
+            if source_start>0: inputs += ["-ss",f"{source_start:.3f}"]
+            inputs += ["-stream_loop","-1","-i",str(path)]
     inputs += ["-i",str(audio_path)]
     filters=[]; labels=[]
     for i,(_,is_image,duration,shot) in enumerate(sequence):
@@ -1767,24 +2025,38 @@ def render(script: dict, media: list[dict], audio_path: Path):
         else:
             motion = _camera_motion_filter(shot.get("motion", "slow_zoom_in"), duration) if is_image else ""
             motion_stage = f",{motion}" if motion else ""
-            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            fit_mode=shot.get("fit_mode","contain")
+            foreground_scale=("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
+                if fit_mode=="cover" else "scale=1080:1920:force_original_aspect_ratio=decrease")
+            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]{foreground_scale}[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
             if is_image:
                 print("FFMPEG_CAMERA_MOTION_APPLIED:", i, shot.get("motion", "slow_zoom_in"), flush=True)
         labels.append(f"[v{i}]")
     current=labels[0]; offset=sequence[0][2]
-    transitions=["fade","smoothleft","dissolve","wipeleft","circleopen"]
+    # Shuffle a broad transition palette for each Reel; avoid a repetitive fixed cycle.
+    transitions=["fade","smoothleft","smoothright","dissolve","wipeleft","wiperight","wipeup","wipedown",
+                 "slideleft","slideright","slideup","slidedown","circleopen","circleclose","radial",
+                 "pixelize","diagtl","diagtr","diagbl","diagbr","zoomin","fadeblack","fadewhite"]
+    random.shuffle(transitions)
+    previous_transition=None
     for i in range(1,len(sequence)):
-        nxt=f"[vx{i}]"; filters.append(f"{current}{labels[i]}xfade=transition={transitions[(i-1)%len(transitions)]}:duration={transition}:offset={max(0.1,offset-transition):.3f}{nxt}")
-        current=nxt; offset+=sequence[i][2]-transition
-    # Add Chatterbox word-timed Hindi subtitles at render time, never inside AI images.
-    subtitle_file = OUT / "narration.srt"
-    if subtitle_file.is_file() and subtitle_file.stat().st_size > 20:
-        subtitle_path = str(subtitle_file.resolve()).replace("\\", "\\\\").replace(":", "\\:")
-        filters.append(f"{current}subtitles=filename='{subtitle_path}':force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=2,Shadow=1,Alignment=2,MarginV=170'[vout]")
-        print("HINDI_SRT_SUBTITLES_BURNED_IN_AT_RENDER", flush=True)
+        transition_name=str(sequence[i][3].get("transition_in") or transitions[(i-1)%len(transitions)]) if editing_plan else transitions[(i-1)%len(transitions)]
+        transition_duration=max(0.2,min(0.8,float(sequence[i][3].get("transition_seconds") or transition))) if editing_plan else transition
+        if transition_name==previous_transition and not editing_plan:
+            transition_name=transitions[i%len(transitions)]
+        nxt=f"[vx{i}]"
+        filters.append(f"{current}{labels[i]}xfade=transition={transition_name}:duration={transition_duration}:offset={max(0.1,offset-transition_duration):.3f}{nxt}")
+        print("FFMPEG_TRANSITION_SELECTED:",i,transition_name,flush=True)
+        previous_transition=transition_name
+        current=nxt; offset+=sequence[i][2]-transition_duration
+    # Narration is audio-only. Never burn captions, titles, labels or subtitles into the video.
+    if editing_plan:
+        planned_duration=sum(x[2] for x in sequence)-sum(max(0.2,min(0.8,float(x[3].get("transition_seconds") or transition))) for x in sequence[1:])
+        pad_seconds=max(0.0,audio_duration-planned_duration)
+        filters.append(f"{current}tpad=stop_mode=clone:stop_duration={pad_seconds:.3f},format=yuv420p[vout]")
     else:
         filters.append(f"{current}format=yuv420p[vout]")
-        print("HINDI_SUBTITLE_FILE_MISSING: rendered without subtitles", flush=True)
+    print("VIDEO_TEXT_OVERLAYS_DISABLED: no subtitles, captions or titles are rendered", flush=True)
     command=["ffmpeg","-y","-hide_banner","-loglevel","error",*inputs,"-filter_complex",";".join(filters),
              "-map","[vout]","-map",f"{len(sequence)}:a:0","-shortest","-c:v","libx264","-preset","veryfast",
              "-crf","23","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",str(target)]

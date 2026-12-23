@@ -24,7 +24,7 @@ class FluxPromptFramingTests(unittest.TestCase):
             "no cinematic",
             "no film grain",
             "absolutely no text",
-            "only during video rendering",
+            "no text overlays are added at any stage",
         ):
             self.assertIn(required, lowered)
         self.assertTrue(result.startswith("A plant root system in soil, isometric view."))
@@ -98,10 +98,17 @@ class FluxPromptFramingTests(unittest.TestCase):
             "matte surfaces",
             "clean background",
             "NO text of any kind",
-            "later video-rendering stage",
+            "other text overlays are added at any stage",
         ):
             self.assertIn(required, source)
         self.assertNotIn('or "Photorealistic, research-grounded cinematic science documentary"', source)
+
+    def test_camera_motion_changes_when_gemini_repeats_the_same_move(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        self.assertIn("recent[-2:]", source)
+        self.assertIn("motion_cycle = [", source)
+        self.assertIn('shot["motion"] = requested_motion', source)
 
     def test_flux_prompts_receive_independent_gemini_review_and_revision_path(self):
         import inspect

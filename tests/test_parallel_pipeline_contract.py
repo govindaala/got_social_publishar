@@ -67,7 +67,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
     def test_storyboard_is_preserved_for_shot_level_renderer(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("script['visual_plan']=package['visual_plan']", workflow)
-        self.assertIn("p.render(script,assets,wav)", workflow)
+        self.assertIn("p.render(script,assets,wav,editing_plan=editing_plan)", workflow)
 
     def test_preflight_joins_notebook_cells_with_real_newlines(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -77,31 +77,75 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_render_does_not_copy_mp4_onto_itself(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("video=p.render(script,assets,wav)", workflow)
+        self.assertIn("video=p.render(script,assets,wav,editing_plan=editing_plan)", workflow)
         self.assertIn("PARALLEL_RENDER_COMPLETE", workflow)
         self.assertNotIn("shutil.copy2(video,p.OUT/'final_space_reel.mp4')", workflow)
 
 
-    def test_renderer_uses_only_render_stage_srt_for_hindi_subtitles(self):
+    def test_renderer_never_burns_text_or_subtitles_into_video(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
-        self.assertIn("subtitles=filename=", render_source)
-        self.assertIn("narration.srt", render_source)
+        self.assertNotIn("subtitles=filename=", render_source)
+        self.assertNotIn("narration.srt", render_source)
         self.assertNotIn("drawtext=", render_source)
-        self.assertIn("HINDI_SRT_SUBTITLES_BURNED_IN_AT_RENDER", render_source)
+        self.assertIn("VIDEO_TEXT_OVERLAYS_DISABLED", render_source)
 
-    def test_parallel_render_receives_research_and_collects_original_evidence(self):
+    def test_source_media_is_searched_before_optional_flux_fallback(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("parallel_input/research.json", workflow)
-        self.assertIn("research=json.loads((root/'research.json')", workflow)
         self.assertIn("p.collect_media_for_scenes(script,research)", workflow)
+        self.assertIn("flux_production_input.json", workflow)
+        self.assertIn("source_media.json", workflow)
+        self.assertIn("needs.prepare.outputs.flux_needed == 'true'", workflow)
         self.assertIn("playwright install --with-deps chromium", workflow)
+        self.assertIn("SOURCE_MEDIA_SEARCH_BEFORE_FLUX_COMPLETE", workflow)
 
     def test_media_renderer_can_choose_relevant_public_video_and_keep_article_collage(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         self.assertIn('desired_video_count=1 if kind=="image" else 2', source)
         self.assertIn('x.get("media_type") in {kind,"video"}', source)
         self.assertIn("is_article_screenshot_collage", source)
+
+    def test_article_screenshots_are_large_one_page_per_slide_without_added_titles(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        capture = source[source.index("def capture_article_screenshot_collage("):source.index("\ndef _gemini_cookie_list(", source.index("def capture_article_screenshot_collage("))]
+        self.assertIn("[:8]", capture)
+        self.assertIn("One full-size article screenshot per slide", capture)
+        self.assertNotIn("मूल समाचार स्रोत", capture)
+        self.assertNotIn("रिपोर्ट और संदर्भ", capture)
+
+    def test_renderer_prefers_relevant_real_source_media_and_varies_transitions(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
+        self.assertIn("SOURCE_MEDIA_PREFERRED_OVER_FLUX", render_source)
+        self.assertIn("random.shuffle(transitions)", render_source)
+        self.assertIn("FFMPEG_TRANSITION_SELECTED", render_source)
+
+    def test_each_run_builds_gemini_edl_from_audio_timed_transcript_and_asset_inventory(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        planner = source[source.index("def create_gemini_editing_plan("):source.index("\ndef _camera_motion_filter", source.index("def create_gemini_editing_plan("))]
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("random.SystemRandom().getrandbits(64)", planner)
+        self.assertIn("TIMESTAMPED_SPEECH_CUES_FROM_CHATTERBOX_SRT", planner)
+        self.assertIn("AUDIO_METADATA_AND_MEASURED_LOUDNESS", planner)
+        self.assertIn("ASSET_INVENTORY_WITH_DESCRIPTIONS_AND_DIMENSIONS", planner)
+        self.assertIn("GEMINI_EDIT_ASSET_COUNTS", planner)
+        self.assertIn("Single-speaker Hindi Chatterbox narration", planner)
+        self.assertIn("contact_bytes.getvalue()", planner)
+        self.assertIn("response_mime_type=\"application/json\"", planner)
+        self.assertIn("transition_in", planner)
+        self.assertIn("source_start_seconds", planner)
+        self.assertIn("render_duration_seconds", planner)
+        self.assertIn("create_gemini_editing_plan(script,wav,assets,srt_path=srts[0])", workflow)
+        self.assertIn("gemini_editing_plan.json", workflow)
+        self.assertIn("editing_plan=editing_plan", workflow)
+
+    def test_ffmpeg_uses_gemini_source_in_points_and_transition_choices(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
+        self.assertIn('shot.get("source_start_seconds")', render_source)
+        self.assertIn('sequence[i][3].get("transition_in")', render_source)
+        self.assertIn("FFMPEG_APPLYING_GEMINI_EDITING_PLAN", render_source)
+        self.assertIn("GEMINI_EDITING_PLAN_SEQUENCE_LOCKED", render_source)
 
     def test_canonical_workflow_is_the_only_full_production_dispatch_path(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")

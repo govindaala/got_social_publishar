@@ -129,7 +129,7 @@ jobs:
           (root/'flux_production_input.json').write_text(json.dumps(fallback,ensure_ascii=False,indent=2),encoding='utf-8')
           needed=bool(missing)
           with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as output:
-              output.write('flux_needed='+('true' if needed else 'false')+'\\n')
+              output.write('flux_needed='+('true' if needed else 'false')+'\n')
           print('SOURCE_MEDIA_SEARCH_BEFORE_FLUX_COMPLETE: source_assets=',len(copied),'shots=',len(jobs),
                 'FLUX_FALLBACK_SHOTS=',len(missing),flush=True)
           PY

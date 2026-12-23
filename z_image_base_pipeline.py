@@ -1690,7 +1690,7 @@ def validate_audio(path: Path):
 
 def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict], srt_path: Path | None = None) -> dict:
     """Ask Gemini Vision for a fresh, per-Reel edit decision list and validate it for FFmpeg."""
-    import subprocess, io
+    import subprocess, io, re
     from PIL import Image, ImageDraw, ImageFont
 
     audio_path=Path(audio_path).resolve()
@@ -1714,7 +1714,6 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
     # Preserve word/phrase timing from Chatterbox SRT so Gemini can align every visual beat.
     timed_cues=[]
     if srt_path and Path(srt_path).is_file():
-        import re
         srt_text=Path(srt_path).read_text(encoding="utf-8",errors="replace")
         for block in re.split(r"\\n\\s*\\n",srt_text.strip()):
             match=re.search(r"(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})\\s*-->\\s*(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})",block)

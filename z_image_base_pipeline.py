@@ -597,8 +597,7 @@ def qa_script(script: dict, research: dict) -> dict:
     if not isinstance(report.get("issues"),list) or not isinstance(report.get("unsupported_claims"),list): raise ValueError("Final QA arrays missing.")
     script["final_qa"]={**report,"model_used":model}
     print("POLITICAL_SATIRE_QA:", "approved" if report["approved"] else "rejected","model",model,flush=True)
-    if not report["approved"]: raise ValueError("Final political satire QA rejected script: "+"; ".join(str(x) for x in report["issues"][:5]))
-    return script
+    if not report["approved"]: raise ValueError("Final political satire QA rejected script: "+"; ".join(str(x) for x in report["issues"][:5]))    return script
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
     """Resume the exact current run at its last completed research/script stage."""
@@ -1197,8 +1196,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                         if media_type == "video" and video_total >= desired_video_count:
                             break
                         url = str(result.get("url", "")).strip()
-                        if not url or url in {x.get("url") for x in records}:
-                            continue
+                        if not url or url in {x.get("url") for x in records}:                            continue
                         slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
                         ext = Path(urlparse(url).path).suffix.lower()
                         if media_type == "image":
@@ -1399,73 +1397,73 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
     return merged
 
 def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:
-    """Capture original article content and assemble it into a short vertical opening video."""
-    urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))[:3]
-    if len(urls)<1: return None
+    """Capture readable original article pages, one page per vertical slide, without added text."""
+    urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))[:8]
+    if not urls: return None
     try:
         from playwright.sync_api import sync_playwright
-        from PIL import Image,ImageDraw,ImageFont
+        from PIL import Image
         import io, subprocess
-        shots=[]
+        captures=[]
         with sync_playwright() as p:
-            browser=p.chromium.launch(headless=True)
-            for url in urls:
-                page=None
-                try:
-                    page=browser.new_page(viewport={"width":1280,"height":760})
-                    page.goto(url,wait_until="domcontentloaded",timeout=35000)
-                    page.wait_for_timeout(1400)
-                    page.evaluate("window.scrollTo(0, Math.min(650, document.body.scrollHeight))")
-                    page.wait_for_timeout(500)
-                    target=page.locator("article, main, [role='main']").first
-                    if target.count() and target.is_visible():
-                        raw_capture=target.screenshot(type="jpeg",quality=82,timeout=15000)
-                    else:
-                        raw_capture=page.screenshot(type="jpeg",quality=82,full_page=False)
-                    shots.append((raw_capture,str(page.title() or "")[:100],urlparse(page.url).netloc))
-                except Exception as exc:
-                    print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:120],flush=True)
-                finally:
-                    if page is not None:
-                        try: page.close()
-                        except Exception: pass
-            browser.close()
-        if len(shots)<1: return None
+            browser=p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+            try:
+                context=browser.new_context(viewport={"width":1440,"height":1500},device_scale_factor=1)
+                for url in urls:
+                    page=context.new_page()
+                    try:
+                        page.goto(url,wait_until="domcontentloaded",timeout=40000)
+                        page.wait_for_timeout(1100)
+                        target=page.locator("article, main, [role='main']").first
+                        if target.count() and target.is_visible():
+                            raw=target.screenshot(type="jpeg",quality=94,timeout=20000)
+                        else:
+                            raw=page.screenshot(type="jpeg",quality=94,full_page=False,timeout=20000)
+                        captures.append((raw,urlparse(page.url).netloc))
+                        print("ARTICLE_PAGE_SCREENSHOT_CAPTURED:",urlparse(page.url).netloc,"bytes=",len(raw),flush=True)
+                    except Exception as exc:
+                        print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:140],flush=True)
+                    finally:
+                        page.close()
+                context.close()
+            finally:
+                browser.close()
+        if not captures: return None
         destination=Path(destination); destination.parent.mkdir(parents=True,exist_ok=True)
-        frame_dir=destination.parent/"article_collage_frames"
+        frame_dir=destination.parent/"article_page_frames"
         frame_dir.mkdir(parents=True,exist_ok=True)
-        panels=[]
-        for raw,title,host in shots:
-            im=Image.open(io.BytesIO(raw)).convert("RGB")
-            im.thumbnail((960,430))
-            panel=Image.new("RGB",(980,500),(245,247,250))
-            panel.paste(im,((980-im.width)//2,12))
-            pd=ImageDraw.Draw(panel)
-            try: small=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",19)
-            except Exception: small=ImageFont.load_default()
-            pd.text((12,455),(host+" | "+title)[:90],font=small,fill=(20,28,42))
-            panels.append(panel)
-        try: font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",30)
-        except Exception: font=ImageFont.load_default()
-        for frame_no in range(105):
-            canvas=Image.new("RGB",(1080,1920),(12,20,34)); draw=ImageDraw.Draw(canvas)
-            draw.text((52,55),"मूल समाचार स्रोत",font=font,fill="white")
-            draw.text((52,112),"रिपोर्ट और संदर्भ",font=font,fill=(175,195,220))
-            active=min(len(panels),1+frame_no//35)
-            for panel_index in range(active):
-                yy=190+panel_index*555
-                progress=max(0.0,min(1.0,(frame_no-panel_index*35+1)/12))
-                xx=int(1080-(980+50)*progress)
-                if progress>0: canvas.paste(panels[panel_index],(xx,yy))
-            if active==len(panels):
-                draw.rounded_rectangle((35,180,1045,1900),radius=26,outline=(100,160,210),width=3)
-            canvas.save(frame_dir/f"frame_{frame_no:04d}.jpg",quality=84)
+        slide_paths=[]
+        for page_index,(raw,host) in enumerate(captures,1):
+            with Image.open(io.BytesIO(raw)) as opened:
+                page_image=opened.convert("RGB")
+                page_image.thumbnail((1000,1760),Image.Resampling.LANCZOS)
+                slide=Image.new("RGB",(1080,1920),(12,16,24))
+                slide.paste(page_image,((1080-page_image.width)//2,(1920-page_image.height)//2))
+                slide_path=frame_dir/f"page_{page_index:02d}.jpg"
+                slide.save(slide_path,quality=94,optimize=True)
+                slide_paths.append(slide_path)
+        # One full-size article screenshot per slide keeps page text readable.
+        frame_no=0
+        for slide_path in slide_paths:
+            with Image.open(slide_path) as opened:
+                base=opened.convert("RGB")
+                width,height=base.size
+                for frame in range(45):
+                    progress=frame/44
+                    zoom=1.0+0.035*progress
+                    crop_w=int(width/zoom); crop_h=int(height/zoom)
+                    left=(width-crop_w)//2; top=(height-crop_h)//2
+                    view=base.crop((left,top,left+crop_w,top+crop_h)).resize((1080,1920),Image.Resampling.LANCZOS)
+                    view.save(frame_dir/f"frame_{frame_no:05d}.jpg",quality=91,optimize=True)
+                    frame_no+=1
         video_path=destination.with_suffix(".mp4")
-        subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-framerate","30","-i",str(frame_dir/"frame_%04d.jpg"),"-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",str(video_path)],check=True)
-        print("ARTICLE_COLLAGE_BUILD_ANIMATION_CREATED:",str(video_path),flush=True)
-        return {"source":"Animated research article screenshot collage","title":"Original research article webpages","description":"Original article-page captures assembling into a vertical collage video","url":urls[0],"file":str(video_path),"media_type":"video","is_article_screenshot_collage":True}
+        subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-framerate","30","-i",str(frame_dir/"frame_%05d.jpg"),
+            "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-movflags","+faststart",str(video_path)],check=True)
+        print("ARTICLE_SCREENSHOTS_ONE_PAGE_PER_SLIDE:",len(slide_paths),"slides; no added titles or captions",flush=True)
+        return {"source":"Original article-page screenshots","title":"Research article pages","description":"Readable full-size article screenshots, one page per slide","url":urls[0],
+                "file":str(video_path.relative_to(ROOT)),"media_type":"video","is_article_screenshot_collage":True}
     except Exception as exc:
-        print("ARTICLE_SCREENSHOT_COLLAGE_FAILED:",type(exc).__name__,str(exc)[:160],flush=True)
+        print("ARTICLE_SCREENSHOT_COLLAGE_FAILED:",type(exc).__name__,str(exc)[:180],flush=True)
         return None
 
 def _gemini_cookie_list(raw: str) -> list[dict]:
@@ -1723,10 +1721,18 @@ def render(script: dict, media: list[dict], audio_path: Path):
             if not candidates:
                 candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and x.get("media_type")==kind]
             selected=None
+            # Prefer relevant real-world source media over FLUX illustrations.
+            # An unrelated source asset must never displace a better-matched generated fallback.
+            candidates=[x for x in candidates if not x.get("is_article_screenshot_collage")]
             if candidates:
-                selected=max(candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries) + (0.08 if x.get("media_type")=="video" else 0.0)))
-                if selected.get("media_type")=="video" and _relevance(selected.get("title",""),selected.get("description",""),queries)<0.18:
-                    selected=max((x for x in candidates if x.get("media_type")=="image"),key=lambda x:_relevance(x.get("title",""),x.get("description",""),queries),default=None)
+                source_candidates=[x for x in candidates if not x.get("ai_generated")]
+                source_best=max(source_candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries)+(0.10 if x.get("media_type")=="video" else 0.0)),default=None)
+                source_score=_relevance(source_best.get("title",""),source_best.get("description",""),queries) if source_best else 0.0
+                if source_best and source_score>=0.12:
+                    selected=source_best
+                    print("SOURCE_MEDIA_PREFERRED_OVER_FLUX:",scene_no,shot_id,selected.get("source",""),selected.get("media_type"),flush=True)
+                else:
+                    selected=max(candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries)+(0.08 if x.get("media_type")=="video" else 0.0)))
             if selected:
                 units.append((ROOT/selected["file"],selected.get("media_type")=="image",float(shot.get("duration_seconds") or 5),shot))
             else:
@@ -1772,19 +1778,24 @@ def render(script: dict, media: list[dict], audio_path: Path):
                 print("FFMPEG_CAMERA_MOTION_APPLIED:", i, shot.get("motion", "slow_zoom_in"), flush=True)
         labels.append(f"[v{i}]")
     current=labels[0]; offset=sequence[0][2]
-    transitions=["fade","smoothleft","dissolve","wipeleft","circleopen"]
+    # Shuffle a broad transition palette for each Reel; avoid a repetitive fixed cycle.
+    transitions=["fade","smoothleft","smoothright","dissolve","wipeleft","wiperight","wipeup","wipedown",
+                 "slideleft","slideright","slideup","slidedown","circleopen","circleclose","radial",
+                 "pixelize","diagtl","diagtr","diagbl","diagbr","zoomin","fadeblack","fadewhite"]
+    random.shuffle(transitions)
+    previous_transition=None
     for i in range(1,len(sequence)):
-        nxt=f"[vx{i}]"; filters.append(f"{current}{labels[i]}xfade=transition={transitions[(i-1)%len(transitions)]}:duration={transition}:offset={max(0.1,offset-transition):.3f}{nxt}")
+        transition_name=transitions[(i-1)%len(transitions)]
+        if transition_name==previous_transition:
+            transition_name=transitions[i%len(transitions)]
+        nxt=f"[vx{i}]"
+        filters.append(f"{current}{labels[i]}xfade=transition={transition_name}:duration={transition}:offset={max(0.1,offset-transition):.3f}{nxt}")
+        print("FFMPEG_TRANSITION_SELECTED:",i,transition_name,flush=True)
+        previous_transition=transition_name
         current=nxt; offset+=sequence[i][2]-transition
-    # Add Chatterbox word-timed Hindi subtitles at render time, never inside AI images.
-    subtitle_file = OUT / "narration.srt"
-    if subtitle_file.is_file() and subtitle_file.stat().st_size > 20:
-        subtitle_path = str(subtitle_file.resolve()).replace("\\", "\\\\").replace(":", "\\:")
-        filters.append(f"{current}subtitles=filename='{subtitle_path}':force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=2,Shadow=1,Alignment=2,MarginV=170'[vout]")
-        print("HINDI_SRT_SUBTITLES_BURNED_IN_AT_RENDER", flush=True)
-    else:
-        filters.append(f"{current}format=yuv420p[vout]")
-        print("HINDI_SUBTITLE_FILE_MISSING: rendered without subtitles", flush=True)
+    # Narration is audio-only. Never burn captions, titles, labels or subtitles into the video.
+    filters.append(f"{current}format=yuv420p[vout]")
+    print("VIDEO_TEXT_OVERLAYS_DISABLED: no subtitles, captions or titles are rendered", flush=True)
     command=["ffmpeg","-y","-hide_banner","-loglevel","error",*inputs,"-filter_complex",";".join(filters),
              "-map","[vout]","-map",f"{len(sequence)}:a:0","-shortest","-c:v","libx264","-preset","veryfast",
              "-crf","23","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",str(target)]
@@ -1797,8 +1808,7 @@ def render(script: dict, media: list[dict], audio_path: Path):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--audio", help="Validated Chatterbox WAV returned by Kaggle; omit for research/media-only stage.")
+    parser = argparse.ArgumentParser()    parser.add_argument("--audio", help="Validated Chatterbox WAV returned by Kaggle; omit for research/media-only stage.")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
     history = load_published_history()

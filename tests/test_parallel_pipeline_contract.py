@@ -97,7 +97,10 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("source_media.json", workflow)
         self.assertIn("needs.prepare.outputs.flux_needed == 'true'", workflow)
         self.assertIn("playwright install --with-deps chromium", workflow)
-        self.assertIn("SOURCE_MEDIA_SEARCH_BEFORE_FLUX_COMPLETE", workflow)
+        self.assertIn("SOURCE_MEDIA_SEMANTIC_COVERAGE", workflow)
+        self.assertIn("p._relevance(", workflow)
+        self.assertIn("best_score >= 0.30", workflow)
+        self.assertIn("SHOT_REQUIRES_FLUX_SEMANTIC_GAP", workflow)
 
     def test_exa_source_search_uses_existing_political_registry_not_undefined_taxonomy_path(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")

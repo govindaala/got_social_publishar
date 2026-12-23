@@ -1,0 +1,327 @@
+{
+  "topic": "विदेश नीति में रेड कार्पेट और इमिग्रेशन नियमों में प्रदर्शन पर पाबंदी",
+  "title": "व्यापार का स्वागत, विरोध पर ताला: विदेशी मेहमानों के लिए नया फरमान",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "ग्लोबल मार्केट में व्यापार का नया लाल कालीन बिछाते ही गृह मंत्रालय ने विदेशी मेहमानों और ओसीआई कार्डधारकों के लिए एक नया नियम तैयार कर दिया—सामान बेचिए, लेकिन सरकार की नीतियों पर ताली बजाने के अलावा कुछ मत कीजिए।",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "ग्लोबल मार्केट में व्यापार का नया लाल कालीन बिछाते ही",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "An authentic article-page screenshot collage showing coverage of trade agreements and immigration rules from verified news sources.",
+          "search_queries": [
+            "news article screenshots collage immigration trade",
+            "verified news source clippings policy updates"
+          ],
+          "preferred_sources": [
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+            "https://indianexpress.com/article/india/no-protests-against-state-no-strikes-rules-tightened-for-foreigners-ocis-11015683/"
+          ],
+          "fallback_queries": [
+            "official news coverage collage policy",
+            "newspaper clippings economic policy"
+          ],
+          "motion": "gentle zoom and smooth pan",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "गृह मंत्रालय ने विदेशी मेहमानों और ओसीआई कार्डधारकों के लिए एक नया नियम तैयार कर दिया—सामान बेचिए, लेकिन सरकार की नीतियों पर ताली बजाने के अलावा कुछ मत कीजिए।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial 3D illustration of an official bureaucratic stamp resting beside a commercial trade container under a restricted legal clause.",
+          "search_queries": [
+            "3D bureaucratic order restriction concept art",
+            "symbolic legal rule commercial trade illustration"
+          ],
+          "preferred_sources": [
+            "https://indianexpress.com/article/india/no-protests-against-state-no-strikes-rules-tightened-for-foreigners-ocis-11015683/"
+          ],
+          "fallback_queries": [
+            "legal compliance restriction graphic 3d",
+            "bureaucratic policy stamp conceptual art"
+          ],
+          "motion": "subtle push in",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "news article screenshots collage immigration trade",
+      "alternate_search_queries": [
+        "verified news source clippings policy updates"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "दिसंबर 2026 में केंद्र सरकार की कूटनीति का मिज़ाज काफी दिलचस्प नज़र आ रहा है। एक तरफ ब्रसेल्स से लेकर ओटावा और लंदन तक मुक्त व्यापार समझौतों का दौर चल रहा है, जहाँ ब्रिटेन के लिए करीब 10 लाख लीटर स्कॉच व्हिस्की के कस्टम क्लीयरेंस तक ढीले कर दिए गए। वहीं दूसरी तरफ, गृह मंत्रालय ने 'इमिग्रेशन एंड फॉरेनर्स (सेकंड अमेंडमेंट) ORDER 2026' जारी करके यह साफ कर दिया कि भारत की धरती पर कदम रखते ही किसी भी विदेशी या ओसीआई कार्डधारक को सरकारी फैसलों या विकास परियोजनाओं के खिलाफ मार्च, प्रदर्शन या हड़ताल करने की सख्त मनाही होगी।",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "दिसंबर 2026 में केंद्र सरकार की कूटनीति का मिज़ाज काफी दिलचस्प नज़र आ रहा है। एक तरफ ब्रसेल्स से लेकर ओटावा और लंदन तक मुक्त व्यापार समझौतों का दौर चल रहा है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Isometric educational diagram representing global trade corridors connecting Brussels, London, and Ottawa with stylized cargo shipping routes.",
+          "search_queries": [
+            "isometric global trade corridors map graphic",
+            "international trade agreements diagram 3d"
+          ],
+          "preferred_sources": [
+            "https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533",
+            "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/"
+          ],
+          "fallback_queries": [
+            "global trade routes diagram vector style",
+            "international economic partnership infographic"
+          ],
+          "motion": "slow pan across trade map",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "जहाँ ब्रिटेन के लिए करीब 10 लाख लीटर स्कॉच व्हिस्की के कस्टम क्लीयरेंस तक ढीले कर दिए गए।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Stylized 3D infographic composition illustrating commercial custom clearance easing for beverage export shipments.",
+          "search_queries": [
+            "custom clearance commercial trade barrels 3d",
+            "beverage export customs relaxation graphic"
+          ],
+          "preferred_sources": [
+            "https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533"
+          ],
+          "fallback_queries": [
+            "customs clearance trade bottles infographic",
+            "export shipment regulation concept 3d"
+          ],
+          "motion": "gentle zoom in",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_3",
+          "script_text": "वहीं दूसरी तरफ, गृह मंत्रालय ने 'इमिग्रेशन एंड फॉरेनर्स (सेकंड अमेंडमेंट) ORDER 2026' जारी करके यह साफ कर दिया कि भारत की धरती पर कदम रखते ही किसी भी विदेशी या ओसीआई कार्डधारक को सरकारी फैसलों या विकास परियोजनाओं के खिलाफ मार्च, प्रदर्शन या हड़ताल करने की सख्त मनाही होगी।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration showing a legal decree document with a restrictive boundary icon against public agitation or marches.",
+          "search_queries": [
+            "legal immigration order restriction graphic 3d",
+            "protest ban policy document concept art"
+          ],
+          "preferred_sources": [
+            "https://indianexpress.com/article/india/no-protests-against-state-no-strikes-rules-tightened-for-foreigners-ocis-11015683/",
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo"
+          ],
+          "fallback_queries": [
+            "immigration rules restrictive policy vector art",
+            "state policy regulation document 3d"
+          ],
+          "motion": "slow push in",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "isometric global trade corridors map graphic",
+      "alternate_search_queries": [
+        "international trade agreements diagram 3d"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "अधिसूचना के मुताबिक, अगर कोई विदेशी नागरिक ऐसी किसी गतिविधि, भाषण या सभा में शामिल पाया जाए जिसे राज्य के हितों के खिलाफ माना जाए, तो उसका वीज़ा रद्द हो सकता है या उसे देश में प्रवेश देने से इनकार किया जा सकता है। सरकार के इस कदम का बचाव करते हुए केंद्रीय मंत्री गिरिराज सिंह ने सार्वजनिक रूप से कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का अधिकार नहीं है।",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "अधिसूचना के मुताबिक, अगर कोई विदेशी नागरिक ऐसी किसी गतिविधि, भाषण या सभा में शामिल पाया जाए जिसे राज्य के हितों के खिलाफ माना जाए, तो उसका वीज़ा रद्द हो सकता है या उसे देश में प्रवेश देने से इनकार किया जा सकता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Stylized 3D conceptual graphic of a passport visa stamp being officially marked with an entry-denial symbol.",
+          "search_queries": [
+            "passport visa rejection stamp 3d concept",
+            "immigration visa cancellation graphic"
+          ],
+          "preferred_sources": [
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+            "https://indianexpress.com/article/india/no-protests-against-state-no-strikes-rules-tightened-for-foreigners-ocis-11015683/"
+          ],
+          "fallback_queries": [
+            "visa document restriction stamp 3d",
+            "border control visa denial graphic"
+          ],
+          "motion": "subtle slide left",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "सरकार के इस कदम का बचाव करते हुए केंद्रीय मंत्री गिरिराज सिंह ने सार्वजनिक रूप से कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का अधिकार नहीं है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration depicting national sovereignty protection and internal governance boundaries.",
+          "search_queries": [
+            "national sovereignty policy statement concept 3d",
+            "internal affairs governance boundary illustration"
+          ],
+          "preferred_sources": [
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo"
+          ],
+          "fallback_queries": [
+            "governmental policy defense conceptual art",
+            "state sovereignty abstract graphic"
+          ],
+          "motion": "gentle zoom out",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "passport visa rejection stamp 3d concept",
+      "alternate_search_queries": [
+        "immigration visa cancellation graphic"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "यह पूरा नियम तब और अधिक चर्चा में आया जब अमेरिकी नागरिकता और ओसीआई कार्डधारक अभिनेता इमरान खान को मुंबई में एक विरोध प्रदर्शन में शामिल होने के बाद भारत छोड़ने का आदेश दिया गया था, जिसे उन्होंने बॉम्बे हाईकोर्ट में चुनौती दी और उन्हें अंतरिम राहत मिली।",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "यह पूरा नियम तब और अधिक चर्चा में आया जब अमेरिकी नागरिकता और ओसीआई कार्डधारक अभिनेता इमरान खान को मुंबई में एक विरोध प्रदर्शन में शामिल होने के बाद भारत छोड़ने का आदेश दिया गया था",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic conceptual illustration of an OCI legal status document facing a departure directive order.",
+          "search_queries": [
+            "OCI card legal status travel restriction 3d",
+            "deportation order compliance concept graphic"
+          ],
+          "preferred_sources": [
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+            "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+          ],
+          "fallback_queries": [
+            "overseas citizen card immigration notice 3d",
+            "legal departure notice concept art"
+          ],
+          "motion": "slow pan down",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "जिसे उन्होंने बॉम्बे हाईकोर्ट में चुनौती दी और उन्हें अंतरिम राहत मिली।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Stylized infographic composition of judicial legal scales providing interim protection and relief over court paperwork.",
+          "search_queries": [
+            "judicial interim relief court scales 3d",
+            "legal petition protection high court graphic"
+          ],
+          "preferred_sources": [
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+            "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+          ],
+          "fallback_queries": [
+            "court scales legal justice 3d illustration",
+            "judicial stay order symbolic graphic"
+          ],
+          "motion": "subtle zoom in",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "OCI card legal status travel restriction 3d",
+      "alternate_search_queries": [
+        "deportation order compliance concept graphic"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "विदेशों में भारतीय कूटनीति की तारीफों के पुल बंध रहे हैं—यूरोपीय परिषद के अध्यक्ष एंटोनियो कोस्टा ने संयुक्त राष्ट्र चार्टर के सिद्धांतों पर शांति प्रयासों में भारत की भूमिका को सराहा है, तो वहीं पश्चिमी देश हमारे बाज़ार की क्षमता देखकर मुस्कुरा रहे हैं। लेकिन प्रशासनिक फाइलों की विडंबना देखिए: सरहद पार से आने वाले निवेश और व्यापारिक सौदों का तो पूरा स्वागत है, लेकिन अगर किसी प्रवासी भारतीय या विदेशी नागरिक ने स्थानीय नीति पर असहमति जताई, तो 'आंतरिक मामला' बताकर वीज़ा पर ताला लटका दिया जाता है। सत्ता की इस नई व्यवस्था ने नागरिकता और आतिथ्य का एक अनोखा गणित गढ़ दिया है, जहाँ विदेशी पूंजी का लाल कालीन पर स्वागत है, लेकिन लोकतांत्रिक असहमति के लिए दरवाजे तुरंत बंद हो जाते हैं.",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "विदेशों में भारतीय कूटनीति की तारीफों के पुल बंध रहे हैं—यूरोपीय परिषद के अध्यक्ष एंटोनियो कोस्टा ने संयुक्त राष्ट्र चार्टर के सिद्धांतों पर शांति प्रयासों में भारत की भूमिका को सराहा है, तो वहीं पश्चिमी देश हमारे बाज़ार की क्षमता देखकर मुस्कुरा रहे हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration of multilateral international diplomacy and UN charter principles cooperation.",
+          "search_queries": [
+            "multilateral diplomacy un charter cooperation 3d",
+            "international diplomatic relations concept art"
+          ],
+          "preferred_sources": [
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/press-remarks-by-president-antonio-costa-ahead-of-the-eu-india-leaders-meeting/",
+            "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/"
+          ],
+          "fallback_queries": [
+            "global diplomatic alliance graphic 3d",
+            "international peace partnership illustration"
+          ],
+          "motion": "gentle pan right",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "लेकिन प्रशासनिक फाइलों की विडंबना देखिए: सरहद पार से आने वाले निवेश और व्यापारिक सौदों का तो पूरा स्वागत है, लेकिन अगर किसी प्रवासी भारतीय या विदेशी नागरिक ने स्थानीय नीति पर असहमति जताई, तो 'आंतरिक मामला' बताकर वीज़ा पर ताला लटका दिया जाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Concept split graphic contrasting economic investment cargo entering smoothly on one side versus a locked visa door on the other.",
+          "search_queries": [
+            "economic investment vs visa lock conceptual 3d",
+            "trade welcome policy restriction split graphic"
+          ],
+          "preferred_sources": [
+            "https://indianexpress.com/article/india/no-protests-against-state-no-strikes-rules-tightened-for-foreigners-ocis-11015683/",
+            "https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527"
+          ],
+          "fallback_queries": [
+            "trade welcome closed door policy 3d art",
+            "investment flow vs visa restriction graphic"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_5_3",
+          "script_text": "सत्ता की इस नई व्यवस्था ने नागरिकता और आतिथ्य का एक अनोखा गणित गढ़ दिया है, जहाँ विदेशी पूंजी का लाल कालीन पर स्वागत है, लेकिन लोकतांत्रिक असहमति के लिए दरवाजे तुरंत बंद हो जाते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Editorial 3D illustration symbolizing a red carpet for foreign capital juxtaposed with a closed democratic gate.",
+          "search_queries": [
+            "red carpet capital vs closed democratic gate 3d",
+            "satirical economic hospitality concept illustration"
+          ],
+          "preferred_sources": [
+            "https://indianexpress.com/article/india/no-protests-against-state-no-strikes-rules-tightened-for-foreigners-ocis-11015683/",
+            "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+          ],
+          "fallback_queries": [
+            "red carpet investment closed door satirical art",
+            "citizenship hospitality policy concept 3d"
+          ],
+          "motion": "slow pull back",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "multilateral diplomacy un charter cooperation 3d",
+      "alternate_search_queries": [
+        "international diplomatic relations concept art"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "news article screenshots collage immigration trade",
+    "3D bureaucratic order restriction concept art",
+    "isometric global trade corridors map graphic",
+    "custom clearance commercial trade barrels 3d",
+    "legal immigration order restriction graphic 3d",
+    "passport visa rejection stamp 3d concept",
+    "national sovereignty policy statement concept 3d",
+    "OCI card legal status travel restriction 3d",
+    "judicial interim relief court scales 3d",
+    "multilateral diplomacy un charter cooperation 3d",
+    "economic investment vs visa lock conceptual 3d",
+    "red carpet capital vs closed democratic gate 3d"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

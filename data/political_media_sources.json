@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "description": "Broad source-domain registry for public reporting and official material about Indian government policy, decisions and administration. Used as Exa search hints, not as a whitelist for all media collection.",
+  "sources": [
+    {
+      "domain": "reuters.com"
+    },
+    {
+      "domain": "apnews.com"
+    },
+    {
+      "domain": "bbc.com"
+    },
+    {
+      "domain": "bbc.co.uk"
+    },
+    {
+      "domain": "theguardian.com"
+    },
+    {
+      "domain": "aljazeera.com"
+    },
+    {
+      "domain": "dw.com"
+    },
+    {
+      "domain": "france24.com"
+    },
+    {
+      "domain": "japantimes.co.jp"
+    },
+    {
+      "domain": "nikkei.com"
+    },
+    {
+      "domain": "ft.com"
+    },
+    {
+      "domain": "bloomberg.com"
+    },
+    {
+      "domain": "nytimes.com"
+    },
+    {
+      "domain": "washingtonpost.com"
+    },
+    {
+      "domain": "thehindu.com"
+    },
+    {
+      "domain": "indianexpress.com"
+    },
+    {
+      "domain": "scroll.in"
+    },
+    {
+      "domain": "thewire.in"
+    },
+    {
+      "domain": "hindustantimes.com"
+    },
+    {
+      "domain": "timesofindia.indiatimes.com"
+    },
+    {
+      "domain": "economist.com"
+    },
+    {
+      "domain": "foreignpolicy.com"
+    },
+    {
+      "domain": "thediplomat.com"
+    },
+    {
+      "domain": "lowyinstitute.org"
+    },
+    {
+      "domain": "hrw.org"
+    },
+    {
+      "domain": "amnesty.org"
+    },
+    {
+      "domain": "ohchr.org"
+    },
+    {
+      "domain": "un.org"
+    },
+    {
+      "domain": "mea.gov.in"
+    },
+    {
+      "domain": "pib.gov.in"
+    },
+    {
+      "domain": "supremecourtofindia.nic.in"
+    }
+  ]
+}

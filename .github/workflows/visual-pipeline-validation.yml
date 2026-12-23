@@ -9,6 +9,7 @@ on:
       - ".github/workflows/visual-pipeline-validation.yml"
   push:
     branches:
+      - "main"
       - "fix/production-visual-evidence-editing"
 permissions:
   contents: read

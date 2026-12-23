@@ -48,6 +48,22 @@
         "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जब वोटर लिस्ट की कटाई से थाली और चूल्हा दोनों हो जाएं सूने",
+      "topic_category": "वोटर सूची से नाम विलोपन, कल्याणकारी योजनाएं और प्रशासनिक नीतियां",
+      "research_scope_id": "",
+      "research_scope": "foreign reporting on BJP-governed state government policies, controversies and administration",
+      "research_subscope": "",
+      "title": "जब वोटर लिस्ट की कटाई से थाली और चूल्हा दोनों हो जाएं सूने",
+      "selected_at": "2026-12-23T08:05:43.437125+00:00",
+      "source_urls": [
+        "https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/",
+        "https://www.aljazeera.com/news/2026/6/10/indias-bengal-pushes-out-muslim-bangladeshis-deepening-religious-tensions",
+        "https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html",
+        "https://www.japantimes.co.jp/news/2026/12/01/asia-pacific/politics/modi-expand-india-parliament/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }

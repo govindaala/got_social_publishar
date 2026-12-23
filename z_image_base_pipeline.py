@@ -1687,6 +1687,185 @@ def validate_audio(path: Path):
     return streams[0]
 
 
+
+def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict], srt_path: Path | None = None) -> dict:
+    """Ask Gemini Vision for a fresh, per-Reel edit decision list and validate it for FFmpeg."""
+    import subprocess, io
+    from PIL import Image, ImageDraw, ImageFont
+
+    audio_path=Path(audio_path).resolve()
+    probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(audio_path)],text=True))
+    audio_stream=next(x for x in probe.get("streams",[]) if x.get("codec_type")=="audio")
+    audio_duration=float(probe.get("format",{}).get("duration") or 0)
+    if audio_duration<=0: raise RuntimeError("Gemini edit planner received audio with no valid duration.")
+    audio_meta={"file":audio_path.name,"duration_seconds":round(audio_duration,3),
+        "codec":audio_stream.get("codec_name"),"sample_rate_hz":int(audio_stream.get("sample_rate") or 0),
+        "channels":audio_stream.get("channels"),"bit_rate":audio_stream.get("bit_rate"),
+        "file_bytes":audio_path.stat().st_size}
+    transcript=""
+    if srt_path and Path(srt_path).is_file():
+        raw=Path(srt_path).read_text(encoding="utf-8",errors="replace")
+        transcript=" ".join(line.strip() for line in raw.splitlines()
+            if line.strip() and not line.strip().isdigit() and "-->" not in line)
+    if not transcript:
+        transcript=str(script.get("narration") or script.get("voiceover") or script.get("script") or "")
+    if not transcript:
+        transcript=json.dumps(script,ensure_ascii=False)[:16000]
+
+    allowed_transitions=["fade","smoothleft","smoothright","dissolve","wipeleft","wiperight","wipeup","wipedown",
+        "slideleft","slideright","slideup","slidedown","circleopen","circleclose","radial","pixelize",
+        "diagtl","diagtr","diagbl","diagbr","zoomin","fadeblack","fadewhite"]
+    allowed_motions=["slow_zoom_in","slow_zoom_out","pan_left_to_right","pan_right_to_left","tilt_up","tilt_down","subtle_parallax","static"]
+    inventory=[]
+    tile_items=[]
+    for index,item in enumerate(media,1):
+        path=ROOT/str(item.get("file",""))
+        if not path.is_file(): continue
+        asset_id=f"A{index:03d}"
+        entry={"asset_id":asset_id,"file":str(item.get("file")),"media_type":item.get("media_type"),
+            "source":item.get("source",""),"title":item.get("title",""),
+            "description":item.get("description",""),"url":item.get("url",""),
+            "ai_generated":bool(item.get("ai_generated")),"article_screenshot":bool(item.get("is_article_screenshot_collage")),
+            "width":item.get("width") or (item.get("natural_dimensions") or [None,None])[0],
+            "height":item.get("height") or (item.get("natural_dimensions") or [None,None])[1],
+            "bytes":path.stat().st_size}
+        if entry["media_type"]=="image":
+            try:
+                with Image.open(path) as im:
+                    entry["width"],entry["height"]=im.size
+                    im.thumbnail((260,360),Image.Resampling.LANCZOS)
+                    tile_items.append((asset_id,im.convert("RGB").copy(),entry["title"],entry["description"]))
+            except Exception as exc:
+                print("EDIT_PLAN_IMAGE_METADATA_WARNING:",asset_id,type(exc).__name__,flush=True)
+        elif entry["media_type"]=="video":
+            try:
+                frame=subprocess.run(["ffmpeg","-y","-hide_banner","-loglevel","error","-ss","1","-i",str(path),
+                    "-frames:v","1","-vf","scale=260:360:force_original_aspect_ratio=decrease","-f","image2pipe","-vcodec","mjpeg","-"],
+                    check=True,capture_output=True).stdout
+                with Image.open(io.BytesIO(frame)) as im: tile_items.append((asset_id,im.convert("RGB").copy(),entry["title"],entry["description"]))
+            except Exception as exc:
+                print("EDIT_PLAN_VIDEO_THUMBNAIL_WARNING:",asset_id,type(exc).__name__,flush=True)
+        inventory.append(entry)
+    if not inventory: raise RuntimeError("Gemini edit planner has no usable media inventory.")
+    # Visual contact sheet is sent to Gemini only; it is never inserted into the published Reel.
+    columns=4; cell_w,cell_h=300,430
+    rows=max(1,(len(tile_items)+columns-1)//columns)
+    sheet=Image.new("RGB",(columns*cell_w,rows*cell_h),(24,28,36))
+    draw=ImageDraw.Draw(sheet)
+    for i,(asset_id,im,title,description) in enumerate(tile_items):
+        x=(i%columns)*cell_w; y=(i//columns)*cell_h
+        sheet.paste(im,(x+(cell_w-im.width)//2,y+8))
+        draw.text((x+8,y+374),asset_id,fill=(255,235,120))
+        draw.text((x+8,y+392),str(title)[:38],fill=(245,245,245))
+        draw.text((x+8,y+410),str(description)[:38],fill=(190,200,210))
+    contact_bytes=io.BytesIO()
+    sheet.save(contact_bytes,format="JPEG",quality=82,optimize=True)
+    sheet_bytes=contact_bytes.getvalue()
+
+    # Unique per-run variation: the plan is deliberately never loaded from a prior checkpoint.
+    style=random.SystemRandom().choice([
+        "documentary newsroom pacing with restrained purposeful cuts",
+        "fast investigative montage with deliberate pauses for important evidence",
+        "visual contrast and match-cut driven editorial storytelling",
+        "measured opening evidence sequence followed by varied rhythmic scene changes",
+        "dynamic public-affairs explainer with occasional longer visual holds",
+        "character-led political editorial with purposeful reaction and context shots"])
+    nonce=f"{datetime.now(timezone.utc).isoformat()}-{random.SystemRandom().getrandbits(64):016x}"
+    prompt=(
+      "You are the lead professional video editor and visual director for this one Hindi political satire Reel. "
+      "Create a NEW editing plan for THIS run; do not reuse a generic or previous plan. The editing style brief for this run is: "+style+". "
+      "You are given the exact narration transcript, Chatterbox audio metadata, an asset inventory with descriptions and a contact sheet labelled with asset IDs. "
+      "Inspect the actual contact sheet, match every selected asset to the spoken meaning, and decide which image/video belongs at each exact narration beat. "
+      "Build a complete, chronologically ordered edit decision list for a 9:16, 1080x1920, 30 fps Reel. "
+      "Use only asset_id values present in the inventory. Prefer relevant original downloaded photographs and public footage; use FLUX/AI images only where real media does not cover the beat. "
+      "Include original article-page screenshots where useful, but keep each article page as a large readable shot, not a tiny collage. "
+      "Do not invent a photo's identity, event, date or context. Do not put any text on the published video: no titles, subtitles, captions, labels, lower-thirds, logos or watermarks. "
+      "Use varied transitions and camera motions only when they help the story; avoid repeating the same transition consecutively. "
+      "Match clip timing to the actual spoken words and keep the full audio covered. "
+      "Return ONLY valid JSON matching this schema: "
+      "{'plan_version':'1.0','run_nonce':'string','creative_direction':'string','total_audio_seconds':number,"
+      "'clips':[{'order':integer,'asset_id':'A001','duration_seconds':number,'narration_start_seconds':number,"
+      "'narration_end_seconds':number,'spoken_words':'exact short transcript excerpt','visual_reason':'string',"
+      "'motion':'slow_zoom_in|slow_zoom_out|pan_left_to_right|pan_right_to_left|tilt_up|tilt_down|subtle_parallax|static',"
+      "'transition_in':'fade|smoothleft|smoothright|dissolve|wipeleft|wiperight|wipeup|wipedown|slideleft|slideright|slideup|slidedown|circleopen|circleclose|radial|pixelize|diagtl|diagtr|diagbl|diagbr|zoomin|fadeblack|fadewhite',"
+      "'transition_seconds':number,'fit_mode':'contain|cover','source_start_seconds':number}],"
+      "'editing_notes':['string']} . "
+      "Every clip duration must be at least 1.0 second; clip list must cover the entire narration from 0 to the audio duration without gaps. "
+      "For video assets, source_start_seconds must be within the source clip if known; for images use 0. "
+      "No new images should be generated by this planning step. "
+      "RUN_NONCE: "+nonce+
+      "\nAUDIO_METADATA:\n"+json.dumps(audio_meta,ensure_ascii=False)+
+      "\nEXACT_AUDIO_TRANSCRIPT (from Chatterbox SRT where available):\n"+transcript[:24000]+
+      "\nSCRIPT_AND_TOPIC:\n"+json.dumps({k:v for k,v in script.items() if k not in {"visual_plan"}},ensure_ascii=False)[:12000]+
+      "\nASSET_INVENTORY:\n"+json.dumps(inventory,ensure_ascii=False)[:26000]+
+      "\nALLOWED_MOTIONS:"+json.dumps(allowed_motions)+
+      "\nALLOWED_TRANSITIONS:"+json.dumps(allowed_transitions)
+    )
+    routes=_model_routes("editing_plan")
+    cycle=0
+    while True:
+        cycle+=1
+        for provider,model in routes:
+            for attempt in range(1,4):
+                client=None
+                try:
+                    client=_gemini_client()
+                    result=client.models.generate_content(model=model,
+                        contents=[prompt,types.Part.from_bytes(data=sheet_bytes,mime_type="image/jpeg")],
+                        config=types.GenerateContentConfig(response_mime_type="application/json",
+                            thinking_config=types.ThinkingConfig(thinking_level="high")))
+                    plan=json.loads((result.text or "").strip())
+                    if not isinstance(plan,dict) or not isinstance(plan.get("clips"),list) or not plan["clips"]:
+                        raise ValueError("Gemini editing plan must contain a non-empty clips list.")
+                    asset_ids={x["asset_id"] for x in inventory}
+                    cursor=0.0; clips=[]
+                    for order,clip in enumerate(plan["clips"],1):
+                        if not isinstance(clip,dict) or clip.get("asset_id") not in asset_ids:
+                            raise ValueError("Gemini selected an unknown asset_id.")
+                        duration=float(clip.get("duration_seconds") or 0)
+                        start=float(clip.get("narration_start_seconds",cursor))
+                        end=float(clip.get("narration_end_seconds",start+duration))
+                        if duration<1.0 or end<=start or abs((end-start)-duration)>0.75:
+                            raise ValueError("Gemini clip timing is invalid.")
+                        if abs(start-cursor)>0.35:
+                            raise ValueError(f"Gemini timeline gap/overlap at clip {order}: expected {cursor:.2f}, got {start:.2f}.")
+                        motion=str(clip.get("motion") or "static")
+                        transition=str(clip.get("transition_in") or "fade")
+                        if motion not in allowed_motions or transition not in allowed_transitions:
+                            raise ValueError("Gemini selected an unsupported FFmpeg motion or transition.")
+                        clean=dict(clip); clean.update({"order":order,"duration_seconds":duration,
+                            "narration_start_seconds":cursor,"narration_end_seconds":cursor+duration,
+                            "motion":motion,"transition_in":transition,
+                            "transition_seconds":max(0.2,min(0.8,float(clip.get("transition_seconds") or 0.4))),
+                            "fit_mode":"contain" if clip.get("fit_mode")=="contain" else "cover",
+                            "source_start_seconds":max(0.0,float(clip.get("source_start_seconds") or 0.0))})
+                        clips.append(clean); cursor+=duration
+                    if cursor<audio_duration-0.75:
+                        raise ValueError(f"Gemini timeline is short by {audio_duration-cursor:.2f} seconds.")
+                    if cursor>audio_duration+max(5.0,len(clips)*0.8):
+                        raise ValueError("Gemini timeline is substantially longer than the narration.")
+                    plan.update({"plan_version":"1.0","run_nonce":nonce,"model_used":model,
+                        "creative_direction":str(plan.get("creative_direction") or style),
+                        "total_audio_seconds":audio_duration,"clips":clips,
+                        "asset_inventory":inventory,"audio_metadata":audio_meta,
+                        "transcript_source":"Chatterbox narration.srt" if srt_path and Path(srt_path).is_file() else "approved script"})
+                    print("GEMINI_EDITING_PLAN_ACCEPTED:",model,"clips=",len(clips),
+                        "audio_seconds=",round(audio_duration,2),"style=",plan["creative_direction"],flush=True)
+                    for clip in clips:
+                        print("GEMINI_EDIT_CLIP:",clip["order"],clip["asset_id"],
+                            f"{clip['narration_start_seconds']:.2f}-{clip['narration_end_seconds']:.2f}",
+                            clip["motion"],clip["transition_in"],clip.get("spoken_words","")[:90],flush=True)
+                    return plan
+                except Exception as exc:
+                    print("GEMINI_EDITING_PLAN_RETRY:",model,"cycle",cycle,"attempt",attempt,
+                        type(exc).__name__,str(exc)[:220],flush=True)
+                finally:
+                    if client is not None:
+                        try: client.close()
+                        except Exception: pass
+        print("GEMINI_EDITING_PLAN_RESTARTING_MODEL_CYCLE:",cycle,flush=True)
+
+
 def _camera_motion_filter(motion: str, duration: float) -> str:
     """Return a bounded FFmpeg zoompan filter for a still image."""
     frames = max(1, int(max(1.0, float(duration)) * 30))
@@ -1706,13 +1885,30 @@ def _camera_motion_filter(motion: str, duration: float) -> str:
     return "zoompan=z='min(zoom+0.0008,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
 
 
-def render(script: dict, media: list[dict], audio_path: Path):
+def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict | None = None):
     import subprocess, math
     validate_audio(audio_path)
     target=OUT/"final_space_reel.mp4"
     plan_scenes=(script.get("visual_plan") or {}).get("scenes",[])
     units=[]
-    for scene_index,scene in enumerate(plan_scenes,1):
+    if editing_plan:
+        inventory=editing_plan.get("asset_inventory",[])
+        asset_map={x["asset_id"]:x for x in inventory}
+        media_by_file={str(x.get("file")):x for x in media}
+        for clip in editing_plan.get("clips",[]):
+            asset=asset_map.get(clip.get("asset_id"))
+            if not asset: raise RuntimeError("Editing plan references unknown asset: "+str(clip.get("asset_id")))
+            source=media_by_file.get(str(asset.get("file")),asset)
+            asset_path=ROOT/str(asset.get("file",""))
+            if not asset_path.is_file(): raise RuntimeError("Editing plan asset file missing: "+str(asset_path))
+            shot=dict(clip)
+            shot["motion"]=clip.get("motion","static")
+            shot["transition_in"]=clip.get("transition_in","fade")
+            shot["article_source_collage"]=bool(source.get("is_article_screenshot_collage") or asset.get("article_screenshot"))
+            units.append((asset_path,asset.get("media_type")=="image",float(clip["duration_seconds"]),shot))
+        print("FFMPEG_APPLYING_GEMINI_EDITING_PLAN:",len(units),"ordered clips",flush=True)
+    else:
+        for scene_index,scene in enumerate(plan_scenes,1):
         scene_no=int(scene.get("scene_no") or scene_index)
         shots=scene.get("shots") if isinstance(scene.get("shots"),list) else [scene]
         for shot_index,shot in enumerate(shots,1):
@@ -1747,23 +1943,29 @@ def render(script: dict, media: list[dict], audio_path: Path):
                     Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
                 print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
                 units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
-    article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
-    if article_collage:
-        units.insert(0,(ROOT/article_collage["file"],False,4.8,{"article_source_collage":True}))
-        print("ARTICLE_COLLAGE_OPENING_BEAT_ENABLED: gentle motion and smooth transition",flush=True)
+    if not editing_plan:
+        article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
+        if article_collage:
+            units.insert(0,(ROOT/article_collage["file"],False,4.8,{"article_source_collage":True}))
+            print("ARTICLE_COLLAGE_OPENING_BEAT_ENABLED: gentle motion and smooth transition",flush=True)
     if not units:
         units=[(ROOT/x["file"],x.get("media_type")=="image",5.0,{}) for x in media if x.get("media_type") in {"image","video"}]
     if not units: raise RuntimeError("No validated visual assets are available for rendering.")
     audio_info=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","json",str(audio_path)],text=True))
     audio_duration=float(audio_info["format"]["duration"])
     transition=.45
-    sequence=[]; timeline=0.0; cursor=0
-    while timeline < audio_duration and len(sequence)<500:
-        path,is_image,duration,shot=units[cursor%len(units)]
-        duration=max(2.0,min(20.0,duration))
-        sequence.append((path,is_image,duration,shot))
-        timeline+=duration-transition if sequence else duration
-        cursor+=1
+    sequence=[]
+    if editing_plan:
+        sequence=[(path,is_image,max(1.0,min(30.0,duration)),shot) for path,is_image,duration,shot in units]
+        print("GEMINI_EDITING_PLAN_SEQUENCE_LOCKED: renderer will not reorder clips",flush=True)
+    else:
+        timeline=0.0; cursor=0
+        while timeline < audio_duration and len(sequence)<500:
+            path,is_image,duration,shot=units[cursor%len(units)]
+            duration=max(2.0,min(20.0,duration))
+            sequence.append((path,is_image,duration,shot))
+            timeline+=duration-transition if sequence else duration
+            cursor+=1
     inputs=[]
     for path,is_image,_,_ in sequence:
         inputs += (["-loop","1","-framerate","30","-i",str(path)] if is_image else ["-stream_loop","-1","-i",str(path)])
@@ -1787,16 +1989,22 @@ def render(script: dict, media: list[dict], audio_path: Path):
     random.shuffle(transitions)
     previous_transition=None
     for i in range(1,len(sequence)):
-        transition_name=transitions[(i-1)%len(transitions)]
-        if transition_name==previous_transition:
+        transition_name=str(sequence[i][3].get("transition_in") or transitions[(i-1)%len(transitions)]) if editing_plan else transitions[(i-1)%len(transitions)]
+        transition_duration=max(0.2,min(0.8,float(sequence[i][3].get("transition_seconds") or transition))) if editing_plan else transition
+        if transition_name==previous_transition and not editing_plan:
             transition_name=transitions[i%len(transitions)]
         nxt=f"[vx{i}]"
-        filters.append(f"{current}{labels[i]}xfade=transition={transition_name}:duration={transition}:offset={max(0.1,offset-transition):.3f}{nxt}")
+        filters.append(f"{current}{labels[i]}xfade=transition={transition_name}:duration={transition_duration}:offset={max(0.1,offset-transition_duration):.3f}{nxt}")
         print("FFMPEG_TRANSITION_SELECTED:",i,transition_name,flush=True)
         previous_transition=transition_name
-        current=nxt; offset+=sequence[i][2]-transition
+        current=nxt; offset+=sequence[i][2]-transition_duration
     # Narration is audio-only. Never burn captions, titles, labels or subtitles into the video.
-    filters.append(f"{current}format=yuv420p[vout]")
+    if editing_plan:
+        planned_duration=sum(x[2] for x in sequence)-sum(max(0.2,min(0.8,float(x[3].get("transition_seconds") or transition))) for x in sequence[1:])
+        pad_seconds=max(0.0,audio_duration-planned_duration)
+        filters.append(f"{current}tpad=stop_mode=clone:stop_duration={pad_seconds:.3f},format=yuv420p[vout]")
+    else:
+        filters.append(f"{current}format=yuv420p[vout]")
     print("VIDEO_TEXT_OVERLAYS_DISABLED: no subtitles, captions or titles are rendered", flush=True)
     command=["ffmpeg","-y","-hide_banner","-loglevel","error",*inputs,"-filter_complex",";".join(filters),
              "-map","[vout]","-map",f"{len(sequence)}:a:0","-shortest","-c:v","libx264","-preset","veryfast",

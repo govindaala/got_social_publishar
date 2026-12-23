@@ -1,0 +1,320 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है, तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं।",
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Editorial collage of international newspaper clippings and digital news articles about policy changes, arranged as an animated opening visual beat.",
+          "search_queries": [
+            "news article collage background",
+            "international news headline layout",
+            "editorial news print montage"
+          ],
+          "preferred_sources": [
+            "The Indian Express",
+            "Al Jazeera",
+            "The Independent",
+            "The Japan Times"
+          ],
+          "fallback_queries": [
+            "newspaper article collage graphic",
+            "news headlines layout vector"
+          ],
+          "motion": "Gentle zoom in and smooth pan across the article clippings",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D architectural conceptual model of a grand parliamentary building expanding outwards to accommodate 850 seats.",
+          "search_queries": [
+            "3d architectural parliament building model",
+            "isometric parliament expansion design",
+            "grand government building 3d art"
+          ],
+          "preferred_sources": [
+            "The Japan Times",
+            "The Guardian"
+          ],
+          "fallback_queries": [
+            "government building 3d render",
+            "parliament architecture concept"
+          ],
+          "motion": "Slow rotation showcasing the grand architectural expansion",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "s1_3",
+          "script_text": "तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Isometric educational diagram of an electoral voter list with names dynamically fading out next to a diminishing food plate.",
+          "search_queries": [
+            "isometric voter list graphic",
+            "voter roll deletion conceptual art",
+            "document list fading vector"
+          ],
+          "preferred_sources": [
+            "Al Jazeera",
+            "The Indian Express"
+          ],
+          "fallback_queries": [
+            "checklist document removal graphic",
+            "voter list editing illustration"
+          ],
+          "motion": "Subtle slide-down motion showing names disappearing from the list",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "news article collage background",
+      "alternate_search_queries": [
+        "international news headline layout",
+        "editorial news print montage"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद, अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है.",
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration of a digital ledger where administrative checkmarks remove multiple entries systematically.",
+          "search_queries": [
+            "digital ledger removal vector",
+            "administrative checklist graphic",
+            "voter revision conceptual art"
+          ],
+          "preferred_sources": [
+            "Al Jazeera",
+            "Reuters"
+          ],
+          "fallback_queries": [
+            "database record deletion icon",
+            "document checklist editing"
+          ],
+          "motion": "Smooth vertical pan down a long digital register",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Infographic-style 3D composition showing a government welfare subsidy box locking shut as an identification card slips away.",
+          "search_queries": [
+            "welfare subsidy denial graphic",
+            "government scheme access illustration",
+            "id card welfare link concept"
+          ],
+          "preferred_sources": [
+            "Al Jazeera"
+          ],
+          "fallback_queries": [
+            "social security box locking",
+            "welfare benefits concept art"
+          ],
+          "motion": "Slow horizontal tracking shot showing the welfare box closing",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "digital ledger removal vector",
+      "alternate_search_queries": [
+        "administrative checklist graphic",
+        "voter revision conceptual art"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "आधिकारिक बयानों और मीडिया रिपोर्ट्स के बीच की यह तस्वीर बेहद दिलचस्प है। एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है। वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।",
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration of a policy podium featuring an abstract administrative stamp marking policy directives.",
+          "search_queries": [
+            "policy podium editorial illustration",
+            "governmental policy stamp concept",
+            "administrative decree graphic"
+          ],
+          "preferred_sources": [
+            "The Indian Express"
+          ],
+          "fallback_queries": [
+            "official podium vector art",
+            "government directive concept"
+          ],
+          "motion": "Subtle push-in towards the policy stamp symbol",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "3D concept art of an ordinary worker carrying a stack of old paper files while navigating complex bureaucratic office corridors.",
+          "search_queries": [
+            "bureaucratic office corridor 3d art",
+            "worker with file stack concept",
+            "administrative paperwork illustration"
+          ],
+          "preferred_sources": [
+            "Al Jazeera",
+            "Reuters"
+          ],
+          "fallback_queries": [
+            "office files stack vector",
+            "bureaucracy maze illustration"
+          ],
+          "motion": "Slow tracking shot moving down a maze-like office hallway",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "policy podium editorial illustration",
+      "alternate_search_queries": [
+        "governmental policy stamp concept",
+        "administrative decree graphic"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "प्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है। स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।",
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "प्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Close-up vector infographic composition of a restaurant menu board where specific dishes are highlighted with red blanking marks.",
+          "search_queries": [
+            "restaurant menu blanking vector",
+            "food menu change infographic",
+            "culinary menu edit illustration"
+          ],
+          "preferred_sources": [
+            "The Independent"
+          ],
+          "fallback_queries": [
+            "restaurant menu items graphic",
+            "food supply change concept"
+          ],
+          "motion": "Subtle pan across the menu board highlighting blank spaces",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D art of an empty dining plate and a closed restaurant signboard under subtle supply strain lighting.",
+          "search_queries": [
+            "empty dining plate 3d render",
+            "restaurant supply crisis concept",
+            "dining table symbolic art"
+          ],
+          "preferred_sources": [
+            "The Independent"
+          ],
+          "fallback_queries": [
+            "empty plate graphic",
+            "restaurant sign vector"
+          ],
+          "motion": "Slow overhead rotation focusing on the empty plate",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "restaurant menu blanking vector",
+      "alternate_search_queries": [
+        "food menu change infographic",
+        "culinary menu edit illustration"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "सत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है, तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "सत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "3D cutaway cross-section showing grand policy files towering above an ordinary citizen tangled between identity cards and a ration booklet.",
+          "search_queries": [
+            "3d cutaway cross section policy",
+            "bureaucratic paperwork maze 3d",
+            "citizen tangled in documents art"
+          ],
+          "preferred_sources": [
+            "The Japan Times",
+            "Al Jazeera"
+          ],
+          "fallback_queries": [
+            "paperwork pile cross section",
+            "bureaucracy conceptual 3d"
+          ],
+          "motion": "Vertical tracking from towering policy files down to the citizen",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Final conceptual editorial art of grand administrative pillars slowly fading into stacks of forgotten paper trails.",
+          "search_queries": [
+            "forgotten paperwork editorial illustration",
+            "administrative claims conceptual art",
+            "policy file stacks vector"
+          ],
+          "preferred_sources": [
+            "The Indian Express",
+            "Reuters"
+          ],
+          "fallback_queries": [
+            "document stack conceptual art",
+            "fading bureaucratic files vector"
+          ],
+          "motion": "Slow fade out with a gentle pull back from the paper stack",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d cutaway cross section policy",
+      "alternate_search_queries": [
+        "bureaucratic paperwork maze 3d",
+        "citizen tangled in documents art"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "news article collage background",
+    "3d architectural parliament building model",
+    "isometric voter list graphic",
+    "digital ledger removal vector",
+    "welfare subsidy denial graphic",
+    "policy podium editorial illustration",
+    "bureaucratic office corridor 3d art",
+    "restaurant menu blanking vector",
+    "empty dining plate 3d render",
+    "3d cutaway cross section policy",
+    "forgotten paperwork editorial illustration"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

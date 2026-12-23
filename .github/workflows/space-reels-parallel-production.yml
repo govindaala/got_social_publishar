@@ -86,6 +86,7 @@ jobs:
           pathlib.Path('parallel_input').mkdir(exist_ok=True)
           pathlib.Path('parallel_input/production_input.json').write_text(json.dumps(package,ensure_ascii=False,indent=2),encoding='utf-8')
           pathlib.Path('parallel_input/script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
+          pathlib.Path('parallel_input/research.json').write_text(json.dumps(package.get('research',{}),ensure_ascii=False,indent=2),encoding='utf-8')
           print('PARALLEL_INPUT_READY scenes=',len(package['visual_plan']['scenes']),'shots=',len(jobs))
           PY
       - uses: actions/upload-artifact@v4
@@ -307,7 +308,8 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core
-          python -m pip install --disable-pip-version-check pillow requests google-genai
+          python -m pip install --disable-pip-version-check pillow requests google-genai playwright
+          python -m playwright install --with-deps chromium
       - name: Validate both manifests and render full Reel
         run: |
           set -euo pipefail
@@ -320,6 +322,7 @@ jobs:
           if not all((imf,amf,wavs,srts)): raise SystemExit('Required image/audio outputs missing')
           im=json.loads(imf[0].read_text(encoding='utf-8')); am=json.loads(amf[0].read_text(encoding='utf-8'))
           script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          research=json.loads((root/'research.json').read_text(encoding='utf-8'))
           p.OUT.mkdir(parents=True,exist_ok=True)
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           expected=json.loads((root/'production_input.json').read_text(encoding='utf-8'))['jobs']; shots=im.get('images',[])
@@ -336,6 +339,10 @@ jobs:
           wav=p.OUT/'narration.wav'; wav.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(wavs[0],wav)
           shutil.copy2(srts[0],p.OUT/'narration.srt')
           assets=[]
+          sourced=p.collect_media_for_scenes(script,research)
+          print('SOURCE_EVIDENCE_MEDIA_READY:',len(sourced),'assets',flush=True)
+          for item in sourced:
+              if item.get('file') and pathlib.Path(item['file']).is_file(): assets.append(item)
           for item in shots:
               dest=p.OUT/'media'/'z_image'/f"scene_{int(item['scene_no']):03d}_shot_{str(item['shot_id']).replace('/','_')}.png"
               assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':int(item['scene_no']),'shot_id':str(item['shot_id']),'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B','ai_generated':True,'bytes':dest.stat().st_size})

@@ -1,0 +1,1081 @@
+{
+  "script": {
+    "topic": "संसद का बढ़ता आकार और वैश्विक व्यापार: प्रशासनिक फैसलों का अनोखा विरोधाभास",
+    "title": "850 सीटों की संसद और व्यापारिक समझौते: कागजी नक्शों के बीच सिमटती घरेलू आवाज",
+    "narration": "जब देश की संसद की सीटों को पचास प्रतिशत बढ़ाकर 850 करने का नया नक्शा खींचा जा रहा है, तब ऐसा लगता है कि लोकतंत्र के गलियारों में कुर्सियों की गिनती ही सबसे बड़ा राष्ट्रीय व्यायाम बन गई है। सरकार ने संसद के निचले सदन यानी लोकसभा की क्षमता को 2011 की जनगणना के आधार पर अधिकतम 850 सीटों तक ले जाने और महिलाओं के लिए एक-तिहाई आरक्षण को आगे बढ़ाने वाले विधेयक को मंजूरी दिला दी है। गृह मंत्री अमित शाह ने इस भारी-भरकम विस्तार को 'एक व्यक्ति, एक वोट, एक मूल्य' बहाल करने की संवैधानिक आवश्यकता बताया है, जबकि विदेशी मीडिया और विश्लेषकों का मानना है कि इस परिसीमन और नए राजनीतिक नक्शे से सत्ताधारी भारतीय जनता पार्टी को एक स्पष्ट चुनावी बढ़त मिल सकती है। एक तरफ केंद्र सरकार वैश्विक मंचों पर बड़े आर्थिक समझौतों के नए आयाम गढ़ रही है—जैसे फ्लोरिडा में हुए जी20 शिखर सम्मेलन के दौरान अमेरिका के साथ पांच सौ अरब डॉलर के अमेरिकी सामान खरीदने का समझौता और कनाडा के साथ द्विपक्षीय व्यापार में पचानवे प्रतिशत टैरिफ घटाने या खत्म करने पर बातचीत का समापन। लेकिन दूसरी तरफ, घरेलू प्रशासनिक मोर्चे पर नियंत्रण के तेवर पूरी तरह सख्त हैं। सूचना प्रौद्योगिकी नियमों के तहत देश में राजनीतिक कार्टूनिस्टों जैसे सतीश आचार्य और मंजुल के सोशल मीडिया अकाउंट्स और पोस्ट्स पर भौगोलिक प्रतिबंध लगाए जाने की खबरें सामने आई हैं, जिससे राजनीतिक व्यंग्य की आज़ादी पर कानूनी पाबंदियों के बादल गहरे हुए हैं। इन कार्टूनिस्टों के खातों पर लगी रोक को लेकर सरकार या संबंधित विभाग की ओर से कोई आधिकारिक जवाब उपलब्ध स्रोतों में नहीं मिला है। आम नागरिक के लिए यह एक अजीब सा विरोधाभास है: एक ओर विदेशी बाजारों के साथ व्यापारिक समझौतों का रेड कार्पेट बिछाया जा रहा है, और दूसरी ओर घरेलू स्तर पर राजनीतिक नक्शों के फेरबदल और अभिव्यक्ति के कड़े नियमों का दायरा बढ़ाया जा रहा है। जब संसद की दीवारें और सीटें दोनों ही पचास प्रतिशत चौड़ी हो रही हैं, तो देखना यह है कि इसमें आम जनता की असली आवाज के लिए कितनी जगह बचती है।",
+    "caption": "संसद की सीटों को बढ़ाकर 850 करने के फैसलों और वैश्विक व्यापार समझौतों के बीच, घरेलू प्रशासनिक नियंत्रण और व्यंग्य पर पाबंदियों की अनूठी तस्वीर।",
+    "hashtags": [
+      "#ParliamentExpansion",
+      "#Delimitation",
+      "#PoliticalSatire",
+      "#GlobalTrade",
+      "#ModiGovernment",
+      "#ITRules",
+      "#IndianPolitics"
+    ],
+    "seo_keywords": [
+      "संसद विस्तार",
+      "लोकसभा परिसीमन",
+      "भारत अमेरिका व्यापार समझौता",
+      "कनाडा सीईपीए",
+      "राजनीतिक व्यंग्य",
+      "सूचना प्रौद्योगिकी नियम",
+      "भारतीय राजनीति"
+    ],
+    "source_notes": "Based on foreign media reports and official announcements regarding India's parliamentary delimitation bill passing the lower house, US-India trade pact, Canada-India CEPA negotiations, and IT Rules restrictions on political cartoonists.",
+    "source_urls": [
+      "https://www.bbc.co.uk/news/articles/cmge3ld1vvxdo"
+    ],
+    "research_scope": "foreign media coverage of Indian central government policies, decisions and administration",
+    "model_used": "gemini-3.5-flash-lite",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "attribution_issues": [],
+      "verdict": "Approved. The script accurately reflects verified facts, quotes, and analysis from the research data without any factual errors, unsupported claims, or attribution mistakes. It maintains a satirical and witty critique targeting the central government's policy paradox between global trade openings and domestic regulatory controls, with proper attribution of unavailable official responses where noted.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "संसद का बढ़ता आकार और वैश्विक व्यापार: प्रशासनिक फैसलों का अनोखा विरोधाभास",
+      "title": "850 सीटों की संसद और व्यापारिक समझौते: कागजी नक्शों के बीच सिमटती घरेलू आवाज",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "जब देश की संसद की सीटों को पचास प्रतिशत बढ़ाकर 850 करने का नया नक्शा खींचा जा रहा है...",
+          "shots": [
+            {
+              "shot_id": "scene_1_shot_1",
+              "script_text": "जब देश की संसद की सीटों को पचास प्रतिशत बढ़ाकर 850 करने का नया नक्शा खींचा जा रहा है, तब ऐसा लगता है कि लोकतंत्र के गलियारों में कुर्सियों की गिनती ही सबसे बड़ा राष्ट्रीय व्यायाम बन गई है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Collage of official news article web pages from BBC News and The Guardian detailing India's parliamentary delimitation bill passing the lower house.",
+              "search_queries": [
+                "BBC news article India delimitation bill",
+                "The Guardian article India parliament expansion 850 seats",
+                "news coverage India electoral map redrawing"
+              ],
+              "preferred_sources": [
+                "BBC News",
+                "The Guardian"
+              ],
+              "fallback_queries": [
+                "India parliament expansion news report",
+                "delimitation bill 850 seats media coverage"
+              ],
+              "motion": "tilt_down",
+              "overlay_text": "",
+              "visual_purpose": "source_evidence_context",
+              "image_prompt": "Vertical 9:16 high-angle isometric view displaying floating digital news pages floating in a clean studio space. In the foreground, stylized translucent news article cards tilt sideways. The midground features layered digital news panels displaying stylized graphical newspaper layouts about parliamentary seat expansion. The background consists of a soft neutral matte backdrop with subtle geometric grid lines. Balanced studio diffuse lighting illuminates the matte paper surfaces without harsh shadows. The color palette utilizes muted teal, cream, and deep blue tone accents. All visual elements stay strictly centered with generous margin safety. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "high-angle",
+              "depth_design": "Foreground translucent cards, midground layered news panels, background neutral matte backdrop."
+            },
+            {
+              "shot_id": "scene_1_shot_2",
+              "script_text": "सरकार ने संसद के निचले सदन यानी लोकसभा की क्षमता को 2011 की जनगणना के आधार पर अधिकतम 850 सीटों तक ले जाने और महिलाओं के लिए एक-तिहाई आरक्षण को आगे बढ़ाने वाले विधेयक को मंजूरी दिला दी है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Isometric 3D cutaway architectural diagram of a large semicircular legislative hall expanding outward, showing green parliamentary benches multiplying from 543 to 850 with highlighted sections for female representation.",
+              "search_queries": [
+                "3d isometric parliament chamber floorplan expansion",
+                "isometric parliamentary seat capacity diagram",
+                "3d architectural cross section legislative assembly seats"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "3d floorplan layout parliament hall seats",
+                "isometric council chamber seats graphic"
+              ],
+              "motion": "slow_zoom_out",
+              "overlay_text": "",
+              "visual_purpose": "explanatory_visual",
+              "image_prompt": "Vertical 9:16 three-quarter camera angle shot showing an isometric architectural 3D cutaway of a parliamentary assembly hall. In the foreground, green legislative benches expand outward in concentric semicircular rows. The midground displays the central podium and speaker rostrum surrounded by multiplied seating sections, with highlighted golden seats representing female representation. The background reveals beige sandstone walls extending smoothly into neutral empty space. Flat soft lighting illuminates matte wooden textures and fabric surfaces. The color palette features sage green, warm sandstone, terracotta, and soft gold accents, keeping key subjects safe. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "three-quarter",
+              "depth_design": "Foreground expanding green benches, midground speaker rostrum and golden seats, background sandstone walls."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "BBC news article India delimitation bill",
+          "alternate_search_queries": [
+            "The Guardian article India parliament expansion 850 seats",
+            "news coverage India electoral map redrawing"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "गृह मंत्री अमित शाह ने इस भारी-भरकम विस्तार को 'एक व्यक्ति, एक वोट, एक मूल्य' बहाल करने की संवैधानिक आवश्यकता बताया है...",
+          "shots": [
+            {
+              "shot_id": "scene_2_shot_1",
+              "script_text": "गृह मंत्री अमित शाह ने इस भारी-भरकम विस्तार को 'एक व्यक्ति, एक वोट, एक मूल्य' बहाल करने की संवैधानिक आवश्यकता बताया है,",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Authentic news photograph of Union Home Minister Amit Shah addressing lawmakers inside the Indian Parliament.",
+              "search_queries": [
+                "Amit Shah speaking in Lok Sabha parliament",
+                "Amit Shah official address parliament delimitation"
+              ],
+              "preferred_sources": [
+                "Press Information Bureau",
+                "ANI News Photo",
+                "PTI Photo"
+              ],
+              "fallback_queries": [
+                "Amit Shah Union Home Minister speech",
+                "Amit Shah parliament photo"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "visual_purpose": "named_person_context",
+              "image_prompt": "Vertical 9:16 low-angle medium shot depicting a stylized 3D editorial figure of an official spokesperson gesturing calmly at a polished wooden podium. In the foreground, a modern metallic microphone stand establishes clear depth. The midground showcases the speaker standing upright inside an official assembly room. The background features structured wood-paneled walls with simple geometric national symbols rendered in smooth 3D relief. Even daylight lamp illumination casts soft shadows across clay-texture surfaces. The color palette relies on dark navy, warm mahogany brown, and subtle off-white tones. Composition maintains wide safety margins around the main silhouette. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "low-angle",
+              "depth_design": "Foreground metallic microphone stand, midground spokesperson at wooden podium, background wood-paneled wall."
+            },
+            {
+              "shot_id": "scene_2_shot_2",
+              "script_text": "जबकि विदेशी मीडिया और विश्लेषकों का मानना है कि इस परिसीमन और नए राजनीतिक नक्शे से सत्ताधारी भारतीय जनता Party को एक स्पष्ट चुनावी बढ़त मिल सकती है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "3D symbolic editorial map illustration of India divided into electoral puzzle pieces, with northern and central regions expanding in proportion to parliamentary weight.",
+              "search_queries": [
+                "3d symbolic electoral map of India puzzle pieces",
+                "conceptual 3d map delimitation parliamentary constituencies",
+                "editorial political map illustration voting weight"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Reuters"
+              ],
+              "fallback_queries": [
+                "3d abstract map India electoral boundaries",
+                "symbolic political map representation"
+              ],
+              "motion": "pan_left_to_right",
+              "overlay_text": "",
+              "visual_purpose": "explanatory_visual",
+              "image_prompt": "Vertical 9:16 eye-level shot showing a 3D symbolic map illustration of India composed of interlocking electoral puzzle pieces. In the foreground, smaller Southern regional puzzle pieces rest quietly on a neutral platform. The midground features expanding Northern and Central geographic puzzle segments growing proportionally in height and size. The background shows an uncluttered studio wall with faint grid lines indicating spatial expansion. Uniform soft lighting illuminates matte clay surfaces without specular glare. The palette uses deep saffron, olive green, dusty terracotta, and muted cream tones, framed centrally with room for cropping. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground southern puzzle pieces, midground expanding northern/central segments, background uncluttered studio wall."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "Amit Shah speaking in Lok Sabha parliament",
+          "alternate_search_queries": [
+            "Amit Shah official address parliament delimitation"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "एक तरफ केंद्र सरकार वैश्विक मंचों पर बड़े आर्थिक समझौतों के नए आयाम गढ़ रही है—जैसे फ्लोरिडा में हुए जी20 शिखर सम्मेलन के दौरान...",
+          "shots": [
+            {
+              "shot_id": "scene_3_shot_1",
+              "script_text": "एक तरफ केंद्र सरकार वैश्विक मंचों पर बड़े आर्थिक समझौतों के नए आयाम गढ़ रही है—जैसे फ्लोरिडा में हुए जी20 शिखर सम्मेलन के दौरान अमेरिका के साथ पांच सौ अरब डॉलर के अमेरिकी सामान खरीदने का समझौता",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "3D conceptual illustration of a bilateral trade bridge between India and the United States, showing container ships loaded with high-tech goods, aircraft engines, and energy fuel moving across a globe.",
+              "search_queries": [
+                "3d trade bridge India United States cargo ship illustration",
+                "conceptual global trade deal 500 billion dollars graphic",
+                "3d bilateral trade infographic container ships"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "global trade shipping 3d visual art",
+                "international trade deal concept diagram"
+              ],
+              "motion": "slow_zoom_out",
+              "overlay_text": "",
+              "visual_purpose": "explanatory_visual",
+              "image_prompt": "Vertical 9:16 eye-level conceptual illustration depicting an arching bilateral trade bridge spanning across a stylized globe surface. In the foreground, stylized miniature cargo vessels carry miniature jet engines, energy barrels, and silicon chips along bright directional blue arrows. The midground highlights two stylized landmasses representing India and the United States connected by the sleek trade bridge. The background features a clean gradient pastel sky with soft floating clouds. Flat studio lighting provides balanced clarity across matte ceramic textures. The restrained palette blends sky blue, navy, burnt orange, and smooth silver. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground cargo vessels with jet engines, midground trade bridge connecting India and US, background gradient pastel sky."
+            },
+            {
+              "shot_id": "scene_3_shot_2",
+              "script_text": "और कनाडा के साथ द्विपक्षीय व्यापार में पचानवे प्रतिशत टैरिफ घटाने या खत्म करने पर बातचीत का समापन।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Isometric 3D educational visual showing balance scales between India and Canada flags, with tariff barriers lowering down to 95 percent open green pathways.",
+              "search_queries": [
+                "3d isometric trade agreement India Canada tariff reduction",
+                "bilateral tariff removal diagram 3d illustration",
+                "economic partnership agreement concept visual"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "iStock"
+              ],
+              "fallback_queries": [
+                "3d infographic trade barrier lowering",
+                "bilateral trade scale graphic"
+              ],
+              "motion": "tilt_down",
+              "overlay_text": "",
+              "visual_purpose": "explanatory_visual",
+              "image_prompt": "Vertical 9:16 high-angle isometric 3D visual presenting a balanced trade scale standing on a smooth platform. In the foreground, stylized flag symbols of India and Canada balance on dual metal pans. The midground features heavy tariff barrier walls lowering smoothly onto green open pathway pathways marked with a 95 percent icon indicator. The background presents a plain muted gray backdrop with subtle horizontal divider lines. Clean shadowless overhead lighting highlights smooth clay and matte resin textures. The color palette features forest green, soft white, crimson red, and muted silver tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "high-angle",
+              "depth_design": "Foreground flag symbols on trade scale, midground lowering tariff barrier walls, background plain muted gray backdrop."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "3d trade bridge India United States cargo ship illustration",
+          "alternate_search_queries": [
+            "conceptual global trade deal 500 billion dollars graphic",
+            "3d bilateral trade infographic container ships"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "लेकिन दूसरी तरफ, घरेलू प्रशासनिक मोर्चे पर नियंत्रण के तेवर पूरी तरह सख्त हैं...",
+          "shots": [
+            {
+              "shot_id": "scene_4_shot_1",
+              "script_text": "लेकिन दूसरी तरफ, घरेलू प्रशासनिक मोर्चे पर नियंत्रण के तेवर पूरी तरह सख्त हैं। सूचना प्रौद्योगिकी नियमों के तहत देश में राजनीतिक कार्टूनिस्टों जैसे सतीश आचार्य और मंजुल के सोशल मीडिया अकाउंट्स और पोस्ट्स पर भौगोलिक प्रतिबंध लगाए जाने की खबरें सामने आई हैं,",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Symbolic editorial illustration of a digital drawing tablet screen with a political satirical pencil sketch being locked behind a digital metallic padlock under Information Technology regulatory rules.",
+              "search_queries": [
+                "digital tablet drawing locked padlock editorial illustration",
+                "political satire restriction cartoon concept visual",
+                "social media geoblock lock digital art"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "digital art restricted tablet lock illustration",
+                "satire restricted online graphic"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "visual_purpose": "explanatory_visual",
+              "image_prompt": "Vertical 9:16 eye-level shot depicting a graphic designer's digital tablet resting horizontally on a minimalist desk. In the foreground, a sleek digital stylus pen lies alongside the tablet edge. The midground displays the tablet screen featuring a satirical pencil sketch of a political character, with a prominent matte metallic digital padlock locking over the artwork. The background shows a simple soft gray studio environment with faint ambient glow. Neutral even studio lighting illuminates the smooth plastic and screen surfaces softly. The color palette utilizes charcoal gray, muted silver, pale amber, and graphite tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground digital stylus pen, midground tablet with political sketch and digital padlock, background minimalist gray studio environment."
+            },
+            {
+              "shot_id": "scene_4_shot_2",
+              "script_text": "जिससे राजनीतिक व्यंग्य की आज़ादी पर कानूनी पाबंदियों के बादल गहरे हुए हैं। इन कार्टूनिस्टों के खातों पर लगी रोक को लेकर सरकार या संबंधित विभाग की ओर से कोई आधिकारिक जवाब उपलब्ध स्रोतों में नहीं मिला है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Atmospheric 3D minimal art depicting an artist's empty drawing easel under heavy storm clouds, with a giant legal gavel resting softly over paintbrushes.",
+              "search_queries": [
+                "artistic freedom free speech cloud dark 3d visual",
+                "artist easel under storm clouds political satire visual",
+                "minimalist 3d legal gavel easel concept art"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "iStock"
+              ],
+              "fallback_queries": [
+                "gavel artist paintbrush atmospheric photo",
+                "free expression restriction conceptual art"
+              ],
+              "motion": "subtle_parallax",
+              "overlay_text": "",
+              "visual_purpose": "atmosphere",
+              "image_prompt": "Vertical 9:16 eye-level minimal 3D art shot portraying an artist's empty wooden drawing easel standing alone. In the foreground, a giant symbolic legal wooden gavel rests softly beside scattered graphite pencils and unused paintbrushes on a tabletop. The midground centers on the wooden easel holding a blank white canvas frame. The background features subtle dark storm clouds rendered in stylized smooth volumetric shapes. Soft diffused overcast lighting casts gentle shadows on matte wooden textures. The color palette combines deep slate blue, charcoal gray, natural pine wood, and off-white tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground legal wooden gavel and paintbrushes, midground wooden easel with blank canvas, background dark volumetric storm clouds."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "digital tablet drawing locked padlock editorial illustration",
+          "alternate_search_queries": [
+            "political satire restriction cartoon concept visual",
+            "social media geoblock lock digital art"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "आम नागरिक के लिए यह एक अजीब सा विरोधाभास है: एक ओर विदेशी बाजारों के साथ व्यापारिक समझौतों का रेड कार्पेट बिछाया जा रहा है...",
+          "shots": [
+            {
+              "shot_id": "scene_5_shot_1",
+              "script_text": "आम नागरिक के लिए यह एक अजीब सा विरोधाभास है: एक ओर विदेशी बाजारों के साथ व्यापारिक समझौतों का रेड कार्पेट बिछाया जा रहा है, और दूसरी ओर घरेलू स्तर पर राजनीतिक नक्शों के फेरबदल और अभिव्यक्ति के कड़े नियमों का दायरा बढ़ाया जा रहा है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Split-screen style 3D editorial graphic: left side features a bright red carpet rolled out for global container ships, right side features tight security gates around redrawn constituency maps.",
+              "search_queries": [
+                "3d split screen visual global trade vs domestic restriction",
+                "red carpet global trade redrawn map split editorial illustration",
+                "conceptual policy paradox graphic red carpet legal gate"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "3d policy paradox editorial visual",
+                "split graphic open trade domestic control"
+              ],
+              "motion": "pan_left_to_right",
+              "overlay_text": "",
+              "visual_purpose": "explanatory_visual",
+              "image_prompt": "Vertical 9:16 eye-level split-screen visual illustration displaying contrasting policy themes. The left foreground and midground feature a plush red carpet extending smoothly towards global cargo ships on calm blue water. The right foreground and midground feature rigid metallic security gates and chain links surrounding redrawn electoral map boundaries. The background consists of a unified neutral matte backdrop seamlessly blending both sides. Bright clear daylight illuminates smooth clay and fabric surfaces evenly. The restrained palette pairs vivid crimson red, deep ocean blue, industrial gray, and soft bronze tones. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground red carpet and security gates, midground cargo ships and redrawn map boundaries, background unified neutral backdrop."
+            },
+            {
+              "shot_id": "scene_5_shot_2",
+              "script_text": "जब संसद की दीवारें और सीटें दोनों ही पचास प्रतिशत चौड़ी हो रही हैं, तो देखना यह है कि इसमें आम जनता की असली आवाज के लिए कितनी जगह बचती है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Cutaway 3D concept art of massive expanding parliament stone walls pushing outward, while a small non-identifiable silhouette of a citizen stands holding a microphone in the center hall.",
+              "search_queries": [
+                "3d cutaway expanding parliament building silhouette citizen",
+                "concept art expanding legislative building small citizen voice",
+                "editorial illustration parliament expansion citizen perspective"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "iStock"
+              ],
+              "fallback_queries": [
+                "3d architectural concept parliament expansion",
+                "symbolic citizen in giant hall graphic"
+              ],
+              "motion": "tilt_up",
+              "overlay_text": "",
+              "visual_purpose": "explanatory_visual",
+              "image_prompt": "Vertical 9:16 low-angle cutaway 3D concept shot depicting the interior of a massive parliamentary chamber. In the foreground, massive architectural stone walls push outward, expanding the physical hall volume. The midground shows a small, simplified silhouette of a citizen holding a small classic microphone on a raised circular floor. The background reveals a grand domed ceiling with clean geometric skylight panels letting in soft zenith light. Diffuse even illumination brightens matte sandstone walls and smooth floor tiles. The color palette focuses on beige sandstone, dark charcoal, and soft gold. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "low-angle",
+              "depth_design": "Foreground expanding stone walls, midground small citizen silhouette with microphone, background grand domed ceiling."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "3d split screen visual global trade vs domestic restriction",
+          "alternate_search_queries": [
+            "red carpet global trade redrawn map split editorial illustration",
+            "conceptual policy paradox graphic red carpet legal gate"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "BBC news article India delimitation bill",
+        "3d isometric parliament chamber floorplan expansion",
+        "Amit Shah speaking in Lok Sabha parliament",
+        "3d symbolic electoral map of India puzzle pieces",
+        "3d trade bridge India United States cargo ship illustration",
+        "3d isometric trade agreement India Canada tariff reduction",
+        "digital tablet drawing locked padlock editorial illustration",
+        "artistic freedom free speech cloud dark 3d visual",
+        "3d split screen visual global trade vs domestic restriction",
+        "3d cutaway expanding parliament building silhouette citizen"
+      ],
+      "video_search_queries": [],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash",
+      "visual_style": "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a unified 3D editorial design aesthetic featuring smooth matte textures, earthy terracotta, sage green, dark navy, and muted sandstone tones across all scenes. Subjects and key elements are centered with wide margins suitable for 9:16 vertical motion framing.",
+      "prompt_model": "gemini-3.5-flash"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "What Modi’s divisive new electoral map means for India’s weakened democracy  | World news | The Guardian",
+        "url": "https://www.theguardian.com/world/2026/dec/07/this-is-india-narendra-modi-hindu-delimitation-electoral-changes",
+        "published_date": "2026-12-08T07:30:53.000Z",
+        "text": "What Modi’s divisive new electoral map means for India’s weakened democracy | World news | The Guardian\n\nElection officials carry sealed electronic voting machines in 2024. The electoral map could look quite different with BJP changes. Photograph: Rafiq Maqbool/AP\n\nView image in fullscreen\n\nElection officials carry sealed electronic voting machines in 2024. The electoral map could look quite different with BJP changes. Photograph: Rafiq Maqbool/AP\n\n# What Modi’s divisive new electoral map means for India’s weakened democracy \n\nA contentious bill to radically supersize parliament and redraw constituencies could have far-reaching consequences. Plus, a stolen Taj Mahal panel goes to auction\n\nNiha Masih\n\nTue 8 Dec 2026 02.30 EST\n\nLast modified on Tue 8 Dec 2026 04.50 EST\n\nI n his 12 years in power, prime minister Narendra Modi has sought to recast India’s secular republic into a Hindu nationalist state. Now, through a divisive bill that will expand parliament and redraw electoral constitue"
+      },
+      {
+        "title": "Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada - The Globe and Mail",
+        "url": "https://www.theglobeandmail.com/world/article-india-narendra-modi-patch-up-relations-canada-trapped-us-china/",
+        "published_date": "2026-12-10T11:00:00.000Z",
+        "text": "Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada - The Globe and Mail\n\nTrapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada\n\n# Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada\n\nJames Griffiths Asia correspondent\n\nNeha Bhatt\n\nHong kong and new delhi\n\nPublished December 10, 2026\n\nOpen this photo in gallery:\n\nIndia's Prime Minister Narendra Modi speaks to supporters at the BJP headquarters in New Delhi on Dec. 3. Anushree Fadnavis/Reuters\n\nIndian Prime Minister Narendra Modi is nothing if not a survivor. \n\nAfter a year of protests and political setbacks, Mr. Modi is on the verge of enacting a controversial plan to expand the lower house of India’s parliament by more than half, greatly increasing the number of seats reserved for women − but also providing an electoral advantage to his already dominant Bharatiya Janata Party (BJP). \n\nWhile the passage of that law will give Mr. Modi a welcome boost domestically, his position on the world stage remains a surprisingly weak one − marginalized by both the United States and China − as he heads to Toronto and Ottawa this week, on Dec. 11 and 12, for his first state visit to Canada in more than a decade.\n\nThat may partly explain why Mr. Modi also plans to hold a rally at Toronto’s Rogers Centre stadium on Friday that’s expected to draw more than 30,000 supporters, something he has also done during visits to the U.S., Australia and Britain. Prime Minister Mark Carney will not be in attendance.\n\n“Modi’s global profile has been badly damaged over the past year or two,” said Sanjaya Baru, a New Delhi-based political commentator and policy analyst. “I don’t think the same Modi is going to Canada who would have gone a few years back. His stature has taken a hit, and internationally he is no longer seen as tall as he was initially thought.” \n\nBoth Ottawa and New Delhi are hoping to finalize a comprehensive economic partnership agreement during Mr. Modi’s visit. Negotiations have been going on for months, and Foreign Affairs Minister Anita Anand said a deal could double bilateral trade to $70-billion annually "
+      },
+      {
+        "title": "India-US trade deal: What do Delhi and Washington gain from the $500bn pact? - BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmge3ld1vvxdo",
+        "published_date": "2026-12-16T00:42:39.000Z",
+        "text": "India-US trade deal: What do Delhi and Washington gain from the $500bn pact? - BBC News\n\n# India-US trade deal: What do both sides gain from the $500bn pact?\n\nImage source, AFP via Getty Images\n\nImage caption, Donald Trump shakes hands with Narendra Modi at the signing ceremony for the trade deal on the sidelines of the G20 summit in Florida\n\nBy\n\nSoutik Biswas\n\nIndia correspondent\n\nPublished\n\n16 December 2026\n\nA landmark trade deal between India and the US promises to ease tensions and expand economic ties, with Delhi committing to buy $500bn (£389bn) worth of American goods over the next five years.\n\nBut with key tariff concessions still to be finalised, questions remain over what each side has gained and how the benefits will be shared.\n\nThe agreement, signed by US President Donald Trump and Indian Prime Minister Narendra Modi at the G20 summit in Florida, marks a breakthrough in nearly two years of negotiations. \n\nBut experts say it is unclear what India will gain in return for opening up its market to American goods.\n\nThe two governments say the first phase of their bilateral trade agreement has reached a \"substantial conclusion\", external. \n\nThey aim to more than double annual bilateral trade in goods and services to $500bn by 2030, from roughly $240bn in 2025.\n\nImage source, NurPhoto via Getty Images\n\nImage caption, A saffron farmer in Kashmir - India says $1.8bn worth of agricultural exports, including spices, will receive preferential duties under the trade deal\n\nFor Trump, the headline number is hard to miss. \n\nIndia's proposed purchases include American energy, aircraft and aircraft engines, technology products, graphics processing units, data-centre equipment and coking coal. Trump specifically highlighted purchases of Boeing aircraft.\n\nFor Modi, the prize is different: a reduction in the additional tariffs imposed or threatened by Washington, greater access for Indian exporters and, perhaps most importantly, an easing of the trade tensions that have threatened to spill into the wider strategic relationship.\n\nBut the small print matters considerably more than the headline numbers.\n\nThe final US tariff rate on Indian goods will depend partly on the out"
+      },
+      {
+        "title": "US religious freedom panel says India is targeting minorities in voter roll revisions | Reuters",
+        "url": "https://www.reuters.com/5f374b32b07b/world/india/us-religious-freedom-panel-says-india-is-targeting-minorities-voter-roll-2026-11-19/",
+        "published_date": "2026-11-19T23:44:15.000Z",
+        "text": "US religious freedom panel says India is targeting minorities in voter roll revisions | Reuters\n\n# US religious freedom panel says India is targeting minorities in voter roll revisions\n\nBy Kanishka Singh\n\nNovember 19, 2026 11:44 PM Updated November 20, 2026\n\nItem 1 of 3 Sahida Fakir, who says she was pushed into Bangladesh by Indian border guards after her name was dropped from the voter list in India's West Bengal state during a revision of electoral rolls, speaks to her husband on a video call at her current residence in Satkhira, Bangladesh, November 2, 2026. REUTERS/Mohammad Ponir Hossain/File Photo\n\n[1/3] Sahida Fakir, who says she was pushed into Bangladesh by Indian border guards after her name was dropped from the voter list in India's West Bengal state during a revision of electoral rolls,... Purchase Licensing Rights, opens new tab Read more\n\n- Panel chair says India is targeting Muslims by removing them from voter rolls\n- Voter roll revisions had sparked protests\n- India say"
+      },
+      {
+        "title": "India’s lower house passes divisive bill to increase number of MPs and redraw political map | India | The Guardian",
+        "url": "https://www.theguardian.com/world/2026/dec/01/india-passes-bill-increase-number-mps-redraw-political-map-modi",
+        "published_date": "2026-12-01T13:26:17.000Z",
+        "text": "India’s lower house passes divisive bill to increase number of MPs and redraw political map | India | The Guardian\n\nThe vote is a highly consequential victory for Narendra Modi’s (pictured) government. Photograph: Pyotr Kovalev/Pool Sputnik Kremlin/AP\n\nView image in fullscreen\n\nThe vote is a highly consequential victory for Narendra Modi’s (pictured) government. Photograph: Pyotr Kovalev/Pool Sputnik Kremlin/AP\n\n# India’s lower house passes divisive bill to increase number of MPs and redraw political map\n\nNarendra Modi’s government narrowly wins vote at second attempt as several opposition parties switch sides\n\nHannah Ellis-Petersen in Delhi\n\nTue 1 Dec 2026 08.26 EST\n\nLast modified on Tue 1 Dec 2026 21.30 EST\n\nIndia’s parliament has voted to pass a divisive bill that will expand the number of MPs by 50% and redraw electoral boundaries, after Narendra Modi’s government failed in a previous attempt to get delimitation approved over fears of gerrymandering.\n\nIn a highly consequential vict"
+      },
+      {
+        "title": "India bans foreigners and OCI holders from participating in anti-government protests",
+        "url": "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+        "published_date": "2026-12-22T07:46:08.000Z",
+        "text": "India bans foreigners and OCI holders from participating in anti-government protests\n\n# India bans foreigners from joining anti-government protests\n\n22 hours ago\n\nCherylann Mollan Mumbai\n\nEPA/Shutterstock\n\nIndia has barred foreigners and overseas citizens from participating in strikes and protests against the government or its development projects.\n\nPeople violating the rule may be refused entry into India or denied permission to stay in the country.\n\nThe order comes weeks after Bollywood actor Imran Khan was ordered to leave India after he participated in a protest against India's election chief. He is an American citizen who holds an Overseas Citizen of India (OCI) card, which allows people of Indian origin to visit and stay in the country.\n\nKhan has challenged the order in court.\n\nOpposition leaders have criticised the ban, saying it reveals the government's insecurity.\n\nThe Bharatiya Janata Party's (BJP) federal minister Giriraj Singh defended the ban, saying \"no foreigner has the right to interfere in India's internal affairs\".\n\nThe new rule was issued by the Home Ministry on Monday under the Immigration and Foreigners (Second Amendment) Order, 2026, taking immediate effect.\n\nGetty Images\n\nActor Imran Khan was asked to leave India after he participated in a protest\n\nThough most visas require people to engage only in the activities they are travelling to the destination country for - like work or tourism - they do not explicitly ban participation in protests. However, in practice, engaging in political activities can be treated as grounds for removal.\n\nIndia has now eliminated this grey area by amending the rules to explicitly ban foreigners and OCI cardholders from participating in any \"movement, speech or activity which is prejudicial to the interests of the State or promotes class or communal hatred or disturbs public tranquillity\".\n\nThe rules further state that no foreigner, while in India, shall participate in \"protest, marches, picketing, strikes etc or agitation against the State or development works of the State\".\n\nManish Tewari, an MP from India's opposition Congress party, said the ban was the \"surest indicator\" of the government's insecurity.\n\n\"Th"
+      },
+      {
+        "title": "India bans ‘overseas citizens’, foreigners from antigovernment protests | Politics News | Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests",
+        "published_date": "2026-12-22T11:52:13.000Z",
+        "text": "India bans ‘overseas citizens’, foreigners from antigovernment protests | Politics News | Al Jazeera\n# India bans ‘overseas citizens’, foreigners from antigovernment protests\n*People holding Overseas Citizen of India (OCI) cards and other foreign nationals barred from participating in strikes and protests.*\nSecurity personnel detain a protester seeking the resignation of India's Chief Election Commissioner Gyanesh Kumar, in New Delhi, India, October 10, 2026 [Adnan Abidi/Reuters]\nBy Al Jazeera Staff\nPublished On 22 Dec 2026 22 Dec 2026\nIndia has banned people holding Overseas Citizen of India (OCI) cards and foreign nationals from participating in strikes and protests against the government or development projects it is associated with.\nThe rule was announced on Monday by India’s Home Ministry and takes effect immediately.\nThe ban includes movements, speeches, activities or unlawful assemblies considered “harmful to the interest” of the state.\nThose seen violating the rule could be refused entry into the country or denied permission to stay in India.\nThe announcement came weeks after Bollywood actor Imran Khan was ordered to leave India after he joined the protests against Chief Election Commissioner Gyanesh Kumar, who is accused of electoral fraud allegedly aimed at helping the governing Bharatiya Janata Party (BJP).\nProtesters have demanded Kumar’s resignation over a controversial revision of electoral rolls that saw the removal of nearly 10 percent of India’s voters – many of them Muslims.\nThe Election Commission of India and the BJP deny accusations that the revision was made to favour the right-wing party.\nKhan, 43, is an American citizen and holds an OCI card, which allows foreign citizens of Indian origin to live and work in India indefinitely. India does not allow dual citizenship.\nIn October, Khan was arrested in Mumbai after joining a protest rally called by the Cockroach Janta Party, a youth-led movement that has gained a huge following across the country.\nKhan was later ordered to leave India, which he challenged in the Bombay High Court. The court granted him interim protection after he submitted an unconditional apology.\nThe opposition Indian Natio"
+      },
+      {
+        "title": "India delimitation: Who wins or loses with a bigger parliament?",
+        "url": "https://www.bbc.com/news/articles/c60qjpp72l3go",
+        "published_date": "2026-12-02T01:15:13.000Z",
+        "text": "India delimitation: Who wins or loses with a bigger parliament?\n\n# India wants a bigger parliament – but who wins, who loses?\n\n2 December 2026\n\nSoutik Biswas India correspondent\n\nHindustan Times via Getty Images\n\nAn election rally in Uttar Pradesh, India's most populous state, which sends 80 MPs to the Lok Sabha, the largest share of any state\n\nIndia has settled how big its parliament should be. The more contentious question is how its electoral boundaries will be drawn - and by whom.\n\nNarendra Modi's government has secured approval from the lower house of parliament for a sweeping expansion of India's legislature, overcoming an earlier defeat by offering states a guarantee that none would lose its share of seats.\n\nThe revised delimitation package will increase the lower house or Lok Sabha's strength by 50% to a maximum of 850 seats; bring forward the reservation of one-third of the seats for women; and raise the maximum strength of state assemblies from 500 to 650 members. The upper house, Rajya Sabha, will remain unchanged at 245 members.\n\nThe bill also paves the way for constituencies to be redrawn using the 2011 census, rather than waiting for a new population count.\n\nThe victory is a political breakthrough for the government. But many believe the compromise that helped it get there addresses one of delimitation's biggest immediate anxieties - the south's fear of losing representation - without settling the deeper questions about federalism, equal voting power or who controls the drawing of India's electoral map.\n\nAFP via Getty Images\n\nWomen MPs celebrate outside parliament in 2010, after the Women's Reservation Bill was passed in the upper House. The legislation took another 16 years to move towards implementation.\n\nThe government calls this a constitutional necessity. Population changes have left constituencies unevenly sized, it argues. Amit Shah, the home minister, casts the exercise as a restoration of \"one person, one vote, one value\", pointing to constituencies with more than two million voters per MP.\n\nThe harder question has been how to divide seats between states. \n\nA fresh allocation based strictly on population would reward the faster-growing, po"
+      },
+      {
+        "title": "Satish Acharya, Manjul: India's cartoonists built an audience online - now their posts are being restricted",
+        "url": "https://www.bbc.com/news/articles/cm3elp3v7jkdo",
+        "published_date": "2026-10-26T01:09:41.000Z",
+        "text": "Satish Acharya, Manjul: India's cartoonists built an audience online - now their posts are being restricted\n\n# India's cartoonists built an audience online - now their posts are being restricted\n\n26 October 2026\n\nNikita Yadav BBC News, Delhi\n\nSatish Acharya\n\nSatish Acharya is among Indian cartoonists whose work has been restricted by Meta recently\n\nFor the second time in three weeks, Indian cartoonist Satish Acharya found himself effectively invisible on Instagram in his own country.\n\nThe 55-year-old discovered on Tuesday that his account had once again been briefly blocked in India, allegedly with no explanation from the platform. \n\nJust a few weeks ago, another cartoonist, Manjul, had found that Instagram had restricted a post criticising India's election commission over its controversial revision of voter rolls. His profile remained accessible.\n\nThe cases have raised concerns about the use of legal orders to restrict political satire in India, with cartoonists saying they are often given little explanation for why their work has been blocked.\n\nAcharaya's account was first restricted from 28 September to 6 October, when users in India could neither find his profile through search nor access it through a web link. \n\nAnyone trying to access his profile saw a message saying it was unavailable under India's Information Technology Rules.\n\nThe rules allow authorities and courts to order social media platforms to remove or restrict content. \n\nThe government says they help tackle unlawful material, but artists and free-speech advocates warn they can stifle India's rich tradition of political satire.\n\n\"Meta platforms have been restricting the reach of my cartoons for some years,\" Acharya told the BBC. \"But when my entire profile was restricted in India, I was a little sad.\"\n\nHe wrote to Meta, Instagram's parent company, but received no reply. He says he was preparing to go to court when his account became accessible again in early October, only to be blocked again earlier this week for three days. \n\nIn a statement, Meta told the BBC that it may temporarily restrict accounts to comply with India's IT Rules but did not explain the specific reasons for restricting Acharya"
+      },
+      {
+        "title": "Modi pushes ahead with historic expansion of India’s parliament - The Japan Times",
+        "url": "https://www.japantimes.co.jp/news/2026/12/01/asia-pacific/politics/modi-expand-india-parliament/",
+        "published_date": "2026-12-01T06:25:13.000Z",
+        "text": "Modi pushes ahead with historic expansion of India’s parliament - The Japan Times \n\n# Modi pushes ahead with historic expansion of India’s parliament\n\n Indian Prime Minister Narendra Modi is expected to defend the proposed legislation and address lawmakers’ concerns in Parliament on Tuesday. | REUTERS \n\n By Unni Krishnan Bloomberg \n\nDec 1, 2026\n\nIndian Prime Minister Narendra Modi is moving ahead with a plan to expand the size of Parliament despite strident objections from opposition groups, in what would be one of his most significant constitutional reforms of his decade-plus years in power.\n\nLawmakers will vote on Tuesday on a proposal to increase the number of seats in Parliament by about 50% to a maximum of 850 and to redraw electoral constituencies. Modi’s Bharatiya Janata Party needs two-thirds support — or roughly 360 votes in favor — to amend the constitution in order to pass the bill.\n\nAn earlier attempt by the BJP to get the legislation through in April failed because it didn’t have enough support. This time around, the BJP’s allies, as well as some regional parties, have said they will back the proposal.\n\nTHE JAPAN TIMES LTD. ALL RIGHTS RESERVED."
+      },
+      {
+        "title": "Canada and India will cut or eliminate most bilateral tariffs, Carney says",
+        "url": "https://www.bbc.com/news/articles/cqp9deerlrgdo",
+        "published_date": "2026-12-13T03:36:30.000Z",
+        "text": "Canada and India will cut or eliminate most bilateral tariffs, Carney says\n\n# Canada and India will cut or eliminate most bilateral tariffs, Carney says\n\n13 December 2026\n\nLisa Lambert\n\nGetty Images\n\nCanada and India have reached a milestone in their trade relationship, their leaders said on Saturday, as they concluded negotiations on an agreement to cut or wipe out tariffs on almost all goods traded between the countries.\n\n\"This agreement is historic in the speed in which it was negotiated, in the scope of markets that it opens, and the opportunities it will create for generations of Indian and Canadians,\" Canadian Prime Minister Mark Carney said.\n\nRelations between the countries have been strained in recent years.\n\nBut as Canada's relationship with the US, one of its top trading partners, deteriorates, Carney has turned to building alliances with other powers.\n\n\"And also it's historic, I believe, in the signal that it sends to the world of the value of openness, diversity, and democracy,\" Carney also said in a joint news conference with Indian Prime Minister Narendra Modi.\n\nWhile the negotiations have concluded, the deal - known as the a new Comprehensive Economic Partnership Agreement (CEPA) - has yet to be finalised and signed. \n\nAccording to Carney, tariffs would be reduced or eliminated on 95% of the goods and services traded between the two countries.\n\nModi, meanwhile, said the agreement would help the countries reach a goal of achieving C$70bn ($49bn, £38bn) in trade by 2030.\n\n\"India also believes that the world today needs not new blocs, but new partnerships - partnerships that strengthen the strategic autonomy of nations,\" Modi said.\n\nAt the news conference, the two leaders also announced the creation of a joint security task force, an agreement to exchange classified information, and multiple other partnerships on energy, climate change and diplomacy.\n\nOn Friday, Modi kicked off his first official visit to Canada since 2015, a major step in repairing ruptured ties between the countries. \n\nFollowing allegations that Indian government agents were linked to the 2023 targeted killing of a Sikh separatist leader on Canadian soil, trade talks between Ottawa"
+      },
+      {
+        "title": "Modi is running scared of this 27-year-old banned from Britain",
+        "url": "https://www.telegraph.co.uk/world-news/2026/12/10/modi-is-running-scared-of-indias-cockroach-party/",
+        "published_date": "2026-12-10T05:00:00.000Z",
+        "text": "Modi is running scared of this 27-year-old banned from Britain\n\n# Modi is running scared of this 27-year-old banned from Britain \n\n Saurav Das was prevented from boarding a flight for an Oxford Union speech – a sign India’s leader dreads return of Gen-Z revolt \n\n Adrian Blomfield Senior Foreign Correspondent, in Delhi Show biography \n\nAdrian covers defence, politics and conflict across the globe. He has previously worked from Nairobi, Baghdad, Moscow and Jerusalem\n\n Published 10 December 2026 5:00am GMT \n\n Saurav Das helped turn an online joke about unemployed ‘cockroaches’ into a Gen-Z protest movement that rattled Narendra Modi’s government Credit: Eduardo Soteras for The Telegraph \n\nAdrian covers defence, politics and conflict across the globe. He has previously worked from Nairobi, Baghdad, Moscow and Jerusalem\n\nNarendra Modi is arguably modern India’s most successful leader. Smashing through class and caste barriers, he broke the Nehru-Gandhi dynasty’s hold on power, secured three successive general election victories and embarked on a radical, if divisive, programme to modernise the world’s most populous country.\n\nYet India’s longest-serving continuously elected prime minister is running scared – a fear triggered less by the opposition Congress Party, now a husk of its former self, than by the country’s restless youth.\n\nRallying under the banner of the ironically named Cockroach Janta Party (CJP), India’s angry young men and women have forced Mr Modi to confront a series of crises. In July, they secured a rare concession from a strongman who prides himself on never yielding, forcing him to sack his education minister.\n\n Supporters of the Cockroach Janta Party protested in Mumbai in July Credit: AFP/Indranil Mukherjee \n\nHis desperation to avoid a repeat has been evident ever since. In the 99 days after countrywide demonstrations in July, security forces sealed off Jantar Mantar, the 18th-century observatory in the heart of New Delhi that had become the protests’ epicentre, erecting seven layers of barricades.\n\nFew things betray a government’s fear more clearly than a capital city locked down, with thousands of riot police lurking behind metal barriers and r"
+      }
+    ],
+    "excluded_recent_topics": [
+      "वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी | वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527 | https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests",
+      "14 साल की उम्र का हलफनामा और 850 सांसदों का नया नक्शा: प्रशासनिक फाइलों की अनोखी विडंबना | 14 साल की उम्र का हलफनामा और 850 सांसदों का नया नक्शा: प्रशासनिक फाइलों की अनोखी विडंबना | https://thewire.in/communalism/bengal-bjps-slaughter-curbs-a-1958-ruling-and-the-contraction-of-muslim-sacred-space | https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html | https://www.latimes.com/world-nation/story/2026-12-03/indias-parliamentary-expansion-draws-scrutiny-over-gerrymandering-political-gains-for-modi",
+      "मेहमानों के लिए व्यापार का रेड कार्पेट और विरोध पर सरकारी फरमान का ताला | मेहमानों के लिए व्यापार का रेड कार्पेट और विरोध पर सरकारी फरमान का ताला | https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/ | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://thediplomat.com/2026/11/how-the-modi-government-weaponizes-visas-and-oci-cards-to-silence-critics/",
+      "जब वोटर लिस्ट की कटाई से थाली और चूल्हा दोनों हो जाएं सूने | जब वोटर लिस्ट की कटाई से थाली और चूल्हा दोनों हो जाएं सूने | https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/ | https://www.aljazeera.com/news/2026/6/10/indias-bengal-pushes-out-muslim-bangladeshis-deepening-religious-tensions | https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html",
+      "व्यापार का स्वागत, विरोध पर ताला: विदेशी मेहमानों के लिए नया फरमान | व्यापार का स्वागत, विरोध पर ताला: विदेशी मेहमानों के लिए नया फरमान | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://indianexpress.com/article/india/no-protests-against-state-no-strikes-rules-tightened-for-foreigners-ocis-11015683/ | https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533"
+    ],
+    "selected_branch": {
+      "research_scope": "foreign media coverage of Indian central government policies, decisions and administration"
+    },
+    "editorial_scope": "BJP-led central and state governments only; opposition excluded",
+    "model_review": {
+      "supported_findings": [
+        {
+          "fact": "The Indian Home Ministry issued the Immigration and Foreigners (Second Amendment) Order, 2026, which explicitly bars foreign nationals and Overseas Citizen of India (OCI) cardholders from participating in strikes, marches, picketing, or protests against the state or state development projects.",
+          "url": "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+          "publication_date": "2026-12-22T07:46:08.000Z",
+          "source_title": "India bans foreigners and OCI holders from participating in anti-government protests"
+        },
+        {
+          "fact": "The Lok Sabha passed delimitation legislation to expand the lower house's capacity by 50% to a maximum of 850 seats, advance 33% seat reservations for women, and set maximum state assembly sizes to 650 members using 2011 census data.",
+          "url": "https://www.bbc.com/news/articles/c60qjpp72l3go",
+          "publication_date": "2026-12-02T01:15:13.000Z",
+          "source_title": "India delimitation: Who wins or loses with a bigger parliament?"
+        },
+        {
+          "fact": "Indian Prime Minister Narendra Modi and US President Donald Trump signed the initial phase of a bilateral trade deal at the G20 summit in Florida, under which India agreed to purchase $500 billion worth of US goods—including energy, aircraft engines, GPUs, and coking coal—over five years.",
+          "url": "https://www.bbc.co.uk/news/articles/cmge3ld1vvxdo",
+          "publication_date": "2026-12-16T00:42:39.000Z",
+          "source_title": "India-US trade deal: What do Delhi and Washington gain from the $500bn pact? - BBC News"
+        },
+        {
+          "fact": "Canada and India concluded negotiations on a Comprehensive Economic Partnership Agreement (CEPA) to reduce or eliminate tariffs on 95% of bilateral trade, alongside establishing a joint security task force and classified information sharing agreements.",
+          "url": "https://www.bbc.com/news/articles/cqp9deerlrgdo",
+          "publication_date": "2026-12-13T03:36:30.000Z",
+          "source_title": "Canada and India will cut or eliminate most bilateral tariffs, Carney says"
+        },
+        {
+          "fact": "Social media accounts and posts of Indian political cartoonists Satish Acharya and Manjul experienced geographic access restrictions in India under the country's Information Technology Rules.",
+          "url": "https://www.bbc.com/news/articles/cm3elp3v7jkdo",
+          "publication_date": "2026-10-26T01:09:41.000Z",
+          "source_title": "Satish Acharya, Manjul: India's cartoonists built an audience online - now their posts are being restricted"
+        },
+        {
+          "fact": "Security forces erected seven layers of barricades at New Delhi's Jantar Mantar site for 99 days following youth-led protests organized under the banner of the Cockroach Janta Party (CJP).",
+          "url": "https://www.telegraph.co.uk/world-news/2026/12/10/modi-is-running-scared-of-indias-cockroach-party/",
+          "publication_date": "2026-12-10T05:00:00.000Z",
+          "source_title": "Modi is running scared of this 27-year-old banned from Britain"
+        }
+      ],
+      "uncertain_or_unverified": [
+        {
+          "claim": "US religious freedom panel's assertion that voter roll revisions systematically target minority Muslim populations for disenfranchisement in states like West Bengal.",
+          "reason": "The claim is an allegation by an external panel citing individual cases (e.g., Sahida Fakir); systemic intentionality remains an unverified attribution contested by election authorities.",
+          "url": "https://www.reuters.com/5f374b32b07b/world/india/us-religious-freedom-panel-says-india-is-targeting-minorities-voter-roll-2026-11-19/"
+        },
+        {
+          "claim": "Exact scope of US tariff concessions granted to Indian agricultural and industrial exports under the $500 billion trade pact.",
+          "reason": "Source explicitly notes that final US tariff rates and detailed terms depend on ongoing phase negotiations and remain unfinalized.",
+          "url": "https://www.bbc.co.uk/news/articles/cmge3ld1vvxdo"
+        }
+      ],
+      "source_quality_notes": [
+        {
+          "outlet": "BBC News",
+          "author": "Soutik Biswas",
+          "date": "2026-12-16",
+          "note": "Provides factual coverage of the US-India G20 trade announcement while explicitly distinguishing confirmed purchase commitments from unfinalized tariff details."
+        },
+        {
+          "outlet": "The Guardian",
+          "author": "Niha Masih",
+          "date": "2026-12-08",
+          "note": "Contains news analysis and editorial framing regarding the political impacts of the delimitation bill."
+        },
+        {
+          "outlet": "The Telegraph",
+          "author": "Adrian Blomfield",
+          "date": "2026-12-10",
+          "note": "Combines reporting on youth protest restrictions with analytical narrative regarding political motives."
+        }
+      ],
+      "contradictions": [
+        {
+          "topic": "Canada-India Bilateral Trade Target Currency and Scale",
+          "detail": "The Globe and Mail (Dec 10, 2026) cites Foreign Affairs Minister Anita Anand anticipating trade to double to '$70-billion annually', whereas BBC News (Dec 13, 2026) quotes PM Modi targeting 'C$70bn ($49bn) by 2030'."
+        }
+      ],
+      "source_classification": [
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/07/this-is-india-narendra-modi-hindu-delimitation-electoral-changes",
+          "classification": "editorial/opinion"
+        },
+        {
+          "url": "https://www.theglobeandmail.com/world/article-india-narendra-modi-patch-up-relations-canada-trapped-us-china/",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cmge3ld1vvxdo",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.reuters.com/5f374b32b07b/world/india/us-religious-freedom-panel-says-india-is-targeting-minorities-voter-roll-2026-11-19/",
+          "classification": "international-organisation statement"
+        },
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/01/india-passes-bill-increase-number-mps-redraw-political-map-modi",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.bbc.com/news/articles/c60qjpp72l3go",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.bbc.com/news/articles/cm3elp3v7jkdo",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.japantimes.co.jp/news/2026/12/01/asia-pacific/politics/modi-expand-india-parliament/",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.bbc.com/news/articles/cqp9deerlrgdo",
+          "classification": "straight reporting"
+        },
+        {
+          "url": "https://www.telegraph.co.uk/world-news/2026/12/10/modi-is-running-scared-of-indias-cockroach-party/",
+          "classification": "editorial/opinion"
+        }
+      ],
+      "government_response_notes": [
+        {
+          "subject": "Immigration and Foreigners Order (Protest Ban)",
+          "response_present": true,
+          "details": "Union Minister Giriraj Singh defended the ban stating 'no foreigner has the right to interfere in India's internal affairs'."
+        },
+        {
+          "subject": "Parliamentary Delimitation Expansion",
+          "response_present": true,
+          "details": "Union Home Minister Amit Shah framed the expansion as a constitutional necessity aimed at restoring 'one person, one vote, one value'."
+        },
+        {
+          "subject": "Voter Roll Revision Allegations",
+          "response_present": true,
+          "details": "The Election Commission of India and the BJP denied allegations that voter roll revisions were designed to favor the governing party."
+        },
+        {
+          "subject": "Social Media Censorship of Cartoonists",
+          "response_present": false,
+          "details": "Direct official statements from the Ministry of Electronics and Information Technology regarding individual cartoonist restrictions are not provided in the source text; response is marked unavailable."
+        }
+      ],
+      "safe_topic_angle": "Satirize the central government's administrative contrast between opening global trade borders (signing major commercial deals with the US and Canada) while simultaneously enacting domestic regulatory lock-downs (banning foreign/OCI residents from taking part in public protests and applying IT Rules to restrict online political cartoons).",
+      "model_used": "gemini-3.5-flash"
+    }
+  },
+  "visual_plan": {
+    "topic": "संसद का बढ़ता आकार और वैश्विक व्यापार: प्रशासनिक फैसलों का अनोखा विरोधाभास",
+    "title": "850 सीटों की संसद और व्यापारिक समझौते: कागजी नक्शों के बीच सिमटती घरेलू आवाज",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "जब देश की संसद की सीटों को पचास प्रतिशत बढ़ाकर 850 करने का नया नक्शा खींचा जा रहा है...",
+        "shots": [
+          {
+            "shot_id": "scene_1_shot_1",
+            "script_text": "जब देश की संसद की सीटों को पचास प्रतिशत बढ़ाकर 850 करने का नया नक्शा खींचा जा रहा है, तब ऐसा लगता है कि लोकतंत्र के गलियारों में कुर्सियों की गिनती ही सबसे बड़ा राष्ट्रीय व्यायाम बन गई है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Collage of official news article web pages from BBC News and The Guardian detailing India's parliamentary delimitation bill passing the lower house.",
+            "search_queries": [
+              "BBC news article India delimitation bill",
+              "The Guardian article India parliament expansion 850 seats",
+              "news coverage India electoral map redrawing"
+            ],
+            "preferred_sources": [
+              "BBC News",
+              "The Guardian"
+            ],
+            "fallback_queries": [
+              "India parliament expansion news report",
+              "delimitation bill 850 seats media coverage"
+            ],
+            "motion": "tilt_down",
+            "overlay_text": "",
+            "visual_purpose": "source_evidence_context",
+            "image_prompt": "Vertical 9:16 high-angle isometric view displaying floating digital news pages floating in a clean studio space. In the foreground, stylized translucent news article cards tilt sideways. The midground features layered digital news panels displaying stylized graphical newspaper layouts about parliamentary seat expansion. The background consists of a soft neutral matte backdrop with subtle geometric grid lines. Balanced studio diffuse lighting illuminates the matte paper surfaces without harsh shadows. The color palette utilizes muted teal, cream, and deep blue tone accents. All visual elements stay strictly centered with generous margin safety. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "high-angle",
+            "depth_design": "Foreground translucent cards, midground layered news panels, background neutral matte backdrop."
+          },
+          {
+            "shot_id": "scene_1_shot_2",
+            "script_text": "सरकार ने संसद के निचले सदन यानी लोकसभा की क्षमता को 2011 की जनगणना के आधार पर अधिकतम 850 सीटों तक ले जाने और महिलाओं के लिए एक-तिहाई आरक्षण को आगे बढ़ाने वाले विधेयक को मंजूरी दिला दी है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Isometric 3D cutaway architectural diagram of a large semicircular legislative hall expanding outward, showing green parliamentary benches multiplying from 543 to 850 with highlighted sections for female representation.",
+            "search_queries": [
+              "3d isometric parliament chamber floorplan expansion",
+              "isometric parliamentary seat capacity diagram",
+              "3d architectural cross section legislative assembly seats"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "3d floorplan layout parliament hall seats",
+              "isometric council chamber seats graphic"
+            ],
+            "motion": "slow_zoom_out",
+            "overlay_text": "",
+            "visual_purpose": "explanatory_visual",
+            "image_prompt": "Vertical 9:16 three-quarter camera angle shot showing an isometric architectural 3D cutaway of a parliamentary assembly hall. In the foreground, green legislative benches expand outward in concentric semicircular rows. The midground displays the central podium and speaker rostrum surrounded by multiplied seating sections, with highlighted golden seats representing female representation. The background reveals beige sandstone walls extending smoothly into neutral empty space. Flat soft lighting illuminates matte wooden textures and fabric surfaces. The color palette features sage green, warm sandstone, terracotta, and soft gold accents, keeping key subjects safe. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "three-quarter",
+            "depth_design": "Foreground expanding green benches, midground speaker rostrum and golden seats, background sandstone walls."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "BBC news article India delimitation bill",
+        "alternate_search_queries": [
+          "The Guardian article India parliament expansion 850 seats",
+          "news coverage India electoral map redrawing"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "गृह मंत्री अमित शाह ने इस भारी-भरकम विस्तार को 'एक व्यक्ति, एक वोट, एक मूल्य' बहाल करने की संवैधानिक आवश्यकता बताया है...",
+        "shots": [
+          {
+            "shot_id": "scene_2_shot_1",
+            "script_text": "गृह मंत्री अमित शाह ने इस भारी-भरकम विस्तार को 'एक व्यक्ति, एक वोट, एक मूल्य' बहाल करने की संवैधानिक आवश्यकता बताया है,",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Authentic news photograph of Union Home Minister Amit Shah addressing lawmakers inside the Indian Parliament.",
+            "search_queries": [
+              "Amit Shah speaking in Lok Sabha parliament",
+              "Amit Shah official address parliament delimitation"
+            ],
+            "preferred_sources": [
+              "Press Information Bureau",
+              "ANI News Photo",
+              "PTI Photo"
+            ],
+            "fallback_queries": [
+              "Amit Shah Union Home Minister speech",
+              "Amit Shah parliament photo"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "visual_purpose": "named_person_context",
+            "image_prompt": "Vertical 9:16 low-angle medium shot depicting a stylized 3D editorial figure of an official spokesperson gesturing calmly at a polished wooden podium. In the foreground, a modern metallic microphone stand establishes clear depth. The midground showcases the speaker standing upright inside an official assembly room. The background features structured wood-paneled walls with simple geometric national symbols rendered in smooth 3D relief. Even daylight lamp illumination casts soft shadows across clay-texture surfaces. The color palette relies on dark navy, warm mahogany brown, and subtle off-white tones. Composition maintains wide safety margins around the main silhouette. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "low-angle",
+            "depth_design": "Foreground metallic microphone stand, midground spokesperson at wooden podium, background wood-paneled wall."
+          },
+          {
+            "shot_id": "scene_2_shot_2",
+            "script_text": "जबकि विदेशी मीडिया और विश्लेषकों का मानना है कि इस परिसीमन और नए राजनीतिक नक्शे से सत्ताधारी भारतीय जनता Party को एक स्पष्ट चुनावी बढ़त मिल सकती है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "3D symbolic editorial map illustration of India divided into electoral puzzle pieces, with northern and central regions expanding in proportion to parliamentary weight.",
+            "search_queries": [
+              "3d symbolic electoral map of India puzzle pieces",
+              "conceptual 3d map delimitation parliamentary constituencies",
+              "editorial political map illustration voting weight"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Reuters"
+            ],
+            "fallback_queries": [
+              "3d abstract map India electoral boundaries",
+              "symbolic political map representation"
+            ],
+            "motion": "pan_left_to_right",
+            "overlay_text": "",
+            "visual_purpose": "explanatory_visual",
+            "image_prompt": "Vertical 9:16 eye-level shot showing a 3D symbolic map illustration of India composed of interlocking electoral puzzle pieces. In the foreground, smaller Southern regional puzzle pieces rest quietly on a neutral platform. The midground features expanding Northern and Central geographic puzzle segments growing proportionally in height and size. The background shows an uncluttered studio wall with faint grid lines indicating spatial expansion. Uniform soft lighting illuminates matte clay surfaces without specular glare. The palette uses deep saffron, olive green, dusty terracotta, and muted cream tones, framed centrally with room for cropping. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground southern puzzle pieces, midground expanding northern/central segments, background uncluttered studio wall."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "Amit Shah speaking in Lok Sabha parliament",
+        "alternate_search_queries": [
+          "Amit Shah official address parliament delimitation"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "एक तरफ केंद्र सरकार वैश्विक मंचों पर बड़े आर्थिक समझौतों के नए आयाम गढ़ रही है—जैसे फ्लोरिडा में हुए जी20 शिखर सम्मेलन के दौरान...",
+        "shots": [
+          {
+            "shot_id": "scene_3_shot_1",
+            "script_text": "एक तरफ केंद्र सरकार वैश्विक मंचों पर बड़े आर्थिक समझौतों के नए आयाम गढ़ रही है—जैसे फ्लोरिडा में हुए जी20 शिखर सम्मेलन के दौरान अमेरिका के साथ पांच सौ अरब डॉलर के अमेरिकी सामान खरीदने का समझौता",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "3D conceptual illustration of a bilateral trade bridge between India and the United States, showing container ships loaded with high-tech goods, aircraft engines, and energy fuel moving across a globe.",
+            "search_queries": [
+              "3d trade bridge India United States cargo ship illustration",
+              "conceptual global trade deal 500 billion dollars graphic",
+              "3d bilateral trade infographic container ships"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "global trade shipping 3d visual art",
+              "international trade deal concept diagram"
+            ],
+            "motion": "slow_zoom_out",
+            "overlay_text": "",
+            "visual_purpose": "explanatory_visual",
+            "image_prompt": "Vertical 9:16 eye-level conceptual illustration depicting an arching bilateral trade bridge spanning across a stylized globe surface. In the foreground, stylized miniature cargo vessels carry miniature jet engines, energy barrels, and silicon chips along bright directional blue arrows. The midground highlights two stylized landmasses representing India and the United States connected by the sleek trade bridge. The background features a clean gradient pastel sky with soft floating clouds. Flat studio lighting provides balanced clarity across matte ceramic textures. The restrained palette blends sky blue, navy, burnt orange, and smooth silver. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground cargo vessels with jet engines, midground trade bridge connecting India and US, background gradient pastel sky."
+          },
+          {
+            "shot_id": "scene_3_shot_2",
+            "script_text": "और कनाडा के साथ द्विपक्षीय व्यापार में पचानवे प्रतिशत टैरिफ घटाने या खत्म करने पर बातचीत का समापन।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Isometric 3D educational visual showing balance scales between India and Canada flags, with tariff barriers lowering down to 95 percent open green pathways.",
+            "search_queries": [
+              "3d isometric trade agreement India Canada tariff reduction",
+              "bilateral tariff removal diagram 3d illustration",
+              "economic partnership agreement concept visual"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "iStock"
+            ],
+            "fallback_queries": [
+              "3d infographic trade barrier lowering",
+              "bilateral trade scale graphic"
+            ],
+            "motion": "tilt_down",
+            "overlay_text": "",
+            "visual_purpose": "explanatory_visual",
+            "image_prompt": "Vertical 9:16 high-angle isometric 3D visual presenting a balanced trade scale standing on a smooth platform. In the foreground, stylized flag symbols of India and Canada balance on dual metal pans. The midground features heavy tariff barrier walls lowering smoothly onto green open pathway pathways marked with a 95 percent icon indicator. The background presents a plain muted gray backdrop with subtle horizontal divider lines. Clean shadowless overhead lighting highlights smooth clay and matte resin textures. The color palette features forest green, soft white, crimson red, and muted silver tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "high-angle",
+            "depth_design": "Foreground flag symbols on trade scale, midground lowering tariff barrier walls, background plain muted gray backdrop."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "3d trade bridge India United States cargo ship illustration",
+        "alternate_search_queries": [
+          "conceptual global trade deal 500 billion dollars graphic",
+          "3d bilateral trade infographic container ships"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "लेकिन दूसरी तरफ, घरेलू प्रशासनिक मोर्चे पर नियंत्रण के तेवर पूरी तरह सख्त हैं...",
+        "shots": [
+          {
+            "shot_id": "scene_4_shot_1",
+            "script_text": "लेकिन दूसरी तरफ, घरेलू प्रशासनिक मोर्चे पर नियंत्रण के तेवर पूरी तरह सख्त हैं। सूचना प्रौद्योगिकी नियमों के तहत देश में राजनीतिक कार्टूनिस्टों जैसे सतीश आचार्य और मंजुल के सोशल मीडिया अकाउंट्स और पोस्ट्स पर भौगोलिक प्रतिबंध लगाए जाने की खबरें सामने आई हैं,",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Symbolic editorial illustration of a digital drawing tablet screen with a political satirical pencil sketch being locked behind a digital metallic padlock under Information Technology regulatory rules.",
+            "search_queries": [
+              "digital tablet drawing locked padlock editorial illustration",
+              "political satire restriction cartoon concept visual",
+              "social media geoblock lock digital art"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "digital art restricted tablet lock illustration",
+              "satire restricted online graphic"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "visual_purpose": "explanatory_visual",
+            "image_prompt": "Vertical 9:16 eye-level shot depicting a graphic designer's digital tablet resting horizontally on a minimalist desk. In the foreground, a sleek digital stylus pen lies alongside the tablet edge. The midground displays the tablet screen featuring a satirical pencil sketch of a political character, with a prominent matte metallic digital padlock locking over the artwork. The background shows a simple soft gray studio environment with faint ambient glow. Neutral even studio lighting illuminates the smooth plastic and screen surfaces softly. The color palette utilizes charcoal gray, muted silver, pale amber, and graphite tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground digital stylus pen, midground tablet with political sketch and digital padlock, background minimalist gray studio environment."
+          },
+          {
+            "shot_id": "scene_4_shot_2",
+            "script_text": "जिससे राजनीतिक व्यंग्य की आज़ादी पर कानूनी पाबंदियों के बादल गहरे हुए हैं। इन कार्टूनिस्टों के खातों पर लगी रोक को लेकर सरकार या संबंधित विभाग की ओर से कोई आधिकारिक जवाब उपलब्ध स्रोतों में नहीं मिला है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Atmospheric 3D minimal art depicting an artist's empty drawing easel under heavy storm clouds, with a giant legal gavel resting softly over paintbrushes.",
+            "search_queries": [
+              "artistic freedom free speech cloud dark 3d visual",
+              "artist easel under storm clouds political satire visual",
+              "minimalist 3d legal gavel easel concept art"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "iStock"
+            ],
+            "fallback_queries": [
+              "gavel artist paintbrush atmospheric photo",
+              "free expression restriction conceptual art"
+            ],
+            "motion": "subtle_parallax",
+            "overlay_text": "",
+            "visual_purpose": "atmosphere",
+            "image_prompt": "Vertical 9:16 eye-level minimal 3D art shot portraying an artist's empty wooden drawing easel standing alone. In the foreground, a giant symbolic legal wooden gavel rests softly beside scattered graphite pencils and unused paintbrushes on a tabletop. The midground centers on the wooden easel holding a blank white canvas frame. The background features subtle dark storm clouds rendered in stylized smooth volumetric shapes. Soft diffused overcast lighting casts gentle shadows on matte wooden textures. The color palette combines deep slate blue, charcoal gray, natural pine wood, and off-white tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground legal wooden gavel and paintbrushes, midground wooden easel with blank canvas, background dark volumetric storm clouds."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "digital tablet drawing locked padlock editorial illustration",
+        "alternate_search_queries": [
+          "political satire restriction cartoon concept visual",
+          "social media geoblock lock digital art"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "आम नागरिक के लिए यह एक अजीब सा विरोधाभास है: एक ओर विदेशी बाजारों के साथ व्यापारिक समझौतों का रेड कार्पेट बिछाया जा रहा है...",
+        "shots": [
+          {
+            "shot_id": "scene_5_shot_1",
+            "script_text": "आम नागरिक के लिए यह एक अजीब सा विरोधाभास है: एक ओर विदेशी बाजारों के साथ व्यापारिक समझौतों का रेड कार्पेट बिछाया जा रहा है, और दूसरी ओर घरेलू स्तर पर राजनीतिक नक्शों के फेरबदल और अभिव्यक्ति के कड़े नियमों का दायरा बढ़ाया जा रहा है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Split-screen style 3D editorial graphic: left side features a bright red carpet rolled out for global container ships, right side features tight security gates around redrawn constituency maps.",
+            "search_queries": [
+              "3d split screen visual global trade vs domestic restriction",
+              "red carpet global trade redrawn map split editorial illustration",
+              "conceptual policy paradox graphic red carpet legal gate"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "3d policy paradox editorial visual",
+              "split graphic open trade domestic control"
+            ],
+            "motion": "pan_left_to_right",
+            "overlay_text": "",
+            "visual_purpose": "explanatory_visual",
+            "image_prompt": "Vertical 9:16 eye-level split-screen visual illustration displaying contrasting policy themes. The left foreground and midground feature a plush red carpet extending smoothly towards global cargo ships on calm blue water. The right foreground and midground feature rigid metallic security gates and chain links surrounding redrawn electoral map boundaries. The background consists of a unified neutral matte backdrop seamlessly blending both sides. Bright clear daylight illuminates smooth clay and fabric surfaces evenly. The restrained palette pairs vivid crimson red, deep ocean blue, industrial gray, and soft bronze tones. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground red carpet and security gates, midground cargo ships and redrawn map boundaries, background unified neutral backdrop."
+          },
+          {
+            "shot_id": "scene_5_shot_2",
+            "script_text": "जब संसद की दीवारें और सीटें दोनों ही पचास प्रतिशत चौड़ी हो रही हैं, तो देखना यह है कि इसमें आम जनता की असली आवाज के लिए कितनी जगह बचती है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Cutaway 3D concept art of massive expanding parliament stone walls pushing outward, while a small non-identifiable silhouette of a citizen stands holding a microphone in the center hall.",
+            "search_queries": [
+              "3d cutaway expanding parliament building silhouette citizen",
+              "concept art expanding legislative building small citizen voice",
+              "editorial illustration parliament expansion citizen perspective"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "iStock"
+            ],
+            "fallback_queries": [
+              "3d architectural concept parliament expansion",
+              "symbolic citizen in giant hall graphic"
+            ],
+            "motion": "tilt_up",
+            "overlay_text": "",
+            "visual_purpose": "explanatory_visual",
+            "image_prompt": "Vertical 9:16 low-angle cutaway 3D concept shot depicting the interior of a massive parliamentary chamber. In the foreground, massive architectural stone walls push outward, expanding the physical hall volume. The midground shows a small, simplified silhouette of a citizen holding a small classic microphone on a raised circular floor. The background reveals a grand domed ceiling with clean geometric skylight panels letting in soft zenith light. Diffuse even illumination brightens matte sandstone walls and smooth floor tiles. The color palette focuses on beige sandstone, dark charcoal, and soft gold. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "low-angle",
+            "depth_design": "Foreground expanding stone walls, midground small citizen silhouette with microphone, background grand domed ceiling."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "3d split screen visual global trade vs domestic restriction",
+        "alternate_search_queries": [
+          "red carpet global trade redrawn map split editorial illustration",
+          "conceptual policy paradox graphic red carpet legal gate"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "BBC news article India delimitation bill",
+      "3d isometric parliament chamber floorplan expansion",
+      "Amit Shah speaking in Lok Sabha parliament",
+      "3d symbolic electoral map of India puzzle pieces",
+      "3d trade bridge India United States cargo ship illustration",
+      "3d isometric trade agreement India Canada tariff reduction",
+      "digital tablet drawing locked padlock editorial illustration",
+      "artistic freedom free speech cloud dark 3d visual",
+      "3d split screen visual global trade vs domestic restriction",
+      "3d cutaway expanding parliament building silhouette citizen"
+    ],
+    "video_search_queries": [],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash",
+    "visual_style": "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a unified 3D editorial design aesthetic featuring smooth matte textures, earthy terracotta, sage green, dark navy, and muted sandstone tones across all scenes. Subjects and key elements are centered with wide margins suitable for 9:16 vertical motion framing.",
+    "prompt_model": "gemini-3.5-flash"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "scene_1_shot_1",
+      "image_prompt": "Vertical 9:16 high-angle isometric view displaying floating digital news pages floating in a clean studio space. In the foreground, stylized translucent news article cards tilt sideways. The midground features layered digital news panels displaying stylized graphical newspaper layouts about parliamentary seat expansion. The background consists of a soft neutral matte backdrop with subtle geometric grid lines. Balanced studio diffuse lighting illuminates the matte paper surfaces without harsh shadows. The color palette utilizes muted teal, cream, and deep blue tone accents. All visual elements stay strictly centered with generous margin safety. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "जब देश की संसद की सीटों को पचास प्रतिशत बढ़ाकर 850 करने का नया नक्शा खींचा जा रहा है, तब ऐसा लगता है कि लोकतंत्र के गलियारों में कुर्सियों की गिनती ही सबसे बड़ा राष्ट्रीय व्यायाम बन गई है।",
+      "visual_description": "Collage of official news article web pages from BBC News and The Guardian detailing India's parliamentary delimitation bill passing the lower house.",
+      "duration_seconds": 3.5,
+      "motion": "tilt_down",
+      "camera_angle": "high-angle",
+      "depth_design": "Foreground translucent cards, midground layered news panels, background neutral matte backdrop."
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "scene_1_shot_2",
+      "image_prompt": "Vertical 9:16 three-quarter camera angle shot showing an isometric architectural 3D cutaway of a parliamentary assembly hall. In the foreground, green legislative benches expand outward in concentric semicircular rows. The midground displays the central podium and speaker rostrum surrounded by multiplied seating sections, with highlighted golden seats representing female representation. The background reveals beige sandstone walls extending smoothly into neutral empty space. Flat soft lighting illuminates matte wooden textures and fabric surfaces. The color palette features sage green, warm sandstone, terracotta, and soft gold accents, keeping key subjects safe. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "सरकार ने संसद के निचले सदन यानी लोकसभा की क्षमता को 2011 की जनगणना के आधार पर अधिकतम 850 सीटों तक ले जाने और महिलाओं के लिए एक-तिहाई आरक्षण को आगे बढ़ाने वाले विधेयक को मंजूरी दिला दी है।",
+      "visual_description": "Isometric 3D cutaway architectural diagram of a large semicircular legislative hall expanding outward, showing green parliamentary benches multiplying from 543 to 850 with highlighted sections for female representation.",
+      "duration_seconds": 4.0,
+      "motion": "slow_zoom_out",
+      "camera_angle": "three-quarter",
+      "depth_design": "Foreground expanding green benches, midground speaker rostrum and golden seats, background sandstone walls."
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "scene_2_shot_1",
+      "image_prompt": "Vertical 9:16 low-angle medium shot depicting a stylized 3D editorial figure of an official spokesperson gesturing calmly at a polished wooden podium. In the foreground, a modern metallic microphone stand establishes clear depth. The midground showcases the speaker standing upright inside an official assembly room. The background features structured wood-paneled walls with simple geometric national symbols rendered in smooth 3D relief. Even daylight lamp illumination casts soft shadows across clay-texture surfaces. The color palette relies on dark navy, warm mahogany brown, and subtle off-white tones. Composition maintains wide safety margins around the main silhouette. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "गृह मंत्री अमित शाह ने इस भारी-भरकम विस्तार को 'एक व्यक्ति, एक वोट, एक मूल्य' बहाल करने की संवैधानिक आवश्यकता बताया है,",
+      "visual_description": "Authentic news photograph of Union Home Minister Amit Shah addressing lawmakers inside the Indian Parliament.",
+      "duration_seconds": 3.5,
+      "motion": "slow_zoom_in",
+      "camera_angle": "low-angle",
+      "depth_design": "Foreground metallic microphone stand, midground spokesperson at wooden podium, background wood-paneled wall."
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "scene_2_shot_2",
+      "image_prompt": "Vertical 9:16 eye-level shot showing a 3D symbolic map illustration of India composed of interlocking electoral puzzle pieces. In the foreground, smaller Southern regional puzzle pieces rest quietly on a neutral platform. The midground features expanding Northern and Central geographic puzzle segments growing proportionally in height and size. The background shows an uncluttered studio wall with faint grid lines indicating spatial expansion. Uniform soft lighting illuminates matte clay surfaces without specular glare. The palette uses deep saffron, olive green, dusty terracotta, and muted cream tones, framed centrally with room for cropping. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "जबकि विदेशी मीडिया और विश्लेषकों का मानना है कि इस परिसीमन और नए राजनीतिक नक्शे से सत्ताधारी भारतीय जनता Party को एक स्पष्ट चुनावी बढ़त मिल सकती है।",
+      "visual_description": "3D symbolic editorial map illustration of India divided into electoral puzzle pieces, with northern and central regions expanding in proportion to parliamentary weight.",
+      "duration_seconds": 4.5,
+      "motion": "pan_left_to_right",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground southern puzzle pieces, midground expanding northern/central segments, background uncluttered studio wall."
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "scene_3_shot_1",
+      "image_prompt": "Vertical 9:16 eye-level conceptual illustration depicting an arching bilateral trade bridge spanning across a stylized globe surface. In the foreground, stylized miniature cargo vessels carry miniature jet engines, energy barrels, and silicon chips along bright directional blue arrows. The midground highlights two stylized landmasses representing India and the United States connected by the sleek trade bridge. The background features a clean gradient pastel sky with soft floating clouds. Flat studio lighting provides balanced clarity across matte ceramic textures. The restrained palette blends sky blue, navy, burnt orange, and smooth silver. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "एक तरफ केंद्र सरकार वैश्विक मंचों पर बड़े आर्थिक समझौतों के नए आयाम गढ़ रही है—जैसे फ्लोरिडा में हुए जी20 शिखर सम्मेलन के दौरान अमेरिका के साथ पांच सौ अरब डॉलर के अमेरिकी सामान खरीदने का समझौता",
+      "visual_description": "3D conceptual illustration of a bilateral trade bridge between India and the United States, showing container ships loaded with high-tech goods, aircraft engines, and energy fuel moving across a globe.",
+      "duration_seconds": 4.5,
+      "motion": "slow_zoom_out",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground cargo vessels with jet engines, midground trade bridge connecting India and US, background gradient pastel sky."
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "scene_3_shot_2",
+      "image_prompt": "Vertical 9:16 high-angle isometric 3D visual presenting a balanced trade scale standing on a smooth platform. In the foreground, stylized flag symbols of India and Canada balance on dual metal pans. The midground features heavy tariff barrier walls lowering smoothly onto green open pathway pathways marked with a 95 percent icon indicator. The background presents a plain muted gray backdrop with subtle horizontal divider lines. Clean shadowless overhead lighting highlights smooth clay and matte resin textures. The color palette features forest green, soft white, crimson red, and muted silver tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "और कनाडा के साथ द्विपक्षीय व्यापार में पचानवे प्रतिशत टैरिफ घटाने या खत्म करने पर बातचीत का समापन।",
+      "visual_description": "Isometric 3D educational visual showing balance scales between India and Canada flags, with tariff barriers lowering down to 95 percent open green pathways.",
+      "duration_seconds": 4.0,
+      "motion": "tilt_down",
+      "camera_angle": "high-angle",
+      "depth_design": "Foreground flag symbols on trade scale, midground lowering tariff barrier walls, background plain muted gray backdrop."
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "scene_4_shot_1",
+      "image_prompt": "Vertical 9:16 eye-level shot depicting a graphic designer's digital tablet resting horizontally on a minimalist desk. In the foreground, a sleek digital stylus pen lies alongside the tablet edge. The midground displays the tablet screen featuring a satirical pencil sketch of a political character, with a prominent matte metallic digital padlock locking over the artwork. The background shows a simple soft gray studio environment with faint ambient glow. Neutral even studio lighting illuminates the smooth plastic and screen surfaces softly. The color palette utilizes charcoal gray, muted silver, pale amber, and graphite tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "लेकिन दूसरी तरफ, घरेलू प्रशासनिक मोर्चे पर नियंत्रण के तेवर पूरी तरह सख्त हैं। सूचना प्रौद्योगिकी नियमों के तहत देश में राजनीतिक कार्टूनिस्टों जैसे सतीश आचार्य और मंजुल के सोशल मीडिया अकाउंट्स और पोस्ट्स पर भौगोलिक प्रतिबंध लगाए जाने की खबरें सामने आई हैं,",
+      "visual_description": "Symbolic editorial illustration of a digital drawing tablet screen with a political satirical pencil sketch being locked behind a digital metallic padlock under Information Technology regulatory rules.",
+      "duration_seconds": 4.5,
+      "motion": "slow_zoom_in",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground digital stylus pen, midground tablet with political sketch and digital padlock, background minimalist gray studio environment."
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "scene_4_shot_2",
+      "image_prompt": "Vertical 9:16 eye-level minimal 3D art shot portraying an artist's empty wooden drawing easel standing alone. In the foreground, a giant symbolic legal wooden gavel rests softly beside scattered graphite pencils and unused paintbrushes on a tabletop. The midground centers on the wooden easel holding a blank white canvas frame. The background features subtle dark storm clouds rendered in stylized smooth volumetric shapes. Soft diffused overcast lighting casts gentle shadows on matte wooden textures. The color palette combines deep slate blue, charcoal gray, natural pine wood, and off-white tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "जिससे राजनीतिक व्यंग्य की आज़ादी पर कानूनी पाबंदियों के बादल गहरे हुए हैं। इन कार्टूनिस्टों के खातों पर लगी रोक को लेकर सरकार या संबंधित विभाग की ओर से कोई आधिकारिक जवाब उपलब्ध स्रोतों में नहीं मिला है।",
+      "visual_description": "Atmospheric 3D minimal art depicting an artist's empty drawing easel under heavy storm clouds, with a giant legal gavel resting softly over paintbrushes.",
+      "duration_seconds": 4.0,
+      "motion": "subtle_parallax",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground legal wooden gavel and paintbrushes, midground wooden easel with blank canvas, background dark volumetric storm clouds."
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "scene_5_shot_1",
+      "image_prompt": "Vertical 9:16 eye-level split-screen visual illustration displaying contrasting policy themes. The left foreground and midground feature a plush red carpet extending smoothly towards global cargo ships on calm blue water. The right foreground and midground feature rigid metallic security gates and chain links surrounding redrawn electoral map boundaries. The background consists of a unified neutral matte backdrop seamlessly blending both sides. Bright clear daylight illuminates smooth clay and fabric surfaces evenly. The restrained palette pairs vivid crimson red, deep ocean blue, industrial gray, and soft bronze tones. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "आम नागरिक के लिए यह एक अजीब सा विरोधाभास है: एक ओर विदेशी बाजारों के साथ व्यापारिक समझौतों का रेड कार्पेट बिछाया जा रहा है, और दूसरी ओर घरेलू स्तर पर राजनीतिक नक्शों के फेरबदल और अभिव्यक्ति के कड़े नियमों का दायरा बढ़ाया जा रहा है।",
+      "visual_description": "Split-screen style 3D editorial graphic: left side features a bright red carpet rolled out for global container ships, right side features tight security gates around redrawn constituency maps.",
+      "duration_seconds": 5.0,
+      "motion": "pan_left_to_right",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground red carpet and security gates, midground cargo ships and redrawn map boundaries, background unified neutral backdrop."
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "scene_5_shot_2",
+      "image_prompt": "Vertical 9:16 low-angle cutaway 3D concept shot depicting the interior of a massive parliamentary chamber. In the foreground, massive architectural stone walls push outward, expanding the physical hall volume. The midground shows a small, simplified silhouette of a citizen holding a small classic microphone on a raised circular floor. The background reveals a grand domed ceiling with clean geometric skylight panels letting in soft zenith light. Diffuse even illumination brightens matte sandstone walls and smooth floor tiles. The color palette focuses on beige sandstone, dark charcoal, and soft gold. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "जब संसद की दीवारें और सीटें दोनों ही पचास प्रतिशत चौड़ी हो रही हैं, तो देखना यह है कि इसमें आम जनता की असली आवाज के लिए कितनी जगह बचती है।",
+      "visual_description": "Cutaway 3D concept art of massive expanding parliament stone walls pushing outward, while a small non-identifiable silhouette of a citizen stands holding a microphone in the center hall.",
+      "duration_seconds": 4.5,
+      "motion": "tilt_up",
+      "camera_angle": "low-angle",
+      "depth_design": "Foreground expanding stone walls, midground small citizen silhouette with microphone, background grand domed ceiling."
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}

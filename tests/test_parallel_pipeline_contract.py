@@ -82,26 +82,43 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn("shutil.copy2(video,p.OUT/'final_space_reel.mp4')", workflow)
 
 
-    def test_renderer_uses_only_render_stage_srt_for_hindi_subtitles(self):
+    def test_renderer_never_burns_text_or_subtitles_into_video(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
-        self.assertIn("subtitles=filename=", render_source)
-        self.assertIn("narration.srt", render_source)
+        self.assertNotIn("subtitles=filename=", render_source)
+        self.assertNotIn("narration.srt", render_source)
         self.assertNotIn("drawtext=", render_source)
-        self.assertIn("HINDI_SRT_SUBTITLES_BURNED_IN_AT_RENDER", render_source)
+        self.assertIn("VIDEO_TEXT_OVERLAYS_DISABLED", render_source)
 
-    def test_parallel_render_receives_research_and_collects_original_evidence(self):
+    def test_source_media_is_searched_before_optional_flux_fallback(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("parallel_input/research.json", workflow)
-        self.assertIn("research=json.loads((root/'research.json')", workflow)
         self.assertIn("p.collect_media_for_scenes(script,research)", workflow)
+        self.assertIn("flux_production_input.json", workflow)
+        self.assertIn("source_media.json", workflow)
+        self.assertIn("needs.prepare.outputs.flux_needed == 'true'", workflow)
         self.assertIn("playwright install --with-deps chromium", workflow)
+        self.assertIn("SOURCE_MEDIA_SEARCH_BEFORE_FLUX_COMPLETE", workflow)
 
     def test_media_renderer_can_choose_relevant_public_video_and_keep_article_collage(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         self.assertIn('desired_video_count=1 if kind=="image" else 2', source)
         self.assertIn('x.get("media_type") in {kind,"video"}', source)
         self.assertIn("is_article_screenshot_collage", source)
+
+    def test_article_screenshots_are_large_one_page_per_slide_without_added_titles(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        capture = source[source.index("def capture_article_screenshot_collage("):source.index("\ndef _gemini_cookie_list(", source.index("def capture_article_screenshot_collage("))]
+        self.assertIn("[:8]", capture)
+        self.assertIn("One full-size article screenshot per slide", capture)
+        self.assertNotIn("मूल समाचार स्रोत", capture)
+        self.assertNotIn("रिपोर्ट और संदर्भ", capture)
+
+    def test_renderer_prefers_relevant_real_source_media_and_varies_transitions(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
+        self.assertIn("SOURCE_MEDIA_PREFERRED_OVER_FLUX", render_source)
+        self.assertIn("random.shuffle(transitions)", render_source)
+        self.assertIn("FFMPEG_TRANSITION_SELECTED", render_source)
 
     def test_canonical_workflow_is_the_only_full_production_dispatch_path(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")

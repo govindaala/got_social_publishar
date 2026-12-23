@@ -1,0 +1,39 @@
+{
+  "topic": "संसद का बढ़ता आकार और वैश्विक व्यापार: प्रशासनिक फैसलों का अनोखा विरोधाभास",
+  "title": "850 सीटों की संसद और व्यापारिक समझौते: कागजी नक्शों के बीच सिमटती घरेलू आवाज",
+  "narration": "जब देश की संसद की सीटों को पचास प्रतिशत बढ़ाकर 850 करने का नया नक्शा खींचा जा रहा है, तब ऐसा लगता है कि लोकतंत्र के गलियारों में कुर्सियों की गिनती ही सबसे बड़ा राष्ट्रीय व्यायाम बन गई है। सरकार ने संसद के निचले सदन यानी लोकसभा की क्षमता को 2011 की जनगणना के आधार पर अधिकतम 850 सीटों तक ले जाने और महिलाओं के लिए एक-तिहाई आरक्षण को आगे बढ़ाने वाले विधेयक को मंजूरी दिला दी है। गृह मंत्री अमित शाह ने इस भारी-भरकम विस्तार को 'एक व्यक्ति, एक वोट, एक मूल्य' बहाल करने की संवैधानिक आवश्यकता बताया है, जबकि विदेशी मीडिया और विश्लेषकों का मानना है कि इस परिसीमन और नए राजनीतिक नक्शे से सत्ताधारी भारतीय जनता पार्टी को एक स्पष्ट चुनावी बढ़त मिल सकती है। एक तरफ केंद्र सरकार वैश्विक मंचों पर बड़े आर्थिक समझौतों के नए आयाम गढ़ रही है—जैसे फ्लोरिडा में हुए जी20 शिखर सम्मेलन के दौरान अमेरिका के साथ पांच सौ अरब डॉलर के अमेरिकी सामान खरीदने का समझौता और कनाडा के साथ द्विपक्षीय व्यापार में पचानवे प्रतिशत टैरिफ घटाने या खत्म करने पर बातचीत का समापन। लेकिन दूसरी तरफ, घरेलू प्रशासनिक मोर्चे पर नियंत्रण के तेवर पूरी तरह सख्त हैं। सूचना प्रौद्योगिकी नियमों के तहत देश में राजनीतिक कार्टूनिस्टों जैसे सतीश आचार्य और मंजुल के सोशल मीडिया अकाउंट्स और पोस्ट्स पर भौगोलिक प्रतिबंध लगाए जाने की खबरें सामने आई हैं, जिससे राजनीतिक व्यंग्य की आज़ादी पर कानूनी पाबंदियों के बादल गहरे हुए हैं। इन कार्टूनिस्टों के खातों पर लगी रोक को लेकर सरकार या संबंधित विभाग की ओर से कोई आधिकारिक जवाब उपलब्ध स्रोतों में नहीं मिला है। आम नागरिक के लिए यह एक अजीब सा विरोधाभास है: एक ओर विदेशी बाजारों के साथ व्यापारिक समझौतों का रेड कार्पेट बिछाया जा रहा है, और दूसरी ओर घरेलू स्तर पर राजनीतिक नक्शों के फेरबदल और अभिव्यक्ति के कड़े नियमों का दायरा बढ़ाया जा रहा है। जब संसद की दीवारें और सीटें दोनों ही पचास प्रतिशत चौड़ी हो रही हैं, तो देखना यह है कि इसमें आम जनता की असली आवाज के लिए कितनी जगह बचती है।",
+  "caption": "संसद की सीटों को बढ़ाकर 850 करने के फैसलों और वैश्विक व्यापार समझौतों के बीच, घरेलू प्रशासनिक नियंत्रण और व्यंग्य पर पाबंदियों की अनूठी तस्वीर।",
+  "hashtags": [
+    "#ParliamentExpansion",
+    "#Delimitation",
+    "#PoliticalSatire",
+    "#GlobalTrade",
+    "#ModiGovernment",
+    "#ITRules",
+    "#IndianPolitics"
+  ],
+  "seo_keywords": [
+    "संसद विस्तार",
+    "लोकसभा परिसीमन",
+    "भारत अमेरिका व्यापार समझौता",
+    "कनाडा सीईपीए",
+    "राजनीतिक व्यंग्य",
+    "सूचना प्रौद्योगिकी नियम",
+    "भारतीय राजनीति"
+  ],
+  "source_notes": "Based on foreign media reports and official announcements regarding India's parliamentary delimitation bill passing the lower house, US-India trade pact, Canada-India CEPA negotiations, and IT Rules restrictions on political cartoonists.",
+  "source_urls": [
+    "https://www.bbc.co.uk/news/articles/cmge3ld1vvxdo"
+  ],
+  "research_scope": "foreign media coverage of Indian central government policies, decisions and administration",
+  "model_used": "gemini-3.5-flash-lite",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "attribution_issues": [],
+    "verdict": "Approved. The script accurately reflects verified facts, quotes, and analysis from the research data without any factual errors, unsupported claims, or attribution mistakes. It maintains a satirical and witty critique targeting the central government's policy paradox between global trade openings and domestic regulatory controls, with proper attribution of unavailable official responses where noted.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}

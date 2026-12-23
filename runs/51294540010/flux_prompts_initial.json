@@ -1,0 +1,105 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style featuring matte surfaces, restrained color palette, symbolic political metaphors, isometric and clean compositions, vertical 9:16 framing, absolutely no text, typography, letters, numbers, or watermarks.",
+    "continuity_guide": "Consistent soft matte lighting, stylized 3D rendered objects, distinct foreground, midground, and background depth planes, centered primary subjects with safe crop margins for animation.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A clean 3D editorial illustration of a vibrant red velvet carpet unrolling smoothly across an isometric global marketplace platform. In the foreground, the plush red textured edge leads the eye toward stylized shipping containers and cargo vessels in the midground. The background features abstract miniature international trade hubs under simple even explanatory lighting. Shot from a three-quarter eye-level viewpoint with clearly separated foreground, midground, and background depth planes. Matte surfaces, restrained color palette, vertical nine-by-sixteen framing with safe margins, no text.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground red carpet, midground trade platform, background miniature cityscapes",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A clean 3D editorial illustration depicting an official bureaucratic rubber stamp resting squarely beside a commercial trade container on a minimalist desk. The foreground features the polished wooden desk surface, the midground highlights the heavy stamp and metal container bound by a symbolic legal clause icon, and the background shows a muted grey studio wall. Illuminated by simple even explanatory lighting from above. Captured from a high-angle viewpoint with distinct depth planes, matte surfaces, restrained palette, and vertical nine-by-sixteen framing.",
+        "camera_angle": "high-angle",
+        "depth_design": "foreground desk surface, midground stamp and container, background grey wall",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A clean 3D editorial isometric illustration representing global trade corridors connecting stylized international capitals. The foreground displays a grid-patterned map edge, the midground features glowing economic connection pathways linking miniature architectural landmarks of major Western cities, and the background consists of a clean solid pastel sky. Captured from an overhead three-quarter viewpoint with clear depth separation. Matte surfaces, restrained neutral color palette with soft blue accents, simple even explanatory lighting, and vertical nine-by-sixteen framing with safe margins.",
+        "camera_angle": "overhead",
+        "depth_design": "foreground map grid, midground trade nodes, background pastel sky",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A clean 3D editorial illustration depicting commercial customs clearance easing for export beverage shipments. The foreground features an open wooden barrier gate, the midground shows neatly stacked stylized oak barrels representing export cargo alongside a glowing green approval indicator, and the background presents a minimalist warehouse interior. Rendered with matte surfaces, restrained color palette, and simple even explanatory lighting. Shot from a direct eye-level viewpoint with clearly separated foreground, midground, and background depth planes in vertical nine-by-sixteen framing.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground open barrier, midground stacked barrels, background warehouse",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_3",
+        "image_prompt": "A clean 3D editorial illustration showing an official legal decree document displaying a restrictive boundary icon against public march silhouettes. The foreground features a stylized desk edge with parchment paper, the midground highlights the prominent decree document with a clear circular restriction barrier symbol, and the background presents towering minimalist government building pillars. Illuminated by simple even explanatory lighting. Captured from a low-angle viewpoint with distinct depth planes, matte surfaces, restrained palette, and vertical nine-by-sixteen framing with safe margins.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground desk edge, midground legal decree document, background building pillars",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A clean 3D editorial illustration of an open passport visa document receiving a definitive entry-denial mark. The foreground showcases the textured corner of a passport cover, the midground features the open visa page with a prominent geometric rejection symbol stamped across it, and the background shows a stylized isometric border control desk. Styled with matte surfaces, restrained color palette, and simple even explanatory lighting. Shot from a three-quarter perspective with clear depth separation, vertical nine-by-sixteen framing, and safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground passport cover, midground visa page, background border counter",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A clean 3D editorial illustration depicting national sovereignty protection and internal governance boundaries. The foreground features a stylized perimeter boundary line on a clean floor surface, the midground shows a geometric defensive wall structure symbolizing territorial integrity, and the background displays a soft neutral gradient sky plane. Rendered with matte surfaces, restrained color palette, and simple even explanatory lighting. Captured from an eye-level viewpoint with visibly separated foreground, midground, and background depth planes in vertical nine-by-sixteen framing.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground perimeter line, midground defensive wall, background gradient sky",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A clean 3D editorial illustration of an Overseas Citizen legal status document paired with an official departure directive order. The foreground displays a stylized identification card mock-up, the midground features an official administrative departure notice paper with a directional exit arrow, and the background shows a neutral minimalist desk surface. Illuminated by simple even explanatory lighting. Captured from a high-angle viewpoint with clear depth separation, matte surfaces, restrained color palette, and vertical nine-by-sixteen framing with safe margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "foreground ID mock-up, midground departure notice, background desk surface",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A clean 3D editorial illustration featuring balanced judicial scales providing interim protection over court paperwork. The foreground displays stacked legal briefs on a wooden podium, the midground shows a minimalist metallic scale of justice hovering above protective court documents, and the background presents a subtle architectural court pillar. Rendered with matte surfaces, restrained color palette, and simple even explanatory lighting. Shot from an eye-level viewpoint with clearly separated foreground, midground, and background depth planes in vertical nine-by-sixteen framing.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground legal briefs, midground balance scale, background court pillar",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A clean 3D editorial illustration representing multilateral international diplomacy and charter-based peace cooperation. The foreground features the polished edge of a circular conference table, the midground showcases a stylized international cooperation symbol with interconnecting pathways, and the background presents a large abstract world globe framework. Illuminated by simple even explanatory lighting. Captured from an overhead three-quarter viewpoint with distinct depth planes, matte surfaces, restrained color palette, and vertical nine-by-sixteen framing with safe margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground table edge, midground cooperation symbol, background globe framework",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A clean 3D editorial split-screen illustration contrasting economic investment cargo entering smoothly on one side against a locked visa gate on the other. The foreground features a central dividing floor line, the midground shows a cargo container entering an open corridor on the left while a heavy padlock seals a stylized doorway on the right, and the background presents a neutral partition wall. Rendered with matte surfaces, restrained palette, simple even lighting, vertical nine-by-sixteen framing.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground dividing line, midground cargo and locked door, background partition wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_3",
+        "image_prompt": "A clean 3D editorial illustration symbolizing a red carpet welcoming foreign capital juxtaposed with a firmly shut democratic gate. The foreground displays the texture of the red carpet stretching forward, the midground highlights a heavy closed metal gate blocking access, and the background features towering minimalist architectural archways. Illuminated by simple even explanatory lighting. Captured from a low-angle viewpoint with clearly separated foreground, midground, and background depth planes in vertical nine-by-sixteen framing with safe margins.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground red carpet, midground closed gate, background architectural archways",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

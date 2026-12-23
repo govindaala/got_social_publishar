@@ -1369,7 +1369,7 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
             if use_articles: article_urls_searched=True
             shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
             found=collect_media(queries[0],queries[1:],desired_image_count=2 if kind=="image" else 0,
-                desired_video_count=2 if kind=="video" else 0,article_urls=use_articles,
+                desired_video_count=1 if kind=="image" else 2,article_urls=use_articles,
                 file_prefix=f"scene_{scene_no:03d}_shot_{shot_index:02d}")
             accepted=0
             for item in found:
@@ -1401,7 +1401,7 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
 def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:
     """Capture original article content and assemble it into a short vertical opening video."""
     urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))[:3]
-    if len(urls)<2: return None
+    if len(urls)<1: return None
     try:
         from playwright.sync_api import sync_playwright
         from PIL import Image,ImageDraw,ImageFont
@@ -1430,7 +1430,7 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
                         try: page.close()
                         except Exception: pass
             browser.close()
-        if len(shots)<2: return None
+        if len(shots)<1: return None
         destination=Path(destination); destination.parent.mkdir(parents=True,exist_ok=True)
         frame_dir=destination.parent/"article_collage_frames"
         frame_dir.mkdir(parents=True,exist_ok=True)
@@ -1719,14 +1719,16 @@ def render(script: dict, media: list[dict], audio_path: Path):
             shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
             kind=shot.get("asset_type") or scene.get("asset_type","image")
             queries=shot.get("search_queries") or [shot.get("search_query") or scene.get("search_query","")]
-            candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and str(x.get("shot_id") or "")==shot_id and x.get("media_type")==kind]
+            candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and str(x.get("shot_id") or "")==shot_id and x.get("media_type") in {kind,"video"}]
             if not candidates:
                 candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and x.get("media_type")==kind]
             selected=None
             if candidates:
-                selected=max(candidates,key=lambda x:_relevance(x.get("title",""),x.get("description",""),queries))
+                selected=max(candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries) + (0.08 if x.get("media_type")=="video" else 0.0)))
+                if selected.get("media_type")=="video" and _relevance(selected.get("title",""),selected.get("description",""),queries)<0.18:
+                    selected=max((x for x in candidates if x.get("media_type")=="image"),key=lambda x:_relevance(x.get("title",""),x.get("description",""),queries),default=None)
             if selected:
-                units.append((ROOT/selected["file"],kind=="image",float(shot.get("duration_seconds") or 5),shot))
+                units.append((ROOT/selected["file"],selected.get("media_type")=="image",float(shot.get("duration_seconds") or 5),shot))
             else:
                 # Never put generated text cards on screen; narration transcription is the only text layer.
                 from PIL import Image

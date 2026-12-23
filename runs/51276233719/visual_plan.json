@@ -1,0 +1,346 @@
+{
+  "topic": "व्यापार समझौतों की चमक और वीज़ा के कड़े घेरे की प्रशासनिक बाज़ीगरी",
+  "title": "मेहमानों के लिए व्यापार का रेड कार्पेट और विरोध पर सरकारी फरमान का ताला",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "जब देश की फाइलें विदेशी मेहमानों से हाथ मिलाने में व्यस्त हों, तो कागजों पर विरोध के हर तख्त पर पाबंदी का मुहर लगाना सरकार का नया शगल बन गया है। एक तरफ यूरोपीय संघ और पश्चिमी देशों के साथ मुक्त व्यापार समझौतों की झड़ी लग रही है, तो दूसरी तरफ गृह मंत्रालय के नए इमिग्रेशन आदेश बता रहे हैं कि विदेशी मेहमानों को आर्थिक मंच पर गले लगाना तो मंजूर है, पर ज़रा सा विरोध करना वर्जित है। ऐसा लगता है जैसे वीजा नियमों की यह नई स्याही कूटनीति से ज्यादा किसी गहरी राजनीतिक असुरक्षा की उपज हो।",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "जब देश की फाइलें विदेशी मेहमानों से हाथ मिलाने में व्यस्त हों,",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "An editorial collage of real published news article pages and digital reports about immigration rule amendments and international trade agreements.",
+          "search_queries": [
+            "news article collage web pages",
+            "digital journalism publication layout",
+            "immigration policy news reports"
+          ],
+          "preferred_sources": [
+            "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/",
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo"
+          ],
+          "fallback_queries": [
+            "online news article screenshots",
+            "media reports collection"
+          ],
+          "motion": "Gentle zoom in and pan across the article collage",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "तो कागजों पर विरोध के हर तख्त पर पाबंदी का मुहर लगाना सरकार का नया शगल बन गया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic 3D editorial illustration showing a heavy bureaucratic stamp stamping a red prohibition mark on miniature protest placards.",
+          "search_queries": [
+            "bureaucratic stamp prohibition concept",
+            "3d stamp protest ban illustration",
+            "official decree concept art"
+          ],
+          "preferred_sources": [
+            "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/"
+          ],
+          "fallback_queries": [
+            "bureaucratic rubber stamp graphic",
+            "prohibition symbolic illustration"
+          ],
+          "motion": "Subtle downward push motion emphasizing the stamp",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_3",
+          "script_text": "एक तरफ यूरोपीय संघ और पश्चिमी देशों के साथ मुक्त व्यापार समझौतों की झड़ी लग रही है, तो दूसरी तरफ गृह मंत्रालय के नए इमिग्रेशन आदेश बता रहे हैं कि विदेशी मेहमानों को आर्थिक मंच पर गले लगाना तो मंजूर है, पर ज़रा सा विरोध करना वर्जित है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An isometric infographic split into two halves: one side showing a glowing handshake for trade deals, and the other side showing a strict checkpoint barrier closing off protests.",
+          "search_queries": [
+            "isometric trade deal checkpoint graphic",
+            "economic handshake vs barrier illustration",
+            "trade agreement and immigration split concept"
+          ],
+          "preferred_sources": [
+            "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/"
+          ],
+          "fallback_queries": [
+            "trade and border control vector",
+            "economic partnership concept art"
+          ],
+          "motion": "Smooth horizontal pan from the trade side to the checkpoint side",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_4",
+          "script_text": "ऐसा लगता है जैसे वीजा नियमों की यह नई स्याही कूटनीति से ज्यादा किसी गहरी राजनीतिक असुरक्षा की उपज हो।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic 3D concept art of a fountain pen dropping ink that morphs into a complex administrative lock over a diplomatic document.",
+          "search_queries": [
+            "political insecurity metaphor illustration",
+            "administrative lock ink pen concept",
+            "diplomatic pen security art"
+          ],
+          "preferred_sources": [
+            "https://thediplomat.com/2026/11/how-the-modi-government-weaponizes-visas-and-oci-cards-to-silence-critics/"
+          ],
+          "fallback_queries": [
+            "pen and lock conceptual illustration",
+            "bureaucratic security metaphor"
+          ],
+          "motion": "Slow zoom in focusing on the ink lock",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "news article collage web pages",
+      "alternate_search_queries": [
+        "digital journalism publication layout",
+        "immigration policy news reports"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "सच्चाई यह है कि केंद्रीय गृह मंत्रालय द्वारा अधिसूचित 'इमिग्रेशन एंड फॉरेनर्स (सेकंड एम्डमेंट) ऑर्डर, 2026' के तहत अब विदेशी नागरिकों और ओवरसीज सिटीजन ऑफ इंडिया (OCI) कार्डधारकों के लिए राज्य या विकास कार्यों के खिलाफ किसी भी तरह के प्रदर्शन, मार्च, स्ट्राइक या भाषण में हिस्सा लेना पूरी तरह प्रतिबंधित कर दिया गया है। नियमों के मुताबिक, इन प्रावधानों का उल्लंघन करने पर विदेशी नागरिकों को देश में प्रवेश देने से इनकार किया जा सकता है या उनकी ठहरने की अनुमति रद्द की जा सकती है। इस सख्ती की पृष्ठभूमि में वह घटना भी है जब अमेरिकी नागरिक और ओसीआई कार्डधारक अभिनेता इमरान खान को मुंबई में चुनाव आयोग के खिलाफ एक विरोध प्रदर्शन में शामिल होने के बाद देश छोड़ने का आदेश दिया गया था, जिस पर बाद में अदालत से राहत मिली। इसके अलावा, नवंबर महीने में हैदराबाद में आयोजित एक अंतरराष्ट्रीय सम्मेलन के लिए विदेश मंत्रालय द्वारा पहले से स्वीकृत 315 में से 115 विदेशी वक्ताओं के वीजा या तो रद्द कर दिए गए या उन्हें प्रवेश से रोक दिया गया।",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "सच्चाई यह है कि केंद्रीय गृह मंत्रालय द्वारा अधिसूचित 'इमिग्रेशन एंड फॉरेनर्स (सेकंड एम्डमेंट) ऑर्डर, 2026' के तहत अब विदेशी नागरिकों और ओवरसीज सिटीजन ऑफ इंडिया (OCI) कार्डधारकों के लिए राज्य या विकास कार्यों के खिलाफ किसी भी तरह के प्रदर्शन, मार्च, स्ट्राइक या भाषण में हिस्सा लेना पूरी तरह प्रतिबंधित कर दिया गया है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A clean infographic-style layout depicting official legal amendments with symbols for overseas passport holders and crossed-out protest icons.",
+          "search_queries": [
+            "legal amendment document infographic",
+            "immigration rules restriction diagram",
+            "oci card restriction symbolic graphic"
+          ],
+          "preferred_sources": [
+            "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/"
+          ],
+          "fallback_queries": [
+            "immigration law graphic design",
+            "legal order infographic"
+          ],
+          "motion": "Slow vertical scroll down the diagram elements",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "नियमों के मुताबिक, इन प्रावधानों का उल्लंघन करने पर विदेशी नागरिकों को देश में प्रवेश देने से इनकार किया जा सकता है या उनकी ठहरने की अनुमति रद्द की जा सकती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An illustrative 3D conceptual graphic showing a passport being stamped with an entry denial notice at a border gate.",
+          "search_queries": [
+            "passport entry denial concept art",
+            "border control visa cancellation graphic",
+            "immigration restriction 3d illustration"
+          ],
+          "preferred_sources": [
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo"
+          ],
+          "fallback_queries": [
+            "visa rejection conceptual art",
+            "border restriction graphic"
+          ],
+          "motion": "Slight zoom out revealing the border gate bars",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_3",
+          "script_text": "इस सख्ती की पृष्ठभूमि में वह घटना भी है जब अमेरिकी नागरिक और ओसीआई कार्डधारक अभिनेता इमरान खान को मुंबई में चुनाव आयोग के खिलाफ एक विरोध प्रदर्शन में शामिल होने के बाद देश छोड़ने का आदेश दिया गया था, जिस पर बाद में अदालत से राहत मिली।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic editorial illustration of a legal scale balancing a departure notice against a courthouse symbol in Mumbai.",
+          "search_queries": [
+            "legal court relief concept illustration",
+            "judicial balance scale mumbai court art",
+            "oci card legal case metaphor"
+          ],
+          "preferred_sources": [
+            "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+          ],
+          "fallback_queries": [
+            "court relief conceptual graphic",
+            "legal justice scale illustration"
+          ],
+          "motion": "Gentle tilt and pan across the legal scale",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_4",
+          "script_text": "इसके अलावा, नवंबर महीने में हैदराबाद में आयोजित एक अंतरराष्ट्रीय सम्मेलन के लिए विदेश मंत्रालय द्वारा पहले से स्वीकृत 315 में से 115 विदेशी वक्ताओं के वीजा या तो रद्द कर दिए गए या उन्हें प्रवेश से रोक दिया गया।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An infographic data representation showing speaker badges at an international conference, with a significant portion crossed out or stamped cancelled.",
+          "search_queries": [
+            "conference speaker visa cancellation infographic",
+            "delegates entry denial data graphic",
+            "international summit visa restriction diagram"
+          ],
+          "preferred_sources": [
+            "https://thediplomat.com/2026/11/how-the-modi-government-weaponizes-visas-oci-cards-to-silence-critics/"
+          ],
+          "fallback_queries": [
+            "conference badge cancellation graphic",
+            "speaker visa denial infographic"
+          ],
+          "motion": "Subtle slide from full badges to cancelled badges",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "legal amendment document infographic",
+      "alternate_search_queries": [
+        "immigration rules restriction diagram",
+        "oci card restriction symbolic graphic"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस कड़े प्रशासनिक रुख पर जब सवाल उठे, तो सरकार की तरफ से केंद्रीय मंत्री गिरिराज सिंह ने बचाव करते हुए कहा कि 'किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई अधिकार नहीं है।' वहीं विदेश मंत्रालय ने वीजा रद्द करने के फैसले पर दलील दी कि 'वीजा मामले किसी भी देश या सरकार के संप्रभु कार्य हैं।' उपलब्ध स्रोतों में गृह मंत्रालय ने इस विशिष्ट मामले पर कोई सीधा जवाब नहीं दिया।",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "इस कड़े प्रशासनिक रुख पर जब सवाल उठे, तो सरकार की तरफ से केंद्रीय मंत्री गिरिराज सिंह ने बचाव करते हुए कहा कि 'किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई अधिकार नहीं है।'",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic editorial 3D representation of a government podium with a microphone, surrounded by a secure diplomatic barrier symbolizing internal sovereignty.",
+          "search_queries": [
+            "government official podium statement concept",
+            "internal affairs sovereignty illustration",
+            "ministerial press briefing metaphor"
+          ],
+          "preferred_sources": [
+            "https://www.bbc.com/news/articles/cm9ddyl099qpo"
+          ],
+          "fallback_queries": [
+            "political press conference conceptual art",
+            "sovereignty barrier graphic"
+          ],
+          "motion": "Slow push in toward the podium microphone",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "वहीं विदेश मंत्रालय ने वीजा रद्द करने के फैसले पर दलील दी कि 'वीजा मामले किसी भी देश या सरकार के संप्रभु कार्य हैं।' उपलब्ध स्रोतों में गृह मंत्रालय ने इस विशिष्ट मामले पर कोई सीधा जवाब नहीं दिया।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An isometric diagram showing diplomatic ministry files labeled as sovereign functions with a sealed stamp.",
+          "search_queries": [
+            "sovereign function diplomatic files diagram",
+            "ministry visa policy isometric graphic",
+            "official diplomatic seal concept art"
+          ],
+          "preferred_sources": [
+            "https://thediplomat.com/2026/11/how-the-modi-government-weaponizes-visas-oci-cards-to-silence-critics/"
+          ],
+          "fallback_queries": [
+            "diplomatic policy isometric illustration",
+            "government file seal graphic"
+          ],
+          "motion": "Gentle pan across the sealed ministry files",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "government official podium statement concept",
+      "alternate_search_queries": [
+        "internal affairs sovereignty illustration",
+        "ministerial press briefing metaphor"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "एक तरफ ग्लोबल मंच पर जी-7 देशों और यूरोपीय संघ के साथ नए व्यापारिक समझौतों के ढोल पीटे जा रहे हैं, वहीं दूसरी तरफ घरेलू जमीन पर हर असहज सवाल या विदेशी सहभागिता को संदेह की नजर से देखा जा रहा है। सरकार की यह दोहरी नीति यह साफ बताती है कि वैश्विक बाजारों में भले ही खुली बांहों से स्वागत का दावा हो, लेकिन घरेलू आलोचना के दरवाजे पर उसने कड़े पहरे और ताले जड़ रखे हैं।",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "एक तरफ ग्लोबल मंच पर जी-7 देशों और यूरोपीय संघ के साथ नए व्यापारिक समझौतों के ढोल पीटे जा रहे हैं,",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A bright 3D concept art of global trade symbols with flags of G7 nations and the European Union interacting over a digital world map.",
+          "search_queries": [
+            "global trade agreements G7 EU concept art",
+            "international economic partnership illustration",
+            "world map trade network graphic"
+          ],
+          "preferred_sources": [
+            "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/"
+          ],
+          "fallback_queries": [
+            "global economic partnership vector",
+            "trade deal world map illustration"
+          ],
+          "motion": "Slow rotation of the world trade network map",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "वहीं दूसरी तरफ घरेलू जमीन पर हर असहज सवाल या विदेशी सहभागिता को संदेह की नजर से देखा जा रहा है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic editorial illustration of a magnifying glass inspecting a question mark surrounded by security guards and locked gates.",
+          "search_queries": [
+            "magnifying glass scrutinizing question mark concept",
+            "domestic scrutiny security illustration",
+            "questioning dissent metaphorical art"
+          ],
+          "preferred_sources": [
+            "https://dnyuz.com/2026/12/22/india-bars-foreigners-from-protests-deemed-against-interests-of-the-state/"
+          ],
+          "fallback_queries": [
+            "scrutiny and security conceptual art",
+            "question mark under surveillance graphic"
+          ],
+          "motion": "Slow push in through the magnifying glass lens",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_4_3",
+          "script_text": "सरकार की यह दोहरी नीति यह साफ बताती है कि वैश्विक बाजारों में भले ही खुली बांहों से स्वागत का दावा हो, लेकिन घरेलू आलोचना के दरवाजे पर उसने कड़े पहरे और ताले जड़ रखे हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An editorial 3D metaphor showing a grand open gate welcoming global trade on one side, right next to a heavily padlocked and guarded domestic door.",
+          "search_queries": [
+            "open trade gate vs padlocked domestic door concept",
+            "dual government policy metaphor illustration",
+            "welcome global market locked local door art"
+          ],
+          "preferred_sources": [
+            "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/"
+          ],
+          "fallback_queries": [
+            "open door and locked door conceptual art",
+            "policy duality metaphor graphic"
+          ],
+          "motion": "Slow zoom out capturing both contrasting doors",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "global trade agreements G7 EU concept art",
+      "alternate_search_queries": [
+        "international economic partnership illustration",
+        "world map trade network graphic"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "news article collage web pages",
+    "bureaucratic stamp prohibition concept",
+    "isometric trade deal checkpoint graphic",
+    "political insecurity metaphor illustration",
+    "legal amendment document infographic",
+    "passport entry denial concept art",
+    "legal court relief concept illustration",
+    "conference speaker visa cancellation infographic",
+    "government official podium statement concept",
+    "sovereign function diplomatic files diagram",
+    "global trade agreements G7 EU concept art",
+    "magnifying glass scrutinizing question mark concept",
+    "open trade gate vs padlocked domestic door concept"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

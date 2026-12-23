@@ -69,7 +69,7 @@ def _enforce_educational_style(value: str) -> str:
         "Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, "
         "simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, "
         "no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, "
-        "legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+        "legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text."
     )
     if suffix.casefold() not in prompt.casefold():
         prompt = (prompt + " " + suffix).strip()

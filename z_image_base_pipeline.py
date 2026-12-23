@@ -1711,6 +1711,30 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
         transcript=str(script.get("narration") or script.get("voiceover") or script.get("script") or "")
     if not transcript:
         transcript=json.dumps(script,ensure_ascii=False)[:16000]
+    # Preserve word/phrase timing from Chatterbox SRT so Gemini can align every visual beat.
+    timed_cues=[]
+    if srt_path and Path(srt_path).is_file():
+        import re
+        srt_text=Path(srt_path).read_text(encoding="utf-8",errors="replace")
+        for block in re.split(r"\\n\\s*\\n",srt_text.strip()):
+            match=re.search(r"(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})\\s*-->\\s*(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})",block)
+            if not match: continue
+            words=" ".join(x.strip() for x in block.splitlines()[1:] if x.strip())
+            def _srt_seconds(value):
+                hh,mm,tail=value.replace(",",".").split(":")
+                return round(int(hh)*3600+int(mm)*60+float(tail),3)
+            if words: timed_cues.append({"start_seconds":_srt_seconds(match.group(1)),"end_seconds":_srt_seconds(match.group(2)),"text":words})
+    # Measure audio loudness; Gemini receives technical audio facts, not just a filename.
+    audio_meta["transcript_characters"]=len(transcript)
+    audio_meta["timed_transcript_cues"]=len(timed_cues)
+    try:
+        loudness=subprocess.run(["ffmpeg","-hide_banner","-i",str(audio_path),"-af","volumedetect","-f","null","-"],
+            text=True,capture_output=True,check=False).stderr
+        for metric in ("mean_volume","max_volume"):
+            found=re.search(metric+r":\\s*(-?[0-9.]+ dB)",loudness)
+            if found: audio_meta[metric]=found.group(1)
+    except Exception as exc:
+        print("EDIT_PLAN_AUDIO_ANALYSIS_WARNING:",type(exc).__name__,flush=True)
 
     allowed_transitions=["fade","smoothleft","smoothright","dissolve","wipeleft","wiperight","wipeup","wipedown",
         "slideleft","slideright","slideup","slidedown","circleopen","circleclose","radial","pixelize",
@@ -1844,11 +1868,14 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
                         raise ValueError(f"Gemini timeline is short by {audio_duration-cursor:.2f} seconds.")
                     if cursor>audio_duration+max(5.0,len(clips)*0.8):
                         raise ValueError("Gemini timeline is substantially longer than the narration.")
+                    if abs(cursor-audio_duration)>max(1.5,len(clips)*0.25):
+                        raise ValueError(f"Gemini timeline duration {cursor:.2f}s does not match audio {audio_duration:.2f}s.")
                     plan.update({"plan_version":"1.0","run_nonce":nonce,"model_used":model,
                         "creative_direction":str(plan.get("creative_direction") or style),
                         "total_audio_seconds":audio_duration,"clips":clips,
                         "asset_inventory":inventory,"audio_metadata":audio_meta,
-                        "transcript_source":"Chatterbox narration.srt" if srt_path and Path(srt_path).is_file() else "approved script"})
+                        "transcript_source":"Chatterbox narration.srt" if srt_path and Path(srt_path).is_file() else "approved script",
+                        "timestamped_speech_cues":timed_cues})
                     print("GEMINI_EDITING_PLAN_ACCEPTED:",model,"clips=",len(clips),
                         "audio_seconds=",round(audio_duration,2),"style=",plan["creative_direction"],flush=True)
                     for clip in clips:
@@ -1909,40 +1936,40 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
         print("FFMPEG_APPLYING_GEMINI_EDITING_PLAN:",len(units),"ordered clips",flush=True)
     else:
         for scene_index,scene in enumerate(plan_scenes,1):
-        scene_no=int(scene.get("scene_no") or scene_index)
-        shots=scene.get("shots") if isinstance(scene.get("shots"),list) else [scene]
-        for shot_index,shot in enumerate(shots,1):
-            shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
-            kind=shot.get("asset_type") or scene.get("asset_type","image")
-            queries=shot.get("search_queries") or [shot.get("search_query") or scene.get("search_query","")]
-            candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and str(x.get("shot_id") or "")==shot_id and x.get("media_type") in {kind,"video"}]
-            if not candidates:
-                candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and x.get("media_type")==kind]
-            selected=None
-            # Prefer relevant real-world source media over FLUX illustrations.
-            # An unrelated source asset must never displace a better-matched generated fallback.
-            candidates=[x for x in candidates if not x.get("is_article_screenshot_collage")]
-            if candidates:
-                source_candidates=[x for x in candidates if not x.get("ai_generated")]
-                source_best=max(source_candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries)+(0.10 if x.get("media_type")=="video" else 0.0)),default=None)
-                source_score=_relevance(source_best.get("title",""),source_best.get("description",""),queries) if source_best else 0.0
-                if source_best and source_score>=0.12:
-                    selected=source_best
-                    print("SOURCE_MEDIA_PREFERRED_OVER_FLUX:",scene_no,shot_id,selected.get("source",""),selected.get("media_type"),flush=True)
+            scene_no=int(scene.get("scene_no") or scene_index)
+            shots=scene.get("shots") if isinstance(scene.get("shots"),list) else [scene]
+            for shot_index,shot in enumerate(shots,1):
+                shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
+                kind=shot.get("asset_type") or scene.get("asset_type","image")
+                queries=shot.get("search_queries") or [shot.get("search_query") or scene.get("search_query","")]
+                candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and str(x.get("shot_id") or "")==shot_id and x.get("media_type") in {kind,"video"}]
+                if not candidates:
+                    candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and x.get("media_type")==kind]
+                selected=None
+                # Prefer relevant real-world source media over FLUX illustrations.
+                # An unrelated source asset must never displace a better-matched generated fallback.
+                candidates=[x for x in candidates if not x.get("is_article_screenshot_collage")]
+                if candidates:
+                    source_candidates=[x for x in candidates if not x.get("ai_generated")]
+                    source_best=max(source_candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries)+(0.10 if x.get("media_type")=="video" else 0.0)),default=None)
+                    source_score=_relevance(source_best.get("title",""),source_best.get("description",""),queries) if source_best else 0.0
+                    if source_best and source_score>=0.12:
+                        selected=source_best
+                        print("SOURCE_MEDIA_PREFERRED_OVER_FLUX:",scene_no,shot_id,selected.get("source",""),selected.get("media_type"),flush=True)
+                    else:
+                        selected=max(candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries)+(0.08 if x.get("media_type")=="video" else 0.0)))
+                if selected:
+                    units.append((ROOT/selected["file"],selected.get("media_type")=="image",float(shot.get("duration_seconds") or 5),shot))
                 else:
-                    selected=max(candidates,key=lambda x:(_relevance(x.get("title",""),x.get("description",""),queries)+(0.08 if x.get("media_type")=="video" else 0.0)))
-            if selected:
-                units.append((ROOT/selected["file"],selected.get("media_type")=="image",float(shot.get("duration_seconds") or 5),shot))
-            else:
-                # Never put generated text cards on screen; narration transcription is the only text layer.
-                from PIL import Image
-                fallback_dir = OUT / "media" / "visual_fallbacks"
-                fallback_dir.mkdir(parents=True, exist_ok=True)
-                card = fallback_dir / f"scene_{scene_no:03d}_shot_{shot_index:02d}_blank.png"
-                if not card.exists():
-                    Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
-                print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
-                units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
+                    # Never put generated text cards on screen; narration transcription is the only text layer.
+                    from PIL import Image
+                    fallback_dir = OUT / "media" / "visual_fallbacks"
+                    fallback_dir.mkdir(parents=True, exist_ok=True)
+                    card = fallback_dir / f"scene_{scene_no:03d}_shot_{shot_index:02d}_blank.png"
+                    if not card.exists():
+                        Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
+                    print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
+                    units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
     if not editing_plan:
         article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
         if article_collage:
@@ -1967,8 +1994,13 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
             timeline+=duration-transition if sequence else duration
             cursor+=1
     inputs=[]
-    for path,is_image,_,_ in sequence:
-        inputs += (["-loop","1","-framerate","30","-i",str(path)] if is_image else ["-stream_loop","-1","-i",str(path)])
+    for path,is_image,_,shot in sequence:
+        if is_image:
+            inputs += ["-loop","1","-framerate","30","-i",str(path)]
+        else:
+            source_start=max(0.0,float(shot.get("source_start_seconds") or 0.0))
+            if source_start>0: inputs += ["-ss",f"{source_start:.3f}"]
+            inputs += ["-stream_loop","-1","-i",str(path)]
     inputs += ["-i",str(audio_path)]
     filters=[]; labels=[]
     for i,(_,is_image,duration,shot) in enumerate(sequence):

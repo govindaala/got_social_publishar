@@ -1023,8 +1023,8 @@ def _screenshot_public_page_image(page_url: str, image_url: str, destination: Pa
 
 
 
-def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: int = 2) -> list[dict]:
-    """Capture image thumbnails visibly rendered by ordinary browser image-search pages."""
+def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: int = 6) -> list[dict]:
+    """Open image-search previews and capture the large rendered image, not its thumbnail."""
     import hashlib
     import io
     from urllib.parse import quote
@@ -1033,7 +1033,7 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    captured = []
+    captured, seen = [], set()
     search_pages = [
         ("Bing Images", "https://www.bing.com/images/search?q=" + quote(query)),
         ("Google Images", "https://www.google.com/search?tbm=isch&q=" + quote(query)),
@@ -1042,7 +1042,11 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
             try:
-                context = browser.new_context(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
+                context = browser.new_context(
+                    viewport={"width": 1920, "height": 1200},
+                    device_scale_factor=2,
+                    screen={"width": 1920, "height": 1200},
+                )
                 for engine, search_url in search_pages:
                     if len(captured) >= max_images:
                         break
@@ -1050,45 +1054,91 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
                     try:
                         page.goto(search_url, wait_until="domcontentloaded", timeout=35000)
                         page.wait_for_timeout(1800)
-                        imgs = page.locator("img").all()
-                        for index, locator in enumerate(imgs):
-                            if len(captured) >= max_images:
+                        thumbnails = page.locator("img").all()
+                        inspected = 0
+                        for thumb in thumbnails:
+                            if len(captured) >= max_images or inspected >= 18:
                                 break
                             try:
-                                meta = locator.evaluate("(el) => ({src: el.currentSrc || el.src || '', alt: el.alt || '', w: el.naturalWidth || 0, h: el.naturalHeight || 0, visible: !!(el.offsetWidth || el.offsetHeight)})")
+                                meta = thumb.evaluate("""el => ({
+                                    src: el.currentSrc || el.src || '',
+                                    alt: el.alt || '',
+                                    w: el.naturalWidth || 0,
+                                    h: el.naturalHeight || 0,
+                                    visible: !!(el.offsetWidth || el.offsetHeight)
+                                })""")
                                 src = str(meta.get("src") or "")
-                                if not meta.get("visible") or meta.get("w", 0) < 180 or meta.get("h", 0) < 140:
+                                if (not meta.get("visible") or meta.get("w", 0) < 120
+                                        or meta.get("h", 0) < 90
+                                        or any(x in src.lower() for x in ("logo", "favicon", "avatar", "sprite", "icon"))):
                                     continue
-                                if any(x in src.lower() for x in ("logo", "favicon", "avatar", "sprite", "icon")):
+                                inspected += 1
+                                thumb.scroll_into_view_if_needed(timeout=3000)
+                                thumb.click(timeout=4500)
+                                page.wait_for_timeout(900)
+                                # Search engines expose the selected result as a much larger preview.
+                                # Choose the largest fully decoded image, excluding the original thumbnail.
+                                candidates = page.locator("img").all()
+                                best = None
+                                best_area = 0
+                                best_meta = {}
+                                for candidate in candidates:
+                                    try:
+                                        info = candidate.evaluate("""el => ({
+                                            src: el.currentSrc || el.src || '',
+                                            alt: el.alt || '',
+                                            w: el.naturalWidth || 0,
+                                            h: el.naturalHeight || 0,
+                                            visible: !!(el.offsetWidth || el.offsetHeight),
+                                            rw: el.getBoundingClientRect().width,
+                                            rh: el.getBoundingClientRect().height
+                                        })""")
+                                        area = int(info.get("w", 0)) * int(info.get("h", 0))
+                                        if (info.get("visible") and info.get("w", 0) >= 500
+                                                and info.get("h", 0) >= 300 and area > best_area):
+                                            best, best_area, best_meta = candidate, area, info
+                                    except Exception:
+                                        continue
+                                # If no large preview appeared, skip this result rather than saving a tiny thumbnail.
+                                if best is None:
                                     continue
-                                raw = locator.screenshot(type="jpeg", quality=90, timeout=12000)
+                                preview_src = str(best_meta.get("src") or src)
+                                identity = preview_src.split("?")[0]
+                                if identity in seen:
+                                    continue
+                                raw = best.screenshot(type="jpeg", quality=94, timeout=15000)
                                 with Image.open(io.BytesIO(raw)) as im:
                                     im = im.convert("RGB")
-                                    if im.width < 160 or im.height < 120:
+                                    if im.width < 500 or im.height < 300:
                                         continue
                                     destination = output_dir / f"browser_search_{len(captured)+1:02d}.jpg"
-                                    im.save(destination, format="JPEG", quality=90, optimize=True)
+                                    im.save(destination, format="JPEG", quality=94, optimize=True)
+                                    width, height = im.size
                                 payload = destination.read_bytes()
-                                if len(payload) < 7000:
+                                if len(payload) < 12000:
                                     destination.unlink(missing_ok=True)
                                     continue
+                                seen.add(identity)
                                 captured.append({
-                                    "source": engine + " visible image result screenshot",
-                                    "title": str(meta.get("alt") or query)[:220],
+                                    "source": engine + " opened large image preview screenshot",
+                                    "title": str(best_meta.get("alt") or meta.get("alt") or query)[:220],
                                     "description": query,
-                                    "url": src,
+                                    "url": preview_src,
                                     "page_url": page.url,
                                     "file": str(destination),
                                     "media_type": "image",
                                     "bytes": len(payload),
                                     "sha256": hashlib.sha256(payload).hexdigest(),
-                                    "natural_dimensions": [im.width, im.height],
+                                    "natural_dimensions": [int(best_meta.get("w", width)), int(best_meta.get("h", height))],
                                     "downloaded_original_media": False,
                                     "captured_from_browser_search": True,
+                                    "captured_large_preview": True,
                                 })
-                                print("BROWSER_IMAGE_SEARCH_SCREENSHOT_CAPTURED:", engine, query[:100], destination, len(payload), flush=True)
-                            except Exception:
-                                continue
+                                print("BROWSER_IMAGE_LARGE_PREVIEW_CAPTURED:", engine, query[:100],
+                                      width, "x", height, destination, len(payload), flush=True)
+                            except Exception as exc:
+                                print("BROWSER_IMAGE_PREVIEW_SKIPPED:", engine, type(exc).__name__,
+                                      str(exc)[:100], flush=True)
                     except Exception as exc:
                         print("BROWSER_IMAGE_SEARCH_ENGINE_FAILED:", engine, type(exc).__name__, str(exc)[:140], flush=True)
                     finally:
@@ -1124,7 +1174,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
     file_prefix_text = (safe_prefix + "_") if safe_prefix else ""
     records, source_counts, blocked, hashes = [], {}, set(), set()
     image_total, video_total = 0, 0
-    print("DIRECT_MEDIA_SEARCH_MODE: original media files; browser screenshots only for Gemini-requested source-page evidence collages", flush=True)
+    print("DIRECT_MEDIA_SEARCH_MODE: original media downloads first; opened large browser image previews are fallback when downloads are missing", flush=True)
     # Images embedded in the exact research articles are first-class candidates.
     article_images = _article_page_images(article_urls)
     for item in article_images:
@@ -1252,7 +1302,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
             remaining = max(0, desired_image_count - image_total)
             if remaining:
                 browser_items = _browser_image_search_screenshots(
-                    query, capture_dir / f"{file_prefix_text}browser_search_{query_index:03d}", max_images=min(2, remaining)
+                    query, capture_dir / f"{file_prefix_text}browser_search_{query_index:03d}", max_images=min(6, remaining)
                 )
                 for item in browser_items:
                     digest = item.get("sha256", "")
@@ -1336,7 +1386,8 @@ def _exa_source_images(query: str, media_type: str) -> list[dict]:
     key=os.getenv("EXA_AI","").strip()
     if not key: return []
     try:
-        registry=json.loads(SCIENCE_TAXONOMY_PATH.with_name("science_media_sources.json").read_text(encoding="utf-8"))
+        registry_path = ROOT / "data" / "political_media_sources.json"
+        registry=json.loads(registry_path.read_text(encoding="utf-8"))
         domains=list(dict.fromkeys(x.get("domain","") for x in registry.get("sources",[]) if x.get("domain")))
         payload=SESSION.post(EXA_SEARCH,json={"query":query,"type":"auto","numResults":12,"includeDomains":domains,"contents":{"text":{"maxCharacters":500}}},headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
         payload.raise_for_status()

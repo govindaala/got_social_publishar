@@ -597,7 +597,8 @@ def qa_script(script: dict, research: dict) -> dict:
     if not isinstance(report.get("issues"),list) or not isinstance(report.get("unsupported_claims"),list): raise ValueError("Final QA arrays missing.")
     script["final_qa"]={**report,"model_used":model}
     print("POLITICAL_SATIRE_QA:", "approved" if report["approved"] else "rejected","model",model,flush=True)
-    if not report["approved"]: raise ValueError("Final political satire QA rejected script: "+"; ".join(str(x) for x in report["issues"][:5]))    return script
+    if not report["approved"]: raise ValueError("Final political satire QA rejected script: "+"; ".join(str(x) for x in report["issues"][:5]))
+    return script
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
     """Resume the exact current run at its last completed research/script stage."""
@@ -1196,7 +1197,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                         if media_type == "video" and video_total >= desired_video_count:
                             break
                         url = str(result.get("url", "")).strip()
-                        if not url or url in {x.get("url") for x in records}:                            continue
+                        if not url or url in {x.get("url") for x in records}:
+                            continue
                         slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
                         ext = Path(urlparse(url).path).suffix.lower()
                         if media_type == "image":
@@ -1808,7 +1810,8 @@ def render(script: dict, media: list[dict], audio_path: Path):
 
 
 def main():
-    parser = argparse.ArgumentParser()    parser.add_argument("--audio", help="Validated Chatterbox WAV returned by Kaggle; omit for research/media-only stage.")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--audio", help="Validated Chatterbox WAV returned by Kaggle; omit for research/media-only stage.")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
     history = load_published_history()

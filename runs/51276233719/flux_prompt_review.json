@@ -1,0 +1,7 @@
+{
+  "approved": false,
+  "issues": [
+    "Shot shot_2_3 uses an invalid camera_motion value 'subtle_parallax'; camera_motion must be a standard directional preset such as pan_left_to_right, slow_zoom_in, tilt_down, etc."
+  ],
+  "model_used": "gemini-3.5-flash-lite"
+}

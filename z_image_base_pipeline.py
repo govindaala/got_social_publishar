@@ -1991,7 +1991,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
     transition=.45
     sequence=[]
     if editing_plan:
-        sequence=[(path,is_image,max(1.0,min(30.0,duration)),shot) for path,is_image,duration,shot in units]
+        sequence=[(path,is_image,max(1.0,duration),shot) for path,is_image,duration,shot in units]
         print("GEMINI_EDITING_PLAN_SEQUENCE_LOCKED: renderer will not reorder clips",flush=True)
     else:
         timeline=0.0; cursor=0

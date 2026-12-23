@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial graphic illustration with matte clay surfaces, restrained pastel color palette, geometric clarity, explicit depth separation across planes, vertical 9:16 composition, soft explanatory studio lighting, and zero visible text, numbers, or logos.",
+    "continuity_guide": "Maintain uniform matte clay textures, soft pastel color harmony (terracotta, soft gold, teal blue, muted beige), stylized smooth geometric models, consistent depth separation across foreground, midground, and background, and complete absence of textual elements across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "Three-quarter view medium wide shot in vertical 9:16 framing. The foreground shows floating warm terracotta administrative paper folders suspended mid-air. In the midground, geometric blank cream paper documents tilt dynamically above a polished pastel blue floor. The background features soft muted mint wall panels adding clear depth layering. Even soft studio lighting illuminates matte clay surfaces without gloss or glare. Key elements are centered safely for motion zooming. Zero text, logos, or letterform patterns anywhere.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground suspended folders, midground tilting blank paper sheets, background layered mint wall panels.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "Eye-level medium wide shot framed vertically in 9:16 layout. The foreground presents a large smooth terracotta folder resting upright on a matte gray platform. In the midground, a stylized matte ceramic bull stands beside a colorful toy birthday cake holding small decorative glowing candle shapes. The background consists of a smooth gradient indigo backdrop providing deep layer separation. Clean flat studio lighting highlights smooth geometry with soft shadows. All objects stay well within safe edge margins. Completely text-free scene with zero typography.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground large upright folder, midground ceramic bull with toy cake, background gradient indigo backdrop.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot3",
+        "image_prompt": "High-angle isometric medium shot in 9:16 vertical composition with dual distinct sides. The left foreground shows stylized featureless human figures standing in an orderly line before a minimalist counter desk. The right midground portrays a smooth toy bull seated quietly while an abstract medical stethoscope rests on a nearby wooden inspection table. The background comprises a solid dual-tone mustard and teal split wall creating clear depth separation. Soft flat lighting accents matte clay textures. Completely devoid of text or numbers.",
+        "camera_angle": "high-angle",
+        "depth_design": "Left foreground queued human figures, right midground bull at inspection desk, background dual-tone split wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "Low-angle close-up shot framed in vertical 9:16 ratio. In the foreground, a thick dark brown legal book model with blank leather covers rests on a polished wooden podium shelf. The midground features glowing translucent blue circular wireframe rings hovering around the central book spine. The background shows a deep navy geometric studio hall with clear receding depth planes. Uniform soft key lighting illuminates non-reflective matte surfaces without harsh shadows. Main elements are centered safely. Completely text-free, logo-free, and character-free aesthetic.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground brown leather book on podium, midground glowing blue wireframe rings, background deep navy studio wall.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "Eye-level medium shot in full vertical 9:16 aspect ratio. The foreground displays a rich crimson tablecloth covering an elegant round dining table. In the midground, several blank folded card holders sit next to shiny metallic silver cloches lifted upward to reveal completely empty white ceramic plates underneath. The background features warm dark wooden restaurant interior wall panels with subtle depth separation. Soft ambient dining room lighting accentuates matte porcelain and metallic surfaces. Free of any written menus, text, or logos.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground draped dining table, midground raised silver cloches and blank menus, background dark wooden restaurant wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "Overhead high-angle wide shot in 9:16 vertical orientation showing an architectural parliament chamber. The foreground displays a central speaker podium surrounded by concentric semicircular seating tiers. In the midground, tiny stylized golden seat blocks expand outward in dynamic rows along a circular floor pattern. The background consists of modern tall architectural curved wall panels with deep perspective layers. Simple diffuse studio lighting covers smooth matte plastic and wooden surfaces evenly. Main focal elements remain within safe crop margins. Zero text or digital figures present.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground speaker podium, midground expanding golden seat tiers, background tall curved architectural walls.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "Three-quarter view medium shot in vertical 9:16 composition. The foreground highlights a smooth matte globe model spinning gently above a neutral gray pedestal. In the midground, floating translucent red puzzle shapes float dynamically around redrawn boundary lines mapped across the globe surface. The background features a dark teal background wall with subtle geometric grid patterns establishing clear visual depth planes. Soft balanced illuminations soft-focus the matte toy-like surfaces without lens flare. Entirely free of readable text, geographic names, or symbols.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground globe on gray pedestal, midground hovering red puzzle pieces, background dark teal grid wall.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot3",
+        "image_prompt": "Eye-level medium wide shot framed in vertical 9:16 layout. The foreground features a oversized glass magnifying glass hovering over a blank white document card silhouette. In the midground, a three-dimensional golden question mark icon sits next to a stylized diplomatic wooden podium on a clean platform stage. The background reveals a soft focus abstract gradient curtain with distant horizontal depth layers. Clean diffused illumination covers all matte elements smoothly. Main subjects stay safely positioned away from borders. Entirely textless without any labels.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground glass magnifying glass and document silhouette, midground golden question mark and podium, background gradient curtain.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "Eye-level split-screen medium shot in vertical 9:16 composition. The left foreground shows a small shuttered storefront with closed metallic doors and empty wooden vegetable crates stacked outside. The right midground displays a magnificent golden architectural parliament building model ascending straight up into stylized sky clouds. The background consists of contrasting background tones, charcoal gray on the left and soft cerulean blue on the right, providing sharp visual depth planes. Even soft lighting accents clay surfaces smoothly. Completely free of text or signs.",
+        "camera_angle": "eye-level",
+        "depth_design": "Left foreground shuttered shop and empty crates, right midground rising golden parliament model, background split tone walls.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "Three-quarter view medium shot in 9:16 vertical framing featuring a large classic brass balance scale. The foreground shows one pan of the scale tipped downward under the weight of dozens of miniature golden parliamentary chair models. In the midground, the opposite elevated pan holds a massive tangled ball of matte crimson ribbon and rolled paper certificates weighing high up. The background contains a neutral warm backdrop with subtle shadowed depth planes. Soft spotlight lighting illuminates matte metal and paper textures cleanly. Absolutely text-free.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground heavy brass scale pan with golden chairs, midground elevated pan with tangled red ribbon ball, background neutral shadowed wall.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash"
+}

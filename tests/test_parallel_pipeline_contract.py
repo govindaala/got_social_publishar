@@ -132,6 +132,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("response_mime_type=\"application/json\"", planner)
         self.assertIn("transition_in", planner)
         self.assertIn("source_start_seconds", planner)
+        self.assertIn("render_duration_seconds", planner)
         self.assertIn("create_gemini_editing_plan(script,wav,assets,srt_path=srts[0])", workflow)
         self.assertIn("gemini_editing_plan.json", workflow)
         self.assertIn("editing_plan=editing_plan", workflow)

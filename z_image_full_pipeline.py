@@ -135,7 +135,7 @@ def build():
             "the intended shot without guessing. Compose every still as a motion-ready plate for later FFmpeg animation: keep the main subject away from frame edges, preserve clear foreground/midground/background separation, avoid tiny details, and leave enough surrounding scene for a 5-8% crop/zoom. Return camera_angle, depth_design, and camera_motion for each prompt. camera_motion must be one of slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax. Use clean 3D editorial illustration style, symbolic political visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections where relevant, matte surfaces, clean background, "
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
             "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. "
-            "titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, "
+            "titles, legends, logos, watermarks, borders or UI. No captions, subtitles, titles or other text overlays at any later video-rendering stage. No cinematic or photorealistic-photo styling, "
             "dramatic rim lighting, film grain or lens flare. Do not invent scientific details. Ensure every prompt matches its matching narration beat. Silently correct weak prompts before returning. Return every "
             "scene_no and shot_id exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; "
             "each prompt has scene_no, shot_id, image_prompt, camera_angle, depth_design, camera_motion.\nSHOT JOBS:\n"
@@ -244,7 +244,14 @@ def build():
             shot["depth_design"] = _clean(prompt_item.get("depth_design")) or "clear foreground, midground and background separation"
             allowed_motion = {"slow_zoom_in", "slow_zoom_out", "pan_left_to_right", "pan_right_to_left", "tilt_up", "tilt_down", "subtle_parallax"}
             requested_motion = _clean(prompt_item.get("camera_motion")).lower()
-            shot["motion"] = requested_motion if requested_motion in allowed_motion else "slow_zoom_in"
+            recent = getattr(build, "_recent_camera_motions", [])
+            if requested_motion not in allowed_motion or requested_motion in recent[-2:]:
+                motion_cycle = ["slow_zoom_in", "pan_left_to_right", "slow_zoom_out",
+                                "pan_right_to_left", "tilt_up", "subtle_parallax", "tilt_down"]
+                requested_motion = next((motion for motion in motion_cycle if motion not in recent[-2:]), "slow_zoom_in")
+            recent.append(requested_motion)
+            build._recent_camera_motions = recent
+            shot["motion"] = requested_motion
 
     plan["visual_style"] = "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
     plan["continuity_guide"] = _clean(result.get("continuity_guide")) or "Keep recurring subjects and locations visually consistent."

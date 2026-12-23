@@ -1698,10 +1698,10 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
     audio_stream=next(x for x in probe.get("streams",[]) if x.get("codec_type")=="audio")
     audio_duration=float(probe.get("format",{}).get("duration") or 0)
     if audio_duration<=0: raise RuntimeError("Gemini edit planner received audio with no valid duration.")
-    audio_meta={"file":audio_path.name,"duration_seconds":round(audio_duration,3),
-        "codec":audio_stream.get("codec_name"),"sample_rate_hz":int(audio_stream.get("sample_rate") or 0),
-        "channels":audio_stream.get("channels"),"bit_rate":audio_stream.get("bit_rate"),
-        "file_bytes":audio_path.stat().st_size}
+    audio_meta={"file":audio_path.name,"description":"Single-speaker Hindi Chatterbox narration; align visual cuts to the actual spoken phrases and their SRT timestamps.",
+        "duration_seconds":round(audio_duration,3),"codec":audio_stream.get("codec_name"),
+        "sample_rate_hz":int(audio_stream.get("sample_rate") or 0),"channels":audio_stream.get("channels"),
+        "bit_rate":audio_stream.get("bit_rate"),"file_bytes":audio_path.stat().st_size}
     transcript=""
     if srt_path and Path(srt_path).is_file():
         raw=Path(srt_path).read_text(encoding="utf-8",errors="replace")
@@ -1770,6 +1770,13 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
                 print("EDIT_PLAN_VIDEO_THUMBNAIL_WARNING:",asset_id,type(exc).__name__,flush=True)
         inventory.append(entry)
     if not inventory: raise RuntimeError("Gemini edit planner has no usable media inventory.")
+    asset_summary={"total":len(inventory),
+        "images":sum(x.get("media_type")=="image" for x in inventory),
+        "videos":sum(x.get("media_type")=="video" for x in inventory),
+        "original_source_assets":sum(not x.get("ai_generated") for x in inventory),
+        "ai_generated_assets":sum(bool(x.get("ai_generated")) for x in inventory),
+        "article_screenshot_assets":sum(bool(x.get("article_screenshot")) for x in inventory)}
+    print("GEMINI_EDIT_ASSET_COUNTS:",json.dumps(asset_summary,ensure_ascii=False),flush=True)
     # Visual contact sheet is sent to Gemini only; it is never inserted into the published Reel.
     columns=4; cell_w,cell_h=300,430
     rows=max(1,(len(tile_items)+columns-1)//columns)

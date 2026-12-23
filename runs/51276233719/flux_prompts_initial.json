@@ -1,0 +1,113 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style, symbolic political visual metaphors, isometric explanatory compositions, selective 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, clean 3D illustrative scenes, full-bleed vertical 9:16 framing.",
+    "continuity_guide": "Consistent pastel-toned matte palette, clean minimalist studio lighting with even and flat illumination, structured geometric depth planes separating foreground, midground, and background elements, strictly devoid of any text, letters, numbers, labels, or logos.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A clean 3D editorial illustration featuring minimalist paper file folders shaking mechanical hands at the center of the frame. The setting is a neutral grey studio tabletop with structured geometric planes and no text. The shot size is a medium vertical 9:16 framing captured from a three-quarter view angle with safe crop margins. Foreground contains open blank document cutouts, midground features the interlocking mechanical hands, and background displays soft-focus grid lines with clear depth separation. Lighting is simple, flat, and even. Matte surfaces with a restrained pastel palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground open blank document cutouts, midground interlocking mechanical hands, background soft-focus grid lines.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A clean 3D editorial illustration showing a heavy bureaucratic wooden stamp pressing down a solid red prohibition symbol onto a row of miniature blank protest placards. The setting is an organized wooden administrative desk under clean studio lighting. The shot size is a close-up vertical 9:16 framing captured from a high-angle viewpoint with safe crop margins. Foreground shows blurred wooden desk texture, midground features the descending stamp striking placards, and background displays a neutral wall with separated depth planes. Lighting is simple, flat, and even. Matte surfaces with a restrained palette.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground blurred wooden desk texture, midground descending stamp striking placards, background neutral wall.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_3",
+        "image_prompt": "A clean 3D isometric infographic split into two distinct halves illustrating contrasting policy themes. The left side displays a glowing handshake symbol over trade networks, while the right side shows a strict barrier closing off miniature figures. The setting is a clean architectural studio model floor. The shot size is a wide vertical 9:16 framing captured from an overhead angle with safe crop margins. Foreground features clean tiled flooring, midground houses the split trade and barrier zones, and background exhibits a neutral matte backdrop. Lighting is simple, even, and explanatory. Matte surfaces with a restrained color palette.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground clean tiled flooring, midground split trade and barrier zones, background neutral matte backdrop.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_4",
+        "image_prompt": "A clean 3D editorial concept illustration featuring a sleek fountain pen releasing a single ink droplet that transforms into a complex mechanical lock resting atop a blank diplomatic document. The setting is a minimalist architectural drafting table. The shot size is a close-up vertical 9:16 framing captured from an eye-level viewpoint with safe crop margins. Foreground shows blurred drafting tools, midground features the suspended pen and locking droplet, and background exhibits a smooth matte wall. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground blurred drafting tools, midground suspended pen and locking droplet, background smooth matte wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A clean 3D editorial infographic layout depicting official legal documentation symbols accompanied by stylized passport icons and crossed-out protest figures. The setting is a structured digital information board inside a minimalist administrative hall. The shot size is a medium vertical 9:16 framing captured from a three-quarter view angle with safe crop margins. Foreground contains clean modular data blocks, midground features the passport and crossed protest symbols, and background displays a neutral grid wall. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground clean modular data blocks, midground passport and crossed protest symbols, background neutral grid wall.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A clean 3D conceptual illustration showing a stylized passport document receiving a bold administrative denial stamp near a miniature border control gate structure. The setting is a clean modular immigration checkpoint tabletop. The shot size is a medium vertical 9:16 framing captured from an eye-level viewpoint with safe crop margins. Foreground features a polished checkpoint desk, midground shows the passport stamping action, and background displays simplified gate barriers with clear depth separation. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground polished checkpoint desk, midground passport stamping action, background simplified gate barriers.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_3",
+        "image_prompt": "A clean 3D editorial illustration featuring a balanced legal scale weighing an administrative departure document on one tray and a simplified courthouse architectural model on the other tray. The setting is a neutral judicial study room model. The shot size is a medium vertical 9:16 framing captured from a three-quarter view angle with safe crop margins. Foreground contains a wooden desk edge, midground features the central legal scale, and background exhibits a clean matte partition wall. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground wooden desk edge, midground central legal scale, background clean matte partition wall.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_4",
+        "image_prompt": "A clean 3D infographic data representation displaying a neat grid of stylized conference attendee badges where a distinct cluster of badges is visibly crossed out with cancellation marks. The setting is a conference planning studio workspace. The shot size is a wide vertical 9:16 framing captured from an overhead angle with safe crop margins. Foreground shows blank badge templates, midground features the badge grid with cancellations, and background displays a soft-focus informational board. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground blank badge templates, midground badge grid with cancellations, background soft-focus informational board.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A clean 3D editorial illustration depicting a formal government podium fitted with a single microphone and encircled by a secure, modular diplomatic barrier representing state sovereignty. The setting is a minimalist parliamentary press hall model. The shot size is a medium vertical 9:16 framing captured from an eye-level viewpoint with safe crop margins. Foreground contains polished flooring, midground features the central podium and barrier, and background displays a neutral matte backdrop wall. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground polished flooring, midground central podium and barrier, background neutral matte backdrop wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A clean 3D isometric diagram layout presenting stacked diplomatic ministry files featuring a prominent official seal emblem representing sovereign administrative functions. The setting is an architectural ministry archive model table. The shot size is a medium vertical 9:16 framing captured from a high-angle viewpoint with safe crop margins. Foreground shows clean table surface edges, midground features the stacked official ministry files, and background exhibits a smooth matte wall panel. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground clean table surface edges, midground stacked official ministry files, background smooth matte wall panel.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A clean 3D concept art illustration showing abstract global trade network symbols interacting dynamically over a stylized digital world map floor projection. The setting is an international trade summit exhibition floor model. The shot size is a wide vertical 9:16 framing captured from an overhead angle with safe crop margins. Foreground features glowing map grid lines, midground shows the interacting trade symbols, and background exhibits a neutral matte horizon wall. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground glowing map grid lines, midground interacting trade symbols, background neutral matte horizon wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A clean 3D editorial illustration featuring a precision magnifying glass closely inspecting a stylized question mark symbol surrounded by minimalist security barriers and locked gates. The setting is an administrative review studio desk. The shot size is a close-up vertical 9:16 framing captured from a three-quarter view angle with safe crop margins. Foreground shows polished desk surface, midground features the magnifying glass over the question mark, and background displays locked gates. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground polished desk surface, midground magnifying glass over question mark, background locked gates.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_3",
+        "image_prompt": "A clean 3D editorial metaphor illustration presenting a grand open welcoming gate on one side representing global trade, right next to a heavily padlocked and strictly guarded domestic wooden door. The setting is a conceptual architectural partition wall. The shot size is a wide vertical 9:16 framing captured from an eye-level viewpoint with safe crop margins. Foreground contains clean pathway tiles, midground features the contrasting open gate and locked door, and background exhibits a smooth neutral wall. Lighting is simple, even, and explanatory. Matte surfaces with a restrained palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground clean pathway tiles, midground contrasting open gate and locked door, background smooth neutral wall.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

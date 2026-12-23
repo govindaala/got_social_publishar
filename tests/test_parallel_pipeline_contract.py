@@ -129,7 +129,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("AUDIO_METADATA_AND_MEASURED_LOUDNESS", planner)
         self.assertIn("ASSET_INVENTORY", planner)
         self.assertIn("contact_bytes.getvalue()", planner)
-        self.assertIn("response_mime_type='application/json'", planner)
+        self.assertIn("response_mime_type=\"application/json\"", planner)
         self.assertIn("transition_in", planner)
         self.assertIn("source_start_seconds", planner)
         self.assertIn("create_gemini_editing_plan(script,wav,assets,srt_path=srts[0])", workflow)

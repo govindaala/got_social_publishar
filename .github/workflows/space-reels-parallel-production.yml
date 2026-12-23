@@ -77,20 +77,39 @@ jobs:
           import z_image_full_pipeline as p
           package=json.loads(p.build().read_text(encoding='utf-8'))
           jobs=package.get('jobs',[])
-          if not jobs: raise SystemExit('No storyboard shots')
-          if len({(x['scene_no'],x['shot_id']) for x in jobs})!=len(jobs): raise SystemExit('Duplicate scene/shot IDs')
-          if any(len(x.get('image_prompt',''))<300 for x in jobs): raise SystemExit('FLUX prompt is too short for reliable rendering')
-          if any(len(str(x.get('script_text','')).strip())<20 for x in jobs): raise SystemExit('A storyboard shot is not linked to a meaningful narration segment')
-          if any(len(str(x.get('visual_description','')).strip())<20 for x in jobs): raise SystemExit('A storyboard shot is missing its visual intent')
-          if any(not str(x.get('image_prompt','')).strip() for x in jobs): raise SystemExit('A storyboard shot has no FLUX prompt')
-          script=package['script']
-          script['visual_plan']=package['visual_plan']
-          if len(str(script.get('narration','')).split())<200: raise SystemExit('Narration missing/too short')
-          pathlib.Path('parallel_input').mkdir(exist_ok=True)
-          pathlib.Path('parallel_input/production_input.json').write_text(json.dumps(package,ensure_ascii=False,indent=2),encoding='utf-8')
-          pathlib.Path('parallel_input/script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
-          pathlib.Path('parallel_input/research.json').write_text(json.dumps(package.get('research',{}),ensure_ascii=False,indent=2),encoding='utf-8')
-          print('PARALLEL_INPUT_READY scenes=',len(package['visual_plan']['scenes']),'shots=',len(jobs))
+          scenes=package.get('visual_plan',{}).get('scenes',[])
+          shot_map={(int(scene.get('scene_no') or 0),str(shot.get('shot_id') or '')):shot
+                    for scene in scenes for shot in (scene.get('shots') or [])}
+          missing=[]; covered=[]
+          for job in jobs:
+              scene=int(job['scene_no']); shot_id=str(job['shot_id'])
+              shot=shot_map.get((scene,shot_id),{})
+              queries=[str(q) for q in shot.get('search_queries',[]) if str(q).strip()]
+              # Match against this exact shot's search intent, not merely its scene/shot tag.
+              # A pile of unrelated downloads cannot satisfy visual coverage.
+              candidates=[x for x in copied if int(x.get('scene_no') or -1)==scene
+                  and str(x.get('shot_id') or '')==shot_id
+                  and x.get('media_type') in {'image','video'} and not x.get('ai_generated')
+                  and not x.get('is_article_screenshot_collage')]
+              scored=[(p._relevance(str(x.get('title','')),str(x.get('description','')),queries),x)
+                      for x in candidates]
+              best_score,best_asset=max(scored,key=lambda pair:pair[0],default=(0.0,None))
+              if best_asset is not None and best_score >= 0.30:
+                  covered.append((scene,shot_id,round(best_score,3)))
+              else:
+                  missing.append(job)
+                  print('SHOT_REQUIRES_FLUX_SEMANTIC_GAP:',scene,shot_id,
+                        'best_source_match=',round(best_score,3),'threshold=0.30',
+                        'visual_purpose=',shot.get('visual_purpose','unspecified'),flush=True)
+          (root/'source_media.json').write_text(json.dumps(copied,ensure_ascii=False,indent=2),encoding='utf-8')
+          fallback=dict(package); fallback['jobs']=missing
+          (root/'flux_production_input.json').write_text(json.dumps(fallback,ensure_ascii=False,indent=2),encoding='utf-8')
+          needed=bool(missing)
+          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as output:
+              output.write('flux_needed='+('true' if needed else 'false')+'\\n')
+          print('SOURCE_MEDIA_SEMANTIC_COVERAGE: downloaded_assets=',len(copied),'planned_shots=',len(jobs),
+                'semantically_covered_shots=',len(covered),'FLUX_REQUIRED_SHOTS=',len(missing),
+                'FLUX_REQUIRED=',str(needed).lower(),flush=True)
           PY
       - name: Search original source media before FLUX fallback
         id: source_media

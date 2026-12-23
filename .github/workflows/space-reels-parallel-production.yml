@@ -334,6 +334,7 @@ jobs:
 
   render:
     needs: [prepare, image-generation, voice-generation]
+    environment: YT_TOKEN_ID
     if: always() && needs.prepare.result == 'success' && needs.voice-generation.result == 'success' && (needs.image-generation.result == 'success' || needs.image-generation.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -359,6 +360,8 @@ jobs:
           python -m pip install --disable-pip-version-check pillow requests google-genai playwright
           python -m playwright install --with-deps chromium
       - name: Validate both manifests and render full Reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           python - <<'PY'

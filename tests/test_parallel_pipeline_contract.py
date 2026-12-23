@@ -82,12 +82,26 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn("shutil.copy2(video,p.OUT/'final_space_reel.mp4')", workflow)
 
 
-    def test_renderer_disables_every_text_overlay(self):
+    def test_renderer_uses_only_render_stage_srt_for_hindi_subtitles(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
-        self.assertNotIn("subtitles=", render_source)
+        self.assertIn("subtitles=filename=", render_source)
+        self.assertIn("narration.srt", render_source)
         self.assertNotIn("drawtext=", render_source)
-        self.assertIn("ALL_VIDEO_TEXT_OVERLAYS_DISABLED", render_source)
+        self.assertIn("HINDI_SRT_SUBTITLES_BURNED_IN_AT_RENDER", render_source)
+
+    def test_parallel_render_receives_research_and_collects_original_evidence(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("parallel_input/research.json", workflow)
+        self.assertIn("research=json.loads((root/'research.json')", workflow)
+        self.assertIn("p.collect_media_for_scenes(script,research)", workflow)
+        self.assertIn("playwright install --with-deps chromium", workflow)
+
+    def test_media_renderer_can_choose_relevant_public_video_and_keep_article_collage(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn('desired_video_count=1 if kind=="image" else 2', source)
+        self.assertIn('x.get("media_type") in {kind,"video"}', source)
+        self.assertIn("is_article_screenshot_collage", source)
 
     def test_canonical_workflow_is_the_only_full_production_dispatch_path(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")

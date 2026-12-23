@@ -107,7 +107,7 @@ def build():
         for shot_index, shot in enumerate(shots, 1):
             shot_id = str(shot.get("shot_id") or f"{scene_no:02d}{chr(64 + shot_index)}")
             shot["shot_id"] = shot_id
-            shot["asset_type"] = "image"
+            shot["asset_type"] = "video" if str(shot.get("asset_type","image")).lower()=="video" else "image"
             jobs.append({
                 "scene_no": scene_no, "shot_id": shot_id,
                 "script_text": _shot_narration(shot, scene),

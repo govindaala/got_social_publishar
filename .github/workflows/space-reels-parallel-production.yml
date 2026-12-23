@@ -145,7 +145,7 @@ jobs:
           (root/'flux_production_input.json').write_text(json.dumps(fallback,ensure_ascii=False,indent=2),encoding='utf-8')
           needed=bool(missing)
           with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as output:
-              output.write('flux_needed='+('true' if needed else 'false')+'\\n')
+              output.write('flux_needed='+('true' if needed else 'false')+'\n')
           print('SOURCE_MEDIA_SEMANTIC_COVERAGE: downloaded_assets=',len(copied),'planned_shots=',len(jobs),
                 'semantically_covered_shots=',len(covered),'FLUX_REQUIRED_SHOTS=',len(missing),
                 'FLUX_REQUIRED=',str(needed).lower(),flush=True)

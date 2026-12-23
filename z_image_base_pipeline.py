@@ -1860,10 +1860,15 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
                         if transition==previous_transition:
                             raise ValueError("Gemini repeated the same transition in consecutive clips.")
                         previous_transition=transition
+                        transition_seconds=max(0.2,min(0.8,float(clip.get("transition_seconds") or 0.4)))
+                        # Add the incoming overlap to each clip after the first. This makes
+                        # xfade's overlap subtraction preserve the full narration duration.
+                        render_duration=duration+(transition_seconds if order>1 else 0.0)
                         clean=dict(clip); clean.update({"order":order,"duration_seconds":duration,
+                            "render_duration_seconds":render_duration,
                             "narration_start_seconds":cursor,"narration_end_seconds":cursor+duration,
                             "motion":motion,"transition_in":transition,
-                            "transition_seconds":max(0.2,min(0.8,float(clip.get("transition_seconds") or 0.4))),
+                            "transition_seconds":transition_seconds,
                             "fit_mode":"contain" if clip.get("fit_mode")=="contain" else "cover",
                             "source_start_seconds":max(0.0,float(clip.get("source_start_seconds") or 0.0))})
                         clips.append(clean); cursor+=duration
@@ -1935,7 +1940,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
             shot["motion"]=clip.get("motion","static")
             shot["transition_in"]=clip.get("transition_in","fade")
             shot["article_source_collage"]=bool(source.get("is_article_screenshot_collage") or asset.get("article_screenshot"))
-            units.append((asset_path,asset.get("media_type")=="image",float(clip["duration_seconds"]),shot))
+            units.append((asset_path,asset.get("media_type")=="image",float(clip.get("render_duration_seconds") or clip["duration_seconds"]),shot))
         print("FFMPEG_APPLYING_GEMINI_EDITING_PLAN:",len(units),"ordered clips",flush=True)
     else:
         for scene_index,scene in enumerate(plan_scenes,1):

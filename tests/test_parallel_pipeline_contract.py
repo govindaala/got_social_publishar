@@ -140,7 +140,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
         self.assertIn('shot.get("source_start_seconds")', render_source)
-        self.assertIn('shot.get("transition_in")', render_source)
+        self.assertIn('sequence[i][3].get("transition_in")', render_source)
         self.assertIn("FFMPEG_APPLYING_GEMINI_EDITING_PLAN", render_source)
         self.assertIn("GEMINI_EDITING_PLAN_SEQUENCE_LOCKED", render_source)
 

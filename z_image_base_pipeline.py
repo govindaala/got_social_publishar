@@ -1828,7 +1828,8 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
       "\nTIMESTAMPED_SPEECH_CUES_FROM_CHATTERBOX_SRT:\n"+json.dumps(timed_cues,ensure_ascii=False)[:30000]+
       "\nEXACT_FULL_AUDIO_TRANSCRIPT:\n"+transcript[:24000]+
       "\nSCRIPT_AND_TOPIC:\n"+json.dumps({k:v for k,v in script.items() if k not in {"visual_plan"}},ensure_ascii=False)[:12000]+
-      "\nASSET_INVENTORY:\n"+json.dumps(inventory,ensure_ascii=False)[:26000]+
+      "\nASSET_COUNTS:\n"+json.dumps(asset_summary,ensure_ascii=False)+
+      "\nASSET_INVENTORY_WITH_DESCRIPTIONS_AND_DIMENSIONS:\n"+json.dumps(inventory,ensure_ascii=False)[:26000]+
       "\nALLOWED_MOTIONS:"+json.dumps(allowed_motions)+
       "\nALLOWED_TRANSITIONS:"+json.dumps(allowed_transitions)
     )

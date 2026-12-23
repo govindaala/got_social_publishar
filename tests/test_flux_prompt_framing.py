@@ -24,7 +24,7 @@ class FluxPromptFramingTests(unittest.TestCase):
             "no cinematic",
             "no film grain",
             "absolutely no text",
-            "no text overlays are added at any stage",
+            "No captions, subtitles, titles or other text overlays at any later video-rendering stage.",
         ):
             self.assertIn(required, lowered)
         self.assertTrue(result.startswith("A plant root system in soil, isometric view."))

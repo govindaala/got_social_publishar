@@ -1,0 +1,1054 @@
+{
+  "script": {
+    "topic": "वोटर सूची से नाम विलोपन, कल्याणकारी योजनाएं और प्रशासनिक नीतियां",
+    "title": "जब वोटर लिस्ट की कटाई से थाली और चूल्हा दोनों हो जाएं सूने",
+    "narration": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है, तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं। चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद, अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है।\n\nआधिकारिक बयानों और मीडिया रिपोर्ट्स के बीच की यह तस्वीर बेहद दिलचस्प है। एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है। वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।\n\nप्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है। स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।\n\nसत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है, तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+    "caption": "संसद के नए नक्शे से लेकर बंगाल की वोटर लिस्ट तक, प्रशासनिक कटाई और नीतियों के बीच पिसता आम नागरिक। देखिए हमारा नया राजनीतिक व्यंग्य।",
+    "hashtags": [
+      "#PoliticalSatire",
+      "#WestBengal",
+      "#VoterList",
+      "#GovernmentPolicy",
+      "#HindiSatire",
+      "#PublicInterest",
+      "#AdministrativeIrony"
+    ],
+    "seo_keywords": [
+      "वोटर लिस्ट संशोधन",
+      "पश्चिम बंगाल राजनीति",
+      "कल्याणकारी योजनाएं",
+      "गृह मंत्री अमित शाह",
+      "प्रशासनिक नीतियां",
+      "भारतीय राजनीति व्यंग्य"
+    ],
+    "source_notes": "भारतीय एक्सप्रेस, अल जजीरा, द इंडिपेंडेंट और द जापान टाइम्स की प्रकाशित रिपोर्टों पर आधारित।",
+    "source_urls": [
+      "https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/",
+      "https://www.aljazeera.com/news/2026/6/10/indias-bengal-pushes-out-muslim-bangladeshis-deepening-religious-tensions",
+      "https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html",
+      "https://www.japantimes.co.jp/news/2026/12/01/asia-pacific/politics/modi-expand-india-parliament/"
+    ],
+    "research_scope": "foreign reporting on BJP-governed state government policies, controversies and administration",
+    "model_used": "gemini-3.5-flash-lite",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "attribution_issues": [],
+      "verdict": "The script accurately and wittily integrates verified research regarding parliamentary expansion, West Bengal voter roll revisions, welfare scheme links, Amit Shah's statements, US religious panel reports, and beef menu changes under BJP administration. Targets are strictly BJP policies and governance. Fully approved.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है, तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं।",
+          "shots": [
+            {
+              "shot_id": "s1_1",
+              "script_text": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Editorial collage of international newspaper clippings and digital news articles about policy changes, arranged as an animated opening visual beat.",
+              "search_queries": [
+                "news article collage background",
+                "international news headline layout",
+                "editorial news print montage"
+              ],
+              "preferred_sources": [
+                "The Indian Express",
+                "Al Jazeera",
+                "The Independent",
+                "The Japan Times"
+              ],
+              "fallback_queries": [
+                "newspaper article collage graphic",
+                "news headlines layout vector"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 clean 3D editorial illustration showing an abstract architectural floor plan expanding outward on a flat matte surface. In the foreground, stylized paper documents float neatly with safe margins. In the midground, geometric structural blueprints unfold with measured grid lines. In the background, a minimalist parliamentary dome wireframe stands under simple even explanatory lighting. Three-quarter high-angle viewpoint, clean matte surfaces, restrained palette of warm beige and slate grey, vertical framing with safe crop margins. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "high_angle",
+              "depth_design": "Foreground features floating paper documents; midground contains unfolding geometric architectural blueprints; background displays a minimalist parliamentary dome wireframe."
+            },
+            {
+              "shot_id": "s1_2",
+              "script_text": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "3D architectural conceptual model of a grand parliamentary building expanding outwards to accommodate 850 seats.",
+              "search_queries": [
+                "3d architectural parliament building model",
+                "isometric parliament expansion design",
+                "grand government building 3d art"
+              ],
+              "preferred_sources": [
+                "The Japan Times",
+                "The Guardian"
+              ],
+              "fallback_queries": [
+                "government building 3d render",
+                "parliament architecture concept"
+              ],
+              "motion": "subtle_parallax",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 clean 3D editorial illustration depicting a grand parliamentary building model expanding outward symmetrically. In the foreground, stylized seating rows rest on a clean podium. In the midground, modular architectural sections slide outward horizontally to accommodate increased capacity. In the background, a soft neutral gradient wall provides flat separation. Eye-level camera angle with a three-quarter perspective, simple even explanatory lighting, matte surfaces, restrained color palette of terracotta and cool grey, framed safely within vertical bounds. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye_level",
+              "depth_design": "Foreground has stylized seating rows; midground shows expanding modular architectural sections; background consists of a soft neutral gradient wall."
+            },
+            {
+              "shot_id": "s1_3",
+              "script_text": "तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Isometric educational diagram of an electoral voter list with names dynamically fading out next to a diminishing food plate.",
+              "search_queries": [
+                "isometric voter list graphic",
+                "voter roll deletion conceptual art",
+                "document list fading vector"
+              ],
+              "preferred_sources": [
+                "Al Jazeera",
+                "The Indian Express"
+              ],
+              "fallback_queries": [
+                "checklist document removal graphic",
+                "voter list editing illustration"
+              ],
+              "motion": "pan_left_to_right",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 isometric 3D explanatory composition showcasing a vertical administrative ledger side-by-side with a minimalist ceramic dining plate. In the foreground, a stack of blank registry forms rests flat. In the midground, abstract rectangular rows on the ledger fade away systematically alongside an empty fork next to the diminishing food plate. In the background, a clean solid pastel wall maintains separation. High-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained earth tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "high_angle",
+              "depth_design": "Foreground features a stack of blank registry forms; midground displays fading ledger rows and a ceramic dining plate; background has a clean solid pastel wall."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "news article collage background",
+          "alternate_search_queries": [
+            "international news headline layout",
+            "editorial news print montage"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद, अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है.",
+          "shots": [
+            {
+              "shot_id": "s2_1",
+              "script_text": "चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic editorial illustration of a digital ledger where administrative checkmarks remove multiple entries systematically.",
+              "search_queries": [
+                "digital ledger removal vector",
+                "administrative checklist graphic",
+                "voter revision conceptual art"
+              ],
+              "preferred_sources": [
+                "Al Jazeera",
+                "Reuters"
+              ],
+              "fallback_queries": [
+                "database record deletion icon",
+                "document checklist editing"
+              ],
+              "motion": "tilt_down",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 clean 3D editorial illustration featuring a vertical digital ledger interface with abstract rows. In the foreground, an oversized minimalist red administrative checkmark hovers prominently. In the midground, stylized rectangular registry entries systematically disappear upward along a clean vertical column. In the background, a flat matte grey wall provides strong depth separation. Overhead three-quarter camera viewpoint, simple even explanatory lighting, matte plastic surfaces, restrained palette of slate blue and muted red. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "overhead",
+              "depth_design": "Foreground contains an oversized minimalist administrative checkmark; midground shows vertical disappearing registry entries; background features a flat matte grey wall."
+            },
+            {
+              "shot_id": "s2_2",
+              "script_text": "अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Infographic-style 3D composition showing a government welfare subsidy box locking shut as an identification card slips away.",
+              "search_queries": [
+                "welfare subsidy denial graphic",
+                "government scheme access illustration",
+                "id card welfare link concept"
+              ],
+              "preferred_sources": [
+                "Al Jazeera"
+              ],
+              "fallback_queries": [
+                "social security box locking",
+                "welfare benefits concept art"
+              ],
+              "motion": "slow_zoom_out",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 isometric 3D explanatory scene depicting a locked government subsidy box. In the foreground, a stylized plastic identification card slides downwards out of frame. In the midground, a heavy geometric subsidy container clicks shut with a visible physical barrier closing. In the background, an understated neutral backdrop separates the elements clearly. Eye-level camera angle, simple even explanatory lighting, matte surfaces, restrained color palette featuring mustard yellow and muted grey, safe vertical framing. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye_level",
+              "depth_design": "Foreground shows a sliding plastic identification card; midground displays a locking geometric subsidy container; background has an understated neutral backdrop."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "digital ledger removal vector",
+          "alternate_search_queries": [
+            "administrative checklist graphic",
+            "voter revision conceptual art"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "आधिकारिक बयानों और मीडिया रिपोर्ट्स के बीच की यह तस्वीर बेहद दिलचस्प है। एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है। वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।",
+          "shots": [
+            {
+              "shot_id": "s3_1",
+              "script_text": "एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic editorial illustration of a policy podium featuring an abstract administrative stamp marking policy directives.",
+              "search_queries": [
+                "policy podium editorial illustration",
+                "governmental policy stamp concept",
+                "administrative decree graphic"
+              ],
+              "preferred_sources": [
+                "The Indian Express"
+              ],
+              "fallback_queries": [
+                "official podium vector art",
+                "government directive concept"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 clean 3D editorial illustration presenting an abstract policy podium on a raised platform. In the foreground, a smooth geometric desk edge grounds the frame. In the midground, a stylized heavy administrative stamp rests centrally on an official document prop, symbolizing policy directives. In the background, a clean vertical architectural partition stands under simple even explanatory lighting. Three-quarter low-angle viewpoint, matte surfaces, restrained color palette of deep navy and ivory. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "low_angle",
+              "depth_design": "Foreground features a smooth geometric desk edge; midground contains an administrative stamp on an official document prop; background presents a clean vertical architectural partition."
+            },
+            {
+              "shot_id": "s3_2",
+              "script_text": "वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "3D concept art of an ordinary worker carrying a stack of old paper files while navigating complex bureaucratic office corridors.",
+              "search_queries": [
+                "bureaucratic office corridor 3d art",
+                "worker with file stack concept",
+                "administrative paperwork illustration"
+              ],
+              "preferred_sources": [
+                "Al Jazeera",
+                "Reuters"
+              ],
+              "fallback_queries": [
+                "office files stack vector",
+                "bureaucracy maze illustration"
+              ],
+              "motion": "pan_right_to_left",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 3D concept art composition showing an ordinary minimalist human silhouette carrying a towering stack of paper files. In the foreground, clean abstract office floor tiles lead into the scene. In the midground, the stylized figure navigates a long, narrow bureaucratic hallway with symmetrical partition walls. In the background, a receding geometric corridor vanishing point creates deep spatial separation. Eye-level three-quarter camera angle, simple even explanatory lighting, matte paper surfaces, restrained grey palette. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "three_quarter",
+              "depth_design": "Foreground consists of clean abstract office floor tiles; midground shows a stylized figure with paper files in a narrow hallway; background features a receding geometric corridor vanishing point."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "policy podium editorial illustration",
+          "alternate_search_queries": [
+            "governmental policy stamp concept",
+            "administrative decree graphic"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "प्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है। स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।",
+          "shots": [
+            {
+              "shot_id": "s4_1",
+              "script_text": "प्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Close-up vector infographic composition of a restaurant menu board where specific dishes are highlighted with red blanking marks.",
+              "search_queries": [
+                "restaurant menu blanking vector",
+                "food menu change infographic",
+                "culinary menu edit illustration"
+              ],
+              "preferred_sources": [
+                "The Independent"
+              ],
+              "fallback_queries": [
+                "restaurant menu items graphic",
+                "food supply change concept"
+              ],
+              "motion": "subtle_parallax",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 close-up vector infographic composition of a minimalist restaurant menu board. In the foreground, a thin geometric frame boundary defines safe margins. In the midground, vertical list items are displayed with specific lines blanked out cleanly in contrasting matte red blocks. In the background, a flat neutral wall panel ensures distinct depth planes. Overhead angle, simple even explanatory lighting, matte plastic and paper surfaces, restrained color palette of charcoal and muted terracotta. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "overhead",
+              "depth_design": "Foreground features a thin geometric frame boundary; midground displays a vertical menu list with blanked-out blocks; background consists of a flat neutral wall panel."
+            },
+            {
+              "shot_id": "s4_2",
+              "script_text": "स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic 3D art of an empty dining plate and a closed restaurant signboard under subtle supply strain lighting.",
+              "search_queries": [
+                "empty dining plate 3d render",
+                "restaurant supply crisis concept",
+                "dining table symbolic art"
+              ],
+              "preferred_sources": [
+                "The Independent"
+              ],
+              "fallback_queries": [
+                "empty plate graphic",
+                "restaurant sign vector"
+              ],
+              "motion": "slow_zoom_out",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 symbolic 3D art scene featuring an empty ceramic dining plate. In the foreground, a solitary matte fork rests neatly on a wooden table surface. In the midground, the clean white plate sits empty beside a small closed wooden restaurant signboard with no markings. In the background, a smooth matte vertical wall separates the planes cleanly. High-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of soft wood tones and neutral grey. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "high_angle",
+              "depth_design": "Foreground contains a solitary matte fork on a wooden table; midground shows an empty ceramic plate and closed restaurant signboard; background features a smooth matte vertical wall."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "restaurant menu blanking vector",
+          "alternate_search_queries": [
+            "food menu change infographic",
+            "culinary menu edit illustration"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "सत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है, तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+          "shots": [
+            {
+              "shot_id": "s5_1",
+              "script_text": "सत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "3D cutaway cross-section showing grand policy files towering above an ordinary citizen tangled between identity cards and a ration booklet.",
+              "search_queries": [
+                "3d cutaway cross section policy",
+                "bureaucratic paperwork maze 3d",
+                "citizen tangled in documents art"
+              ],
+              "preferred_sources": [
+                "The Japan Times",
+                "Al Jazeera"
+              ],
+              "fallback_queries": [
+                "paperwork pile cross section",
+                "bureaucracy conceptual 3d"
+              ],
+              "motion": "tilt_up",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating grand administrative structures towering over an everyday citizen. In the foreground, a stylized minimalist citizen figure stands tangled between floating identity cards and a ration booklet. In the midground, massive vertical policy towers rise upward through stacked geometric layers. In the background, an overarching architectural framework establishes deep spatial separation. Low-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of slate and warm beige. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "low_angle",
+              "depth_design": "Foreground features a citizen figure tangled in identity cards and ration booklet; midground displays massive vertical policy towers; background has an overarching architectural framework."
+            },
+            {
+              "shot_id": "s5_2",
+              "script_text": "तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Final conceptual editorial art of grand administrative pillars slowly fading into stacks of forgotten paper trails.",
+              "search_queries": [
+                "forgotten paperwork editorial illustration",
+                "administrative claims conceptual art",
+                "policy file stacks vector"
+              ],
+              "preferred_sources": [
+                "The Indian Express",
+                "Reuters"
+              ],
+              "fallback_queries": [
+                "document stack conceptual art",
+                "fading bureaucratic files vector"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "image_prompt": "A vertical 9:16 conceptual editorial art composition featuring grand administrative pillars dissolving into paper stacks. In the foreground, scattered individual paper sheets rest flat on the ground. In the midground, tall architectural columns slowly transition into layered stacks of blank paper files fading upward. In the background, a clean neutral gradient backdrop provides definitive depth separation. Eye-level three-quarter viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of muted terracotta and soft grey, vertical 9:16 framing. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye_level",
+              "depth_design": "Foreground shows scattered individual paper sheets; midground contains architectural columns transitioning into paper stacks; background features a clean neutral gradient backdrop."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "3d cutaway cross section policy",
+          "alternate_search_queries": [
+            "bureaucratic paperwork maze 3d",
+            "citizen tangled in documents art"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "news article collage background",
+        "3d architectural parliament building model",
+        "isometric voter list graphic",
+        "digital ledger removal vector",
+        "welfare subsidy denial graphic",
+        "policy podium editorial illustration",
+        "bureaucratic office corridor 3d art",
+        "restaurant menu blanking vector",
+        "empty dining plate 3d render",
+        "3d cutaway cross section policy",
+        "forgotten paperwork editorial illustration"
+      ],
+      "video_search_queries": [],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Consistent minimalist 3D asset library with matte surfaces, neutral grey and muted pastel backgrounds, featuring a restrained color palette of terracotta orange, slate grey, and ivory white, ensuring clear spatial separation across foreground, midground, and background.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "What Modi’s divisive new electoral map means for India’s weakened democracy  | World news | The Guardian",
+        "url": "https://www.theguardian.com/world/2026/dec/07/this-is-india-narendra-modi-hindu-delimitation-electoral-changes",
+        "published_date": "2026-12-08T07:30:53.000Z",
+        "text": "What Modi’s divisive new electoral map means for India’s weakened democracy | World news | The Guardian\n\nElection officials carry sealed electronic voting machines in 2024. The electoral map could look quite different with BJP changes. Photograph: Rafiq Maqbool/AP\n\nView image in fullscreen\n\nElection officials carry sealed electronic voting machines in 2024. The electoral map could look quite different with BJP changes. Photograph: Rafiq Maqbool/AP\n\n# What Modi’s divisive new electoral map means for India’s weakened democracy \n\nA contentious bill to radically supersize parliament and redraw constituencies could have far-reaching consequences. Plus, a stolen Taj Mahal panel goes to auction\n\nNiha Masih\n\nTue 8 Dec 2026 02.30 EST\n\nLast modified on Tue 8 Dec 2026 04.50 EST\n\nI n his 12 years in power, prime minister Narendra Modi has sought to recast India’s secular republic into a Hindu nationalist state. Now, through a divisive bill that will expand parliament and redraw electoral constitue"
+      },
+      {
+        "title": "India’s Bengal pushes out Muslim Bangladeshis, deepening religious tensions | Migration News | Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/6/10/indias-bengal-pushes-out-muslim-bangladeshis-deepening-religious-tensions",
+        "published_date": "2026-06-10T09:22:53.000Z",
+        "text": "India’s Bengal pushes out Muslim Bangladeshis, deepening religious tensions | Migration News | Al Jazeera\n\n# India’s Bengal pushes out Muslim Bangladeshis, deepening religious tensions\n\nHundreds taken to the border and many others put in detention centres as part of a ‘detect, delete and deport’ crackdown on undocumented migrants.\n\nUndocumented Bangladeshi migrants gathered near the Hakimpur border crossing [Gurvinder Singh/Al Jazeera]\n\nBy Gurvinder Singh\n\nPublished On 10 Jun 2026 10 Jun 2026\n\nHakimpur, India – Raisul Islam stands under the scorching sun near a checkpoint in Hakimpur village along the border with neighbouring Bangladesh in the North 24 Parganas district of India’s West Bengal state.\n\nHis wife, Rebeka Khatun, 36, and their two sons, Riad, 14, and Jubair, 16, are sitting nearby at an unfinished building erected with raw bricks and cement, as the brutal heat and humidity, coupled with an absence of potable water, turn the cramped waiting room into a furnace.\n\nThe people crammed into the building are Muslim migrants from Bangladesh, who have been branded “illegal infiltrators” and brought to the border village as part of a “detect, delete and deport” policy launched by the state government headed by Prime Minister Narendra Modi’s Hindu majoritarian Bharatiya Janata Party (BJP), which stormed to power in West Bengal for the first time only a month ago.\n\nThe Hakimpur crossing along India-Bangladesh border in West Bengal state [Gurvinder Singh/Al Jazeera]\n\nIndia shares a 4,096km (2,545-mile) land border, the world’s fifth-longest, with Bangladesh, a Muslim-majority nation with historical and cultural ties to India, including a common language spoken by millions of Muslims and Hindus on both sides of the border, and a century-long history of migration of mainly impoverished workers between what is now Bangladesh and West Bengal, Assam and other Indian states.\n\nBut after its sweeping victory in West Bengal, home to nearly 100 million people, the state’s BJP government ordered a crackdown to trace undocumented Muslim migrants, while it also announced the construction of “holding centres” to detain and eventually deport them back to Bangladesh.\n\nThat drive"
+      },
+      {
+        "title": "Amit Shah At World Hindu Congress: 'Detect, Delete And Deport' Infiltrators | India News  - The Indian Express",
+        "url": "https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/",
+        "published_date": "2026-12-19T01:30:45.000Z",
+        "text": "Amit Shah At World Hindu Congress: 'Detect, Delete And Deport' Infiltrators | India News - The Indian Express\n\n# ‘Foreigners can’t decide who governs India’: Amit Shah on voter roll revision \n\n## At World Hindu Congress, Home Minister says foreign nationals can't decide who governs India; Bhagwat says 'demonic forces' watching Hindu rise will meet their end in India \n\nWritten by: Vallabh Ozarkar, Shubhangi Khapre\n\n6 min read Mumbai Updated: Dec 19, 2026 10:21 AM IST\n\n\"If there are illegal foreign nationals in a country's voter list, will we hand over the decision on who governs the country to foreign nationals?\" Shah asked. (Express)\n\nUnion Home Minister Amit Shah on Friday asked political parties to support the identification of illegal foreign nationals on the voter list and the deportation of infiltrators, saying foreign nationals cannot be allowed to decide who governs India.\n\nShah was addressing the World Hindu Congress 2026 at the Jio World Convention Centre in Mumbai, where RSS chief Mohan Bhagwat and Assam Chief Minister Himanta Biswa Sarma also spoke.\n\n“If there are illegal foreign nationals in a country’s voter list, will we hand over the decision on who governs the country to foreign nationals?” Shah asked. “Our firm resolve is that we will detect, delete and deport every infiltrator in the country. We will delete them from the voter list, and this government will also send them back to their countries,” he added.\n\nHe appealed to parties not to oppose the exercise, saying the electoral roll was central to democracy and the country’s government should be decided by its citizens.\n\nThe remarks come amid the Special Intensive Revision (SIR) of electoral rolls. In an order on December 16, the Election Commission extended the deadline for distributing enumeration forms to December 31, disposing of them to January 15, 2027, and final publication of the roll to February 1, 2027 for the state of Maharashtra.\n\nOn national security, Shah said India had to be able to protect its borders, sovereignty and civilisation before it could contribute to global welfare. “We believe in peace. Peace is our policy. The basic principle of our foreign policy is cooperation. Bu"
+      },
+      {
+        "title": "Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada - The Globe and Mail",
+        "url": "https://www.theglobeandmail.com/world/article-india-narendra-modi-patch-up-relations-canada-trapped-us-china/",
+        "published_date": "2026-12-10T11:00:00.000Z",
+        "text": "Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada - The Globe and Mail\n\nTrapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada\n\n# Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada\n\nJames Griffiths Asia correspondent\n\nNeha Bhatt\n\nHong kong and new delhi\n\nPublished December 10, 2026\n\nOpen this photo in gallery:\n\nIndia's Prime Minister Narendra Modi speaks to supporters at the BJP headquarters in New Delhi on Dec. 3. Anushree Fadnavis/Reuters\n\nIndian Prime Minister Narendra Modi is nothing if not a survivor. \n\nAfter a year of protests and political setbacks, Mr. Modi is on the verge of enacting a controversial plan to expand the lower house of India’s parliament by more than half, greatly increasing the number of seats reserved for women − but also providing an electoral advantage to his already dominant Bharatiya Janata Party (BJP). \n\nWhile the passage of that law will give Mr. Modi a welcome boost domestically, his position on the world stage remains a surprisingly weak one − marginalized by both the United States and China − as he heads to Toronto and Ottawa this week, on Dec. 11 and 12, for his first state visit to Canada in more than a decade.\n\nThat may partly explain why Mr. Modi also plans to hold a rally at Toronto’s Rogers Centre stadium on Friday that’s expected to draw more than 30,000 supporters, something he has also done during visits to the U.S., Australia and Britain. Prime Minister Mark Carney will not be in attendance.\n\n“Modi’s global profile has been badly damaged over the past year or two,” said Sanjaya Baru, a New Delhi-based political commentator and policy analyst. “I don’t think the same Modi is going to Canada who would have gone a few years back. His stature has taken a hit, and internationally he is no longer seen as tall as he was initially thought.” \n\nBoth Ottawa and New Delhi are hoping to finalize a comprehensive economic partnership agreement during Mr. Modi’s visit. Negotiations have been going on for months, and Foreign Affairs Minister Anita Anand said a deal could double bilateral trade to $70-billion annually "
+      },
+      {
+        "title": "US religious freedom panel says India is targeting minorities in voter roll revisions | Reuters",
+        "url": "https://www.reuters.com/5f374b32b07b/world/india/us-religious-freedom-panel-says-india-is-targeting-minorities-voter-roll-2026-11-19/",
+        "published_date": "2026-11-19T23:44:15.000Z",
+        "text": "US religious freedom panel says India is targeting minorities in voter roll revisions | Reuters\n\n# US religious freedom panel says India is targeting minorities in voter roll revisions\n\nBy Kanishka Singh\n\nNovember 19, 2026 11:44 PM Updated November 20, 2026\n\nItem 1 of 3 Sahida Fakir, who says she was pushed into Bangladesh by Indian border guards after her name was dropped from the voter list in India's West Bengal state during a revision of electoral rolls, speaks to her husband on a video call at her current residence in Satkhira, Bangladesh, November 2, 2026. REUTERS/Mohammad Ponir Hossain/File Photo\n\n[1/3] Sahida Fakir, who says she was pushed into Bangladesh by Indian border guards after her name was dropped from the voter list in India's West Bengal state during a revision of electoral rolls,... Purchase Licensing Rights, opens new tab Read more\n\n- Panel chair says India is targeting Muslims by removing them from voter rolls\n- Voter roll revisions had sparked protests\n- India say"
+      },
+      {
+        "title": "Why beef is disappearing from menus in one Indian state under Modi’s party | The Independent",
+        "url": "https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html",
+        "published_date": "2026-05-20T05:10:37.000Z",
+        "text": "Why beef is disappearing from menus in one Indian state under Modi’s party | The Independent\n\n# Beef disappears from menus as Modi’s Hindu nationalist party brings rapid changes in Indian state\n\nRuling party has been quick to roll out multiple directives since securing victory in the state by dethroning Modi's fiercest critic Mamata Banerjee earlier this month\n\nAlisha Rahaman Sarkar \n\nWednesday 20 May 2026 06:10 BST\n\nBengal sports minister orders removal of Mamata-era football sculpture near Salt Lake stadium\n\nBeef dishes have started to disappear from the menus of popular restaurants in West Bengal, days after Indian prime minister Narendra Modi's Hindu nationalist Bharatiya Janata Party (BJP) won the crucial state election.\n\nBeef steaks, chops, and beef biriyanis have been permanently taken off of the menu at iconic restaurants in West Bengal’s capital city of Kolkata following a supply crisis and fear of assault over consumption of bovine meat.\n\nThe BJP has been quick to roll out multiple directives since securing victory in the state bordering Bangladesh by dethroning Mr Modi's fiercest critic and former chief minister Mamata Banerjee earlier this month.\n\nThe state government has enforced a decades-old law prohibiting the public slaughter of cows, bulls and buffaloes ahead of the Muslim festival of Eid al-Adha, while also mandating official certification confirming that any animal slaughtered is either above 14 years of age or permanently unfit for labour.\n\nopen image in gallery\n\nIndia's home minister Amit Shah (L) greets Bharatiya Janata Party (BJP) leader and newly selected chief minister of West Bengal Suvendu Adhikari (C) during a party meeting in Kolkata on 8 May 2026 (AFP/Getty)\n\nWest Bengal was one of the only non-BJP governed states in India which allowed slaughtering of cows for consumption.\n\nShaikh's, one of most renowned restaurants for beef steaks in Kolkata, told The Independent that they have taken beef off the menu. \"There is no supply and there won't be any for the next six-seven months so we have permanently stopped serving beef dishes\".\n\nNitin Kothari of Mocambo restaurant said the dishes were still on the menu but were not being served due"
+      },
+      {
+        "title": "Modi pushes ahead with historic expansion of India’s parliament - The Japan Times",
+        "url": "https://www.japantimes.co.jp/news/2026/12/01/asia-pacific/politics/modi-expand-india-parliament/",
+        "published_date": "2026-12-01T06:25:13.000Z",
+        "text": "Modi pushes ahead with historic expansion of India’s parliament - The Japan Times \n\n# Modi pushes ahead with historic expansion of India’s parliament\n\n Indian Prime Minister Narendra Modi is expected to defend the proposed legislation and address lawmakers’ concerns in Parliament on Tuesday. | REUTERS \n\n By Unni Krishnan Bloomberg \n\nDec 1, 2026\n\nIndian Prime Minister Narendra Modi is moving ahead with a plan to expand the size of Parliament despite strident objections from opposition groups, in what would be one of his most significant constitutional reforms of his decade-plus years in power.\n\nLawmakers will vote on Tuesday on a proposal to increase the number of seats in Parliament by about 50% to a maximum of 850 and to redraw electoral constituencies. Modi’s Bharatiya Janata Party needs two-thirds support — or roughly 360 votes in favor — to amend the constitution in order to pass the bill.\n\nAn earlier attempt by the BJP to get the legislation through in April failed because it didn’t have enough support. This time around, the BJP’s allies, as well as some regional parties, have said they will back the proposal.\n\nTHE JAPAN TIMES LTD. ALL RIGHTS RESERVED."
+      },
+      {
+        "title": "Both Karnataka houses clear 'Cow Protection Bill' without discussion as BJP legislators storm well in cow masks, brand it 'licence to kill'; DK Shivakumar defends move | Bengaluru News - The Times of India",
+        "url": "https://timesofindia.indiatimes.com/city/bengaluru/both-karnataka-houses-clear-cow-protection-bill-without-discussion-as-bjp-legislators-storm-well-in-cow-masks-brand-it-licence-to-kill-dk-shivakuar-defends-move/articleshow/136650700.cms",
+        "published_date": "2026-12-11T00:00:00.000Z",
+        "text": "Both Karnataka houses clear 'Cow Protection Bill' without discussion as BJP legislators storm well in cow masks, brand it 'licence to kill'; DK Shivakumar defends move | Bengaluru News - The Times of India\n\n# Both Karnataka houses clear 'Cow Protection Bill' without discussion as BJP legislators storm well in cow masks, brand it 'licence to kill'; DK Shivakumar defends move\n\nTNN / Updated: Dec 11, 2026, 16:29 IST\n\nTabled first in the Assembly, the bill was cleared amid slogan-shouting.\n\nBELAGAVI: Both Houses of the Karnataka Legislature on Friday passed the Karnataka Protection of Cow and Preservation of Cattle Bill, 2026, replacing the Karnataka Prevention of Slaughter and Preservation of Cattle Act, 2020, which was enacted by the previous BJP government. The Bill was passed amid strong opposition from members of the Opposition in both Houses. The new legislation defines cattle as calves and cows of all ages, bulls, bullocks and buffaloes below 13 years of age. It prohibits the slaughter of cattle, arranging or offering them for slaughter, or intentionally killing them. However, it permits the slaughter of bulls, bullocks and buffaloes after they complete 13 years of age. The Bill provides for certain exemptions, including slaughter certified as necessary in the interest of public health, cattle suffering from contagious diseases that pose a threat to other animals, and those suffering from incurable or terminal illnesses. Such cases will require certification from authorised veterinary officers. Cattle used for vaccine and serum production, experiments or research at recognised institutions will also be exempted.\n\nFor violations, the legislation prescribes imprisonment of not less than three years, which may extend to seven years, along with a fine ranging from Rs 2 lakh to Rs 5 lakh. For subsequent offences, an additional fine of Rs 5 lakh to Rs 10 lakh may be imposed, along with imprisonment of up to seven years. In a significant provision, the state government has sought to prohibit vigilantism in the name of cow protection. The Bill bars private individuals, groups and non-governmental organisations from stopping, detaining, searching or seizing people, ve"
+      },
+      {
+        "title": "India File: Modi revamps landmark rural job scheme, drawing flak | Reuters",
+        "url": "https://www.reuters.com/world/india/india-file-modi-revamps-landmark-rural-job-scheme-drawing-flak-2026-01-14/",
+        "published_date": "2026-01-13T04:45:30.000Z",
+        "text": "India File: Modi revamps landmark rural job scheme, drawing flak | Reuters\n\n# India File: Modi revamps landmark rural job scheme, drawing flak\n\nIra Dugal\n\nJanuary 14, 2026 4:55 AM UTC Updated January 14, 2026\n\nA supporter of the Bharatiya Janata Party (BJP) holds up a cut-out of India's Prime Minister Narendra Modi during his election campaign rally, in New Delhi, India, May 22, 2024. REUTERS/Adnan... Purchase Licensing Rights, opens new tab Read more\n\nIndia has overhauled a cornerstone of its social safety net, prompting stiff resistance. The changes to the two-decade-old rural jobs programme, an anti-poverty initiative that aims to keep demand afloat during economic stress, have sparked political pushback and condemnation from economists.\n\nCould the revamp leave the economy more exposed to shocks? That's our focus this week. Write to us with your views at ira.dugal@thomsonreuters.com, opens new tab\n\nAnd, the Indian government seeks unprecedented powers over smartphone makers. Scroll "
+      },
+      {
+        "title": "Millions in India’s Bengal risk losing welfare benefits over voter deletion | Food News | Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/6/30/food-security-fears-as-indias-bengal-links-welfare-schemes-to-voter-rolls",
+        "published_date": "2026-06-30T08:25:02.000Z",
+        "text": "Millions in India’s Bengal risk losing welfare benefits over voter deletion | Food News | Al Jazeera\n\n# Millions in India’s Bengal risk losing welfare benefits over voter deletion\n\nA controversial revision of electoral rolls removed millions of names. Now, the new BJP government in West Bengal state says they are not eligible for government aid.\n\nA polling officer checks the voter list before elections in West Bengal state, in Kolkata, India, Tuesday, April 28, 2026. More than nine million voters were removed from the rolls before the vote, and now, many risk losing government subsidies, too [Bikas Das/AP Photo]\n\nBy Arjumand Shaheen\n\nPublished On 30 Jun 2026 30 Jun 2026\n\nFor weeks now, Antu Sheikh has been going through a pile of documents stacked in a soiled plastic bag.\n\nEver since his name was deleted from the electoral rolls in India’s West Bengal state, the 40-year-old railway construction worker fears he could lose more than just his right to vote.\n\nSheikh is among 9 million West Bengal residents removed from the electoral rolls days before the state elections were held in April and May. Prime Minister Narendra Modi’s Hindu majoritarian Bharatiya Janata Party (BJP) came to power for the first time in the politically critical state that is home to more than 100 million people, 27 percent of them Muslim.\n\nThe controversial Special Intensive Revision (SIR), an exercise being conducted by India’s election commission across the country, was launched to identify deceased, duplicate or dubious voters. In West Bengal, a state that borders Muslim-majority Bangladesh, the SIR was defended by Modi’s government as a means to remove “infiltrators” or “illegal” Bangladeshi migrants.\n\nBut an analysis of the deletions by experts showed that Muslims were disproportionately affected by the SIR, especially in districts where they constituted a high percentage of the population and could sway the vote, including Murshidabad, where Sheikh lives.\n\nNow, he fears that losing the vote was only the start of his SIR-related struggles.\n\n## ‘Living in uncertainty’\n\nShortly after coming to power, the BJP government in West Bengal announced that those excluded from the voter list would "
+      },
+      {
+        "title": "India bans foreigners and OCI holders from participating in anti-government protests",
+        "url": "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+        "published_date": "2026-12-22T07:46:08.000Z",
+        "text": "India bans foreigners and OCI holders from participating in anti-government protests\n\n# India bans foreigners from joining anti-government protests\n\n22 hours ago\n\nCherylann Mollan Mumbai\n\nEPA/Shutterstock\n\nIndia has barred foreigners and overseas citizens from participating in strikes and protests against the government or its development projects.\n\nPeople violating the rule may be refused entry into India or denied permission to stay in the country.\n\nThe order comes weeks after Bollywood actor Imran Khan was ordered to leave India after he participated in a protest against India's election chief. He is an American citizen who holds an Overseas Citizen of India (OCI) card, which allows people of Indian origin to visit and stay in the country.\n\nKhan has challenged the order in court.\n\nOpposition leaders have criticised the ban, saying it reveals the government's insecurity.\n\nThe Bharatiya Janata Party's (BJP) federal minister Giriraj Singh defended the ban, saying \"no foreigner has the right to interfere in India's internal affairs\".\n\nThe new rule was issued by the Home Ministry on Monday under the Immigration and Foreigners (Second Amendment) Order, 2026, taking immediate effect.\n\nGetty Images\n\nActor Imran Khan was asked to leave India after he participated in a protest\n\nThough most visas require people to engage only in the activities they are travelling to the destination country for - like work or tourism - they do not explicitly ban participation in protests. However, in practice, engaging in political activities can be treated as grounds for removal.\n\nIndia has now eliminated this grey area by amending the rules to explicitly ban foreigners and OCI cardholders from participating in any \"movement, speech or activity which is prejudicial to the interests of the State or promotes class or communal hatred or disturbs public tranquillity\".\n\nThe rules further state that no foreigner, while in India, shall participate in \"protest, marches, picketing, strikes etc or agitation against the State or development works of the State\".\n\nManish Tewari, an MP from India's opposition Congress party, said the ban was the \"surest indicator\" of the government's insecurity.\n\n\"Th"
+      },
+      {
+        "title": "Karnataka passes new cow protection Bill; BJP protests | Spashta",
+        "url": "https://news.sudh.org/article/karnataka-replaces-its-cattle-slaughter-law-10fad0.html",
+        "published_date": "2026-12-11T16:10:50.000Z",
+        "text": "Karnataka passes new cow protection Bill; BJP protests | Spashta\n\n# Karnataka passes new cow protection Bill; BJP protests\n\nBoth Houses passed the 2026 cattle law, repealing the BJP's 2020 Act; it awaits Governor's assent, and whether it strengthens or weakens protection is disputed.\n\n11 Dec 2026, 9:40 pm IST · Updated 12 Dec 2026, 6:43 pm IST · 4 min read\n\nWhat's new: The Bill has now been passed by both Houses (11 December); our earlier article was written before passage, when the Bill was still under legislative consideration.\n\n## In 30 seconds\n\n- Karnataka's Legislature passed the Karnataka Protection of Cow and Preservation of Cattle Bill, 2026, on 11 December, repealing the BJP-era 2020 cattle slaughter law; the Bill now awaits the Governor's assent.\n- The new law prescribes three to seven years' imprisonment and fines of ₹2–5 lakh per animal for cow slaughter, with harsher penalties for repeat offenders, and prohibits transporting cattle for slaughter.\n- Chief Minister D.K. Shivakumar says the Bill is stricter than the 2020 law and closes loopholes that enabled vigilantism; the BJP calls it a dilution and a 'licence to kill cows'.\n- The Bill was passed without discussion after BJP legislators staged protests, some wearing cow masks, forcing a brief adjournment.\n- What to watch: whether the Governor assents, when the law takes effect, and whether the BJP challenges it in court.\n\nStage\n: Approved Passed by both Houses of the Karnataka legislature on 11 December 2026. Whether it has received Governor's assent or when it comes into force is not reported.\n\nWho it affects\n: Persons involved in cattle slaughter, transportation and sale in Karnataka; buffaloes below 13 years are now explicitly included in the definition of 'cattle'; communities potentially affected by vigilantism.\n\nWhat's next\n: Governor's assent, followed by a notified commencement date.\n\nWhat you can do\n: Nothing yet: watch for the Governor's assent and the date the law takes effect.\n\nBoth Houses of the Karnataka Legislature passed the Karnataka Protection of Cow and Preservation of Cattle Bill, 2026, on 11 December, repealing the Karnataka Prevention of Slaughter and Preservation of Cattle Act"
+      }
+    ],
+    "excluded_recent_topics": [
+      "वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी | वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527 | https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests",
+      "14 साल की उम्र का हलफनामा और 850 सांसदों का नया नक्शा: प्रशासनिक फाइलों की अनोखी विडंबना | 14 साल की उम्र का हलफनामा और 850 सांसदों का नया नक्शा: प्रशासनिक फाइलों की अनोखी विडंबना | https://thewire.in/communalism/bengal-bjps-slaughter-curbs-a-1958-ruling-and-the-contraction-of-muslim-sacred-space | https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html | https://www.latimes.com/world-nation/story/2026-12-03/indias-parliamentary-expansion-draws-scrutiny-over-gerrymandering-political-gains-for-modi",
+      "मेहमानों के लिए व्यापार का रेड कार्पेट और विरोध पर सरकारी फरमान का ताला | मेहमानों के लिए व्यापार का रेड कार्पेट और विरोध पर सरकारी फरमान का ताला | https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/ | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://thediplomat.com/2026/11/how-the-modi-government-weaponizes-visas-and-oci-cards-to-silence-critics/"
+    ],
+    "selected_branch": {
+      "research_scope": "foreign reporting on BJP-governed state government policies, controversies and administration"
+    },
+    "editorial_scope": "BJP-led central and state governments only; opposition excluded",
+    "model_review": {
+      "supported_findings": [
+        {
+          "finding": "Union Home Minister Amit Shah stated at the World Hindu Congress in Mumbai that foreign nationals cannot decide who governs India, defending electoral roll revisions and committing to a 'detect, delete and deport' policy for infiltrators.",
+          "source_title": "Amit Shah At World Hindu Congress: 'Detect, Delete And Deport' Infiltrators | India News - The Indian Express",
+          "url": "https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/",
+          "date": "2026-12-19T01:30:45.000Z"
+        },
+        {
+          "finding": "The Union Home Ministry issued the Immigration and Foreigners (Second Amendment) Order, 2026, explicitly banning foreigners and Overseas Citizen of India (OCI) cardholders from participating in anti-government protests, strikes, or activities prejudicial to state interests.",
+          "source_title": "India bans foreigners and OCI holders from participating in anti-government protests",
+          "url": "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+          "date": "2026-12-22T07:46:08.000Z"
+        },
+        {
+          "finding": "Following the BJP's electoral victory in West Bengal, the state government initiated a 'detect, delete and deport' crackdown involving Special Intensive Revision (SIR) of electoral rolls, removing millions of names, linking voter list inclusion to government welfare benefits, and enforcing cow slaughter laws that led to beef disappearing from prominent restaurant menus.",
+          "source_title": "India’s Bengal pushes out Muslim Bangladeshis, deepening religious tensions | Migration News | Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/6/10/indias-bengal-pushes-out-muslim-bangladeshis-deepening-religious-tensions",
+          "date": "2026-06-10T09:22:53.000Z"
+        },
+        {
+          "finding": "The Union government moved forward with proposals to expand Parliament by approximately 50% to a maximum of 850 seats, redraw electoral constituencies, and overhaul its landmark rural job scheme.",
+          "source_title": "Modi pushes ahead with historic expansion of India’s parliament - The Japan Times",
+          "url": "https://www.japantimes.co.jp/news/2026/12/01/asia-pacific/politics/modi-expand-india-parliament/",
+          "date": "2026-12-01T06:25:13.000Z"
+        }
+      ],
+      "uncertain_or_unverified": [
+        {
+          "claim": "Exact demographic breakdown and proportions of minority voters deliberately targeted or disproportionately removed during the West Bengal electoral roll revisions.",
+          "reason": "Derived from analytical estimates and NGO/panel reports rather than direct, comprehensive government verification records."
+        },
+        {
+          "claim": "Individual claims of wrongful pushbacks across the border without due process.",
+          "reason": "Based on individual personal testimonies reported by international outlets without independent official administrative corroboration."
+        }
+      ],
+      "source_quality_notes": [
+        {
+          "outlet": "The Indian Express",
+          "note": "Provides direct, attributed speech quotes from Union Ministers (Amit Shah) at public conventions."
+        },
+        {
+          "outlet": "Al Jazeera / Reuters / BBC / The Guardian / The Japan Times",
+          "note": "Offer extensive reporting on central and state government policy implementations, international panel statements, and ground impacts, though framing varies between straight reporting and analytical editorial commentary."
+        },
+        {
+          "outlet": "The Times of India / Spashta",
+          "note": "Cover legislative actions in Karnataka, which currently operates under a non-BJP state government; these items fall outside the primary BJP-governed state policy scope and are treated as peripheral context."
+        }
+      ],
+      "contradictions": [
+        {
+          "subject": "Voter Roll Revisions and Deportations",
+          "contradiction": "International bodies (such as the US religious freedom panel) and investigative reports allege targeted removal and harassment of religious minorities under the guise of administrative revisions, whereas Union and State BJP leadership frame the measures strictly as a sovereign security imperative to remove illegal foreign infiltrators from electoral lists."
+        }
+      ],
+      "source_classification": {
+        "The Guardian": "editorial_opinion",
+        "Al Jazeera (Bengal migration and welfare reports)": "straight_reporting",
+        "The Indian Express (Amit Shah speech report)": "straight_reporting",
+        "The Globe and Mail (Modi/Canada feature)": "straight_reporting",
+        "Reuters (US religious freedom panel & rural jobs)": "straight_reporting",
+        "The Independent (West Bengal beef menus)": "straight_reporting",
+        "The Japan Times (Parliament expansion)": "straight_reporting",
+        "BBC (Protest ban order)": "straight_reporting",
+        "Times of India / Spashta (Karnataka legislation)": "straight_reporting"
+      },
+      "government_response_notes": [
+        {
+          "topic": "Voter Rolls and Infiltrator Deportations",
+          "response_status": "present",
+          "details": "Union Home Minister Amit Shah defended the exercise at the World Hindu Congress, stating that foreign nationals cannot decide who governs India and urging political support for deleting infiltrators."
+        },
+        {
+          "topic": "Foreigner and OCI Protest Ban",
+          "response_status": "present",
+          "details": "BJP Federal Minister Giriraj Singh defended the Home Ministry's rule, stating that 'no foreigner has the right to interfere in India's internal affairs'."
+        },
+        {
+          "topic": "Individual Welfare Exclusions and Border Pushbacks",
+          "response_status": "unavailable",
+          "details": "Specific local administrative responses to individual allegations of wrongful welfare cancellation or border expulsions are not detailed in official government statements within the supplied text."
+        }
+      ],
+      "safe_topic_angle": "Satirize administrative expansion and rulebooks: focus the humor on redrawing parliamentary maps to hold 850 MPs while shrinking restaurant menus, or requiring visa-holders and tourists to check their protest permits at the border checkpoint under Union Home Ministry guidelines.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है, तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं।",
+        "shots": [
+          {
+            "shot_id": "s1_1",
+            "script_text": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Editorial collage of international newspaper clippings and digital news articles about policy changes, arranged as an animated opening visual beat.",
+            "search_queries": [
+              "news article collage background",
+              "international news headline layout",
+              "editorial news print montage"
+            ],
+            "preferred_sources": [
+              "The Indian Express",
+              "Al Jazeera",
+              "The Independent",
+              "The Japan Times"
+            ],
+            "fallback_queries": [
+              "newspaper article collage graphic",
+              "news headlines layout vector"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 clean 3D editorial illustration showing an abstract architectural floor plan expanding outward on a flat matte surface. In the foreground, stylized paper documents float neatly with safe margins. In the midground, geometric structural blueprints unfold with measured grid lines. In the background, a minimalist parliamentary dome wireframe stands under simple even explanatory lighting. Three-quarter high-angle viewpoint, clean matte surfaces, restrained palette of warm beige and slate grey, vertical framing with safe crop margins. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "high_angle",
+            "depth_design": "Foreground features floating paper documents; midground contains unfolding geometric architectural blueprints; background displays a minimalist parliamentary dome wireframe."
+          },
+          {
+            "shot_id": "s1_2",
+            "script_text": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "3D architectural conceptual model of a grand parliamentary building expanding outwards to accommodate 850 seats.",
+            "search_queries": [
+              "3d architectural parliament building model",
+              "isometric parliament expansion design",
+              "grand government building 3d art"
+            ],
+            "preferred_sources": [
+              "The Japan Times",
+              "The Guardian"
+            ],
+            "fallback_queries": [
+              "government building 3d render",
+              "parliament architecture concept"
+            ],
+            "motion": "subtle_parallax",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 clean 3D editorial illustration depicting a grand parliamentary building model expanding outward symmetrically. In the foreground, stylized seating rows rest on a clean podium. In the midground, modular architectural sections slide outward horizontally to accommodate increased capacity. In the background, a soft neutral gradient wall provides flat separation. Eye-level camera angle with a three-quarter perspective, simple even explanatory lighting, matte surfaces, restrained color palette of terracotta and cool grey, framed safely within vertical bounds. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye_level",
+            "depth_design": "Foreground has stylized seating rows; midground shows expanding modular architectural sections; background consists of a soft neutral gradient wall."
+          },
+          {
+            "shot_id": "s1_3",
+            "script_text": "तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Isometric educational diagram of an electoral voter list with names dynamically fading out next to a diminishing food plate.",
+            "search_queries": [
+              "isometric voter list graphic",
+              "voter roll deletion conceptual art",
+              "document list fading vector"
+            ],
+            "preferred_sources": [
+              "Al Jazeera",
+              "The Indian Express"
+            ],
+            "fallback_queries": [
+              "checklist document removal graphic",
+              "voter list editing illustration"
+            ],
+            "motion": "pan_left_to_right",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 isometric 3D explanatory composition showcasing a vertical administrative ledger side-by-side with a minimalist ceramic dining plate. In the foreground, a stack of blank registry forms rests flat. In the midground, abstract rectangular rows on the ledger fade away systematically alongside an empty fork next to the diminishing food plate. In the background, a clean solid pastel wall maintains separation. High-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained earth tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "high_angle",
+            "depth_design": "Foreground features a stack of blank registry forms; midground displays fading ledger rows and a ceramic dining plate; background has a clean solid pastel wall."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "news article collage background",
+        "alternate_search_queries": [
+          "international news headline layout",
+          "editorial news print montage"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद, अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है.",
+        "shots": [
+          {
+            "shot_id": "s2_1",
+            "script_text": "चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic editorial illustration of a digital ledger where administrative checkmarks remove multiple entries systematically.",
+            "search_queries": [
+              "digital ledger removal vector",
+              "administrative checklist graphic",
+              "voter revision conceptual art"
+            ],
+            "preferred_sources": [
+              "Al Jazeera",
+              "Reuters"
+            ],
+            "fallback_queries": [
+              "database record deletion icon",
+              "document checklist editing"
+            ],
+            "motion": "tilt_down",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 clean 3D editorial illustration featuring a vertical digital ledger interface with abstract rows. In the foreground, an oversized minimalist red administrative checkmark hovers prominently. In the midground, stylized rectangular registry entries systematically disappear upward along a clean vertical column. In the background, a flat matte grey wall provides strong depth separation. Overhead three-quarter camera viewpoint, simple even explanatory lighting, matte plastic surfaces, restrained palette of slate blue and muted red. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "overhead",
+            "depth_design": "Foreground contains an oversized minimalist administrative checkmark; midground shows vertical disappearing registry entries; background features a flat matte grey wall."
+          },
+          {
+            "shot_id": "s2_2",
+            "script_text": "अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Infographic-style 3D composition showing a government welfare subsidy box locking shut as an identification card slips away.",
+            "search_queries": [
+              "welfare subsidy denial graphic",
+              "government scheme access illustration",
+              "id card welfare link concept"
+            ],
+            "preferred_sources": [
+              "Al Jazeera"
+            ],
+            "fallback_queries": [
+              "social security box locking",
+              "welfare benefits concept art"
+            ],
+            "motion": "slow_zoom_out",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 isometric 3D explanatory scene depicting a locked government subsidy box. In the foreground, a stylized plastic identification card slides downwards out of frame. In the midground, a heavy geometric subsidy container clicks shut with a visible physical barrier closing. In the background, an understated neutral backdrop separates the elements clearly. Eye-level camera angle, simple even explanatory lighting, matte surfaces, restrained color palette featuring mustard yellow and muted grey, safe vertical framing. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye_level",
+            "depth_design": "Foreground shows a sliding plastic identification card; midground displays a locking geometric subsidy container; background has an understated neutral backdrop."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "digital ledger removal vector",
+        "alternate_search_queries": [
+          "administrative checklist graphic",
+          "voter revision conceptual art"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "आधिकारिक बयानों और मीडिया रिपोर्ट्स के बीच की यह तस्वीर बेहद दिलचस्प है। एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है। वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।",
+        "shots": [
+          {
+            "shot_id": "s3_1",
+            "script_text": "एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic editorial illustration of a policy podium featuring an abstract administrative stamp marking policy directives.",
+            "search_queries": [
+              "policy podium editorial illustration",
+              "governmental policy stamp concept",
+              "administrative decree graphic"
+            ],
+            "preferred_sources": [
+              "The Indian Express"
+            ],
+            "fallback_queries": [
+              "official podium vector art",
+              "government directive concept"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 clean 3D editorial illustration presenting an abstract policy podium on a raised platform. In the foreground, a smooth geometric desk edge grounds the frame. In the midground, a stylized heavy administrative stamp rests centrally on an official document prop, symbolizing policy directives. In the background, a clean vertical architectural partition stands under simple even explanatory lighting. Three-quarter low-angle viewpoint, matte surfaces, restrained color palette of deep navy and ivory. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "low_angle",
+            "depth_design": "Foreground features a smooth geometric desk edge; midground contains an administrative stamp on an official document prop; background presents a clean vertical architectural partition."
+          },
+          {
+            "shot_id": "s3_2",
+            "script_text": "वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "3D concept art of an ordinary worker carrying a stack of old paper files while navigating complex bureaucratic office corridors.",
+            "search_queries": [
+              "bureaucratic office corridor 3d art",
+              "worker with file stack concept",
+              "administrative paperwork illustration"
+            ],
+            "preferred_sources": [
+              "Al Jazeera",
+              "Reuters"
+            ],
+            "fallback_queries": [
+              "office files stack vector",
+              "bureaucracy maze illustration"
+            ],
+            "motion": "pan_right_to_left",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 3D concept art composition showing an ordinary minimalist human silhouette carrying a towering stack of paper files. In the foreground, clean abstract office floor tiles lead into the scene. In the midground, the stylized figure navigates a long, narrow bureaucratic hallway with symmetrical partition walls. In the background, a receding geometric corridor vanishing point creates deep spatial separation. Eye-level three-quarter camera angle, simple even explanatory lighting, matte paper surfaces, restrained grey palette. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "three_quarter",
+            "depth_design": "Foreground consists of clean abstract office floor tiles; midground shows a stylized figure with paper files in a narrow hallway; background features a receding geometric corridor vanishing point."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "policy podium editorial illustration",
+        "alternate_search_queries": [
+          "governmental policy stamp concept",
+          "administrative decree graphic"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "प्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है। स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।",
+        "shots": [
+          {
+            "shot_id": "s4_1",
+            "script_text": "प्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Close-up vector infographic composition of a restaurant menu board where specific dishes are highlighted with red blanking marks.",
+            "search_queries": [
+              "restaurant menu blanking vector",
+              "food menu change infographic",
+              "culinary menu edit illustration"
+            ],
+            "preferred_sources": [
+              "The Independent"
+            ],
+            "fallback_queries": [
+              "restaurant menu items graphic",
+              "food supply change concept"
+            ],
+            "motion": "subtle_parallax",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 close-up vector infographic composition of a minimalist restaurant menu board. In the foreground, a thin geometric frame boundary defines safe margins. In the midground, vertical list items are displayed with specific lines blanked out cleanly in contrasting matte red blocks. In the background, a flat neutral wall panel ensures distinct depth planes. Overhead angle, simple even explanatory lighting, matte plastic and paper surfaces, restrained color palette of charcoal and muted terracotta. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "overhead",
+            "depth_design": "Foreground features a thin geometric frame boundary; midground displays a vertical menu list with blanked-out blocks; background consists of a flat neutral wall panel."
+          },
+          {
+            "shot_id": "s4_2",
+            "script_text": "स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic 3D art of an empty dining plate and a closed restaurant signboard under subtle supply strain lighting.",
+            "search_queries": [
+              "empty dining plate 3d render",
+              "restaurant supply crisis concept",
+              "dining table symbolic art"
+            ],
+            "preferred_sources": [
+              "The Independent"
+            ],
+            "fallback_queries": [
+              "empty plate graphic",
+              "restaurant sign vector"
+            ],
+            "motion": "slow_zoom_out",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 symbolic 3D art scene featuring an empty ceramic dining plate. In the foreground, a solitary matte fork rests neatly on a wooden table surface. In the midground, the clean white plate sits empty beside a small closed wooden restaurant signboard with no markings. In the background, a smooth matte vertical wall separates the planes cleanly. High-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of soft wood tones and neutral grey. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "high_angle",
+            "depth_design": "Foreground contains a solitary matte fork on a wooden table; midground shows an empty ceramic plate and closed restaurant signboard; background features a smooth matte vertical wall."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "restaurant menu blanking vector",
+        "alternate_search_queries": [
+          "food menu change infographic",
+          "culinary menu edit illustration"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "सत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है, तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+        "shots": [
+          {
+            "shot_id": "s5_1",
+            "script_text": "सत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "3D cutaway cross-section showing grand policy files towering above an ordinary citizen tangled between identity cards and a ration booklet.",
+            "search_queries": [
+              "3d cutaway cross section policy",
+              "bureaucratic paperwork maze 3d",
+              "citizen tangled in documents art"
+            ],
+            "preferred_sources": [
+              "The Japan Times",
+              "Al Jazeera"
+            ],
+            "fallback_queries": [
+              "paperwork pile cross section",
+              "bureaucracy conceptual 3d"
+            ],
+            "motion": "tilt_up",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating grand administrative structures towering over an everyday citizen. In the foreground, a stylized minimalist citizen figure stands tangled between floating identity cards and a ration booklet. In the midground, massive vertical policy towers rise upward through stacked geometric layers. In the background, an overarching architectural framework establishes deep spatial separation. Low-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of slate and warm beige. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "low_angle",
+            "depth_design": "Foreground features a citizen figure tangled in identity cards and ration booklet; midground displays massive vertical policy towers; background has an overarching architectural framework."
+          },
+          {
+            "shot_id": "s5_2",
+            "script_text": "तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Final conceptual editorial art of grand administrative pillars slowly fading into stacks of forgotten paper trails.",
+            "search_queries": [
+              "forgotten paperwork editorial illustration",
+              "administrative claims conceptual art",
+              "policy file stacks vector"
+            ],
+            "preferred_sources": [
+              "The Indian Express",
+              "Reuters"
+            ],
+            "fallback_queries": [
+              "document stack conceptual art",
+              "fading bureaucratic files vector"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "image_prompt": "A vertical 9:16 conceptual editorial art composition featuring grand administrative pillars dissolving into paper stacks. In the foreground, scattered individual paper sheets rest flat on the ground. In the midground, tall architectural columns slowly transition into layered stacks of blank paper files fading upward. In the background, a clean neutral gradient backdrop provides definitive depth separation. Eye-level three-quarter viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of muted terracotta and soft grey, vertical 9:16 framing. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye_level",
+            "depth_design": "Foreground shows scattered individual paper sheets; midground contains architectural columns transitioning into paper stacks; background features a clean neutral gradient backdrop."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "3d cutaway cross section policy",
+        "alternate_search_queries": [
+          "bureaucratic paperwork maze 3d",
+          "citizen tangled in documents art"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "news article collage background",
+      "3d architectural parliament building model",
+      "isometric voter list graphic",
+      "digital ledger removal vector",
+      "welfare subsidy denial graphic",
+      "policy podium editorial illustration",
+      "bureaucratic office corridor 3d art",
+      "restaurant menu blanking vector",
+      "empty dining plate 3d render",
+      "3d cutaway cross section policy",
+      "forgotten paperwork editorial illustration"
+    ],
+    "video_search_queries": [],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Consistent minimalist 3D asset library with matte surfaces, neutral grey and muted pastel backgrounds, featuring a restrained color palette of terracotta orange, slate grey, and ivory white, ensuring clear spatial separation across foreground, midground, and background.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_1",
+      "image_prompt": "A vertical 9:16 clean 3D editorial illustration showing an abstract architectural floor plan expanding outward on a flat matte surface. In the foreground, stylized paper documents float neatly with safe margins. In the midground, geometric structural blueprints unfold with measured grid lines. In the background, a minimalist parliamentary dome wireframe stands under simple even explanatory lighting. Three-quarter high-angle viewpoint, clean matte surfaces, restrained palette of warm beige and slate grey, vertical framing with safe crop margins. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है",
+      "visual_description": "Editorial collage of international newspaper clippings and digital news articles about policy changes, arranged as an animated opening visual beat.",
+      "duration_seconds": 4.0,
+      "motion": "slow_zoom_in",
+      "camera_angle": "high_angle",
+      "depth_design": "Foreground features floating paper documents; midground contains unfolding geometric architectural blueprints; background displays a minimalist parliamentary dome wireframe."
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_2",
+      "image_prompt": "A vertical 9:16 clean 3D editorial illustration depicting a grand parliamentary building model expanding outward symmetrically. In the foreground, stylized seating rows rest on a clean podium. In the midground, modular architectural sections slide outward horizontally to accommodate increased capacity. In the background, a soft neutral gradient wall provides flat separation. Eye-level camera angle with a three-quarter perspective, simple even explanatory lighting, matte surfaces, restrained color palette of terracotta and cool grey, framed safely within vertical bounds. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "जब देश की राजधानी में 850 नए सांसदों के बैठने के लिए संसद का नया नक्शा तैयार हो रहा है",
+      "visual_description": "3D architectural conceptual model of a grand parliamentary building expanding outwards to accommodate 850 seats.",
+      "duration_seconds": 4.0,
+      "motion": "subtle_parallax",
+      "camera_angle": "eye_level",
+      "depth_design": "Foreground has stylized seating rows; midground shows expanding modular architectural sections; background consists of a soft neutral gradient wall."
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_3",
+      "image_prompt": "A vertical 9:16 isometric 3D explanatory composition showcasing a vertical administrative ledger side-by-side with a minimalist ceramic dining plate. In the foreground, a stack of blank registry forms rests flat. In the midground, abstract rectangular rows on the ledger fade away systematically alongside an empty fork next to the diminishing food plate. In the background, a clean solid pastel wall maintains separation. High-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained earth tones. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "तब पश्चिम बंगाल की ज़मीन पर नाम काटने की ऐसी प्रशासनिक रफ्तार है कि मतदाता सूची से नाम और थाली से निवाला एक साथ गायब हो रहे हैं।",
+      "visual_description": "Isometric educational diagram of an electoral voter list with names dynamically fading out next to a diminishing food plate.",
+      "duration_seconds": 5.0,
+      "motion": "pan_left_to_right",
+      "camera_angle": "high_angle",
+      "depth_design": "Foreground features a stack of blank registry forms; midground displays fading ledger rows and a ceramic dining plate; background has a clean solid pastel wall."
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_1",
+      "image_prompt": "A vertical 9:16 clean 3D editorial illustration featuring a vertical digital ledger interface with abstract rows. In the foreground, an oversized minimalist red administrative checkmark hovers prominently. In the midground, stylized rectangular registry entries systematically disappear upward along a clean vertical column. In the background, a flat matte grey wall provides strong depth separation. Overhead three-quarter camera viewpoint, simple even explanatory lighting, matte plastic surfaces, restrained palette of slate blue and muted red. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "चुनाव से ठीक पहले विशेष गहन पुनरीक्षण अभियान के तहत लाखों लोगों के नाम सूची से हटाए जाने के बाद",
+      "visual_description": "Symbolic editorial illustration of a digital ledger where administrative checkmarks remove multiple entries systematically.",
+      "duration_seconds": 5.0,
+      "motion": "tilt_down",
+      "camera_angle": "overhead",
+      "depth_design": "Foreground contains an oversized minimalist administrative checkmark; midground shows vertical disappearing registry entries; background features a flat matte grey wall."
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_2",
+      "image_prompt": "A vertical 9:16 isometric 3D explanatory scene depicting a locked government subsidy box. In the foreground, a stylized plastic identification card slides downwards out of frame. In the midground, a heavy geometric subsidy container clicks shut with a visible physical barrier closing. In the background, an understated neutral backdrop separates the elements clearly. Eye-level camera angle, simple even explanatory lighting, matte surfaces, restrained color palette featuring mustard yellow and muted grey, safe vertical framing. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "अब यह विडंबना सामने आई है कि मतदाता सूची से बाहर होना सीधे तौर पर सरकारी कल्याणकारी योजनाओं के लाभ से भी वंचित कर रहा है।",
+      "visual_description": "Infographic-style 3D composition showing a government welfare subsidy box locking shut as an identification card slips away.",
+      "duration_seconds": 5.0,
+      "motion": "slow_zoom_out",
+      "camera_angle": "eye_level",
+      "depth_design": "Foreground shows a sliding plastic identification card; midground displays a locking geometric subsidy container; background has an understated neutral backdrop."
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_1",
+      "image_prompt": "A vertical 9:16 clean 3D editorial illustration presenting an abstract policy podium on a raised platform. In the foreground, a smooth geometric desk edge grounds the frame. In the midground, a stylized heavy administrative stamp rests centrally on an official document prop, symbolizing policy directives. In the background, a clean vertical architectural partition stands under simple even explanatory lighting. Three-quarter low-angle viewpoint, matte surfaces, restrained color palette of deep navy and ivory. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "एक तरफ केंद्रीय गृह मंत्री अमित शाह ने मुंबई में आयोजित विश्व हिंदू कांग्रेस में स्पष्ट किया था कि देश की शासन व्यवस्था तय करने का अधिकार विदेशी नागरिकों के पास नहीं हो सकता और सरकार 'डिटेक्ट, डिलीट और डिपोर्ट' यानी पहचानो, हटाओ और भेजो की नीति पर पूरी सख्ती से काम कर रही है।",
+      "visual_description": "Symbolic editorial illustration of a policy podium featuring an abstract administrative stamp marking policy directives.",
+      "duration_seconds": 6.0,
+      "motion": "slow_zoom_in",
+      "camera_angle": "low_angle",
+      "depth_design": "Foreground features a smooth geometric desk edge; midground contains an administrative stamp on an official document prop; background presents a clean vertical architectural partition."
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_2",
+      "image_prompt": "A vertical 9:16 3D concept art composition showing an ordinary minimalist human silhouette carrying a towering stack of paper files. In the foreground, clean abstract office floor tiles lead into the scene. In the midground, the stylized figure navigates a long, narrow bureaucratic hallway with symmetrical partition walls. In the background, a receding geometric corridor vanishing point creates deep spatial separation. Eye-level three-quarter camera angle, simple even explanatory lighting, matte paper surfaces, restrained grey palette. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "वहीं दूसरी ओर, रॉयटर्स और अल जजीरा जैसी मीडिया रिपोर्ट्स बताती हैं कि इस प्रक्रिया के दायरे में आने वाले गरीब मजदूर अपनी पुरानी फाइलों और दस्तावेजों के साथ दफ्तरों के चक्कर काट रहे हैं, जबकि अंतरराष्ट्रीय धार्मिक स्वतंत्रता पैनल ने इन कार्रवाइयों को अल्पसंख्यकों को निशाना बनाने वाला करार दिया है।",
+      "visual_description": "3D concept art of an ordinary worker carrying a stack of old paper files while navigating complex bureaucratic office corridors.",
+      "duration_seconds": 6.0,
+      "motion": "pan_right_to_left",
+      "camera_angle": "three_quarter",
+      "depth_design": "Foreground consists of clean abstract office floor tiles; midground shows a stylized figure with paper files in a narrow hallway; background features a receding geometric corridor vanishing point."
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_1",
+      "image_prompt": "A vertical 9:16 close-up vector infographic composition of a minimalist restaurant menu board. In the foreground, a thin geometric frame boundary defines safe margins. In the midground, vertical list items are displayed with specific lines blanked out cleanly in contrasting matte red blocks. In the background, a flat neutral wall panel ensures distinct depth planes. Overhead angle, simple even explanatory lighting, matte plastic and paper surfaces, restrained color palette of charcoal and muted terracotta. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "प्रशासनिक फेरबदल का असर केवल कागज़ों तक सीमित नहीं है, बल्कि इसका सीधा असर आम आदमी की थाली पर भी पड़ा है।",
+      "visual_description": "Close-up vector infographic composition of a restaurant menu board where specific dishes are highlighted with red blanking marks.",
+      "duration_seconds": 5.0,
+      "motion": "subtle_parallax",
+      "camera_angle": "overhead",
+      "depth_design": "Foreground features a thin geometric frame boundary; midground displays a vertical menu list with blanked-out blocks; background consists of a flat neutral wall panel."
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_2",
+      "image_prompt": "A vertical 9:16 symbolic 3D art scene featuring an empty ceramic dining plate. In the foreground, a solitary matte fork rests neatly on a wooden table surface. In the midground, the clean white plate sits empty beside a small closed wooden restaurant signboard with no markings. In the background, a smooth matte vertical wall separates the planes cleanly. High-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of soft wood tones and neutral grey. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "स्वतंत्र मीडिया और समाचार पत्रों की रिपोर्टों के अनुसार, राज्य में चुनाव के बाद गोमांस और उससे जुड़े व्यंजन कोलकाता के लोकप्रिय रेस्तरां के मैन्यू से पूरी तरह गायब होने लगे हैं, जिसका कारण आपूर्ति का संकट और सार्वजनिक उपभोग को लेकर पैदा हुआ खौफ बताया गया है।",
+      "visual_description": "Symbolic 3D art of an empty dining plate and a closed restaurant signboard under subtle supply strain lighting.",
+      "duration_seconds": 5.0,
+      "motion": "slow_zoom_out",
+      "camera_angle": "high_angle",
+      "depth_design": "Foreground contains a solitary matte fork on a wooden table; midground shows an empty ceramic plate and closed restaurant signboard; background features a smooth matte vertical wall."
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_1",
+      "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating grand administrative structures towering over an everyday citizen. In the foreground, a stylized minimalist citizen figure stands tangled between floating identity cards and a ration booklet. In the midground, massive vertical policy towers rise upward through stacked geometric layers. In the background, an overarching architectural framework establishes deep spatial separation. Low-angle viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of slate and warm beige. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "सत्ता के गलियारों में नीतियां कितनी भी बड़ी और भव्य क्यों न बनाई जाएं, लेकिन ज़मीन पर जब एक आम नागरिक अपनी पहचान और राशन के बीच उलझ जाता है",
+      "visual_description": "3D cutaway cross-section showing grand policy files towering above an ordinary citizen tangled between identity cards and a ration booklet.",
+      "duration_seconds": 5.0,
+      "motion": "tilt_up",
+      "camera_angle": "low_angle",
+      "depth_design": "Foreground features a citizen figure tangled in identity cards and ration booklet; midground displays massive vertical policy towers; background has an overarching architectural framework."
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_2",
+      "image_prompt": "A vertical 9:16 conceptual editorial art composition featuring grand administrative pillars dissolving into paper stacks. In the foreground, scattered individual paper sheets rest flat on the ground. In the midground, tall architectural columns slowly transition into layered stacks of blank paper files fading upward. In the background, a clean neutral gradient backdrop provides definitive depth separation. Eye-level three-quarter viewpoint, simple even explanatory lighting, matte surfaces, restrained color palette of muted terracotta and soft grey, vertical 9:16 framing. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "तो विकास के बड़े-बड़े दावे फाइलों के पन्नों के बीच कहीं खो जाते हैं।",
+      "visual_description": "Final conceptual editorial art of grand administrative pillars slowly fading into stacks of forgotten paper trails.",
+      "duration_seconds": 5.0,
+      "motion": "slow_zoom_in",
+      "camera_angle": "eye_level",
+      "depth_design": "Foreground shows scattered individual paper sheets; midground contains architectural columns transitioning into paper stacks; background features a clean neutral gradient backdrop."
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}

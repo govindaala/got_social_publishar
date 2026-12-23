@@ -1715,8 +1715,8 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
     timed_cues=[]
     if srt_path and Path(srt_path).is_file():
         srt_text=Path(srt_path).read_text(encoding="utf-8",errors="replace")
-        for block in re.split(r"\\n\\s*\\n",srt_text.strip()):
-            match=re.search(r"(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})\\s*-->\\s*(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})",block)
+        for block in re.split(r"\n\s*\n",srt_text.strip()):
+            match=re.search(r"(\d{2}:\d{2}:\d{2}[,.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,.]\d{3})",block)
             if not match: continue
             words=" ".join(x.strip() for x in block.splitlines()[1:] if x.strip())
             def _srt_seconds(value):
@@ -1730,7 +1730,7 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
         loudness=subprocess.run(["ffmpeg","-hide_banner","-i",str(audio_path),"-af","volumedetect","-f","null","-"],
             text=True,capture_output=True,check=False).stderr
         for metric in ("mean_volume","max_volume"):
-            found=re.search(metric+r":\\s*(-?[0-9.]+ dB)",loudness)
+            found=re.search(metric+r":\s*(-?[0-9.]+ dB)",loudness)
             if found: audio_meta[metric]=found.group(1)
     except Exception as exc:
         print("EDIT_PLAN_AUDIO_ANALYSIS_WARNING:",type(exc).__name__,flush=True)

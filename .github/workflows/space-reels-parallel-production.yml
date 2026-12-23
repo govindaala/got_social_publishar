@@ -15,6 +15,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
+    outputs:
+      flux_needed: ${{ steps.source_media.outputs.flux_needed }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -26,6 +28,7 @@ jobs:
           python-version: '3.11'
       - name: Install research dependencies
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
           python -m pip install --disable-pip-version-check google-genai requests pillow playwright
           python -m playwright install --with-deps chromium
       - name: Preflight both isolated Kaggle notebooks and runner before any GPU request
@@ -89,6 +92,47 @@ jobs:
           pathlib.Path('parallel_input/research.json').write_text(json.dumps(package.get('research',{}),ensure_ascii=False,indent=2),encoding='utf-8')
           print('PARALLEL_INPUT_READY scenes=',len(package['visual_plan']['scenes']),'shots=',len(jobs))
           PY
+      - name: Search original source media before FLUX fallback
+        id: source_media
+        env:
+          EXA_AI: ${{ secrets.EXA_AI }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,pathlib,shutil,os
+          import z_image_base_pipeline as p
+          root=pathlib.Path('parallel_input')
+          package=json.loads((root/'production_input.json').read_text(encoding='utf-8'))
+          script=package['script']; research=package.get('research',{})
+          found=p.collect_media_for_scenes(script,research)
+          source_dir=root/'source_media'; source_dir.mkdir(parents=True,exist_ok=True)
+          copied=[]
+          for index,item in enumerate(found,1):
+              source=p.ROOT/str(item.get('file',''))
+              if not source.is_file():
+                  print('SOURCE_MEDIA_FILE_MISSING:',item.get('file'),flush=True)
+                  continue
+              target=source_dir/f'{index:04d}_{source.name}'
+              shutil.copy2(source,target)
+              item['file']=str(target)
+              copied.append(item)
+          jobs=package.get('jobs',[])
+          missing=[]
+          for job in jobs:
+              scene=int(job['scene_no']); shot=str(job['shot_id'])
+              has_real=any(int(x.get('scene_no') or -1)==scene and str(x.get('shot_id') or '')==shot
+                  and x.get('media_type') in {'image','video'} and not x.get('ai_generated')
+                  and not x.get('is_article_screenshot_collage') for x in copied)
+              if not has_real: missing.append(job)
+          (root/'source_media.json').write_text(json.dumps(copied,ensure_ascii=False,indent=2),encoding='utf-8')
+          fallback=dict(package); fallback['jobs']=missing
+          (root/'flux_production_input.json').write_text(json.dumps(fallback,ensure_ascii=False,indent=2),encoding='utf-8')
+          needed=bool(missing)
+          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as output:
+              output.write('flux_needed='+('true' if needed else 'false')+'\\n')
+          print('SOURCE_MEDIA_SEARCH_BEFORE_FLUX_COMPLETE: source_assets=',len(copied),'shots=',len(jobs),
+                'FLUX_FALLBACK_SHOTS=',len(missing),flush=True)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: got-political-input-${{ github.run_number }}
@@ -121,8 +165,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
           python -m pip install --disable-pip-version-check requests
           mkdir -p image-input voice-input
-          cp parallel-input/production_input.json image-input/
-          cp parallel-input/production_input.json voice-input/
+          cp parallel-input/flux_production_input.json image-input/production_input.json
+          cp parallel-input/production_input.json voice-input/production_input.json
           cp parallel-input/script.json voice-input/
           python - <<'PY'
           import pathlib,random,subprocess,json,os,base64,requests
@@ -176,6 +220,7 @@ jobs:
           fi
           kaggle quota
       - name: Submit FLUX kernel first
+        if: needs.prepare.outputs.flux_needed == 'true'
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
@@ -194,6 +239,7 @@ jobs:
 
   image-generation:
     needs: [prepare, submit-kaggle]
+    if: needs.prepare.outputs.flux_needed == 'true'
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 390
@@ -288,6 +334,7 @@ jobs:
 
   render:
     needs: [prepare, image-generation, voice-generation]
+    if: always() && needs.prepare.result == 'success' && needs.voice-generation.result == 'success' && (needs.image-generation.result == 'success' || needs.image-generation.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -297,6 +344,7 @@ jobs:
           name: got-political-input-${{ github.run_number }}
           path: parallel-input
       - uses: actions/download-artifact@v4
+        if: needs.prepare.outputs.flux_needed == 'true'
         with:
           name: got-political-images-${{ github.run_number }}
           path: image-output
@@ -318,16 +366,20 @@ jobs:
           import z_image_base_pipeline as p
           root=pathlib.Path('parallel-input'); ir=pathlib.Path('image-output'); vr=pathlib.Path('voice-output')
           imf=list(ir.rglob('z_image_manifest.json')); amf=list(vr.rglob('audio_manifest.json'))
-          wavs=list(vr.rglob('narration.wav')); srts=list(vr.rglob('narration.srt'))
-          if not all((imf,amf,wavs,srts)): raise SystemExit('Required image/audio outputs missing')
-          im=json.loads(imf[0].read_text(encoding='utf-8')); am=json.loads(amf[0].read_text(encoding='utf-8'))
+          wavs=list(vr.rglob('narration.wav'))
+          if not all((amf,wavs)): raise SystemExit('Required voice outputs missing')
+          am=json.loads(amf[0].read_text(encoding='utf-8'))
           script=json.loads((root/'script.json').read_text(encoding='utf-8'))
-          research=json.loads((root/'research.json').read_text(encoding='utf-8'))
           p.OUT.mkdir(parents=True,exist_ok=True)
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
-          expected=json.loads((root/'production_input.json').read_text(encoding='utf-8'))['jobs']; shots=im.get('images',[])
-          if len(shots)!=len(expected): raise SystemExit(f'Image count mismatch: expected {len(expected)}, got {len(shots)}')
-          if {(int(x['scene_no']),str(x['shot_id'])) for x in shots}!={(int(x['scene_no']),str(x['shot_id'])) for x in expected}: raise SystemExit('Image shot IDs do not match storyboard')
+          expected=json.loads((root/'production_input.json').read_text(encoding='utf-8'))['jobs']
+          flux_expected=json.loads((root/'flux_production_input.json').read_text(encoding='utf-8'))['jobs']
+          shots=[]
+          if flux_expected:
+              if not imf: raise SystemExit('FLUX fallback was required but its image manifest is missing')
+              shots=json.loads(imf[0].read_text(encoding='utf-8')).get('images',[])
+              if len(shots)!=len(flux_expected): raise SystemExit(f'FLUX fallback image count mismatch: expected {len(flux_expected)}, got {len(shots)}')
+              if {(int(x['scene_no']),str(x['shot_id'])) for x in shots}!={(int(x['scene_no']),str(x['shot_id'])) for x in flux_expected}: raise SystemExit('FLUX fallback shot IDs do not match requested fallback jobs')
           for item in shots:
               src=pathlib.Path(item['file'])
               if not src.exists():
@@ -337,12 +389,10 @@ jobs:
               dest=p.OUT/'media'/'z_image'/f"scene_{int(item['scene_no']):03d}_shot_{str(item['shot_id']).replace('/','_')}.png"
               dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(src,dest)
           wav=p.OUT/'narration.wav'; wav.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(wavs[0],wav)
-          shutil.copy2(srts[0],p.OUT/'narration.srt')
-          assets=[]
-          sourced=p.collect_media_for_scenes(script,research)
-          print('SOURCE_EVIDENCE_MEDIA_READY:',len(sourced),'assets',flush=True)
-          for item in sourced:
-              if item.get('file') and pathlib.Path(item['file']).is_file(): assets.append(item)
+          assets=json.loads((root/'source_media.json').read_text(encoding='utf-8'))
+          for item in assets:
+              if not pathlib.Path(item['file']).is_file(): raise SystemExit('Presearched source media missing: '+str(item.get('file')))
+          print('SOURCE_MEDIA_LOADED_BEFORE_FLUX:',len(assets),'assets; no subtitles will be burned in',flush=True)
           for item in shots:
               dest=p.OUT/'media'/'z_image'/f"scene_{int(item['scene_no']):03d}_shot_{str(item['shot_id']).replace('/','_')}.png"
               assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':int(item['scene_no']),'shot_id':str(item['shot_id']),'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B','ai_generated':True,'bytes':dest.stat().st_size})

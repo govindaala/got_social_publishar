@@ -1,0 +1,417 @@
+{
+  "title": "विदेशी मेहमानों के लिए व्यापार का खुला आसमान और विरोध के मैदान पर वीजा का कड़ा पहरा",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों, तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है...",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों...",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Authentic article-page screenshot collage showing verified reporting on trade agreements and official MHA immigration orders.",
+          "search_queries": [
+            "authentic news article screenshot",
+            "official reporting source clipping"
+          ],
+          "preferred_sources": [
+            "The Indian Express",
+            "BBC News"
+          ],
+          "fallback_queries": [
+            "newspaper article page layout",
+            "digital news report screenshot"
+          ],
+          "motion": "Gentle zoom in and smooth pan across article headlines",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है...",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "3D conceptual illustration of global trade agreements passing through a digital administrative filter.",
+          "search_queries": [
+            "3d trade agreement filter",
+            "document digital filter concept"
+          ],
+          "preferred_sources": [
+            "Editorial Design Stock",
+            "3D Concept Art Library"
+          ],
+          "fallback_queries": [
+            "isometric business contract graphic",
+            "policy filter illustration"
+          ],
+          "motion": "Subtle downward vertical pan",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "authentic news article screenshot",
+      "alternate_search_queries": [
+        "official reporting source clipping"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "...जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है। दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए...",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "...जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Isometric 3D infographic showing currency inflow passing freely while a protest sign symbol meets an administrative barrier.",
+          "search_queries": [
+            "isometric investment currency flow",
+            "administrative barrier illustration"
+          ],
+          "preferred_sources": [
+            "Infographic Design Hub",
+            "Vector Concept Art"
+          ],
+          "fallback_queries": [
+            "3d economic filter graphic",
+            "policy restriction concept art"
+          ],
+          "motion": "Slow horizontal slide from currency to barrier",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए...",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D editorial illustration of official legal amendment scrolls with an administrative stamp.",
+          "search_queries": [
+            "legal amendment scroll illustration",
+            "official government order graphic"
+          ],
+          "preferred_sources": [
+            "Legal Editorial Art",
+            "3D Policy Visuals"
+          ],
+          "fallback_queries": [
+            "official document stamp concept",
+            "administrative decree art"
+          ],
+          "motion": "Gentle upward tilt and zoom",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "isometric investment currency flow",
+      "alternate_search_queries": [
+        "administrative barrier illustration"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "...सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है, लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है।",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "...सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है...",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration depicting an open passport with tourism icons next to a legal travel stamp.",
+          "search_queries": [
+            "symbolic passport tourism illustration",
+            "visa travel category graphic"
+          ],
+          "preferred_sources": [
+            "Travel Policy Editorial",
+            "Vector Concept Art"
+          ],
+          "fallback_queries": [
+            "passport visa icon graphic",
+            "policy compliance concept art"
+          ],
+          "motion": "Slow push in on passport pages",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D graphic showing protest march icons crossed out by a legal prohibition stamp.",
+          "search_queries": [
+            "protest restriction legal symbol",
+            "editorial ban illustration"
+          ],
+          "preferred_sources": [
+            "Editorial Graphics",
+            "Policy Concept Art"
+          ],
+          "fallback_queries": [
+            "protest ban graphic concept",
+            "legal restriction illustration"
+          ],
+          "motion": "Gentle zoom out",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "symbolic passport tourism illustration",
+      "alternate_search_queries": [
+        "visa travel category graphic"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक बॉलीवुड अभिनेता इमरान खान को चुनाव आयोग के खिलाफ हुए एक विरोध प्रदर्शन में शामिल होने के बाद देश छोड़ने का आदेश दिया गया था।",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक अभिनेता को विरोध प्रदर्शन के बाद...",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D conceptual illustration of an official departure notice symbol next to a national border map boundary.",
+          "search_queries": [
+            "3d border exit notice concept",
+            "administrative departure illustration"
+          ],
+          "preferred_sources": [
+            "Editorial Concept Art",
+            "Policy Visuals"
+          ],
+          "fallback_queries": [
+            "visa exit policy graphic",
+            "border control concept art"
+          ],
+          "motion": "Pan across border boundary line",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "देश छोड़ने का आदेश दिया गया था।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Isometric 3D graphic of an administrative exit order document with an arrow pointing outward.",
+          "search_queries": [
+            "isometric exit order graphic",
+            "administrative deportation symbol"
+          ],
+          "preferred_sources": [
+            "Vector Editorial",
+            "3D Legal Graphics"
+          ],
+          "fallback_queries": [
+            "departure notice icon",
+            "border exit document art"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d border exit notice concept",
+      "alternate_search_queries": [
+        "administrative departure illustration"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस नीति का बचाव करते हुए बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने दोटूक अंदाज में कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है।",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इस नीति का बचाव करते हुए केंद्रीय मंत्री ने दोटूक अंदाज में कहा...",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D editorial illustration of an official government podium with a decree scroll representing policy defense on internal sovereignty.",
+          "search_queries": [
+            "3d podium official statement art",
+            "government policy defense concept"
+          ],
+          "preferred_sources": [
+            "Political Editorial Art",
+            "3D Government Visuals"
+          ],
+          "fallback_queries": [
+            "official podium microphone graphic",
+            "ministerial decree illustration"
+          ],
+          "motion": "Subtle horizontal pan",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D concept art of a national boundary shield protecting internal legislative documents.",
+          "search_queries": [
+            "national sovereignty shield concept",
+            "internal affairs policy art"
+          ],
+          "preferred_sources": [
+            "Concept Design Library",
+            "Editorial Vector Art"
+          ],
+          "fallback_queries": [
+            "sovereignty protection graphic",
+            "national border defense concept"
+          ],
+          "motion": "Slow push in",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d podium official statement art",
+      "alternate_search_queries": [
+        "government policy defense concept"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है, वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है।",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है...",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Split-screen 3D concept art contrasting international trade partnership symbols with global economic expansion graphics.",
+          "search_queries": [
+            "3d global trade partnership contrast",
+            "international economic expansion art"
+          ],
+          "preferred_sources": [
+            "Economic Editorial Art",
+            "3D Global Graphics"
+          ],
+          "fallback_queries": [
+            "global trade handshake concept",
+            "international partnership illustration"
+          ],
+          "motion": "Slow pan across split screen",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D illustration of a visa document shielded by a heavy administrative padlock against dissent symbols.",
+          "search_queries": [
+            "visa regulation padlock art",
+            "administrative policy restriction graphic"
+          ],
+          "preferred_sources": [
+            "Policy Editorial Art",
+            "3D Security Visuals"
+          ],
+          "fallback_queries": [
+            "policy restriction shield concept",
+            "administrative control illustration"
+          ],
+          "motion": "Gentle zoom out",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d global trade partnership contrast",
+      "alternate_search_queries": [
+        "international economic expansion art"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकर रखें, क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है। आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकर रखें...",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D editorial illustration showing a red carpet leading to a border gate with restricted visitor rules.",
+          "search_queries": [
+            "3d red carpet border gate art",
+            "editorial policy restriction graphic"
+          ],
+          "preferred_sources": [
+            "Editorial Concept Art",
+            "Vector Graphics Hub"
+          ],
+          "fallback_queries": [
+            "red carpet tourist concept",
+            "border regulation illustration"
+          ],
+          "motion": "Forward dolly shot along the red carpet",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D illustration of regulatory scissors trimming down question mark and protest placard symbols.",
+          "search_queries": [
+            "regulatory scissors cutting dissent",
+            "editorial censorship concept art"
+          ],
+          "preferred_sources": [
+            "Conceptual Editorial Art",
+            "3D Symbolism"
+          ],
+          "fallback_queries": [
+            "censorship scissors graphic",
+            "policy restriction concept illustration"
+          ],
+          "motion": "Close-up action pan on scissors",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_7_3",
+          "script_text": "आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Isometric 3D graphic of a developmental transit path with administrative checkpoints halting dissenting voices at paper borders.",
+          "search_queries": [
+            "isometric developmental transit checkpoint",
+            "paper border dissent restriction art"
+          ],
+          "preferred_sources": [
+            "Infographic Design Studio",
+            "Vector Concept Art"
+          ],
+          "fallback_queries": [
+            "administrative checkpoint graphic",
+            "development transit restriction concept"
+          ],
+          "motion": "Slow pan upward to final paper border",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d red carpet border gate art",
+      "alternate_search_queries": [
+        "editorial policy restriction graphic"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "authentic news article screenshot",
+    "3d trade agreement filter",
+    "isometric investment currency flow",
+    "legal amendment scroll illustration",
+    "symbolic passport tourism illustration",
+    "protest restriction legal symbol",
+    "3d border exit notice concept",
+    "isometric exit order graphic",
+    "3d podium official statement art",
+    "national sovereignty shield concept",
+    "3d global trade partnership contrast",
+    "visa regulation padlock art",
+    "3d red carpet border gate art",
+    "regulatory scissors cutting dissent",
+    "isometric developmental transit checkpoint"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

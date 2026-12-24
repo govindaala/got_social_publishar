@@ -1,0 +1,1307 @@
+{
+  "script": {
+    "topic": "व्यापार के रेड कार्पेट और विरोध पर कागजी पहरे की विडंबना",
+    "title": "विदेशी मेहमानों के लिए व्यापार का खुला आसमान और विरोध के मैदान पर वीजा का कड़ा पहरा",
+    "narration": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों, तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है। दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है, लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है। इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक बॉलीवुड अभिनेता इमरान खान को चुनाव आयोग के खिलाफ हुए एक विरोध प्रदर्शन में शामिल होने के बाद देश छोड़ने का आदेश दिया गया था। इस नीति का बचाव करते हुए बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने दोटूक अंदाज में कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है। यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है, वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है। अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकाकर रखें, क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है। आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+    "caption": "गृह मंत्रालय के नए इमिग्रेशन नियमों और सरकारी बयानों की प्रशासनिक विडंबना पर एक व्यंग्यात्मक नजर।",
+    "hashtags": [
+      "#PoliticalSatire",
+      "#MHAOrder",
+      "#ForeignersBan",
+      "#ImmigrationRules",
+      "#IndianPolitics",
+      "#HindiSatire",
+      "#PublicPolicy"
+    ],
+    "seo_keywords": [
+      "Immigration and Foreigners Order",
+      "OCI cardholders protest ban",
+      "Giriraj Singh statement",
+      "India immigration rules 2026",
+      "BJP government policy satire",
+      "Ministry of Home Affairs order"
+    ],
+    "source_notes": "Based on official reporting by The Indian Express, BBC News, and Al Jazeera regarding the MHA Immigration and Foreigners (Second Amendment) Order, 2026, and ministerial statements.",
+    "source_urls": [
+      "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/",
+      "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+      "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+    ],
+    "research_scope": "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy",
+    "model_used": "gemini-3.5-flash-lite",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "attribution_issues": [],
+      "verdict": "The script is fully factual, contextually accurate, and well-aligned with the provided research. It correctly details the Ministry of Home Affairs' Immigration and Foreigners (Second Amendment) Order, 2026, accurately attributes Union Minister Giriraj Singh's quote, and references verified trade deal negotiations and the Imran Khan visa case. The satire stays within scope by targeting BJP-led central government policy decisions without bringing in opposition figures.",
+      "model_used": "gemini-3.5-flash"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "title": "विदेशी मेहमानों के लिए व्यापार का खुला आसमान और विरोध के मैदान पर वीजा का कड़ा पहरा",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों, तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है...",
+          "shots": [
+            {
+              "shot_id": "shot_1_1",
+              "script_text": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों...",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Authentic article-page screenshot collage showing verified reporting on trade agreements and official MHA immigration orders.",
+              "search_queries": [
+                "authentic news article screenshot",
+                "official reporting source clipping"
+              ],
+              "preferred_sources": [
+                "The Indian Express",
+                "BBC News"
+              ],
+              "fallback_queries": [
+                "newspaper article page layout",
+                "digital news report screenshot"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration depicting a stylized national border checkpoint with massive commercial trade agreement documents signing under simple even explanatory lighting. Foreground features stylized golden handshake symbols and paper trade scrolls on matte surfaces. Midground shows a neat 3D representation of border gates under a clean background with separated depth planes. Background displays subtle architectural grid outlines in a restrained pastel palette. Medium three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, no logos, motion-ready plate for FLUX.2 Klein 4B. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "three-quarter",
+              "depth_design": "Foreground handshake and scrolls, midground border gates, background architectural grid."
+            },
+            {
+              "shot_id": "shot_1_2",
+              "script_text": "तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है...",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "3D conceptual illustration of global trade agreements passing through a digital administrative filter.",
+              "search_queries": [
+                "3d trade agreement filter",
+                "document digital filter concept"
+              ],
+              "preferred_sources": [
+                "Editorial Design Stock",
+                "3D Concept Art Library"
+              ],
+              "fallback_queries": [
+                "isometric business contract graphic",
+                "policy filter illustration"
+              ],
+              "motion": "tilt_down",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration of a large bureaucratic paper filter device mounted over an official government desk under simple even explanatory lighting. Foreground contains loose administrative legal documents and stamped forms resting on matte surfaces. Midground displays a stylized physical sieve filtering incoming paper documents with separated depth planes. Background features a minimal neutral wall with clean background lines in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, absolutely no text, no numbers, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground loose documents, midground bureaucratic sieve filter, background neutral wall."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "authentic news article screenshot",
+          "alternate_search_queries": [
+            "official reporting source clipping"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "...जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है। दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए...",
+          "shots": [
+            {
+              "shot_id": "shot_2_1",
+              "script_text": "...जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Isometric 3D infographic showing currency inflow passing freely while a protest sign symbol meets an administrative barrier.",
+              "search_queries": [
+                "isometric investment currency flow",
+                "administrative barrier illustration"
+              ],
+              "preferred_sources": [
+                "Infographic Design Hub",
+                "Vector Concept Art"
+              ],
+              "fallback_queries": [
+                "3d economic filter graphic",
+                "policy restriction concept art"
+              ],
+              "motion": "pan_left_to_right",
+              "overlay_text": "",
+              "image_prompt": "Isometric 3D editorial illustration showing a sophisticated currency sorting mechanism allowing green currency symbols to pass through easily while blocking a small protest placard icon under simple even explanatory lighting. Foreground features neat stacks of financial currency tokens on matte surfaces. Midground presents an intricate administrative barrier gate separating currency flow from protest symbols with distinct depth planes. Background shows a clean architectural diagram layout in a restrained palette. High-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "high-angle",
+              "depth_design": "Foreground currency stacks, midground administrative barrier gate, background clean architectural diagram."
+            },
+            {
+              "shot_id": "shot_2_2",
+              "script_text": "दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए...",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic 3D editorial illustration of official legal amendment scrolls with an administrative stamp.",
+              "search_queries": [
+                "legal amendment scroll illustration",
+                "official government order graphic"
+              ],
+              "preferred_sources": [
+                "Legal Editorial Art",
+                "3D Policy Visuals"
+              ],
+              "fallback_queries": [
+                "official document stamp concept",
+                "administrative decree art"
+              ],
+              "motion": "tilt_up",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration of rolled legal amendment documents bound with thick red string and bearing a large official bureaucratic stamp under simple even explanatory lighting. Foreground features a polished wooden desk surface with matte textures and scattered ink pads. Midground highlights the prominent stacked scroll bundles with clearly separated depth planes against a neutral backdrop. Background exhibits clean minimalist architectural panels in a restrained slate-blue palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate for FLUX.2 Klein 4B. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "low-angle",
+              "depth_design": "Foreground wooden desk and ink pads, midground scroll bundles, background minimalist panels."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "isometric investment currency flow",
+          "alternate_search_queries": [
+            "administrative barrier illustration"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "...सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है, लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है।",
+          "shots": [
+            {
+              "shot_id": "shot_3_1",
+              "script_text": "...सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है...",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic editorial illustration depicting an open passport with tourism icons next to a legal travel stamp.",
+              "search_queries": [
+                "symbolic passport tourism illustration",
+                "visa travel category graphic"
+              ],
+              "preferred_sources": [
+                "Travel Policy Editorial",
+                "Vector Concept Art"
+              ],
+              "fallback_queries": [
+                "passport visa icon graphic",
+                "policy compliance concept art"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration of an open passport resting beside miniature stylized tourism icons like a camera and suitcase under simple even explanatory lighting. Foreground features a matte leather passport cover with embossed geometric patterns. Midground displays stylized pages showing open travel paths and official entry stamps with visibly separated depth planes. Background presents a soft neutral architectural plane in a restrained earthy color palette. Three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no typography, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "three-quarter",
+              "depth_design": "Foreground passport cover, midground open travel pages and icons, background soft neutral plane."
+            },
+            {
+              "shot_id": "shot_3_2",
+              "script_text": "लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic 3D graphic showing protest march icons crossed out by a legal prohibition stamp.",
+              "search_queries": [
+                "protest restriction legal symbol",
+                "editorial ban illustration"
+              ],
+              "preferred_sources": [
+                "Editorial Graphics",
+                "Policy Concept Art"
+              ],
+              "fallback_queries": [
+                "protest ban graphic concept",
+                "legal restriction illustration"
+              ],
+              "motion": "slow_zoom_out",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration of miniature stylized protest march silhouettes crossed out cleanly by a heavy red administrative prohibition stamp under simple even explanatory lighting. Foreground features a flat metallic regulatory plate resting on matte surfaces. Midground shows the symbolic march figures and bold barrier lines with clearly separated depth planes. Background exhibits clean architectural grid structures rendered in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground metallic plate, midground march silhouettes and barrier lines, background architectural grid."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "symbolic passport tourism illustration",
+          "alternate_search_queries": [
+            "visa travel category graphic"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक बॉलीवुड अभिनेता इमरान खान को चुनाव आयोग के खिलाफ हुए एक विरोध प्रदर्शन में शामिल होने के बाद देश छोड़ने का आदेश दिया गया था।",
+          "shots": [
+            {
+              "shot_id": "shot_4_1",
+              "script_text": "इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक अभिनेता को विरोध प्रदर्शन के बाद...",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic 3D conceptual illustration of an official departure notice symbol next to a national border map boundary.",
+              "search_queries": [
+                "3d border exit notice concept",
+                "administrative departure illustration"
+              ],
+              "preferred_sources": [
+                "Editorial Concept Art",
+                "Policy Visuals"
+              ],
+              "fallback_queries": [
+                "visa exit policy graphic",
+                "border control concept art"
+              ],
+              "motion": "pan_right_to_left",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration featuring a symbolic national border map boundary placed next to an official departure notice document icon under simple even explanatory lighting. Foreground shows a clean desk surface with matte textures and minimal paper cutouts. Midground presents a 3D isometric representation of a territorial frontier line with distinct depth planes. Background displays a subdued architectural grid pattern in a restrained cool grey palette. High-angle camera viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "high-angle",
+              "depth_design": "Foreground desk surface and paper cutouts, midground territorial frontier line, background architectural grid."
+            },
+            {
+              "shot_id": "shot_4_2",
+              "script_text": "देश छोड़ने का आदेश दिया गया था।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Isometric 3D graphic of an administrative exit order document with an arrow pointing outward.",
+              "search_queries": [
+                "isometric exit order graphic",
+                "administrative deportation symbol"
+              ],
+              "preferred_sources": [
+                "Vector Editorial",
+                "3D Legal Graphics"
+              ],
+              "fallback_queries": [
+                "departure notice icon",
+                "border exit document art"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "image_prompt": "Isometric 3D editorial illustration of a formal administrative exit order document featuring a prominent directional arrow pointing outward toward a border boundary under simple even explanatory lighting. Foreground showcases a matte paper texture with clean geometric shadows. Midground displays the layered exit document model and outward arrow with visibly separated depth planes. Background maintains a neutral minimalist wall in a restrained pastel palette. Overhead camera angle, vertical 9:16 framing, safe crop margins, no text, no typography, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "overhead",
+              "depth_design": "Foreground paper texture, midground exit document and arrow, background neutral wall."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "3d border exit notice concept",
+          "alternate_search_queries": [
+            "administrative departure illustration"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इस नीति का बचाव करते हुए बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने दोटूक अंदाज में कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है।",
+          "shots": [
+            {
+              "shot_id": "shot_5_1",
+              "script_text": "इस नीति का बचाव करते हुए केंद्रीय मंत्री ने दोटूक अंदाज में कहा...",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "3D editorial illustration of an official government podium with a decree scroll representing policy defense on internal sovereignty.",
+              "search_queries": [
+                "3d podium official statement art",
+                "government policy defense concept"
+              ],
+              "preferred_sources": [
+                "Political Editorial Art",
+                "3D Government Visuals"
+              ],
+              "fallback_queries": [
+                "official podium microphone graphic",
+                "ministerial decree illustration"
+              ],
+              "motion": "pan_left_to_right",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration depicting a polished official government podium holding an unrolled decree scroll symbolizing robust policy defense under simple even explanatory lighting. Foreground features a matte wooden speaker platform base with clean edges. Midground presents the upright podium structure and scroll model with clearly separated depth planes. Background displays a restrained corporate backdrop panel in a neutral monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground platform base, midground podium structure and scroll, background corporate backdrop."
+            },
+            {
+              "shot_id": "shot_5_2",
+              "script_text": "कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic 3D concept art of a national boundary shield protecting internal legislative documents.",
+              "search_queries": [
+                "national sovereignty shield concept",
+                "internal affairs policy art"
+              ],
+              "preferred_sources": [
+                "Concept Design Library",
+                "Editorial Vector Art"
+              ],
+              "fallback_queries": [
+                "sovereignty protection graphic",
+                "national border defense concept"
+              ],
+              "motion": "slow_zoom_out",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration showing a sturdy national boundary shield protecting stacked internal legislative documents from external interference symbols under simple even explanatory lighting. Foreground features a smooth metallic protective base on matte surfaces. Midground presents the prominent shield model shielding the central paper archives with visibly separated depth planes. Background exhibits clean architectural wall lines in a restrained slate-blue palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "low-angle",
+              "depth_design": "Foreground protective base, midground shield and paper archives, background architectural wall lines."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "3d podium official statement art",
+          "alternate_search_queries": [
+            "government policy defense concept"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है, वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है।",
+          "shots": [
+            {
+              "shot_id": "shot_6_1",
+              "script_text": "यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है...",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Split-screen 3D concept art contrasting international trade partnership symbols with global economic expansion graphics.",
+              "search_queries": [
+                "3d global trade partnership contrast",
+                "international economic expansion art"
+              ],
+              "preferred_sources": [
+                "Economic Editorial Art",
+                "3D Global Graphics"
+              ],
+              "fallback_queries": [
+                "global trade handshake concept",
+                "international partnership illustration"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration split into two vertical halves contrasting global trade partnership icons with massive economic expansion diagrams under simple even explanatory lighting. Foreground features dual matte desk platforms with clean dividers. Midground presents interconnected financial globe models and trade handshake symbols with visibly separated depth planes. Background displays neutral architectural panels rendered in a restrained corporate palette. Three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "three-quarter",
+              "depth_design": "Foreground dual platforms, midground financial globe and trade symbols, background neutral panels."
+            },
+            {
+              "shot_id": "shot_6_2",
+              "script_text": "वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic 3D illustration of a visa document shielded by a heavy administrative padlock against dissent symbols.",
+              "search_queries": [
+                "visa regulation padlock art",
+                "administrative policy restriction graphic"
+              ],
+              "preferred_sources": [
+                "Policy Editorial Art",
+                "3D Security Visuals"
+              ],
+              "fallback_queries": [
+                "policy restriction shield concept",
+                "administrative control illustration"
+              ],
+              "motion": "subtle_parallax",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration featuring an official visa document heavily locked behind a massive administrative padlock protecting against stylized domestic dissent icons under simple even explanatory lighting. Foreground displays a matte metallic plate with clean geometric shapes. Midground shows the locked visa document model standing firmly against abstract dissent symbols with clearly separated depth planes. Background presents a clean minimalist wall in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "eye-level",
+              "depth_design": "Foreground metallic plate, midground locked visa document, background minimalist wall."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "3d global trade partnership contrast",
+          "alternate_search_queries": [
+            "international economic expansion art"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकर रखें, क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है। आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+          "shots": [
+            {
+              "shot_id": "shot_7_1",
+              "script_text": "अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकर रखें...",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic 3D editorial illustration showing a red carpet leading to a border gate with restricted visitor rules.",
+              "search_queries": [
+                "3d red carpet border gate art",
+                "editorial policy restriction graphic"
+              ],
+              "preferred_sources": [
+                "Editorial Concept Art",
+                "Vector Graphics Hub"
+              ],
+              "fallback_queries": [
+                "red carpet tourist concept",
+                "border regulation illustration"
+              ],
+              "motion": "pan_left_to_right",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration depicting a vibrant red carpet leading directly toward a stylized border control gate with restricted visitor symbols under simple even explanatory lighting. Foreground showcases the textured matte red carpet fabric with soft lighting shadows. Midground presents the sweeping carpet pathway leading to the architectural gate model with visibly separated depth planes. Background exhibits clean minimalist walls in a restrained earth-toned palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no logos, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "low-angle",
+              "depth_design": "Foreground red carpet fabric, midground pathway and border gate, background minimalist walls."
+            },
+            {
+              "shot_id": "shot_7_2",
+              "script_text": "क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Symbolic 3D illustration of regulatory scissors trimming down question mark and protest placard symbols.",
+              "search_queries": [
+                "regulatory scissors cutting dissent",
+                "editorial censorship concept art"
+              ],
+              "preferred_sources": [
+                "Conceptual Editorial Art",
+                "3D Symbolism"
+              ],
+              "fallback_queries": [
+                "censorship scissors graphic",
+                "policy restriction concept illustration"
+              ],
+              "motion": "tilt_down",
+              "overlay_text": "",
+              "image_prompt": "Clean 3D editorial illustration of stylized regulatory scissors actively trimming down miniature question mark icons and protest placard symbols under simple even explanatory lighting. Foreground features a matte paper cutting mat with clean geometric grid lines. Midground shows the mechanical scissor blades slicing through symbolic paper cutouts with clearly separated depth planes. Background displays a neutral architectural panel in a restrained monochromatic palette. Overhead camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "overhead",
+              "depth_design": "Foreground cutting mat, midground scissors and paper cutouts, background neutral panel."
+            },
+            {
+              "shot_id": "shot_7_3",
+              "script_text": "आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Isometric 3D graphic of a developmental transit path with administrative checkpoints halting dissenting voices at paper borders.",
+              "search_queries": [
+                "isometric developmental transit checkpoint",
+                "paper border dissent restriction art"
+              ],
+              "preferred_sources": [
+                "Infographic Design Studio",
+                "Vector Concept Art"
+              ],
+              "fallback_queries": [
+                "administrative checkpoint graphic",
+                "development transit restriction concept"
+              ],
+              "motion": "slow_zoom_in",
+              "overlay_text": "",
+              "image_prompt": "Isometric 3D editorial illustration displaying a long developmental transit highway equipped with rigorous administrative checkpoints that halt dissenting voice icons at fragile paper border barriers under simple even explanatory lighting. Foreground features clean matte transit track segments. Midground presents the winding transit line intersecting structured paper border walls with visibly separated depth planes. Background exhibits a soft minimalist architectural grid in a restrained pastel palette. High-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+              "camera_angle": "high-angle",
+              "depth_design": "Foreground transit track segments, midground transit line and paper border walls, background architectural grid."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "3d red carpet border gate art",
+          "alternate_search_queries": [
+            "editorial policy restriction graphic"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "authentic news article screenshot",
+        "3d trade agreement filter",
+        "isometric investment currency flow",
+        "legal amendment scroll illustration",
+        "symbolic passport tourism illustration",
+        "protest restriction legal symbol",
+        "3d border exit notice concept",
+        "isometric exit order graphic",
+        "3d podium official statement art",
+        "national sovereignty shield concept",
+        "3d global trade partnership contrast",
+        "visa regulation padlock art",
+        "3d red carpet border gate art",
+        "regulatory scissors cutting dissent",
+        "isometric developmental transit checkpoint"
+      ],
+      "video_search_queries": [],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Consistent 3D illustrative language using pastel and restrained corporate tones, matte textures, and clear architectural depth planes across all scenes to ensure seamless FFmpeg motion integration.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada - The Globe and Mail",
+        "url": "https://www.theglobeandmail.com/world/article-india-narendra-modi-patch-up-relations-canada-trapped-us-china/",
+        "published_date": "2026-12-10T11:00:00.000Z",
+        "text": "Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada - The Globe and Mail\n\nTrapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada\n\n# Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada\n\nJames Griffiths Asia correspondent\n\nNeha Bhatt\n\nHong kong and new delhi\n\nPublished December 10, 2026\n\nOpen this photo in gallery:\n\nIndia's Prime Minister Narendra Modi speaks to supporters at the BJP headquarters in New Delhi on Dec. 3. Anushree Fadnavis/Reuters\n\nIndian Prime Minister Narendra Modi is nothing if not a survivor. \n\nAfter a year of protests and political setbacks, Mr. Modi is on the verge of enacting a controversial plan to expand the lower house of India’s parliament by more than half, greatly increasing the number of seats reserved for women − but also providing an electoral advantage to his already dominant Bharatiya Janata Party (BJP). \n\nWhile the passage of that law will give Mr. Modi a welcome boost domestically, his position on the world stage remains a surprisingly weak one − marginalized by both the United States and China − as he heads to Toronto and Ottawa this week, on Dec. 11 and 12, for his first state visit to Canada in more than a decade.\n\nThat may partly explain why Mr. Modi also plans to hold a rally at Toronto’s Rogers Centre stadium on Friday that’s expected to draw more than 30,000 supporters, something he has also done during visits to the U.S., Australia and Britain. Prime Minister Mark Carney will not be in attendance.\n\n“Modi’s global profile has been badly damaged over the past year or two,” said Sanjaya Baru, a New Delhi-based political commentator and policy analyst. “I don’t think the same Modi is going to Canada who would have gone a few years back. His stature has taken a hit, and internationally he is no longer seen as tall as he was initially thought.” \n\nBoth Ottawa and New Delhi are hoping to finalize a comprehensive economic partnership agreement during Mr. Modi’s visit. Negotiations have been going on for months, and Foreign Affairs Minister Anita Anand said a deal could double bilateral trade to $70-billion annually "
+      },
+      {
+        "title": "US religious freedom panel says India is targeting minorities in voter roll revisions | Reuters",
+        "url": "https://www.reuters.com/5f374b32b07b/world/india/us-religious-freedom-panel-says-india-is-targeting-minorities-voter-roll-2026-11-19/",
+        "published_date": "2026-11-19T23:44:15.000Z",
+        "text": "US religious freedom panel says India is targeting minorities in voter roll revisions | Reuters\n\n# US religious freedom panel says India is targeting minorities in voter roll revisions\n\nBy Kanishka Singh\n\nNovember 19, 2026 11:44 PM Updated November 20, 2026\n\nItem 1 of 3 Sahida Fakir, who says she was pushed into Bangladesh by Indian border guards after her name was dropped from the voter list in India's West Bengal state during a revision of electoral rolls, speaks to her husband on a video call at her current residence in Satkhira, Bangladesh, November 2, 2026. REUTERS/Mohammad Ponir Hossain/File Photo\n\n[1/3] Sahida Fakir, who says she was pushed into Bangladesh by Indian border guards after her name was dropped from the voter list in India's West Bengal state during a revision of electoral rolls,... Purchase Licensing Rights, opens new tab Read more\n\n- Panel chair says India is targeting Muslims by removing them from voter rolls\n- Voter roll revisions had sparked protests\n- India say"
+      },
+      {
+        "title": "US Congressman slams India’s SIR exercise, says its has disenfranchised Muslim voters",
+        "url": "https://theprint.in/diplomacy/us-congressman-slams-indias-sir-exercise-says-its-has-disenfranchised-muslim-voters/3121612/",
+        "published_date": "2026-12-09T05:07:22.000Z",
+        "text": "US Congressman slams India’s SIR exercise, says its has disenfranchised Muslim voters\n\n# US Congressman slams India’s SIR exercise, says its has disenfranchised Muslim voters\n\n## ‘US has a responsibility to speak honestly about these abuses, even when the govt responsible is an ally, & especially because the govt is an ally,’ says Jim McGovern.\n\n PTI\n\n09 December, 2026 10:37 am IST\n\nRepresentational Image | US lawmaker Jim McGovern | Reuters\n\nWashington: US Congressman Jim McGovern slammed the special intensive revision of electoral rolls in India, claiming that the exercise has disenfranchised Muslim voters and asserted that the US must speak honestly to its “ally” about these “abuses”.\n\nAddressing a congressional briefing organised by the Indian American Muslim Council (IAMC) on Capitol Hill on Tuesday, McGovern recalled Prime Minister Narendra Modi’s speech at the US Congress where he described India as the “mother of all democracies”.\n\n“India’s democratic position is longstanding and admirable. But I have news for the prime minister. Democracy isn’t a set-it-and-forget-it kind of thing,” McGovern said at the briefing where the IAMC, an Illinois-based non-profit advocacy group, released a report titled ‘India’s Vanishing Voters: Mass Disenfranchisement, and the World’s Largest Democracy’.\n\n“You don’t get to call your country democracy to shield yourself from criticism and then undermine its institutions, disenfranchise the public, and squash dissent. And if you do, you should expect to be called out for hypocrisy,” said McGovern, a Democrat, who co-chairs the Tom Lantos Human Rights Commission of the US Congress.\n\nThe report released by IAMC claims that the Election Commission’s Special Intensive Revision (SIR) has reportedly resulted in the removal of approximately 130 million names from draft voter rolls since 2025, alleging that it raises grave concerns about the potential disenfranchisement of millions of eligible citizens, particularly Muslims, Dalits, migrants, and other marginalised communities.\n\n“The United States has a responsibility to speak honestly about these abuses, even when the government responsible is an ally, and especially because the gove"
+      },
+      {
+        "title": "India finds trade allies in West to counter China’s dominance - The Japan Times",
+        "url": "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/",
+        "published_date": "2026-12-22T03:45:45.000Z",
+        "text": "India finds trade allies in West to counter China’s dominance - The Japan Times \n\n# India finds trade allies in West to counter China’s dominance\n\n Indian and European officials at the signing ceremony for the EU-India trade deal in Brussels on Dec. 16. | BLOOMBERG \n\n Bloomberg \n\nDec 22, 2026\n\nIndia is increasingly aligning its trade and strategic interests with Western nations as China’s growing economic dominance and tariff wars reshape the world order.\n\nWithin the space of five days last week, Prime Minister Narendra Modi announced the conclusion of trade talks with Canada and the U.S., and signed a free trade agreement with the European Union, described by EU leaders as the “mother of all deals.” The U.K. and New Zealand signed FTAs with India that came into force this year.\n\nIndia now has trade deals with all of the Group of Seven nations, and notably, with the countries in the Five Eyes alliance — an intelligence-sharing group comprising the U.S., U.K., Canada, Australia and New Zealand.\n\nTHE JAPAN TIMES LTD. ALL RIGHTS RESERVED."
+      },
+      {
+        "title": "India bans foreigners and OCI holders from participating in anti-government protests",
+        "url": "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+        "published_date": "2026-12-22T07:46:08.000Z",
+        "text": "India bans foreigners and OCI holders from participating in anti-government protests\n\n# India bans foreigners from joining anti-government protests\n\n2 days ago\n\nCherylann Mollan Mumbai\n\nEPA/Shutterstock\n\nIndia has barred foreigners and overseas citizens from participating in strikes and protests against the government or its development projects.\n\nPeople violating the rule may be refused entry into India or denied permission to stay in the country.\n\nThe order comes weeks after Bollywood actor Imran Khan was ordered to leave India after he participated in a protest against India's election chief. He is an American citizen who holds an Overseas Citizen of India (OCI) card, which allows people of Indian origin to visit and stay in the country.\n\nKhan has challenged the order in court.\n\nOpposition leaders have criticised the ban, saying it reveals the government's insecurity.\n\nThe Bharatiya Janata Party's (BJP) federal minister Giriraj Singh defended the ban, saying \"no foreigner has the right to interfere in India's internal affairs\".\n\nThe new rule was issued by the Home Ministry on Monday under the Immigration and Foreigners (Second Amendment) Order, 2026, taking immediate effect.\n\nGetty Images\n\nActor Imran Khan was asked to leave India after he participated in a protest\n\nThough most visas require people to engage only in the activities they are travelling to the destination country for - like work or tourism - they do not explicitly ban participation in protests. However, in practice, engaging in political activities can be treated as grounds for removal.\n\nIndia has now eliminated this grey area by amending the rules to explicitly ban foreigners and OCI cardholders from participating in any \"movement, speech or activity which is prejudicial to the interests of the State or promotes class or communal hatred or disturbs public tranquillity\".\n\nThe rules further state that no foreigner, while in India, shall participate in \"protest, marches, picketing, strikes etc or agitation against the State or development works of the State\".\n\nManish Tewari, an MP from India's opposition Congress party, said the ban was the \"surest indicator\" of the government's insecurity.\n\n\"The "
+      },
+      {
+        "title": "India bans ‘overseas citizens’, foreigners from antigovernment protests | Politics News | Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests",
+        "published_date": "2026-12-22T11:52:13.000Z",
+        "text": "India bans ‘overseas citizens’, foreigners from antigovernment protests | Politics News | Al Jazeera\n# India bans ‘overseas citizens’, foreigners from antigovernment protests\n*People holding Overseas Citizen of India (OCI) cards and other foreign nationals barred from participating in strikes and protests.*\nSecurity personnel detain a protester seeking the resignation of India's Chief Election Commissioner Gyanesh Kumar, in New Delhi, India, October 10, 2026 [Adnan Abidi/Reuters]\nBy Al Jazeera Staff\nPublished On 22 Dec 2026 22 Dec 2026\nIndia has banned people holding Overseas Citizen of India (OCI) cards and foreign nationals from participating in strikes and protests against the government or development projects it is associated with.\nThe rule was announced on Monday by India’s Home Ministry and takes effect immediately.\nThe ban includes movements, speeches, activities or unlawful assemblies considered “harmful to the interest” of the state.\nThose seen violating the rule could be refused entry into the country or denied permission to stay in India.\nThe announcement came weeks after Bollywood actor Imran Khan was ordered to leave India after he joined the protests against Chief Election Commissioner Gyanesh Kumar, who is accused of electoral fraud allegedly aimed at helping the governing Bharatiya Janata Party (BJP).\nProtesters have demanded Kumar’s resignation over a controversial revision of electoral rolls that saw the removal of nearly 10 percent of India’s voters – many of them Muslims.\nThe Election Commission of India and the BJP deny accusations that the revision was made to favour the right-wing party.\nKhan, 43, is an American citizen and holds an OCI card, which allows foreign citizens of Indian origin to live and work in India indefinitely. India does not allow dual citizenship.\nIn October, Khan was arrested in Mumbai after joining a protest rally called by the Cockroach Janta Party, a youth-led movement that has gained a huge following across the country.\nKhan was later ordered to leave India, which he challenged in the Bombay High Court. The court granted him interim protection after he submitted an unconditional apology.\nThe opposition Indian Natio"
+      },
+      {
+        "title": "Modi's visit a stunning reversal of Canada-India diplomatic ties | CBC News",
+        "url": "https://www.cbc.ca/news/world/india-modi-visit-canada-diplomatic-renewal-9.7453139",
+        "published_date": "2026-12-10T09:00:00.000Z",
+        "text": "Modi's visit a stunning reversal of Canada-India diplomatic ties | CBC News\n\n# Modi's visit a stunning reversal of Canada-India diplomatic ties\n\n## Canada looks to strengthen economic bonds despite unresolved security questions\n\nPrime Minister Mark Carney meets Indian Prime Minister Narendra Modi at Hyderabad House in New Delhi on March 2. (Adrian Wyld/The Canadian Press)\n\nBy Susan Ormiston\n\n · CBC News\n\nDec. 10, 2026 · Updated 12 days ago\n\nWhen Indian Prime Minister Narendra Modi touches down in Toronto this week, he and Prime Minister Mark Carney will be capping one of the fastest diplomatic turnarounds in recent Canadian history.\n\nModi and Carney are working to finalize a major trade agreement designed to more than double bilateral trade to $70 billion by 2030.\n\nThree years ago that looked impossible. Diplomatic relations had fallen \"to their lowest point,\" said Vina Nadjibulla, CEO of the Centre for Strategic Statecraft, from Vancouver.\n\nIn September 2023, then-prime minister Justin Trudeau stood in the House of Commons and delivered a diplomatic bombshell, announcing Canadian security agents had credible allegations of a potential link between agents of the Indian government and the killing of a Canadian citizen, Hardeep Singh Nijjar, Trudeau told Parliament.\n\nJust three years after Canada accused Indian agents of playing a role in a killing on Canadian soil, the two countries are nearing a $70-billion trade deal. For The National, CBC’s Susan Ormiston breaks down how India and Canada reset their relationship despite concerns about political interference.\n\nNijjar, a Sikh activist, was gunned down in Surrey, B.C., in June 2023 in what was widely considered a targeted killing. He led a campaign to create Khalistan, a Sikh state independent of India. \n\nFor Sikh activists in Canada, Trudeau's statement was a watershed moment. \n\n## New Delhi denied accusations outright\n\nMoninder Singh, a friend of Nijjar and a fellow advocate for Khalistan, had been warned multiple times by the RCMP that his own life was under threat.\n\n\"It was almost like a moment of vindication that after 40 years of saying Indian interference and foreign interference, that we had a prime minis"
+      },
+      {
+        "title": "New immigration rules bar foreigners from protesting in India",
+        "url": "https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527",
+        "published_date": "2026-12-22T07:08:16.000Z",
+        "text": "New immigration rules bar foreigners from protesting in India\n\n12/22/2026 December 22, 2026\n\n## New immigration rules bar foreigners from protesting in India\n\nThe government has barred foreign nationals and Overseas Citizen of India (OCI) cardholders from participating in protests, strikes and agitations against the state or its development works under new immigration rules.\n\nUnder the amended rules, no foreigner in India shall participate in, or cause participation in, any movement, speech or activity that is prejudicial to the interests of the state, promotes class or communal hatred, or disturbs public tranquility.\n\nThe amendments to the immigration rules come against the backdrop of Bollywood actor Imran Khan, a US citizen and an OCI cardholder, participating in protests against Chief Election Commissioner Gyanesh Kumar. \n\nThe new order also prohibits Indians from knowingly employing or giving accommodation to undocumented immigrants. Those found in violation of this provision could face a penalty equivalent to $540 (€505).\n\nThe sweeping changes were made Monday to the Immigration and Foreigners (Second Amendment) Order 2026, and take effect immediately.\n\nEdited by: Sean Sinico\n\nhttps://p.dw.com/p/5QooJ\n\n© 2026 Deutsche Welle"
+      },
+      {
+        "title": "U.S. Congressman, USCIRF Chair Raise Alarm Over India's SIR at Major Capitol Hill Briefing - IAMC",
+        "url": "https://iamc.com/u-s-congressman-uscirf-chair-raise-alarm-over-indias-sir-at-major-capitol-hill-briefing/",
+        "published_date": "2026-12-09T21:16:03.000Z",
+        "text": "\n\n December 9, 2026 \n\n#### U.S. Congressman, USCIRF Chair Raise Alarm Over India’s SIR at Major Capitol Hill Briefing \n\nRep. Jim McGovern calls India’s voter deletions the “largest disenfranchisement in the world’s history”; Senior Advocate Prashant Bhushan says the revision helped the BJP “steal two elections”\n\nWASHINGTON D.C. – India’s deletion of more than 130 million voters is the “largest disenfranchisement in the world’s history,” U.S. Rep. Jim McGovern said at a congressional briefing on Capitol Hill. Muslims struck off the rolls are being “stripped of their citizenship,” detained and expelled into Bangladesh even when they hold documents proving they are Indian, warned Dr. Asif Mahmood, the head of the U.S. religious freedom commission. \n\nMcGovern, Co-Chair of the Tom Lantos Human Rights Commission, and Mahmood, Chair of the U.S. Commission on International Religious Freedom (USCIRF), were speaking at a major briefing on India’s Special Intensive Revision (SIR) of electoral rolls and the mass displacement of Muslims in Assam, organized by the Indian American Muslim Council (IAMC) on December 8. They were joined by Senior Advocate of the Supreme Court of India Prashant Bhushan, former USCIRF Chair Dr. Stephen Schneck, former U.S. Rep. Andy Levin, and Assam-based human rights lawyer Aman Wadud. IAMC released its report, India’s Vanishing Voters: Mass Disenfranchisement in the World’s Largest Democracy, at the event. \n\n“It hit hardest for Muslims, women, and the poor. And when tens of thousands took to the streets to protest, they were tear-gassed, they were beaten with sticks, and they were arrested,” McGovern said. \n\nRecalling Indian Prime Minister Narendra Modi’s address to the U.S. Congress in June 2023, during which Modi described India as the mother of democracies, McGovern accused the Indian government of hypocrisy for undermining democratic institutions, disenfranchising citizens and suppressing dissent.\n\n“The United States has a responsibility to speak honestly about these abuses, even when the government responsible is an ally, and especially because the government is an ally,” McGovern said.\n\nMcGovern commended IAMC’s advocacy and pledged to cont"
+      },
+      {
+        "title": "Modi visits a divided diaspora, sparking fears of interference and hopes for better relations | CBC News",
+        "url": "https://www.cbc.ca/news/politics/modi-carney-visit-ottawa-9.7453444",
+        "published_date": "2026-12-10T09:00:00.000Z",
+        "text": "Modi visits a divided diaspora, sparking fears of interference and hopes for better relations | CBC News\n\n# Modi visits a divided diaspora, sparking fears of interference and hopes for better relations\n\n## Indian PM has few incentives to encourage tensions in Canada, good reasons to make trip a success\n\nIndian Prime Minister Narendra Modi is seen last month in the Philippines. He will be in Canada this week, his first visit in over a decade. (Lisa Marie David/Pool/Reuters)\n\nBy Evan Dyer\n\n · CBC News\n\nDec. 10, 2026\n\nIndian Prime Minister Narendra Modi's visit to Canada represents a \"striking turnaround in just two years,\" says Sanjay Ruparelia, looking back to the low point of India-Canada relations marked by mutual diplomatic expulsions in late 2024.\n\nOne reason the turnaround has occurred so swiftly is because \"it's incredibly well choreographed,\" said Ruparelia, the Jarislowsky Democracy Chair at Toronto Metropolitan University. \n\n\"I was looking at the timeline and they've hit every target they said they would.\"\n\nCarney said during his visit to New Delhi nine months ago that he wanted to strike a wide-ranging trade deal with India. With Modi in Ottawa this weekend, Ruparelia says that now appears set to happen.\n\n\"I can't imagine Narendra Modi is getting on a flight to come to Canada unless that's being signed,\" Ruparelia said.\n\n## Extortion, violence have subsided\n\nCrime statistics have yet to tell the final tale, but there's anecdotal evidence that a wave of extortion, shootings and arson attacks that have plagued Canada's Indian community in the past few years has abated, at least for now.\n\nOn Oct. 14, 2024, the RCMP explicitly linked that crime wave to a campaign by the government of India. Canada expelled six Indian diplomats the same day which, in hindsight, represented the nadir of India-Canada relations.\n\nThe Modi government has repeatedly denied being behind campaigns of violence in Canada.\n\n\"On the ground, the extortion crisis seems to have gotten better,\" said Ontario lawyer Balpreet Singh of the World Sikh Organization, which supports an independent Sikh homeland they call Khalistan in India's Punjab state.\n\n\"The shootings are not taking place the w"
+      },
+      {
+        "title": "Centre bars foreigners from protests against govt, curbs OCI activities | India News - The Indian Express",
+        "url": "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/",
+        "published_date": "2026-12-22T01:51:06.000Z",
+        "text": "Centre bars foreigners from protests against govt, curbs OCI activities | India News - The Indian Express\n\n# Centre bars foreigners from protests against govt, curbs OCI activities \n\n## MHA notifies Immigration and Foreigners (Second Amendment) Order, 2026 \n\nWritten by: Damini Nath\n\n3 min read Updated: Dec 22, 2026 10:58 AM IST\n\nThe order also requires foreigners to take permission before producing film, television or web series. (File photo) \n\nThe Union Government on Monday barred foreigners from taking part in protests, marches, picketing, strikes and agitations against the state or development works of the state, while making participation in any such activity a ground for refusing entry or stay in India.\n\nThe Ministry of Home Affairs (MHA) notified the Immigration and Foreigners (Second Amendment) Order, 2026, which amends the Immigration and Foreigners Order, 2025, to add new restrictions on activities that foreigners can engage in.\n\nIn paragraph 10 of the 2025 order, foreigners were required to take permission before producing a film or a television/web series. The amendment adds further restrictions in paragraph 10.\n\n“No foreigner shall, while in India, participate or cause participation in any — (a) movement, speech or activity which is prejudicial to the interests of the State or promotes class or communal hatred or disturbs public tranquility; (b) protest, marches, picketing, strikes etc or agitation against the State or development works of the State ; or (c) unlawful assembly within the meaning of section 189 of the Bharatiya Nyaya Sanhita, 2023,” the amended paragraph says.\n\nThe amendment now restricts those holding Overseas Citizen of India (OCI) cards from “any activity other than those permissible in terms of the rights specified under section 7B of the Citizenship Act, 1955.”\n\nIt also bars any activities by foreigners other than what is permitted by the category or sub-category of the visas they are on.\n\nThe amendment also provides for refusing entry to those foreigners who, while in India, are involved in any movement or make any speech or participate in any activity that is “prejudicial to the interests of the State, promotes class or communal"
+      },
+      {
+        "title": "Press remarks by President António Costa ahead of the EU-India Leaders’ meeting - Consilium",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/press-remarks-by-president-antonio-costa-ahead-of-the-eu-india-leaders-meeting/",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Press remarks by President António Costa ahead of the EU-India Leaders’ meeting - Consilium\n\n- European Council \n- Statements and remarks\n- 16 December 2026 16:35\n\n# Press remarks by President António Costa ahead of the EU-India Leaders’ meeting\n\nIt is a great pleasure to welcome you, Prime Minister, here in Brussels. Your visit is the perfect closing for an extraordinary year in the relations between the European Union and India.\n\nIn January, Ursula and I had the privilege of being your guests of honour in the Republic Day celebrations in New Delhi. And we also held our 16th EU-India summit, a resounding success for both sides. \n\nToday, it is our turn to reciprocate a fraction of your spectacular hospitality. This evening, I will host a dinner in your honour, Prime Minister, together with the Heads of State or Government of the 27 member states, and President von der Leyen. It is a rare occasion for us to welcome the leader of a partner country ahead of our European Council meeting, and a sign of the importance we attach to this partnership with India.\n\nYour visit reflects the strong momentum in the EU-India relations and our joint commitment to bringing Europe and India closer. Together, we are fostering prosperity, security and multilateralism.\n\nThis relationship is driven by a shared vision: a world that is open, fair and governed by rules. In an increasingly multipolar world, we need more cooperation, not less. As the world's largest democracies, Europe and India share a responsibility to uphold and strengthen multilateralism. And to ensure that international rules apply to everyone. \n\nThis is why I particularly value India’s engagement in the Partners for Multilateralism initiative, which we launched together with other partners in September during the United Nations General Assembly High-Level Week.\n\nIt is in the same spirit I welcome your personal engagement, dear Prime Minister, in supporting efforts towards a just and lasting peace in Ukraine, based on the principles of the United Nations Charter, including sovereignty and territorial integrity. India has an important role to play in encouraging Russia to end its war and to commit to a credible path to"
+      }
+    ],
+    "excluded_recent_topics": [
+      "वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी | वीज़ा नया, नियम सख्त: प्रवासियों के लिए पर्यटन की छूट, लेकिन विरोध पर पाबंदी | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527 | https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests",
+      "14 साल की उम्र का हलफनामा और 850 सांसदों का नया नक्शा: प्रशासनिक फाइलों की अनोखी विडंबना | 14 साल की उम्र का हलफनामा और 850 सांसदों का नया नक्शा: प्रशासनिक फाइलों की अनोखी विडंबना | https://thewire.in/communalism/bengal-bjps-slaughter-curbs-a-1958-ruling-and-the-contraction-of-muslim-sacred-space | https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html | https://www.latimes.com/world-nation/story/2026-12-03/indias-parliamentary-expansion-draws-scrutiny-over-gerrymandering-political-gains-for-modi",
+      "मेहमानों के लिए व्यापार का रेड कार्पेट और विरोध पर सरकारी फरमान का ताला | मेहमानों के लिए व्यापार का रेड कार्पेट और विरोध पर सरकारी फरमान का ताला | https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/ | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://thediplomat.com/2026/11/how-the-modi-government-weaponizes-visas-and-oci-cards-to-silence-critics/",
+      "जब वोटर लिस्ट की कटाई से थाली और चूल्हा दोनों हो जाएं सूने | जब वोटर लिस्ट की कटाई से थाली और चूल्हा दोनों हो जाएं सूने | https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/ | https://www.aljazeera.com/news/2026/6/10/indias-bengal-pushes-out-muslim-bangladeshis-deepening-religious-tensions | https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html",
+      "व्यापार का स्वागत, विरोध पर ताला: विदेशी मेहमानों के लिए नया फरमान | व्यापार का स्वागत, विरोध पर ताला: विदेशी मेहमानों के लिए नया फरमान | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://indianexpress.com/article/india/no-protests-against-state-no-strikes-rules-tightened-for-foreigners-ocis-11015683/ | https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533",
+      "850 सीटों की संसद और व्यापारिक समझौते: कागजी नक्शों के बीच सिमटती घरेलू आवाज | 850 सीटों की संसद और व्यापारिक समझौते: कागजी नक्शों के बीच सिमटती घरेलू आवाज | https://www.bbc.co.uk/news/articles/cmge3ld1vvxdo",
+      "व्यापारिक समझौतों की चमक और विरोध के मैदान पर कड़े नियमों का कड़ा पहरा | व्यापारिक समझौतों की चमक और विरोध के मैदान पर कड़े नियमों का कड़ा पहरा | https://www.bbc.com/news/articles/cm9ddyl099qpo | https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests | https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527",
+      "गुजरात की तर्ज पर सिंगल-विंडो सिस्टम: फाइलों की रफ्तार या कागजी फरमान? | गुजरात की तर्ज पर सिंगल-विंडो सिस्टम: फाइलों की रफ्तार या कागजी फरमान? | https://indianexpress.com/article/political-pulse/suvendu-adhikari-bengal-bjp-blueprint-gujarat-andhra-uttar-pradesh-haryana-10963431/ | https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html | https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/"
+    ],
+    "selected_branch": {
+      "research_scope": "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy"
+    },
+    "editorial_scope": "BJP-led central and state governments only; opposition excluded",
+    "model_review": {
+      "supported_findings": [
+        {
+          "finding": "The Union Ministry of Home Affairs (MHA) notified the Immigration and Foreigners (Second Amendment) Order, 2026, barring foreign nationals and Overseas Citizen of India (OCI) cardholders from participating in protests, marches, picketing, strikes, or agitations against the state or its development works.",
+          "source_title": "Centre bars foreigners from protests against govt, curbs OCI activities | India News - The Indian Express",
+          "url": "https://indianexpress.com/article/india/centre-bars-foreigners-from-protests-against-govt-curbs-oci-activities-11015721/",
+          "published_date": "2026-12-22T01:51:06.000Z"
+        },
+        {
+          "finding": "BJP federal minister Giriraj Singh defended the immigration restriction, stating that 'no foreigner has the right to interfere in India's internal affairs.'",
+          "source_title": "India bans foreigners and OCI holders from participating in anti-government protests",
+          "url": "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+          "published_date": "2026-12-22T07:46:08.000Z"
+        },
+        {
+          "finding": "US Congressman Jim McGovern and US religious freedom panel representatives criticized India's Special Intensive Revision (SIR) of electoral rolls at a congressional briefing, alleging it disenfranchised Muslim voters and removed approximately 130 million names from draft voter rolls since 2025.",
+          "source_title": "US Congressman slams India’s SIR exercise, says its has disenfranchised Muslim voters",
+          "url": "https://theprint.in/diplomacy/us-congressman-slams-indias-sir-exercise-says-its-has-disenfranchised-muslim-voters/3121612/",
+          "published_date": "2026-12-09T05:07:22.000Z"
+        },
+        {
+          "finding": "Prime Minister Narendra Modi is pursuing a plan to expand the lower house of India's parliament by more than half, increasing seats reserved for women while providing an electoral advantage to the BJP.",
+          "source_title": "Trapped between the U.S. and China, India’s Modi is ready to patch up relations with Canada - The Globe and Mail",
+          "url": "https://www.theglobeandmail.com/world/article-india-narendra-modi-patch-up-relations-canada-trapped-us-china/",
+          "published_date": "2026-12-10T11:00:00.000Z"
+        },
+        {
+          "finding": "Prime Minister Narendra Modi concluded trade talks with Canada and the US and signed a free trade agreement with the European Union in December 2026.",
+          "source_title": "India finds trade allies in West to counter China’s dominance - The Japan Times",
+          "url": "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/",
+          "published_date": "2026-12-22T03:45:45.000Z"
+        }
+      ],
+      "uncertain_or_unverified": [
+        {
+          "claim": "The claim from advocacy reports that approximately 130 million names were removed from draft voter rolls due to the SIR exercise and that it helped the BJP win elections is treated as an advocacy group allegation and remains unverified by independent official audit data in the text.",
+          "sources": [
+            "https://theprint.in/diplomacy/us-congressman-slams-indias-sir-exercise-says-its-has-disenfranchised-muslim-voters/3121612/",
+            "https://iamc.com/u-s-congressman-uscirf-chair-raise-alarm-over-indias-sir-at-major-capitol-hill-briefing/"
+          ]
+        }
+      ],
+      "source_quality_notes": [
+        "The Indian Express, BBC News, The Globe and Mail, and The Japan Times provide straight reporting of official government orders, international trade pacts, and verified ministerial statements.",
+        "ThePrint and IAMC document external political criticisms and advocacy group briefings from US lawmakers and international panels.",
+        "Consilium provides official verbatim press remarks from European Council President António Costa."
+      ],
+      "contradictions": [
+        {
+          "subject": "Voter Roll Revisions (SIR)",
+          "discrepancy": "US congressional panels, religious freedom panels, and advocacy groups allege that the Election Commission's Special Intensive Revision (SIR) targets minorities and disenfranchises voters, whereas the Election Commission of India and the BJP deny accusations that the revisions favor the ruling party or involve electoral fraud."
+        }
+      ],
+      "source_classification": {
+        "https://www.theglobeandmail.com/world/article-india-narendra-modi-patch-up-relations-canada-trapped-us-china/": "Straight reporting / analysis",
+        "https://www.reuters.com/5f374b32b07b/world/india/us-religious-freedom-panel-says-india-is-targeting-minorities-voter-roll-2026-11-19/": "International-organisation statement",
+        "https://theprint.in/diplomacy/us-congressman-slams-indias-sir-exercise-says-its-has-disenfranchised-muslim-voters/3121612/": "Straight reporting",
+        "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/": "Straight reporting",
+        "https://www.bbc.com/news/articles/cm9ddyl099qpo": "Straight reporting",
+        "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests": "Straight reporting",
+        "https://www.cbc.ca/news/world/india-modi-visit-canada-diplomatic-renewal-9.7453139": "Straight reporting / analysis",
+        "https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-liveblog-post-80273527": "Straight reporting",
+        "https://iamc.com/u-s-congressman-uscirf-chair-raise-alarm-over-indias-sir-at-major-capitol-hill-briefing/": "International-organisation statement / advocacy report",
+        "https://www.cbc.ca/news/politics/modi-carney-visit-ottawa-9.7453444": "Straight reporting / analysis",
+        "https://indianexpress.com/article/india/centre-bars-foreigners-from-protests-against-govt-curbs-oci-activities-11015721/": "Straight reporting",
+        "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/press-remarks-by-president-antonio-costa-ahead-of-the-eu-india-leaders-meeting/": "Foreign-government/leader statement"
+      },
+      "government_response_notes": [
+        "BJP federal minister Giriraj Singh defended the MHA immigration order by stating that 'no foreigner has the right to interfere in India's internal affairs.'",
+        "The Election Commission of India and the BJP denied accusations that voter roll revisions were made to favor the right-wing party or involve electoral fraud.",
+        "The Modi government has repeatedly denied allegations of orchestrating campaigns of violence or foreign interference in Canada."
+      ],
+      "safe_topic_angle": "Focusing exclusively on the Union government's administrative and policy actions—specifically the Ministry of Home Affairs' new immigration rules restricting protests by foreign nationals and OCI cardholders, and legislative expansion proposals—while evaluating government announcements and ministerial defenses without bringing in domestic opposition entities.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "title": "विदेशी मेहमानों के लिए व्यापार का खुला आसमान और विरोध के मैदान पर वीजा का कड़ा पहरा",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों, तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है...",
+        "shots": [
+          {
+            "shot_id": "shot_1_1",
+            "script_text": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों...",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Authentic article-page screenshot collage showing verified reporting on trade agreements and official MHA immigration orders.",
+            "search_queries": [
+              "authentic news article screenshot",
+              "official reporting source clipping"
+            ],
+            "preferred_sources": [
+              "The Indian Express",
+              "BBC News"
+            ],
+            "fallback_queries": [
+              "newspaper article page layout",
+              "digital news report screenshot"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration depicting a stylized national border checkpoint with massive commercial trade agreement documents signing under simple even explanatory lighting. Foreground features stylized golden handshake symbols and paper trade scrolls on matte surfaces. Midground shows a neat 3D representation of border gates under a clean background with separated depth planes. Background displays subtle architectural grid outlines in a restrained pastel palette. Medium three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, no logos, motion-ready plate for FLUX.2 Klein 4B. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "three-quarter",
+            "depth_design": "Foreground handshake and scrolls, midground border gates, background architectural grid."
+          },
+          {
+            "shot_id": "shot_1_2",
+            "script_text": "तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है...",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "3D conceptual illustration of global trade agreements passing through a digital administrative filter.",
+            "search_queries": [
+              "3d trade agreement filter",
+              "document digital filter concept"
+            ],
+            "preferred_sources": [
+              "Editorial Design Stock",
+              "3D Concept Art Library"
+            ],
+            "fallback_queries": [
+              "isometric business contract graphic",
+              "policy filter illustration"
+            ],
+            "motion": "tilt_down",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration of a large bureaucratic paper filter device mounted over an official government desk under simple even explanatory lighting. Foreground contains loose administrative legal documents and stamped forms resting on matte surfaces. Midground displays a stylized physical sieve filtering incoming paper documents with separated depth planes. Background features a minimal neutral wall with clean background lines in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, absolutely no text, no numbers, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground loose documents, midground bureaucratic sieve filter, background neutral wall."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "authentic news article screenshot",
+        "alternate_search_queries": [
+          "official reporting source clipping"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "...जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है। दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए...",
+        "shots": [
+          {
+            "shot_id": "shot_2_1",
+            "script_text": "...जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Isometric 3D infographic showing currency inflow passing freely while a protest sign symbol meets an administrative barrier.",
+            "search_queries": [
+              "isometric investment currency flow",
+              "administrative barrier illustration"
+            ],
+            "preferred_sources": [
+              "Infographic Design Hub",
+              "Vector Concept Art"
+            ],
+            "fallback_queries": [
+              "3d economic filter graphic",
+              "policy restriction concept art"
+            ],
+            "motion": "pan_left_to_right",
+            "overlay_text": "",
+            "image_prompt": "Isometric 3D editorial illustration showing a sophisticated currency sorting mechanism allowing green currency symbols to pass through easily while blocking a small protest placard icon under simple even explanatory lighting. Foreground features neat stacks of financial currency tokens on matte surfaces. Midground presents an intricate administrative barrier gate separating currency flow from protest symbols with distinct depth planes. Background shows a clean architectural diagram layout in a restrained palette. High-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "high-angle",
+            "depth_design": "Foreground currency stacks, midground administrative barrier gate, background clean architectural diagram."
+          },
+          {
+            "shot_id": "shot_2_2",
+            "script_text": "दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए...",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic 3D editorial illustration of official legal amendment scrolls with an administrative stamp.",
+            "search_queries": [
+              "legal amendment scroll illustration",
+              "official government order graphic"
+            ],
+            "preferred_sources": [
+              "Legal Editorial Art",
+              "3D Policy Visuals"
+            ],
+            "fallback_queries": [
+              "official document stamp concept",
+              "administrative decree art"
+            ],
+            "motion": "tilt_up",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration of rolled legal amendment documents bound with thick red string and bearing a large official bureaucratic stamp under simple even explanatory lighting. Foreground features a polished wooden desk surface with matte textures and scattered ink pads. Midground highlights the prominent stacked scroll bundles with clearly separated depth planes against a neutral backdrop. Background exhibits clean minimalist architectural panels in a restrained slate-blue palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate for FLUX.2 Klein 4B. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "low-angle",
+            "depth_design": "Foreground wooden desk and ink pads, midground scroll bundles, background minimalist panels."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "isometric investment currency flow",
+        "alternate_search_queries": [
+          "administrative barrier illustration"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "...सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है, लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है।",
+        "shots": [
+          {
+            "shot_id": "shot_3_1",
+            "script_text": "...सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है...",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic editorial illustration depicting an open passport with tourism icons next to a legal travel stamp.",
+            "search_queries": [
+              "symbolic passport tourism illustration",
+              "visa travel category graphic"
+            ],
+            "preferred_sources": [
+              "Travel Policy Editorial",
+              "Vector Concept Art"
+            ],
+            "fallback_queries": [
+              "passport visa icon graphic",
+              "policy compliance concept art"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration of an open passport resting beside miniature stylized tourism icons like a camera and suitcase under simple even explanatory lighting. Foreground features a matte leather passport cover with embossed geometric patterns. Midground displays stylized pages showing open travel paths and official entry stamps with visibly separated depth planes. Background presents a soft neutral architectural plane in a restrained earthy color palette. Three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no typography, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "three-quarter",
+            "depth_design": "Foreground passport cover, midground open travel pages and icons, background soft neutral plane."
+          },
+          {
+            "shot_id": "shot_3_2",
+            "script_text": "लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic 3D graphic showing protest march icons crossed out by a legal prohibition stamp.",
+            "search_queries": [
+              "protest restriction legal symbol",
+              "editorial ban illustration"
+            ],
+            "preferred_sources": [
+              "Editorial Graphics",
+              "Policy Concept Art"
+            ],
+            "fallback_queries": [
+              "protest ban graphic concept",
+              "legal restriction illustration"
+            ],
+            "motion": "slow_zoom_out",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration of miniature stylized protest march silhouettes crossed out cleanly by a heavy red administrative prohibition stamp under simple even explanatory lighting. Foreground features a flat metallic regulatory plate resting on matte surfaces. Midground shows the symbolic march figures and bold barrier lines with clearly separated depth planes. Background exhibits clean architectural grid structures rendered in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground metallic plate, midground march silhouettes and barrier lines, background architectural grid."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "symbolic passport tourism illustration",
+        "alternate_search_queries": [
+          "visa travel category graphic"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक बॉलीवुड अभिनेता इमरान खान को चुनाव आयोग के खिलाफ हुए एक विरोध प्रदर्शन में शामिल होने के बाद देश छोड़ने का आदेश दिया गया था।",
+        "shots": [
+          {
+            "shot_id": "shot_4_1",
+            "script_text": "इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक अभिनेता को विरोध प्रदर्शन के बाद...",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic 3D conceptual illustration of an official departure notice symbol next to a national border map boundary.",
+            "search_queries": [
+              "3d border exit notice concept",
+              "administrative departure illustration"
+            ],
+            "preferred_sources": [
+              "Editorial Concept Art",
+              "Policy Visuals"
+            ],
+            "fallback_queries": [
+              "visa exit policy graphic",
+              "border control concept art"
+            ],
+            "motion": "pan_right_to_left",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration featuring a symbolic national border map boundary placed next to an official departure notice document icon under simple even explanatory lighting. Foreground shows a clean desk surface with matte textures and minimal paper cutouts. Midground presents a 3D isometric representation of a territorial frontier line with distinct depth planes. Background displays a subdued architectural grid pattern in a restrained cool grey palette. High-angle camera viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "high-angle",
+            "depth_design": "Foreground desk surface and paper cutouts, midground territorial frontier line, background architectural grid."
+          },
+          {
+            "shot_id": "shot_4_2",
+            "script_text": "देश छोड़ने का आदेश दिया गया था।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Isometric 3D graphic of an administrative exit order document with an arrow pointing outward.",
+            "search_queries": [
+              "isometric exit order graphic",
+              "administrative deportation symbol"
+            ],
+            "preferred_sources": [
+              "Vector Editorial",
+              "3D Legal Graphics"
+            ],
+            "fallback_queries": [
+              "departure notice icon",
+              "border exit document art"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "image_prompt": "Isometric 3D editorial illustration of a formal administrative exit order document featuring a prominent directional arrow pointing outward toward a border boundary under simple even explanatory lighting. Foreground showcases a matte paper texture with clean geometric shadows. Midground displays the layered exit document model and outward arrow with visibly separated depth planes. Background maintains a neutral minimalist wall in a restrained pastel palette. Overhead camera angle, vertical 9:16 framing, safe crop margins, no text, no typography, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "overhead",
+            "depth_design": "Foreground paper texture, midground exit document and arrow, background neutral wall."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "3d border exit notice concept",
+        "alternate_search_queries": [
+          "administrative departure illustration"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इस नीति का बचाव करते हुए बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने दोटूक अंदाज में कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है।",
+        "shots": [
+          {
+            "shot_id": "shot_5_1",
+            "script_text": "इस नीति का बचाव करते हुए केंद्रीय मंत्री ने दोटूक अंदाज में कहा...",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "3D editorial illustration of an official government podium with a decree scroll representing policy defense on internal sovereignty.",
+            "search_queries": [
+              "3d podium official statement art",
+              "government policy defense concept"
+            ],
+            "preferred_sources": [
+              "Political Editorial Art",
+              "3D Government Visuals"
+            ],
+            "fallback_queries": [
+              "official podium microphone graphic",
+              "ministerial decree illustration"
+            ],
+            "motion": "pan_left_to_right",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration depicting a polished official government podium holding an unrolled decree scroll symbolizing robust policy defense under simple even explanatory lighting. Foreground features a matte wooden speaker platform base with clean edges. Midground presents the upright podium structure and scroll model with clearly separated depth planes. Background displays a restrained corporate backdrop panel in a neutral monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground platform base, midground podium structure and scroll, background corporate backdrop."
+          },
+          {
+            "shot_id": "shot_5_2",
+            "script_text": "कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic 3D concept art of a national boundary shield protecting internal legislative documents.",
+            "search_queries": [
+              "national sovereignty shield concept",
+              "internal affairs policy art"
+            ],
+            "preferred_sources": [
+              "Concept Design Library",
+              "Editorial Vector Art"
+            ],
+            "fallback_queries": [
+              "sovereignty protection graphic",
+              "national border defense concept"
+            ],
+            "motion": "slow_zoom_out",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration showing a sturdy national boundary shield protecting stacked internal legislative documents from external interference symbols under simple even explanatory lighting. Foreground features a smooth metallic protective base on matte surfaces. Midground presents the prominent shield model shielding the central paper archives with visibly separated depth planes. Background exhibits clean architectural wall lines in a restrained slate-blue palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "low-angle",
+            "depth_design": "Foreground protective base, midground shield and paper archives, background architectural wall lines."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "3d podium official statement art",
+        "alternate_search_queries": [
+          "government policy defense concept"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है, वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है।",
+        "shots": [
+          {
+            "shot_id": "shot_6_1",
+            "script_text": "यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है...",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Split-screen 3D concept art contrasting international trade partnership symbols with global economic expansion graphics.",
+            "search_queries": [
+              "3d global trade partnership contrast",
+              "international economic expansion art"
+            ],
+            "preferred_sources": [
+              "Economic Editorial Art",
+              "3D Global Graphics"
+            ],
+            "fallback_queries": [
+              "global trade handshake concept",
+              "international partnership illustration"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration split into two vertical halves contrasting global trade partnership icons with massive economic expansion diagrams under simple even explanatory lighting. Foreground features dual matte desk platforms with clean dividers. Midground presents interconnected financial globe models and trade handshake symbols with visibly separated depth planes. Background displays neutral architectural panels rendered in a restrained corporate palette. Three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "three-quarter",
+            "depth_design": "Foreground dual platforms, midground financial globe and trade symbols, background neutral panels."
+          },
+          {
+            "shot_id": "shot_6_2",
+            "script_text": "वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic 3D illustration of a visa document shielded by a heavy administrative padlock against dissent symbols.",
+            "search_queries": [
+              "visa regulation padlock art",
+              "administrative policy restriction graphic"
+            ],
+            "preferred_sources": [
+              "Policy Editorial Art",
+              "3D Security Visuals"
+            ],
+            "fallback_queries": [
+              "policy restriction shield concept",
+              "administrative control illustration"
+            ],
+            "motion": "subtle_parallax",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration featuring an official visa document heavily locked behind a massive administrative padlock protecting against stylized domestic dissent icons under simple even explanatory lighting. Foreground displays a matte metallic plate with clean geometric shapes. Midground shows the locked visa document model standing firmly against abstract dissent symbols with clearly separated depth planes. Background presents a clean minimalist wall in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "eye-level",
+            "depth_design": "Foreground metallic plate, midground locked visa document, background minimalist wall."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "3d global trade partnership contrast",
+        "alternate_search_queries": [
+          "international economic expansion art"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकर रखें, क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है। आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+        "shots": [
+          {
+            "shot_id": "shot_7_1",
+            "script_text": "अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकर रखें...",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic 3D editorial illustration showing a red carpet leading to a border gate with restricted visitor rules.",
+            "search_queries": [
+              "3d red carpet border gate art",
+              "editorial policy restriction graphic"
+            ],
+            "preferred_sources": [
+              "Editorial Concept Art",
+              "Vector Graphics Hub"
+            ],
+            "fallback_queries": [
+              "red carpet tourist concept",
+              "border regulation illustration"
+            ],
+            "motion": "pan_left_to_right",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration depicting a vibrant red carpet leading directly toward a stylized border control gate with restricted visitor symbols under simple even explanatory lighting. Foreground showcases the textured matte red carpet fabric with soft lighting shadows. Midground presents the sweeping carpet pathway leading to the architectural gate model with visibly separated depth planes. Background exhibits clean minimalist walls in a restrained earth-toned palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no logos, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "low-angle",
+            "depth_design": "Foreground red carpet fabric, midground pathway and border gate, background minimalist walls."
+          },
+          {
+            "shot_id": "shot_7_2",
+            "script_text": "क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Symbolic 3D illustration of regulatory scissors trimming down question mark and protest placard symbols.",
+            "search_queries": [
+              "regulatory scissors cutting dissent",
+              "editorial censorship concept art"
+            ],
+            "preferred_sources": [
+              "Conceptual Editorial Art",
+              "3D Symbolism"
+            ],
+            "fallback_queries": [
+              "censorship scissors graphic",
+              "policy restriction concept illustration"
+            ],
+            "motion": "tilt_down",
+            "overlay_text": "",
+            "image_prompt": "Clean 3D editorial illustration of stylized regulatory scissors actively trimming down miniature question mark icons and protest placard symbols under simple even explanatory lighting. Foreground features a matte paper cutting mat with clean geometric grid lines. Midground shows the mechanical scissor blades slicing through symbolic paper cutouts with clearly separated depth planes. Background displays a neutral architectural panel in a restrained monochromatic palette. Overhead camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "overhead",
+            "depth_design": "Foreground cutting mat, midground scissors and paper cutouts, background neutral panel."
+          },
+          {
+            "shot_id": "shot_7_3",
+            "script_text": "आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Isometric 3D graphic of a developmental transit path with administrative checkpoints halting dissenting voices at paper borders.",
+            "search_queries": [
+              "isometric developmental transit checkpoint",
+              "paper border dissent restriction art"
+            ],
+            "preferred_sources": [
+              "Infographic Design Studio",
+              "Vector Concept Art"
+            ],
+            "fallback_queries": [
+              "administrative checkpoint graphic",
+              "development transit restriction concept"
+            ],
+            "motion": "slow_zoom_in",
+            "overlay_text": "",
+            "image_prompt": "Isometric 3D editorial illustration displaying a long developmental transit highway equipped with rigorous administrative checkpoints that halt dissenting voice icons at fragile paper border barriers under simple even explanatory lighting. Foreground features clean matte transit track segments. Midground presents the winding transit line intersecting structured paper border walls with visibly separated depth planes. Background exhibits a soft minimalist architectural grid in a restrained pastel palette. High-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+            "camera_angle": "high-angle",
+            "depth_design": "Foreground transit track segments, midground transit line and paper border walls, background architectural grid."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "3d red carpet border gate art",
+        "alternate_search_queries": [
+          "editorial policy restriction graphic"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "authentic news article screenshot",
+      "3d trade agreement filter",
+      "isometric investment currency flow",
+      "legal amendment scroll illustration",
+      "symbolic passport tourism illustration",
+      "protest restriction legal symbol",
+      "3d border exit notice concept",
+      "isometric exit order graphic",
+      "3d podium official statement art",
+      "national sovereignty shield concept",
+      "3d global trade partnership contrast",
+      "visa regulation padlock art",
+      "3d red carpet border gate art",
+      "regulatory scissors cutting dissent",
+      "isometric developmental transit checkpoint"
+    ],
+    "video_search_queries": [],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Consistent 3D illustrative language using pastel and restrained corporate tones, matte textures, and clear architectural depth planes across all scenes to ensure seamless FFmpeg motion integration.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_1",
+      "image_prompt": "Clean 3D editorial illustration depicting a stylized national border checkpoint with massive commercial trade agreement documents signing under simple even explanatory lighting. Foreground features stylized golden handshake symbols and paper trade scrolls on matte surfaces. Midground shows a neat 3D representation of border gates under a clean background with separated depth planes. Background displays subtle architectural grid outlines in a restrained pastel palette. Medium three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, no logos, motion-ready plate for FLUX.2 Klein 4B. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों...",
+      "visual_description": "Authentic article-page screenshot collage showing verified reporting on trade agreements and official MHA immigration orders.",
+      "duration_seconds": 4.0,
+      "motion": "slow_zoom_in",
+      "camera_angle": "three-quarter",
+      "depth_design": "Foreground handshake and scrolls, midground border gates, background architectural grid."
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_2",
+      "image_prompt": "Clean 3D editorial illustration of a large bureaucratic paper filter device mounted over an official government desk under simple even explanatory lighting. Foreground contains loose administrative legal documents and stamped forms resting on matte surfaces. Midground displays a stylized physical sieve filtering incoming paper documents with separated depth planes. Background features a minimal neutral wall with clean background lines in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, absolutely no text, no numbers, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है...",
+      "visual_description": "3D conceptual illustration of global trade agreements passing through a digital administrative filter.",
+      "duration_seconds": 3.0,
+      "motion": "tilt_down",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground loose documents, midground bureaucratic sieve filter, background neutral wall."
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_1",
+      "image_prompt": "Isometric 3D editorial illustration showing a sophisticated currency sorting mechanism allowing green currency symbols to pass through easily while blocking a small protest placard icon under simple even explanatory lighting. Foreground features neat stacks of financial currency tokens on matte surfaces. Midground presents an intricate administrative barrier gate separating currency flow from protest symbols with distinct depth planes. Background shows a clean architectural diagram layout in a restrained palette. High-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "...जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है।",
+      "visual_description": "Isometric 3D infographic showing currency inflow passing freely while a protest sign symbol meets an administrative barrier.",
+      "duration_seconds": 4.0,
+      "motion": "pan_left_to_right",
+      "camera_angle": "high-angle",
+      "depth_design": "Foreground currency stacks, midground administrative barrier gate, background clean architectural diagram."
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_2",
+      "image_prompt": "Clean 3D editorial illustration of rolled legal amendment documents bound with thick red string and bearing a large official bureaucratic stamp under simple even explanatory lighting. Foreground features a polished wooden desk surface with matte textures and scattered ink pads. Midground highlights the prominent stacked scroll bundles with clearly separated depth planes against a neutral backdrop. Background exhibits clean minimalist architectural panels in a restrained slate-blue palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate for FLUX.2 Klein 4B. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए...",
+      "visual_description": "Symbolic 3D editorial illustration of official legal amendment scrolls with an administrative stamp.",
+      "duration_seconds": 3.0,
+      "motion": "tilt_up",
+      "camera_angle": "low-angle",
+      "depth_design": "Foreground wooden desk and ink pads, midground scroll bundles, background minimalist panels."
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_1",
+      "image_prompt": "Clean 3D editorial illustration of an open passport resting beside miniature stylized tourism icons like a camera and suitcase under simple even explanatory lighting. Foreground features a matte leather passport cover with embossed geometric patterns. Midground displays stylized pages showing open travel paths and official entry stamps with visibly separated depth planes. Background presents a soft neutral architectural plane in a restrained earthy color palette. Three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no typography, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "...सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है...",
+      "visual_description": "Symbolic editorial illustration depicting an open passport with tourism icons next to a legal travel stamp.",
+      "duration_seconds": 4.0,
+      "motion": "slow_zoom_in",
+      "camera_angle": "three-quarter",
+      "depth_design": "Foreground passport cover, midground open travel pages and icons, background soft neutral plane."
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_2",
+      "image_prompt": "Clean 3D editorial illustration of miniature stylized protest march silhouettes crossed out cleanly by a heavy red administrative prohibition stamp under simple even explanatory lighting. Foreground features a flat metallic regulatory plate resting on matte surfaces. Midground shows the symbolic march figures and bold barrier lines with clearly separated depth planes. Background exhibits clean architectural grid structures rendered in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है।",
+      "visual_description": "Symbolic 3D graphic showing protest march icons crossed out by a legal prohibition stamp.",
+      "duration_seconds": 4.0,
+      "motion": "slow_zoom_out",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground metallic plate, midground march silhouettes and barrier lines, background architectural grid."
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_1",
+      "image_prompt": "Clean 3D editorial illustration featuring a symbolic national border map boundary placed next to an official departure notice document icon under simple even explanatory lighting. Foreground shows a clean desk surface with matte textures and minimal paper cutouts. Midground presents a 3D isometric representation of a territorial frontier line with distinct depth planes. Background displays a subdued architectural grid pattern in a restrained cool grey palette. High-angle camera viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक अभिनेता को विरोध प्रदर्शन के बाद...",
+      "visual_description": "Symbolic 3D conceptual illustration of an official departure notice symbol next to a national border map boundary.",
+      "duration_seconds": 4.0,
+      "motion": "pan_right_to_left",
+      "camera_angle": "high-angle",
+      "depth_design": "Foreground desk surface and paper cutouts, midground territorial frontier line, background architectural grid."
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_2",
+      "image_prompt": "Isometric 3D editorial illustration of a formal administrative exit order document featuring a prominent directional arrow pointing outward toward a border boundary under simple even explanatory lighting. Foreground showcases a matte paper texture with clean geometric shadows. Midground displays the layered exit document model and outward arrow with visibly separated depth planes. Background maintains a neutral minimalist wall in a restrained pastel palette. Overhead camera angle, vertical 9:16 framing, safe crop margins, no text, no typography, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "देश छोड़ने का आदेश दिया गया था।",
+      "visual_description": "Isometric 3D graphic of an administrative exit order document with an arrow pointing outward.",
+      "duration_seconds": 3.0,
+      "motion": "slow_zoom_in",
+      "camera_angle": "overhead",
+      "depth_design": "Foreground paper texture, midground exit document and arrow, background neutral wall."
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_1",
+      "image_prompt": "Clean 3D editorial illustration depicting a polished official government podium holding an unrolled decree scroll symbolizing robust policy defense under simple even explanatory lighting. Foreground features a matte wooden speaker platform base with clean edges. Midground presents the upright podium structure and scroll model with clearly separated depth planes. Background displays a restrained corporate backdrop panel in a neutral monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "इस नीति का बचाव करते हुए केंद्रीय मंत्री ने दोटूक अंदाज में कहा...",
+      "visual_description": "3D editorial illustration of an official government podium with a decree scroll representing policy defense on internal sovereignty.",
+      "duration_seconds": 4.0,
+      "motion": "pan_left_to_right",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground platform base, midground podium structure and scroll, background corporate backdrop."
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_2",
+      "image_prompt": "Clean 3D editorial illustration showing a sturdy national boundary shield protecting stacked internal legislative documents from external interference symbols under simple even explanatory lighting. Foreground features a smooth metallic protective base on matte surfaces. Midground presents the prominent shield model shielding the central paper archives with visibly separated depth planes. Background exhibits clean architectural wall lines in a restrained slate-blue palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है।",
+      "visual_description": "Symbolic 3D concept art of a national boundary shield protecting internal legislative documents.",
+      "duration_seconds": 4.0,
+      "motion": "slow_zoom_out",
+      "camera_angle": "low-angle",
+      "depth_design": "Foreground protective base, midground shield and paper archives, background architectural wall lines."
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_1",
+      "image_prompt": "Clean 3D editorial illustration split into two vertical halves contrasting global trade partnership icons with massive economic expansion diagrams under simple even explanatory lighting. Foreground features dual matte desk platforms with clean dividers. Midground presents interconnected financial globe models and trade handshake symbols with visibly separated depth planes. Background displays neutral architectural panels rendered in a restrained corporate palette. Three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no labels, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है...",
+      "visual_description": "Split-screen 3D concept art contrasting international trade partnership symbols with global economic expansion graphics.",
+      "duration_seconds": 5.0,
+      "motion": "slow_zoom_in",
+      "camera_angle": "three-quarter",
+      "depth_design": "Foreground dual platforms, midground financial globe and trade symbols, background neutral panels."
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_2",
+      "image_prompt": "Clean 3D editorial illustration featuring an official visa document heavily locked behind a massive administrative padlock protecting against stylized domestic dissent icons under simple even explanatory lighting. Foreground displays a matte metallic plate with clean geometric shapes. Midground shows the locked visa document model standing firmly against abstract dissent symbols with clearly separated depth planes. Background presents a clean minimalist wall in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है।",
+      "visual_description": "Symbolic 3D illustration of a visa document shielded by a heavy administrative padlock against dissent symbols.",
+      "duration_seconds": 5.0,
+      "motion": "subtle_parallax",
+      "camera_angle": "eye-level",
+      "depth_design": "Foreground metallic plate, midground locked visa document, background minimalist wall."
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_1",
+      "image_prompt": "Clean 3D editorial illustration depicting a vibrant red carpet leading directly toward a stylized border control gate with restricted visitor symbols under simple even explanatory lighting. Foreground showcases the textured matte red carpet fabric with soft lighting shadows. Midground presents the sweeping carpet pathway leading to the architectural gate model with visibly separated depth planes. Background exhibits clean minimalist walls in a restrained earth-toned palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no logos, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकर रखें...",
+      "visual_description": "Symbolic 3D editorial illustration showing a red carpet leading to a border gate with restricted visitor rules.",
+      "duration_seconds": 4.0,
+      "motion": "pan_left_to_right",
+      "camera_angle": "low-angle",
+      "depth_design": "Foreground red carpet fabric, midground pathway and border gate, background minimalist walls."
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_2",
+      "image_prompt": "Clean 3D editorial illustration of stylized regulatory scissors actively trimming down miniature question mark icons and protest placard symbols under simple even explanatory lighting. Foreground features a matte paper cutting mat with clean geometric grid lines. Midground shows the mechanical scissor blades slicing through symbolic paper cutouts with clearly separated depth planes. Background displays a neutral architectural panel in a restrained monochromatic palette. Overhead camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है।",
+      "visual_description": "Symbolic 3D illustration of regulatory scissors trimming down question mark and protest placard symbols.",
+      "duration_seconds": 4.0,
+      "motion": "tilt_down",
+      "camera_angle": "overhead",
+      "depth_design": "Foreground cutting mat, midground scissors and paper cutouts, background neutral panel."
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_3",
+      "image_prompt": "Isometric 3D editorial illustration displaying a long developmental transit highway equipped with rigorous administrative checkpoints that halt dissenting voice icons at fragile paper border barriers under simple even explanatory lighting. Foreground features clean matte transit track segments. Midground presents the winding transit line intersecting structured paper border walls with visibly separated depth planes. Background exhibits a soft minimalist architectural grid in a restrained pastel palette. High-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate. Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; no text overlays are added at any stage. Authentic source-page screenshots may retain naturally visible webpage text.",
+      "script_text": "आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+      "visual_description": "Isometric 3D graphic of a developmental transit path with administrative checkpoints halting dissenting voices at paper borders.",
+      "duration_seconds": 4.0,
+      "motion": "slow_zoom_in",
+      "camera_angle": "high-angle",
+      "depth_design": "Foreground transit track segments, midground transit line and paper border walls, background architectural grid."
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}

@@ -94,6 +94,22 @@
         "https://www.bbc.co.uk/news/articles/cmge3ld1vvxdo"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "व्यापारिक समझौतों की चमक और विरोध के मैदान पर कड़े नियमों का कड़ा पहरा",
+      "topic_category": "व्यापारिक समझौतों की चमक और विरोध पर कड़े नियमों का पहरा",
+      "research_scope_id": "",
+      "research_scope": "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy",
+      "research_subscope": "",
+      "title": "व्यापारिक समझौतों की चमक और विरोध के मैदान पर कड़े नियमों का कड़ा पहरा",
+      "selected_at": "2026-12-24T00:35:39.934823+00:00",
+      "source_urls": [
+        "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+        "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests",
+        "https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527",
+        "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }

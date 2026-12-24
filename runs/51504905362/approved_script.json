@@ -1,0 +1,40 @@
+{
+  "topic": "व्यापार के रेड कार्पेट और विरोध पर कागजी पहरे की विडंबना",
+  "title": "विदेशी मेहमानों के लिए व्यापार का खुला आसमान और विरोध के मैदान पर वीजा का कड़ा पहरा",
+  "narration": "जब देश की सरहदों पर विदेशी मेहमानों के साथ अरबों के व्यापारिक समझौतों पर हस्ताक्षर हो रहे हों, तब गृह मंत्रालय ने कागजों पर एक ऐसा अनोखा फिल्टर लगा दिया है जो निवेश के डॉलर तो खुशी-खुशी छान लेता है, पर किसी विदेशी के हाथ में उठे बैनर देखते ही हांफने लगता है। दिसंबर 2026 में जारी इमिग्रेशन एंड फॉरेनर्स (सेकंडAmendment) आर्डर के जरिए सरकार ने साफ कर दिया है कि विदेशी पासपोर्ट या ओसीआई (OCI) कार्डधारकों के लिए देश में घूमना, पर्यटन करना या तय वीजा श्रेणियों में रहना तो ठीक है, लेकिन राज्य या उसके विकास कार्यों के खिलाफ किसी भी विरोध प्रदर्शन, मार्च, धरने या हड़ताल में कूदना अब कानूनन प्रतिबंधित है। इस नए प्रशासनिक फरमान की पृष्ठभूमि में वह वाकया साफ झलकता है जब अमेरिकी नागरिक और ओसीआई कार्डधारक बॉलीवुड अभिनेता इमरान खान को चुनाव आयोग के खिलाफ हुए एक विरोध प्रदर्शन में शामिल होने के बाद देश छोड़ने का आदेश दिया गया था। इस नीति का बचाव करते हुए बीजेपी के केंद्रीय मंत्री गिरिराज सिंह ने दोटूक अंदाज में कहा कि किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई हक नहीं है। यह गजब का विरोधाभास है कि एक तरफ सरकार दुनिया भर के पश्चिमी देशों और वैश्विक मंचों के साथ मुक्त व्यापार समझौतों की झड़ी लगाकर खुद को वैश्विक अर्थव्यवस्था का बड़ा खिलाड़ी साबित करने में जुटी है, वहीं दूसरी तरफ घरेलू असंतोष या आंदोलनों की किसी भी सुगबुगाहट को रोकने के लिए वीजा नियमों के इस कड़े पहरे को ढाल बना रही है। अब स्थिति यह है कि विदेशी मेहमानों के लिए व्यापार का रेड कार्पेट बिछाने वाली सरकार ने यह तय कर दिया है कि मेहमान देश की सैर तो करें, पर नजरें झुकाकर रखें, क्योंकि सवाल पूछने या तख्तियां उठाने का अधिकार अब नियमों की कैंची से काट दिया गया है। आम नागरिक के लिए इसका संदेश साफ है कि विकास की इस लंबी गाड़ी में असहमति की हर आवाज को अब कागजी सरहदों पर ही रोक दिया जाएगा।",
+  "caption": "गृह मंत्रालय के नए इमिग्रेशन नियमों और सरकारी बयानों की प्रशासनिक विडंबना पर एक व्यंग्यात्मक नजर।",
+  "hashtags": [
+    "#PoliticalSatire",
+    "#MHAOrder",
+    "#ForeignersBan",
+    "#ImmigrationRules",
+    "#IndianPolitics",
+    "#HindiSatire",
+    "#PublicPolicy"
+  ],
+  "seo_keywords": [
+    "Immigration and Foreigners Order",
+    "OCI cardholders protest ban",
+    "Giriraj Singh statement",
+    "India immigration rules 2026",
+    "BJP government policy satire",
+    "Ministry of Home Affairs order"
+  ],
+  "source_notes": "Based on official reporting by The Indian Express, BBC News, and Al Jazeera regarding the MHA Immigration and Foreigners (Second Amendment) Order, 2026, and ministerial statements.",
+  "source_urls": [
+    "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/",
+    "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+    "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+  ],
+  "research_scope": "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy",
+  "model_used": "gemini-3.5-flash-lite",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "attribution_issues": [],
+    "verdict": "The script is fully factual, contextually accurate, and well-aligned with the provided research. It correctly details the Ministry of Home Affairs' Immigration and Foreigners (Second Amendment) Order, 2026, accurately attributes Union Minister Giriraj Singh's quote, and references verified trade deal negotiations and the Imran Khan visa case. The satire stays within scope by targeting BJP-led central government policy decisions without bringing in opposition figures.",
+    "model_used": "gemini-3.5-flash"
+  },
+  "topic_history_recorded": true
+}

@@ -126,6 +126,21 @@
         "https://www.reuters.com/world/india/india-file-modi-revamps-landmark-rural-job-scheme-drawing-flak-2026-01-14/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "विदेशी मेहमानों के लिए व्यापार का खुला आसमान और विरोध के मैदान पर वीजा का कड़ा पहरा",
+      "topic_category": "व्यापार के रेड कार्पेट और विरोध पर कागजी पहरे की विडंबना",
+      "research_scope_id": "",
+      "research_scope": "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy",
+      "research_subscope": "",
+      "title": "विदेशी मेहमानों के लिए व्यापार का खुला आसमान और विरोध के मैदान पर वीजा का कड़ा पहरा",
+      "selected_at": "2026-12-24T03:59:49.619928+00:00",
+      "source_urls": [
+        "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/",
+        "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+        "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }

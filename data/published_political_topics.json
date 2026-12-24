@@ -110,6 +110,22 @@
         "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गुजरात की तर्ज पर सिंगल-विंडो सिस्टम: फाइलों की रफ्तार या कागजी फरमान?",
+      "topic_category": "गुजरात मॉडल की नकल और 14 साल का प्रमाणपत्र: प्रशासनिक नियमों की विडंबना",
+      "research_scope_id": "",
+      "research_scope": "foreign reporting on BJP-governed state government policies, controversies and administration",
+      "research_subscope": "",
+      "title": "गुजरात की तर्ज पर सिंगल-विंडो सिस्टम: फाइलों की रफ्तार या कागजी फरमान?",
+      "selected_at": "2026-12-24T01:29:10.313073+00:00",
+      "source_urls": [
+        "https://indianexpress.com/article/political-pulse/suvendu-adhikari-bengal-bjp-blueprint-gujarat-andhra-uttar-pradesh-haryana-10963431/",
+        "https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html",
+        "https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/",
+        "https://www.reuters.com/world/india/india-file-modi-revamps-landmark-rural-job-scheme-drawing-flak-2026-01-14/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }

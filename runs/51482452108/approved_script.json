@@ -1,0 +1,40 @@
+{
+  "topic": "गुजरात मॉडल की नकल और 14 साल का प्रमाणपत्र: प्रशासनिक नियमों की विडंबना",
+  "title": "गुजरात की तर्ज पर सिंगल-विंडो सिस्टम: फाइलों की रफ्तार या कागजी फरमान?",
+  "narration": "जब किसी राज्य की प्रशासनिक समस्याओं का हल दूसरे राज्यों की पुरानी फाइलों में खोजा जाने लगे, तो समझ लीजिए कि नीतियों की अलमारी में मौलिकता के लिए जगह कम पड़ गई है। पश्चिम बंगाल में नई बनी भारतीय जनता पार्टी की राज्य सरकार ने ऐलान किया है कि अगले पाँच वर्षों में राज्य को 50 प्रतिशत तक गुजरात जैसा बनाया जाएगा। इसके लिए गुजरात की दो दशक पुरानी सिंगल-विंडो क्लीयरेंस प्रणाली, उत्तर प्रदेश का कानून-व्यवस्था ढाँचा और आंध्र प्रदेश का ग्रामीण रोज़गार मॉडल अपनाकर प्रशासनिक अड़चनें दूर करने का खाका तैयार हुआ है।\n\nएक तरफ जहाँ उद्योग लगाने के लिए एकल खिड़की यानी सिंगल-विंडो पोर्टल बनाने की तैयारी है, वहीं दूसरी तरफ प्रशासनिक फरमानों की एक अलग ही खिड़की खुल गई है। राज्य सरकार ने मवेशियों के सार्वजनिक कटान पर कड़े नियम लागू करते हुए यह अनिवार्य कर दिया है कि किसी जानवर को काटने से पहले आधिकारिक प्रमाण-पत्र चाहिए कि उसकी उम्र कम से कम 14 वर्ष है या वह काम के लिए पूरी तरह अनुपयुक्त हो चुका है। 'द इंडिपेंडेंट' की रिपोर्ट के अनुसार, इस नए सत्यापन नियम और आपूर्ति संकट के कारण कोलकाता के प्रसिद्ध रेस्तरांओं के मेन्यू से बीफ़ की डिशेज गायब होने लगी हैं।\n\nदूसरी ओर, केंद्रीय स्तर पर गृह मंत्री अमित शाह ने मुंबई में वर्ल्ड हिंदू कांग्रेस को संबोधित करते हुए कहा कि वोटर लिस्ट से अवैध विदेशी नागरिकों को पहचानकर, हटाकर और बाहर निकालकर 'डिटेक्ट, डिलीट और डिपोर्ट' किया जाएगा। साथ ही, केंद्र सरकार दो दशक पुरानी ग्रामीण रोज़गार गारंटी योजना में बड़ा बदलाव कर रही है, जिसकी अर्थशास्त्रियों द्वारा समीक्षा और आलोचना की जा रही है।\n\nविडंबना यह है कि एक ओर व्यापारियों के लिए कागज़ी प्रक्रिया आसान करने के दावे हैं, तो दूसरी ओर आम बाज़ार में मवेशी की उम्र साबित करने के हलफनामे माँगे जा रहे हैं। जब सत्ता दूसरे राज्यों के प्रशासनिक खाकों की फोटोकॉपी को ही मास्टरप्लान मानने लगे, तो आम नागरिक को सिर्फ यही उम्मीद बचती है कि फाइलें कम से कम उस सिंगल-विंडो की कतार से बाहर निकल सकें।",
+  "caption": "दूसरे राज्यों के मॉडल की कॉपी और 14 साल की उम्र वाले कागजी फरमान! जानिए कैसे सिंगल-विंडो सिस्टम के दावों के बीच आम नागरिक प्रशासनिक चक्कर में फंसा है। #GovernanceRhetoric #PolicySatire #PoliticalSatire",
+  "hashtags": [
+    "#GovernanceRhetoric",
+    "#PolicySatire",
+    "#SingleWindowModel",
+    "#AdministrativeDiktats",
+    "#PoliticalSatire",
+    "#HindiVangya"
+  ],
+  "seo_keywords": [
+    "Gujarat model West Bengal",
+    "Suvendu Adhikari single window",
+    "cattle slaughter 14 year certificate",
+    "voter roll revision Amit Shah",
+    "rural job scheme revamp",
+    "BJP governance satire"
+  ],
+  "source_notes": "Based on Indian Express report on West Bengal Chief Minister Suvendu Adhikari proposing Gujarat single-window model; The Independent reporting on bovine slaughter directives requiring 14-year age certificates; Indian Express report on Amit Shah's speech at World Hindu Congress; Reuters report on rural employment scheme overhaul.",
+  "source_urls": [
+    "https://indianexpress.com/article/political-pulse/suvendu-adhikari-bengal-bjp-blueprint-gujarat-andhra-uttar-pradesh-haryana-10963431/",
+    "https://www.independent.co.uk/asia/india/west-bengal-beef-menu-cow-slaughter-ban-bjp-modi-b2979326.html",
+    "https://indianexpress.com/article/india/amit-shah-world-hindu-congress-detect-delete-deport-infiltrators-voter-rolls-11012036/",
+    "https://www.reuters.com/world/india/india-file-modi-revamps-landmark-rural-job-scheme-drawing-flak-2026-01-14/"
+  ],
+  "research_scope": "foreign reporting on BJP-governed state government policies, controversies and administration",
+  "model_used": "gemini-3.5-flash",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "attribution_issues": [],
+    "verdict": "The script strictly adheres to the supplied research, accurately cites and attributes sources (such as The Independent, Indian Express, and Reuters), targets BJP-led central and state government policies and administrative decisions without conflating them with opposition parties, maintains a witty and satirical tone with a declarative opening, and avoids any factual errors or unsupported claims.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}

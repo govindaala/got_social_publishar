@@ -1,0 +1,129 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with symbolic political visual metaphors, isometric explanatory compositions, matte surfaces, restrained color palette, full-bleed vertical 9:16 framing",
+    "continuity_guide": "Consistent 3D vector-like matte finish, unified muted color schemes with symbolic red and blue accents, clear depth planes, absolute absence of any text, typography, or UI elements across all shots",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A clean 3D editorial illustration featuring a vibrant crimson red carpet unrolling across an isometric map surface, connecting miniature stylized cargo ships and interconnected global trade hubs. Foreground features a plush carpet edge, midground displays the sprawling trade network pathways, and background contains minimalist geometric continent silhouettes. Three-quarter high-angle shot with a wide view. Simple even explanatory lighting, matte surfaces, and a restrained palette of muted blues and reds. Vertical 9:16 framing with generous safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground plush carpet edge, midground sprawling trade network pathways, background minimalist geometric continent silhouettes",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A symbolic 3D editorial illustration depicting a heavy brass padlock securely sealing a stylized domestic wooden gate, casting a long shadow across an abstract boundary line. Foreground features the large metallic texture of the padlock, midground shows the locked gate structure, and background reveals a minimalist grey architectural wall. Three-quarter eye-level shot with balanced depth planes. Simple even explanatory lighting, matte surfaces, and a restrained color palette of charcoal grey and brass gold. Vertical 9:16 framing with safe crop margins for animation.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground metallic padlock texture, midground locked gate structure, background minimalist grey architectural wall",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "An isometric 3D conceptual globe surrounded by minimalist diplomatic handshake icons floating in mid-air along glowing connection arcs. Foreground features stylized international boundary outlines, midground holds the rotating globe sculpture, and background displays a clean solid neutral backdrop. High-angle overhead view with precise geometric composition. Simple even explanatory lighting, matte clay surfaces, and a restrained palette of pale blues and soft whites. Vertical 9:16 framing with wide safe margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground international boundary outlines, midground rotating globe sculpture, background clean solid neutral backdrop",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A symbolic 3D stack of thick administrative paper folders neatly arranged on a clean wooden desk surface, topped with a bold circular bureaucratic seal emblem. Foreground showcases the layered edge of paper stacks, midground features the central file bundle, and background is a smooth matte grey wall. Three-quarter eye-level view with clear vertical separation. Simple even explanatory lighting, matte paper surfaces, and a restrained palette of beige and deep navy. Vertical 9:16 framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground layered paper edges, midground central file bundle, background smooth matte grey wall",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A clean 3D infographic composition illustrating stylized immigration border crossing symbols combined with strict regulatory restriction barriers. Foreground presents a miniature metal barrier gate, midground shows a stack of official visa documents with restriction markers, and background features a minimalist grid plane. Three-quarter high-angle view with distinct depth layering. Simple even explanatory lighting, matte surfaces, and a restrained palette of slate grey and crimson red. Vertical 9:16 framing with safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground miniature metal barrier gate, midground official visa documents stack, background minimalist grid plane",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A symbolic 3D editorial illustration showing stylized passport symbols separated from miniature silhouette figures gathered in a demonstration by a thick red barrier line. Foreground highlights the passport cover icon, midground features the boundary line element, and background shows simplified protest placards. Eye-level three-quarter view with clear separation. Simple even explanatory lighting, matte plastic and paper surfaces, and a restrained palette of neutral greys and striking red. Vertical 9:16 framing with generous safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground passport cover icon, midground boundary line element, background simplified protest placards",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A symbolic 3D editorial concept displaying a stylized film clapperboard resting beside an official departure notification document and a minimalist city skyline silhouette. Foreground exhibits the hinged edge of the clapperboard, midground features the formal notification paper, and background presents the clean architectural skyline. Low-angle three-quarter view emphasizing formal authority. Simple even explanatory lighting, matte surfaces, and a restrained color palette of dark blue and off-white. Vertical 9:16 framing with secure safe crop margins.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground hinged clapperboard edge, midground formal notification paper, background clean architectural skyline",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "An isometric 3D architectural diagram of a heavy border checkpoint barrier descending directly onto a row of stylized traveler passport icons. Foreground displays the descending mechanical arm, midground holds the passport symbols, and background contains an abstract grid foundation. High-angle three-quarter view with sharp dimensional planes. Simple even explanatory lighting, matte metallic surfaces, and a restrained palette of steel grey and safety orange. Vertical 9:16 framing with complete safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground descending mechanical arm, midground passport symbols row, background abstract grid foundation",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A symbolic 3D editorial illustration of an official visa document featuring a bold red cancellation stamp overlay across its surface. Foreground shows the paper texture corner, midground displays the stamped document, and background is a plain matte grey vertical plane. Eye-level three-quarter perspective with balanced framing. Simple even explanatory lighting, matte paper surfaces, and a restrained palette of stark white, black, and crimson. Vertical 9:16 framing with generous safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground paper texture corner, midground stamped visa document, background plain matte grey vertical plane",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A symbolic 3D ministerial podium fitted with a classic microphone and embossed with a formal government emblem representing an official press statement. Foreground features the wooden base of the podium, midground shows the vertical microphone stand, and background consists of a neutral acoustic wall panel. Eye-level three-quarter view with commanding presence. Simple even explanatory lighting, matte wood and metal surfaces, and a restrained palette of deep brown and polished silver. Vertical 9:16 framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground wooden podium base, midground vertical microphone stand, background neutral acoustic wall panel",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A symbolic 3D editorial illustration of a sturdy defensive shield securely protecting stylized national boundary outlines from external arrows representing interference. Foreground features the curved edge of the protective shield, midground holds the geographical boundary outline, and background contains an empty minimalist sky plane. Three-quarter low-angle view emphasizing national sovereignty. Simple even explanatory lighting, matte metallic surfaces, and a restrained palette of navy blue and gold. Vertical 9:16 framing with safe crop margins.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground curved shield edge, midground geographical boundary outline, background empty minimalist sky plane",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A symbolic 3D editorial weighing scale delicately balancing a stack of strict administrative rulebooks on one pan against a minimalist human rights report icon on the other. Foreground shows the central brass pivot column, midground features the balanced scale pans, and background is a clean solid grey backdrop. Eye-level three-quarter view with symmetrical composition. Simple even explanatory lighting, matte metallic surfaces, and a restrained palette of copper and slate grey. Vertical 9:16 framing with secure safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground central brass pivot column, midground balanced scale pans, background clean solid grey backdrop",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A 3D isometric representation of a solid stone fortress wall standing immovably firm against gentle incoming abstract wave patterns representing public critique. Foreground displays the textured stone blocks of the wall base, midground shows the continuous fortress structure, and background features a calm minimalist horizon. Three-quarter high-angle view with clear depth separation. Simple even explanatory lighting, matte stone surfaces, and a restrained palette of earthy beige and charcoal grey. Vertical 9:16 framing with generous safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground textured stone blocks, midground continuous fortress structure, background calm minimalist horizon",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A 3D architectural cutaway of grand double doors opening wide to reveal interconnected international commercial bar graphs and global trade network lines. Foreground shows the open wooden threshold, midground frames the expansive commercial gateway, and background displays glowing economic data diagrams. Three-quarter eye-level perspective with deep spatial layering. Simple even explanatory lighting, matte architectural materials, and a restrained palette of warm wood tones and vibrant blue accents. Vertical 9:16 framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground open wooden threshold, midground expansive commercial gateway, background glowing economic data diagrams",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "A symbolic 3D editorial illustration of a stylized domestic map securely locked down with strict administrative checkpoints and crossed boundary lines. Foreground features a miniature checkpoint gate model, midground shows the regional map sections, and background provides a clean flat grey foundation. High-angle overhead view with precise structural arrangement. Simple even explanatory lighting, matte clay surfaces, and a restrained palette of slate blue and warning red. Vertical 9:16 framing with secure safe crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground miniature checkpoint gate model, midground regional map sections, background clean flat grey foundation",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

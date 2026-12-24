@@ -1,0 +1,129 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with matte surfaces, restrained color palettes, isometric explanatory layouts, and clear depth separation. No text, letters, numbers, watermarks, UI overlays, or photorealistic styling.",
+    "continuity_guide": "Consistent 3D illustrative language using pastel and restrained corporate tones, matte textures, and clear architectural depth planes across all scenes to ensure seamless FFmpeg motion integration.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "Clean 3D editorial illustration depicting a stylized national border checkpoint with massive commercial trade agreement documents signing under simple even explanatory lighting. Foreground features stylized golden handshake symbols and paper trade scrolls on matte surfaces. Midground shows a neat 3D representation of border gates under a clean background with separated depth planes. Background displays subtle architectural grid outlines in a restrained pastel palette. Medium three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, no logos, motion-ready plate for FLUX.2 Klein 4B.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground handshake and scrolls, midground border gates, background architectural grid.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "Clean 3D editorial illustration of a large bureaucratic paper filter device mounted over an official government desk under simple even explanatory lighting. Foreground contains loose administrative legal documents and stamped forms resting on matte surfaces. Midground displays a stylized physical sieve filtering incoming paper documents with separated depth planes. Background features a minimal neutral wall with clean background lines in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, absolutely no text, no numbers, no labels, motion-ready plate.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground loose documents, midground bureaucratic sieve filter, background neutral wall.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "Isometric 3D editorial illustration showing a sophisticated currency sorting mechanism allowing green currency symbols to pass through easily while blocking a small protest placard icon under simple even explanatory lighting. Foreground features neat stacks of financial currency tokens on matte surfaces. Midground presents an intricate administrative barrier gate separating currency flow from protest symbols with distinct depth planes. Background shows a clean architectural diagram layout in a restrained palette. High-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, motion-ready plate.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground currency stacks, midground administrative barrier gate, background clean architectural diagram.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "Clean 3D editorial illustration of rolled legal amendment documents bound with thick red string and bearing a large official bureaucratic stamp under simple even explanatory lighting. Foreground features a polished wooden desk surface with matte textures and scattered ink pads. Midground highlights the prominent stacked scroll bundles with clearly separated depth planes against a neutral backdrop. Background exhibits clean minimalist architectural panels in a restrained slate-blue palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate for FLUX.2 Klein 4B.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground wooden desk and ink pads, midground scroll bundles, background minimalist panels.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "Clean 3D editorial illustration of an open passport resting beside miniature stylized tourism icons like a camera and suitcase under simple even explanatory lighting. Foreground features a matte leather passport cover with embossed geometric patterns. Midground displays stylized pages showing open travel paths and official entry stamps with visibly separated depth planes. Background presents a soft neutral architectural plane in a restrained earthy color palette. Three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no typography, motion-ready plate.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground passport cover, midground open travel pages and icons, background soft neutral plane.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "Clean 3D editorial illustration of miniature stylized protest march silhouettes crossed out cleanly by a heavy red administrative prohibition stamp under simple even explanatory lighting. Foreground features a flat metallic regulatory plate resting on matte surfaces. Midground shows the symbolic march figures and bold barrier lines with clearly separated depth planes. Background exhibits clean architectural grid structures rendered in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground metallic plate, midground march silhouettes and barrier lines, background architectural grid.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "Clean 3D editorial illustration featuring a symbolic national border map boundary placed next to an official departure notice document icon under simple even explanatory lighting. Foreground shows a clean desk surface with matte textures and minimal paper cutouts. Midground presents a 3D isometric representation of a territorial frontier line with distinct depth planes. Background displays a subdued architectural grid pattern in a restrained cool grey palette. High-angle camera viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground desk surface and paper cutouts, midground territorial frontier line, background architectural grid.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "Isometric 3D editorial illustration of a formal administrative exit order document featuring a prominent directional arrow pointing outward toward a border boundary under simple even explanatory lighting. Foreground showcases a matte paper texture with clean geometric shadows. Midground displays the layered exit document model and outward arrow with visibly separated depth planes. Background maintains a neutral minimalist wall in a restrained pastel palette. Overhead camera angle, vertical 9:16 framing, safe crop margins, no text, no typography, motion-ready plate.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground paper texture, midground exit document and arrow, background neutral wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "Clean 3D editorial illustration depicting a polished official government podium holding an unrolled decree scroll symbolizing robust policy defense under simple even explanatory lighting. Foreground features a matte wooden speaker platform base with clean edges. Midground presents the upright podium structure and scroll model with clearly separated depth planes. Background displays a restrained corporate backdrop panel in a neutral monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no labels, motion-ready plate.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground platform base, midground podium structure and scroll, background corporate backdrop.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "Clean 3D editorial illustration showing a sturdy national boundary shield protecting stacked internal legislative documents from external interference symbols under simple even explanatory lighting. Foreground features a smooth metallic protective base on matte surfaces. Midground presents the prominent shield model shielding the central paper archives with visibly separated depth planes. Background exhibits clean architectural wall lines in a restrained slate-blue palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground protective base, midground shield and paper archives, background architectural wall lines.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "Clean 3D editorial illustration split into two vertical halves contrasting global trade partnership icons with massive economic expansion diagrams under simple even explanatory lighting. Foreground features dual matte desk platforms with clean dividers. Midground presents interconnected financial globe models and trade handshake symbols with visibly separated depth planes. Background displays neutral architectural panels rendered in a restrained corporate palette. Three-quarter camera angle, vertical 9:16 framing, safe crop margins, no text, no labels, motion-ready plate.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground dual platforms, midground financial globe and trade symbols, background neutral panels.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "Clean 3D editorial illustration featuring an official visa document heavily locked behind a massive administrative padlock protecting against stylized domestic dissent icons under simple even explanatory lighting. Foreground displays a matte metallic plate with clean geometric shapes. Midground shows the locked visa document model standing firmly against abstract dissent symbols with clearly separated depth planes. Background presents a clean minimalist wall in a restrained monochromatic palette. Eye-level camera angle, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground metallic plate, midground locked visa document, background minimalist wall.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "Clean 3D editorial illustration depicting a vibrant red carpet leading directly toward a stylized border control gate with restricted visitor symbols under simple even explanatory lighting. Foreground showcases the textured matte red carpet fabric with soft lighting shadows. Midground presents the sweeping carpet pathway leading to the architectural gate model with visibly separated depth planes. Background exhibits clean minimalist walls in a restrained earth-toned palette. Low-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no logos, motion-ready plate.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground red carpet fabric, midground pathway and border gate, background minimalist walls.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "Clean 3D editorial illustration of stylized regulatory scissors actively trimming down miniature question mark icons and protest placard symbols under simple even explanatory lighting. Foreground features a matte paper cutting mat with clean geometric grid lines. Midground shows the mechanical scissor blades slicing through symbolic paper cutouts with clearly separated depth planes. Background displays a neutral architectural panel in a restrained monochromatic palette. Overhead camera angle, vertical 9:16 framing, safe crop margins, no text, no letters, motion-ready plate.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground cutting mat, midground scissors and paper cutouts, background neutral panel.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_3",
+        "image_prompt": "Isometric 3D editorial illustration displaying a long developmental transit highway equipped with rigorous administrative checkpoints that halt dissenting voice icons at fragile paper border barriers under simple even explanatory lighting. Foreground features clean matte transit track segments. Midground presents the winding transit line intersecting structured paper border walls with visibly separated depth planes. Background exhibits a soft minimalist architectural grid in a restrained pastel palette. High-angle viewpoint, vertical 9:16 framing, safe crop margins, no text, no numbers, motion-ready plate.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground transit track segments, midground transit line and paper border walls, background architectural grid.",
+        "camera_motion": "pan_left_to_right"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

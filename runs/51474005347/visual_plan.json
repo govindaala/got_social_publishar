@@ -1,0 +1,414 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "दिसंबर की ठंडी हवाओं में एक तरफ देश दुनिया भर के देशों के साथ बड़े व्यापारिक समझौतों और मुक्त बाजार के लाल कालीन बिछाने में व्यस्त है, तो दूसरी तरफ घरेलू चौखट पर विरोध के हर स्वर को रोकने के लिए नियमों का ऐसा कड़ा ताला जड़ दिया गया है कि लोकतंत्र की बयार भी ठिठुर जाए।",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "दिसंबर की ठंडी हवाओं में एक तरफ देश दुनिया भर के देशों के साथ बड़े व्यापारिक समझौतों और मुक्त बाजार के लाल कालीन बिछाने में व्यस्त है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A neat editorial collage of verified international news article pages about trade agreements with gentle zoom and pan.",
+          "search_queries": [
+            "news article page collage",
+            "verified media report screenshots"
+          ],
+          "preferred_sources": [
+            "BBC News",
+            "Al Jazeera",
+            "The Japan Times"
+          ],
+          "fallback_queries": [
+            "news media collage",
+            "article screenshot compilation"
+          ],
+          "motion": "Gentle zoom-in and pan across news screenshots",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "तो दूसरी तरफ घरेलू चौखट पर विरोध के हर स्वर को रोकने के लिए नियमों का ऐसा कड़ा ताला जड़ दिया गया है कि लोकतंत्र की बयार भी ठिठुर जाए।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic 3D editorial illustration showing a wide red carpet rolling out towards international trade symbols on one side, and a heavy brass padlock sealing a domestic gate on the other.",
+          "search_queries": [
+            "3d red carpet trade symbol",
+            "symbolic editorial padlock gate"
+          ],
+          "preferred_sources": [
+            "editorial illustration database"
+          ],
+          "fallback_queries": [
+            "trade red carpet concept art",
+            "locked gate 3d illustration"
+          ],
+          "motion": "Slow pan from the red carpet to the heavy padlock",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "news article page collage",
+      "alternate_search_queries": [
+        "verified media report screenshots"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "एक तरफ केंद्र सरकार वैश्विक मंचों पर दोस्ती की थपकी दे रही है, वहीं दूसरी तरफ गृह मंत्रालय की प्रशासनिक फाइलों ने एक नया और दिलचस्प नियम गढ़ा है।",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "एक तरफ केंद्र सरकार वैश्विक मंचों पर दोस्ती की थपकी दे रही है",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "An isometric 3D conceptual globe surrounded by diplomatic handshake symbols and glowing international trade lines.",
+          "search_queries": [
+            "isometric global trade concept",
+            "3d diplomatic handshake illustration"
+          ],
+          "preferred_sources": [
+            "concept art archive"
+          ],
+          "fallback_queries": [
+            "global cooperation 3d art",
+            "international diplomacy graphics"
+          ],
+          "motion": "Rotating globe with gentle pan",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "वहीं दूसरी तरफ गृह मंत्रालय की प्रशासनिक फाइलों ने एक नया और दिलचस्प नियम गढ़ा है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "A symbolic 3D stack of official administrative files stamped with a formal bureaucratic seal on a wooden desk.",
+          "search_queries": [
+            "3d official administrative files",
+            "bureaucratic stamp concept art"
+          ],
+          "preferred_sources": [
+            "concept art archive"
+          ],
+          "fallback_queries": [
+            "government files illustration",
+            "official stamp 3d model"
+          ],
+          "motion": "Subtle zoom in on the official file stack",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "isometric global trade concept",
+      "alternate_search_queries": [
+        "3d diplomatic handshake illustration"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "दिसंबर 2026 में अधिसूचित 'इमीग्रेशन एंड फॉरेनर्स (सेकंड अमेंडमेंट) आर्डर' के तहत अब विदेशी नागरिकों और ओवरसीज सिटीजन ऑफ इंडिया (OCI) कार्डधारकों के लिए यह स्पष्ट कर दिया गया है कि वे भारत में सरकार, उसकी नीतियों या विकास कार्यों के खिलाफ किसी भी प्रकार के विरोध प्रदर्शन, मार्च, धरने, हड़ताल या असंतोषजनक भाषण में हिस्सा नहीं ले सकेंगे।",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "दिसंबर 2026 में अधिसूचित 'इमीग्रेशन एंड फॉरेनर्स (सेकंड अमेंडमेंट) आर्डर' के तहत",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A clean 3D infographic composition illustrating immigration visa stamps with strict regulatory restriction symbols.",
+          "search_queries": [
+            "3d visa restriction infographic",
+            "immigration rules concept art"
+          ],
+          "preferred_sources": [
+            "infographic design archive"
+          ],
+          "fallback_queries": [
+            "visa stamp 3d graphic",
+            "border regulation concept"
+          ],
+          "motion": "Subtle vertical slide",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "अब विदेशी नागरिकों और ओवरसीज सिटीजन ऑफ इंडिया (OCI) कार्डधारकों के लिए यह स्पष्ट कर दिया गया है कि वे विरोध प्रदर्शन, मार्च या धरने में हिस्सा नहीं ले सकेंगे।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic editorial illustration showing stylized passport icons with a barrier line across protest silhouette icons.",
+          "search_queries": [
+            "symbolic passport restriction illustration",
+            "protest ban concept art"
+          ],
+          "preferred_sources": [
+            "editorial illustration database"
+          ],
+          "fallback_queries": [
+            "travel restriction 3d art",
+            "protest prohibition graphic"
+          ],
+          "motion": "Slow dolly zoom into the passport icon",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d visa restriction infographic",
+      "alternate_search_queries": [
+        "immigration rules concept art"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "यह प्रशासनिक बदलाव उस घटनाक्रम के बाद आया है जब कुछ समय पहले अमेरिकी नागरिक और अभिनेता इमरान खान को मुंबई में चुनाव आयोग के खिलाफ एक प्रदर्शन में भाग लेने के बाद भारत छोड़ने का आदेश दिया गया था।",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "यह प्रशासनिक बदलाव उस घटनाक्रम के बाद आया है जब कुछ समय पहले अमेरिकी नागरिक और अभिनेता इमरान खान को मुंबई में चुनाव आयोग के खिलाफ एक प्रदर्शन में भाग लेने के बाद भारत छोड़ने का आदेश दिया गया था।",
+          "duration_seconds": 5.5,
+          "asset_type": "image",
+          "visual_description": "A symbolic 3D editorial concept showing a stylized film clapperboard next to a formal departure notification symbol and a city skyline silhouette.",
+          "search_queries": [
+            "symbolic film clapperboard travel notice",
+            "departure order concept art"
+          ],
+          "preferred_sources": [
+            "editorial illustration archive"
+          ],
+          "fallback_queries": [
+            "actor travel restriction concept",
+            "departure notice 3d art"
+          ],
+          "motion": "Smooth pan across the symbolic clapperboard and notice",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "symbolic film clapperboard travel notice",
+      "alternate_search_queries": [
+        "departure order concept art"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "नए नियमों के अनुसार, यदि कोई विदेशी नागरिक या ओसीआई कार्डधारक किसी भी ऐसी गतिविधि में शामिल होता है जो राज्य के हितों के प्रतिकूल हो या सार्वजनिक शांति को प्रभावित करती हो, तो उसे देश में प्रवेश से रोका जा सकता है या उसका प्रवास रद्द किया जा सकता है।",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "नए नियमों के अनुसार, यदि कोई विदेशी नागरिक या ओसीआई कार्डधारक किसी गतिविधि में शामिल हो",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An isometric 3D architectural diagram of a border checkpoint barrier coming down on traveler passport icons.",
+          "search_queries": [
+            "isometric border checkpoint barrier",
+            "traveler passport restriction 3d"
+          ],
+          "preferred_sources": [
+            "educational diagram archive"
+          ],
+          "fallback_queries": [
+            "border control 3d graphic",
+            "checkpoint barrier concept"
+          ],
+          "motion": "Slow downward motion of the barrier graphic",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "तो उसे देश में प्रवेश से रोका जा सकता है या उसका प्रवास रद्द किया जा सकता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic editorial illustration of an official visa document with a red cancellation stamp overlay.",
+          "search_queries": [
+            "symbolic visa cancellation stamp",
+            "revoked permit concept art"
+          ],
+          "preferred_sources": [
+            "editorial illustration archive"
+          ],
+          "fallback_queries": [
+            "visa rejection 3d graphic",
+            "document stamp concept"
+          ],
+          "motion": "Subtle zoom on the stamped document",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "isometric border checkpoint barrier",
+      "alternate_search_queries": [
+        "traveler passport restriction 3d"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इस नीति का बचाव करते हुए केंद्रीय मंत्री गिरिराज सिंह का आधिकारिक बयान सामने आया है, जिसमें उन्होंने जोर देकर कहा कि 'किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई अधिकार नहीं है।'",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "इस नीति का बचाव करते हुए केंद्रीय मंत्री गिरिराज सिंह का आधिकारिक बयान सामने आया है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic 3D podium with a microphone and a formal official emblem representing a ministerial press statement.",
+          "search_queries": [
+            "3d ministerial podium microphone",
+            "official press conference concept art"
+          ],
+          "preferred_sources": [
+            "concept art archive"
+          ],
+          "fallback_queries": [
+            "podium speech 3d graphic",
+            "government statement concept"
+          ],
+          "motion": "Slow forward push towards the podium microphone",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "जिसमें उन्होंने जोर देकर कहा कि 'किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई अधिकार नहीं है।'",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "A symbolic editorial illustration of a shield protecting national boundary outlines from external interference.",
+          "search_queries": [
+            "symbolic national sovereignty shield",
+            "internal affairs protection art"
+          ],
+          "preferred_sources": [
+            "editorial illustration archive"
+          ],
+          "fallback_queries": [
+            "sovereignty concept 3d graphic",
+            "national boundary shield art"
+          ],
+          "motion": "Gentle pulsing glow on the shield",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d ministerial podium microphone",
+      "alternate_search_queries": [
+        "official press conference concept art"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इसके विपरीत, विभिन्न रिपोर्टों और मानवाधिकार मंचों का मानना है कि इस तरह के सख्त प्रावधान सत्ताधारी दल और प्रशासन की बढ़ती असहजता और असंतोष को कुचलने की प्रवृत्ति को दर्शाते हैं। हालांकि, सरकार और संबंधित अधिकारी इन तमाम आलोचनाओं को खारिज करते हुए अपनी प्रशासनिक प्राथमिकताओं पर कायम हैं।",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "इसके विपरीत, विभिन्न रिपोर्टों और मानवाधिकार मंचों का मानना है कि इस तरह के सख्त प्रावधान असंतोष को कुचलने की प्रवृत्ति को दर्शाते हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "A symbolic editorial scale balancing strict administrative rules against a minimalist human rights report icon.",
+          "search_queries": [
+            "symbolic editorial balance scale",
+            "rights critique concept art"
+          ],
+          "preferred_sources": [
+            "editorial illustration archive"
+          ],
+          "fallback_queries": [
+            "balance scale 3d graphic",
+            "administrative rules concept"
+          ],
+          "motion": "Slow tilt of the scale",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "हालांकि, सरकार और संबंधित अधिकारी इन तमाम आलोचनाओं को खारिज करते हुए अपनी प्रशासनिक प्राथमिकताओं पर कायम हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "A 3D isometric representation of a solid stone fortress wall standing firm against incoming abstract critique waves.",
+          "search_queries": [
+            "isometric 3d fortress wall",
+            "administrative firmness concept art"
+          ],
+          "preferred_sources": [
+            "concept art archive"
+          ],
+          "fallback_queries": [
+            "solid wall 3d graphic",
+            "defense structure concept"
+          ],
+          "motion": "Steady camera push forward",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "symbolic editorial balance scale",
+      "alternate_search_queries": [
+        "rights critique concept art"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "कुल मिलाकर, स्थिति यह है कि एक ओर वैश्विक निवेशकों के लिए व्यापारिक समझौतों के दरवाजे चौड़े किए जा रहे हैं, वहीं दूसरी ओर घरेलू मैदान पर असहमति जताने के हर रास्ते पर प्रशासनिक पहरेदारी को और अधिक कठोर बना दिया गया है।",
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "कुल मिलाकर, स्थिति यह है कि एक ओर वैश्विक निवेशकों के लिए व्यापारिक समझौतों के दरवाजे चौड़े किए जा रहे हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A 3D architectural cutaway of grand double doors opening wide to reveal international commercial graphs and global trade networks.",
+          "search_queries": [
+            "3d architectural open trade doors",
+            "global commercial network graphic"
+          ],
+          "preferred_sources": [
+            "architectural concept archive"
+          ],
+          "fallback_queries": [
+            "open doors trade concept",
+            "commercial gateway 3d art"
+          ],
+          "motion": "Slow push through the open doors",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "वहीं दूसरी ओर घरेलू मैदान पर असहमति जताने के हर रास्ते पर प्रशासनिक पहरेदारी को और अधिक कठोर बना दिया गया है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "A symbolic editorial illustration of a domestic map secured with strict administrative checkpoints and boundary lines.",
+          "search_queries": [
+            "symbolic domestic map checkpoints",
+            "administrative security illustration"
+          ],
+          "preferred_sources": [
+            "editorial illustration archive"
+          ],
+          "fallback_queries": [
+            "security checkpoints 3d map",
+            "regulatory control concept art"
+          ],
+          "motion": "Slow zoom out revealing the secured map boundaries",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d architectural open trade doors",
+      "alternate_search_queries": [
+        "global commercial network graphic"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "news article page collage",
+    "3d red carpet trade symbol",
+    "isometric global trade concept",
+    "3d official administrative files",
+    "3d visa restriction infographic",
+    "symbolic passport restriction illustration",
+    "symbolic film clapperboard travel notice",
+    "isometric border checkpoint barrier",
+    "symbolic visa cancellation stamp",
+    "3d ministerial podium microphone",
+    "symbolic national sovereignty shield",
+    "symbolic editorial balance scale",
+    "isometric 3d fortress wall",
+    "3d architectural open trade doors",
+    "symbolic domestic map checkpoints"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

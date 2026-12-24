@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with symbolic political visual metaphors, isometric explanatory compositions, matte clay surfaces, flat diffuse lighting, and restrained color palettes in full-bleed vertical 9:16 framing.",
+    "continuity_guide": "Maintain visual consistency using clay-like matte textures, clear foreground-midground-background depth separation, geometric office elements, soft studio lighting, and a cohesive color theme of navy blue, soft teal, beige, and mustard accents without any readable text or photorealistic elements.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A clean 3D editorial illustration in vertical 9:16 aspect ratio depicting administrative policy copying. In the immediate foreground, several thick administrative paper files rest on a wooden desk. In the central midground, a modern flatbed scanner unit actively duplicates blueprint documents and paper dossiers under soft, even desk illumination. The background features a large steel filing cabinet standing against a plain teal wall. Shot from an eye-level three-quarter viewpoint with distinct foreground, midground, and background depth layers. The scene uses matte surfaces and a muted color palette of navy blue, pale tan, and slate grey with safe edge margins.",
+        "camera_angle": "eye-level three-quarter",
+        "depth_design": "Foreground desk files, midground flatbed scanner duplicating blueprints, background steel filing cabinet against wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "An isometric 3D explanatory illustration in vertical 9:16 framing. In the foreground, stylized geometric land mass models representing two regional territories sit on a clean grey pedestal. In the midground, a bold curved directional arrow bridges the distance from one state map model to the other, flanked by clean percentage bar chart columns. In the background, a minimal pastel wall displays faint grid layout patterns. Rendered from an elevated three-quarter high-angle viewpoint with distinct depth layers between foreground pedestals, midground connecting arrows, and background grid backdrop. Features matte clay surfaces, flat diffuse lighting, and a restrained palette of teal, warm yellow, and neutral grey.",
+        "camera_angle": "high-angle three-quarter",
+        "depth_design": "Foreground regional land models, midground directional arrow and percentage columns, background grid pattern wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot3",
+        "image_prompt": "A clean 3D cutaway diagram in vertical 9:16 framing illustrating interlocked governance systems. In the foreground, several colorful translucent gears interlock seamlessly with modern mechanical cogs. In the midground, a stylized administrative building facade reveals three distinct service counter windows aligned in sequence. In the background, a soft off-white wall creates clean separation. Captured from an eye-level medium shot perspective, highlighting distinct depth planes from front gears to middle windows and smooth backdrop. The visual uses matte clay textures, soft balanced studio lighting, and a balanced palette of saffron, navy blue, light turquoise, and neutral beige, centered safely within vertical margins.",
+        "camera_angle": "eye-level medium shot",
+        "depth_design": "Foreground mechanical interlocked gears, midground building facade with three service windows, background off-white plain wall.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A symbolic 3D editorial illustration in vertical 9:16 framing showing contrasting administrative approaches. In the foreground, a sleek minimalist desk surface holds a digital tablet device displaying a glowing modern portal symbol. In the midground, two side-by-side service windows are visible: one modern glass window and one heavy wooden window holding an official stamped document binder. The background consists of a smooth gradient studio wall. Shot from an eye-level medium view with clearly defined depth planes between foreground desk accessories, midground dual windows, and background wall. Features matte clay surfaces, soft uniform illumination, and a restrained palette of indigo, light cyan, and warm tan.",
+        "camera_angle": "eye-level medium shot",
+        "depth_design": "Foreground desk surface with digital tablet, midground contrasting twin service windows, background smooth gradient studio wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A clean 3D concept illustration in vertical 9:16 framing representing regulatory compliance. In the immediate foreground, a minimalist geometric silhouette of a farm animal model sits on a wooden desk surface. In the midground, a large official certificate document is highlighted by a prominent rubber stamp seal impression placed over verification forms. In the background, a clean neutral office interior wall provides soft contrast. Captured from a low-angle close-up viewpoint, creating layered depth between front animal icon, middle document, and background wall. The scene exhibits matte textures, even shadowless lighting, and a disciplined color scheme of deep navy, muted orange, and off-white.",
+        "camera_angle": "low-angle close-up",
+        "depth_design": "Foreground animal model silhouette, midground official document with rubber stamp seal, background office interior wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot3",
+        "image_prompt": "An illustrative 3D editorial graphic in vertical 9:16 framing depicting restaurant menu changes. In the foreground, an elegant ceramic plate with empty cutlery rests on a wooden dining table. In the midground, an upright standing restaurant menu card displays blank empty spaces where dish listings have been removed, placed next to a ceramic water glass. In the background, a soft warm restaurant interior wall with muted ambient light is subtly blurred. Captured from an eye-level medium close-up angle, featuring three distinct depth planes. Styled with matte clay textures, soft even illumination, and a warm earthy palette of terracotta, beige, and slate.",
+        "camera_angle": "eye-level medium close-up",
+        "depth_design": "Foreground dining plate and cutlery, midground standing menu card with blank spaces, background warm restaurant interior wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A symbolic 3D infographic illustration in vertical 9:16 framing illustrating voter roll auditing. In the foreground, stylized digital magnifying glass icons hover above paper list documents. In the midground, a series of three sequential administrative filtering gates are shown with green checkmarks and red deletion icons processing stack folders. In the background, a subtle architectural wall with minimal line patterns adds depth. Shot from a high-angle three-quarter perspective with visual separation between foreground lenses, midground filter portals, and clean background walls. Rendered with matte clay finishes, clear even studio lighting, and a palette of navy blue, crimson, mint green, and pale grey.",
+        "camera_angle": "high-angle three-quarter",
+        "depth_design": "Foreground magnifying glass icons over paper lists, midground three sequential filtering checkpoints, background subtle architectural line wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "An isometric 3D economic graphic in vertical 9:16 framing depicting policy review mechanisms. In the foreground, miniature analytical balance scales and financial chart tokens sit on a polished desk plane. In the midground, rising bar graphs and trendline charts intersect with a stylized policy document clipboard. In the background, a minimal office background with soft horizontal grid lines completes the scene. Shot from an elevated three-quarter high-angle viewpoint with strong depth separation across foreground scales, midground charts, and neutral background wall. Designed with matte clay surfaces, shadowless flat lighting, and a restrained color palette of deep blue, warm amber, and cream.",
+        "camera_angle": "high-angle three-quarter",
+        "depth_design": "Foreground analytical scales and tokens, midground bar graphs and policy clipboard, background minimal grid wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A symbolic 3D editorial artwork in vertical 9:16 framing showing policy imbalance. In the foreground, a large classic brass-style balance scale sits centered on a wooden table. In the midground, one scale tray holds sleek streamlined business permits while the opposing tray tilts under a heavy stack of stamped paper affidavits. In the background, a minimal pastel wall with faint geometric shadows creates atmospheric depth. Shot from an eye-level medium viewpoint, maintaining strict separation between foreground table edge, midground balance scale, and background surface. Features matte clay surfaces, smooth balanced lighting, and a restrained color scheme of navy blue, soft gold, beige, and slate grey.",
+        "camera_angle": "eye-level medium shot",
+        "depth_design": "Foreground wooden table edge, midground balance scale with uneven permits and affidavits, background minimal pastel wall.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A clean 3D conceptual illustration in vertical 9:16 framing representing bureaucratic queues. In the foreground, several stylized paper dossier folders stand in a neat sequential line on a polished corridor floor. In the midground, a long organized queue of identical file folders stretches toward a single brightly illuminated service window archway. In the background, tall neutral hall walls recede into smooth distance. Captured from a low-angle three-quarter perspective with distinct depth planes extending from front folders to middle queue and background portal. Rendered in matte clay textures, soft diffused lighting, and a harmonious color palette of soft teal, charcoal grey, mustard, and white.",
+        "camera_angle": "low-angle three-quarter",
+        "depth_design": "Foreground front file folders, midground long file queue leading to service window, background receding hallway walls.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash"
+}

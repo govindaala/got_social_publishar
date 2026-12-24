@@ -1,0 +1,42 @@
+{
+  "topic": "व्यापारिक समझौतों की चमक और विरोध पर कड़े नियमों का पहरा",
+  "title": "व्यापारिक समझौतों की चमक और विरोध के मैदान पर कड़े नियमों का कड़ा पहरा",
+  "narration": "दिसंबर की ठंडी हवाओं में एक तरफ देश दुनिया भर के देशों के साथ बड़े व्यापारिक समझौतों और मुक्त बाजार के लाल कालीन बिछाने में व्यस्त है, तो दूसरी तरफ घरेलू चौखट पर विरोध के हर स्वर को रोकने के लिए नियमों का ऐसा कड़ा ताला जड़ दिया गया है कि लोकतंत्र की बयार भी ठिठुर जाए। एक तरफ केंद्र सरकार वैश्विक मंचों पर दोस्ती की थपकी दे रही है, वहीं दूसरी तरफ गृह मंत्रालय की प्रशासनिक फाइलों ने एक नया और दिलचस्प नियम गढ़ा है। दिसंबर 2026 में अधिसूचित 'इमीग्रेशन एंड फॉरेनर्स (सेकंड अमेंडमेंट) आर्डर' के तहत अब विदेशी नागरिकों और ओवरसीज सिटीजन ऑफ इंडिया (OCI) कार्डधारकों के लिए यह स्पष्ट कर दिया गया है कि वे भारत में सरकार, उसकी नीतियों या विकास कार्यों के खिलाफ किसी भी प्रकार के विरोध प्रदर्शन, मार्च, धरने, हड़ताल या असंतोषजनक भाषण में हिस्सा नहीं ले सकेंगे। यह प्रशासनिक बदलाव उस घटनाक्रम के बाद आया है जब कुछ समय पहले अमेरिकी नागरिक और अभिनेता इमरान खान को मुंबई में चुनाव आयोग के खिलाफ एक प्रदर्शन में भाग लेने के बाद भारत छोड़ने का आदेश दिया गया था। नए नियमों के अनुसार, यदि कोई विदेशी नागरिक या ओसीआई कार्डधारक किसी भी ऐसी गतिविधि में शामिल होता है जो राज्य के हितों के प्रतिकूल हो या सार्वजनिक शांति को प्रभावित करती हो, तो उसे देश में प्रवेश से रोका जा सकता है या उसका प्रवास रद्द किया जा सकता है। इस नीति का बचाव करते हुए केंद्रीय मंत्री गिरिराज सिंह का आधिकारिक बयान सामने आया है, जिसमें उन्होंने जोर देकर कहा कि 'किसी भी विदेशी को भारत के आंतरिक मामलों में दखल देने का कोई अधिकार नहीं है।' इसके विपरीत, विभिन्न रिपोर्टों और मानवाधिकार मंचों का मानना है कि इस तरह के सख्त प्रावधान सत्ताधारी दल और प्रशासन की बढ़ती असहजता और असंतोष को कुचलने की प्रवृत्ति को दर्शाते हैं। हालांकि, सरकार और संबंधित अधिकारी इन तमाम आलोचनाओं को खारिज करते हुए अपनी प्रशासनिक प्राथमिकताओं पर कायम हैं। कुल मिलाकर, स्थिति यह है कि एक ओर वैश्विक निवेशकों के लिए व्यापारिक समझौतों के दरवाजे चौड़े किए जा रहे हैं, वहीं दूसरी ओर घरेलू मैदान पर असहमति जताने के हर रास्ते पर प्रशासनिक पहरेदारी को और अधिक कठोर बना दिया गया है।",
+  "caption": "वैश्विक व्यापार और समझौतों के बीच सरकार द्वारा विदेशी नागरिकों और ओसीआई कार्डधारकों के विरोध प्रदर्शनों पर लगाए गए नए प्रतिबंधों और प्रशासनिक सख्ती पर व्यंग्यात्मक टिप्पणी।",
+  "hashtags": [
+    "#PoliticalSatire",
+    "#IndiaNews",
+    "#ImmigrationRules",
+    "#ModiGovernment",
+    "#MHA",
+    "#CurrentAffairs",
+    "#HindiSatire"
+  ],
+  "seo_keywords": [
+    "Immigration and Foreigners Order 2026",
+    "OCI cardholders protest ban",
+    "Giriraj Singh statement",
+    "India trade deals December 2026",
+    "political satire Hindi",
+    "गृह मंत्रालय नियम",
+    "राजनीतिक व्यंग्य"
+  ],
+  "source_notes": "Based on verified reports regarding the Ministry of Home Affairs Immigration and Foreigners (Second Amendment) Order, 2026, federal minister Giriraj Singh's remarks, and international trade developments in December 2026.",
+  "source_urls": [
+    "https://www.bbc.com/news/articles/cm9ddyl099qpo",
+    "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests",
+    "https://www.dw.com/en/new-immigration-rules-bar-foreigners-from-protesting-in-india/liveblog-post-80273527",
+    "https://www.japantimes.co.jp/news/2026/12/22/asia-pacific/politics/india-trade-west-china/"
+  ],
+  "research_scope": "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy",
+  "model_used": "gemini-3.5-flash-lite",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "attribution_issues": [],
+    "verdict": "The script accurately reflects all verified findings from the research, including the Ministry of Home Affairs' Immigration and Foreigners (Second Amendment) Order, 2026, the specific case of actor Imran Khan, and Union Minister Giriraj Singh's official response. The satire is appropriately focused on BJP-led central government administration and policy without targeting opposition figures or introducing unverified claims.",
+    "model_used": "gemini-3.5-flash"
+  },
+  "topic_history_recorded": true
+}

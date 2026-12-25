@@ -10,7 +10,7 @@ from pathlib import Path
 import fitz
 import requests
 
-SOURCE_URL = "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf"
+SOURCE_URL = "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
 OUTPUT = Path("data/constitution_provision_registry.json")
 ARTICLE_RE = re.compile(r"^\s*(\[\s*)?(\d{1,3}(?:Z)?(?:[A-Z]{1,2})?(?:-[A-Z])?)\s*\.?\s*(\]?)\s*(.*)$", re.I)
 PART_RE = re.compile(r"^\s*PART\s+([IVX]+[A-Z]?)\b", re.I)
@@ -51,7 +51,7 @@ def parse_contents(text: str) -> list[dict]:
             "title": title,
             "status": "omitted" if omitted else "active",
             "part": current_part,
-            "source_locator": "Contents, Legislative Department edition as on 1 May 2026",
+            "source_locator": "Contents, Legislative Department edition as on 10 September 2026",
         })
     # A number can appear twice due to multi-line TOC extraction; retain the first occurrence.
     unique = []
@@ -85,7 +85,7 @@ def build_registry(pdf_bytes: bytes) -> dict:
         "source": {
             "title": "The Constitution of India",
             "publisher": "Government of India, Ministry of Law and Justice, Legislative Department",
-            "edition_as_on": "1 May 2026",
+            "edition_as_on": "10 September 2026",
             "url": SOURCE_URL,
             "sha256": digest,
             "incorporates_amendments_through": "Constitution (One Hundred and Sixth Amendment) Act, 2023",

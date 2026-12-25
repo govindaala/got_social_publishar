@@ -9,6 +9,7 @@ on:
       - "constitution_series.py"
       - "data/constitution_series_config.json"
       - "tests/**"
+      - "notebooks/chatterbox_hindi_voice_only.ipynb"
       - ".github/workflows/space-reels-parallel-production.yml"
       - ".github/workflows/visual-pipeline-validation.yml"
   pull_request:
@@ -18,6 +19,7 @@ on:
       - "constitution_series.py"
       - "data/constitution_series_config.json"
       - "tests/**"
+      - "notebooks/chatterbox_hindi_voice_only.ipynb"
       - ".github/workflows/space-reels-parallel-production.yml"
       - ".github/workflows/visual-pipeline-validation.yml"
 jobs:
@@ -37,6 +39,22 @@ jobs:
       - name: Compile production Python
         run: |
           python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py scripts/run_kaggle_notebook.py
+      - name: Validate Chatterbox notebook syntax and speech-quality safeguards
+        run: |
+          python - <<'PY'
+          import ast, json, pathlib
+          path=pathlib.Path('notebooks/chatterbox_hindi_voice_only.ipynb')
+          notebook=json.loads(path.read_text(encoding='utf-8'))
+          cells=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
+          code='\n'.join(''.join(c.get('source',[])) for c in cells)
+          ast.parse(code, filename=str(path))
+          required=['max_chars=120', "WhisperModel('medium'", 'speech_quality_passed', 'speech_match_score>=0.70']
+          missing=[item for item in required if item not in code]
+          if missing: raise SystemExit('Chatterbox safeguards missing: '+', '.join(missing))
+          if 'minimum 200 words' in code or 'duration<45' in code:
+              raise SystemExit('Unrequested fixed narration length restriction remains')
+          print('CHATTERBOX_NOTEBOOK_CPU_VALIDATION_PASS')
+          PY
       - name: Run repository regression tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Verify FFmpeg and subtitle filter availability

@@ -511,7 +511,8 @@
     "Constituent Assembly Debates official transcript Volume VII 17 November 1948 pages 432-437 Draft Article 2 eparlib",
     "Constitution Thirty-fifth Amendment Act 1974 official Gazette text legislative.gov.in",
     "Constituent Assembly Debates official transcript Volume VII 17 November 1948 pages 432-437 Draft Article 2 eparlib",
-    "Constitution Thirty-fifth Amendment Act 1974 official Gazette text legislative.gov.in"
+    "Constitution Thirty-fifth Amendment Act 1974 official Gazette text legislative.gov.in",
+    "site:sansad.in \"Constituent Assembly Debates\" \"17 November 1948\" \"Draft Article 2\""
   ],
   "cycle": 5,
   "legal_review": {
@@ -523,32 +524,38 @@
         "source_type": "primary"
       },
       {
-        "claim": "Article 2A ('Sikkim to be associated with the Union.') was inserted by the Constitution (Thirty-fifth Amendment) Act, 1974, Section 2, with effect from 1 March 1975.",
+        "claim": "Article 2 itself has remained unchanged in text since the adoption of the Constitution on 26 November 1949.",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+        "exact_support": "2. Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.",
+        "source_type": "primary"
+      },
+      {
+        "claim": "Article 2A ('Sikkim to be associated with the Union.') was inserted after Article 2 by the Constitution (Thirty-fifth Amendment) Act, 1974, Section 2, with effect from 1 March 1975.",
         "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
         "exact_support": "Article 2A was ins. by the Constitution (Thirty-fifth Amendment) Act, 1974, s. 2 (w.e.f. 1-3-1975).",
         "source_type": "primary"
       },
       {
-        "claim": "Article 2A was repealed by the Constitution (Thirty-sixth Amendment) Act, 1975, Section 5, with effect from 26 April 1975.",
+        "claim": "Article 2A was omitted by the Constitution (Thirty-sixth Amendment) Act, 1975, Section 5, with effect from 26 April 1975 upon Sikkim becoming a full State of the Union.",
         "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
         "exact_support": "2A. [Sikkim to be associated with the Union.] Rep. by the Constitution (Thirty-sixth Amendment) Act, 1975, s. 5 (w.e.f. 26-4-1975).",
         "source_type": "primary"
       },
       {
-        "claim": "Draft Article 2 corresponds to Article 2 of the Constitution of India and was debated in the Constituent Assembly on 17 November 1948 (Volume VII, pages 432–437).",
-        "source_url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/New-constituent_assembly_debates.html",
-        "exact_support": "| 2 | 2 | Admission or establishment of New States | 17 Nov, 1948 | 7 | 432-437 |",
-        "source_type": "primary"
+        "claim": "Draft Article 2 corresponds to Article 2 of the Constitution of India and was debated in the Constituent Assembly on 17 November 1948.",
+        "source_url": "https://www.constitutionofindia.net/articles/article-2-admission-or-establishment-of-new-states/",
+        "exact_support": "Draft Article 2 (Article 2) was debated on 5 and 17 November 1948. It empowered Parliament to make laws to admit or establish states to the Union... The Assembly adopted Draft Article 2 without amendments on 17 November 1948.",
+        "source_type": "secondary"
       },
       {
-        "claim": "In R.C. Poudyal and Anr. v. Union of India and Ors. (judgment dated 10/02/1993), the Supreme Court of India interpreted Article 2 regarding Parliament's power to admit new States into the Union and the scope of terms and conditions 'as it thinks fit'.",
+        "claim": "In R.C. Poudyal and Anr. v. Union of India and Ors. (1993 AIR 1804), the Supreme Court of India held that Parliament's power under Article 2 to admit new States on terms and conditions 'as it thinks fit' is broad but constrained by foundational principles of Indian constitutionalism.",
         "source_url": "https://api.sci.gov.in/jonew/judis/12205.pdf",
-        "exact_support": "Admission of a new State into Indian Union-Power of Parliament to impose terms and conditions-Constitutional limitations on power of Parliament-What are-Terms and conditions of admission of new State-Justiciability of... Expression \"as it thinks fit\" in Article 2-Meaning of.",
+        "exact_support": "The power is limited by the fundamentals of the Indian constitutionalism and those terms and conditions which the Parliament may deem fit to impose, cannot be inconsistent and irreconcilable with the foundational principles of the Constitution and cannot violate or subvert the Constitutional scheme.",
         "source_type": "primary"
       }
     ],
     "gaps": [
-      "The official verbatim transcript of the Constituent Assembly Debates for Draft Article 2 on 17 November 1948 (Volume VII, pages 432–437) from Parliament official records is missing from the provided sources; only index listings and secondary summaries were supplied."
+      "Official parliamentary transcript PDF directly from eparlib.nic.in or sansad.in for Constituent Assembly Debates Volume VII, 17 November 1948, pages 432–437 is missing from primary official records; current CAD references for Draft Article 2 rely on secondary platform extractions."
     ],
     "contradictions": [],
     "amendment_findings": [
@@ -556,32 +563,51 @@
         "amendment_act": "Constitution (Thirty-fifth Amendment) Act, 1974",
         "section_affected": "Insertion of Article 2A",
         "commencement_date": "1-3-1975",
-        "effect": "Inserted Article 2A to associate Sikkim with the Union of India on terms and conditions set out in the Tenth Schedule.",
+        "effect": "Inserted Article 2A to associate Sikkim with the Union of India on terms and conditions set out in the Tenth Schedule without amending the text of Article 2 itself.",
         "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf"
       },
       {
         "amendment_act": "Constitution (Thirty-sixth Amendment) Act, 1975",
-        "section_affected": "Repeal of Article 2A",
+        "section_affected": "Omission of Article 2A",
         "commencement_date": "26-4-1975",
-        "effect": "Repealed Article 2A by Section 5 upon admitting Sikkim as a full-fledged 22nd State in the First Schedule.",
+        "effect": "Omitted Article 2A pursuant to Section 5, making Sikkim a full State of the Union listed in the First Schedule.",
         "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf"
       }
     ],
     "case_law_findings": [
       {
         "case_name": "R.C. Poudyal and Anr. v. Union of India and Ors.",
-        "citation": "1993 AIR 1804 / 1993 SCR (1) 891 / 1994 SCC Supl. (1) 324 / JT 1993 (2) 1 / 1993 SCALE (1)489",
+        "citation": "1993 AIR 1804 / 1993 SCR (1) 891 / 1994 SCC Supl. (1) 324 / JT 1993 (2) 1",
         "date": "10/02/1993",
         "bench": "Venkatachalliah, M.N. (J); Sharma, L.M. (CJ); Verma, Jagdish Saran (J); Reddy, K. Jayachandra (J); Agrawal, S.C. (J)",
-        "legal_issue": "Constitutional limits on Parliamentary power under Article 2 to impose terms and conditions for admitting new States into the Union, and justiciability of such terms.",
+        "legal_issue": "Constitutional limits and judicial reviewability of terms and conditions imposed by Parliament under Article 2 read with Article 371-F for admitting new States into the Union.",
         "source_url": "https://api.sci.gov.in/jonew/judis/12205.pdf"
       }
     ],
     "followup_exa_queries": [
-      "Constituent Assembly Debates official transcript Volume VII 17 November 1948 pages 432-437 Draft Article 2 eparlib",
-      "Constitution Thirty-fifth Amendment Act 1974 official Gazette text legislative.gov.in"
+      "site:sansad.in \"Constituent Assembly Debates\" \"17 November 1948\" \"Draft Article 2\"",
+      "site:eparlib.nic.in \"Volume VII\" \"17 November 1948\" \"Draft Article 2\""
+    ],
+    "recommended_websites": [
+      {
+        "domain": "sansad.in",
+        "rationale": "Official Parliament of India digital repository hosting primary transcripts of Constituent Assembly Debates.",
+        "gap": "Primary official eparlib PDF transcript for Constituent Assembly Debates Volume VII (17 November 1948, pages 432–437) covering Draft Article 2 is unverified.",
+        "suggested_query": "site:sansad.in \"17 November 1948\" \"Draft Article 2\""
+      }
     ],
     "research_complete": false,
-    "model_used": "gemini-3.5-flash"
-  }
+    "model_used": "gemini-3.5-flash",
+    "website_queries_generated": [
+      "site:sansad.in site:sansad.in \"17 November 1948\" \"Draft Article 2\" Primary official eparlib PDF transcript for Constituent Assembly Debates Volume VII (17 November 1948, pages 432–437) covering Draft Article 2 is unverified."
+    ]
+  },
+  "query_log": [
+    {
+      "cycle": 6,
+      "query": "site:sansad.in \"Constituent Assembly Debates\" \"17 November 1948\" \"Draft Article 2\"",
+      "status": "started",
+      "new_source_count": 0
+    }
+  ]
 }

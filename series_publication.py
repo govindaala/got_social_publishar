@@ -119,8 +119,18 @@ def load_registry(path=None):
     ids = [str(x.get("id", "")).strip() for x in sequence if isinstance(x, dict)]
     if len(ids) != len(sequence) or not all(ids) or len(ids) != len(set(ids)):
         raise RuntimeError("Constitution provision registry has missing or duplicate provision IDs.")
-    if ids[0] != "1" or "21A" not in ids or "243A" not in ids or "330A" not in ids or "394A" not in ids:
-        raise RuntimeError("Constitution registry failed inserted-provision/sequence sentinels.")
+    if ids[0] != "1" or ids[-1] != "395":
+        raise RuntimeError("Constitution registry has unexpected first/last Article.")
+    positions = {value: index for index, value in enumerate(ids)}
+    ordered_groups = [("21", "21A", "22"), ("243", "243A", "243B"),
+                      ("330", "330A", "331"), ("332", "332A", "333"),
+                      ("334", "334A", "335")]
+    for before, inserted, after in ordered_groups:
+        if not (positions.get(before, -1) < positions.get(inserted, -1) < positions.get(after, -1)):
+            raise RuntimeError("Constitution registry has incorrect inserted-provision order around " + inserted)
+    by_id = {str(x["id"]): x for x in sequence}
+    if "2A" not in by_id or by_id["2A"].get("status") != "omitted":
+        raise RuntimeError("Constitution registry did not retain Article 2A as an omitted historical record.")
     if not any(x.get("status") == "omitted" for x in sequence):
         raise RuntimeError("Constitution registry omitted historical provisions.")
     return registry

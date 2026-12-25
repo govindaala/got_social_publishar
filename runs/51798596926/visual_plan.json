@@ -1,0 +1,553 @@
+{
+  "topic": "Article 2 of the Constitution of India",
+  "title": "भारत का संविधान: अनुच्छेद 2 की पूरी व्याख्या (नए राज्यों का प्रवेश या स्थापना)",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "नमस्ते साथियों! भारतीय संविधान की इस विस्तृत और सरल श्रृंखला में आपका स्वागत है। पिछली कड़ी में हमने अनुच्छेद 1 पर चर्चा की थी, और आज हम बात करने जा me रहे हैं संविधान के भाग एक के अनुच्छेद 2 (Article 2) पर, जो भारत में नए राज्यों के प्रवेश या उनकी स्थापना से संबंधित है।",
+      "shots": [
+        {
+          "shot_id": "scene_1_shot_1",
+          "script_text": "नमस्ते साथियों! भारतीय संविधान की इस विस्तृत और सरल श्रृंखला में आपका स्वागत है। पिछली कड़ी में हमने अनुच्छेद 1 पर चर्चा की थी,",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "Clean 3D educational studio scene showing an open maroon book of the Constitution of India resting on a wooden lectern, illuminated by warm studio spotlight against a dark background.",
+          "search_queries": [
+            "Constitution of India book on lectern",
+            "Indian constitution studio setting",
+            "3D law book legal education graphic"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Official Archives of India"
+          ],
+          "fallback_queries": [
+            "3D constitution book desk setup",
+            "Indian polity legal background graphic"
+          ],
+          "motion": "Slow forward camera push towards the Constitution book on lectern.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_1_shot_2",
+          "script_text": "और आज हम बात करने जा रहे हैं संविधान के भाग एक के अनुच्छेद 2 (Article 2) पर, जो भारत में नए राज्यों के प्रवेश या उनकी स्थापना से संबंधित है।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "Isometric 3D educational map graphic of India with stylized puzzle pieces of new territorial boundaries joining smoothly into the national map border.",
+          "search_queries": [
+            "3D map diagram India state boundaries",
+            "isometric map graphic new state borders",
+            "educational map illustration India territory"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Government GIS Open Archives"
+          ],
+          "fallback_queries": [
+            "3D map concept new state entry",
+            "isometric geography diagram India"
+          ],
+          "motion": "Smooth pan across the 3D map as territory pieces slide into alignment.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constitution of India book on lectern",
+      "alternate_search_queries": [
+        "Indian constitution studio setting",
+        "3D law book legal education graphic"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "आइए सबसे पहले अनुच्छेद 2 के सटीक और आधिकारिक पाठ को देखते हैं: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.' सरल हिंदी में इसका अर्थ है: 'संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे, संघ में नए राज्यों का प्रवेश या उनकी स्थापना कर सकती है।'",
+      "shots": [
+        {
+          "shot_id": "scene_2_shot_1",
+          "script_text": "आइए सबसे पहले अनुच्छेद 2 के सटीक और आधिकारिक पाठ को देखते हैं: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.'",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_purpose": "source_evidence_context",
+          "visual_description": "High-resolution clean official page document view of Page 2 of the India Code Constitution PDF showing Article 2 under Part I with surrounding legislative context.",
+          "search_queries": [
+            "India Code Constitution PDF page 2 Article 2",
+            "Official Gazette text Article 2 Parliament legal text",
+            "Legislative Department Constitution document PDF"
+          ],
+          "preferred_sources": [
+            "India Code official document",
+            "Legislative Department Government of India"
+          ],
+          "fallback_queries": [
+            "Constitution of India official PDF text Article 2",
+            "India Code Gazette PDF page 2"
+          ],
+          "motion": "Static document viewer framing with subtle zoom on Article 2 text paragraph.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_2_shot_2",
+          "script_text": "सरल हिंदी में इसका अर्थ है: 'संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे, संघ में नए राज्यों का प्रवेश या उनकी स्थापना कर सकती है।'",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "3D architectural render of Sansad Bhavan (Parliament House of India) under daylight with dual glowing paths leading inward, one labeled conceptually for incoming state admission and another for new state creation.",
+          "search_queries": [
+            "3D architectural model Indian Parliament exterior",
+            "Sansad Bhavan building 3D concept graphic",
+            "Parliament House New Delhi 3D artwork"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Central Public Works Department Archives"
+          ],
+          "fallback_queries": [
+            "Indian Parliament building render daytime",
+            "Sansad Bhavan exterior concept photo"
+          ],
+          "motion": "Elevated camera crane movement rising slowly over Parliament building facade.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "India Code Constitution PDF page 2 Article 2",
+      "alternate_search_queries": [
+        "Official Gazette text Article 2 Parliament legal text",
+        "Legislative Department Constitution document PDF"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस छोटे से अनुच्छेद में दो बहुत ही महत्वपूर्ण और अलग शक्तियां छिपी हैं, जिन्हें हमें एक-एक करके समझना चाहिए: पहला है - 'admit into the Union' (संघ में प्रवेश)। यह उन राज्यों या क्षेत्रों पर लागू होता है जो पहले से भारत संघ का हिस्सा नहीं थे, बल्कि बाहर के क्षेत्र या देश थे, जिन्हें भारत में शामिल किया गया। दूसरा है - 'establish new States' (नए राज्यों की स्थापना)। यह उन राज्यों की स्थापना से जुड़ा है जो पहले अस्तित्व में नहीं थे, जिन्हें नए सिरे से स्थापित किया जाता है।",
+      "shots": [
+        {
+          "shot_id": "scene_3_shot_1",
+          "script_text": "इस छोटे से अनुच्छेद में दो बहुत ही महत्वपूर्ण और अलग शक्तियां छिपी हैं, जिन्हें हमें एक-एक करके समझना चाहिए: पहला है - 'admit into the Union' (संघ में प्रवेश)। यह उन राज्यों या क्षेत्रों पर लागू होता है जो पहले से भारत संघ का हिस्सा नहीं थे, बल्कि बाहर के क्षेत्र या देश थे, जिन्हें भारत में शामिल किया गया।",
+          "duration_seconds": 9.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "Isometric 3D diagram illustrating an external geographic region connecting to an existing national territory map across a bridge, highlighting the concept of admitting pre-existing external territories.",
+          "search_queries": [
+            "isometric 3D territory admission diagram",
+            "external state joining union graphic diagram",
+            "educational map diagram territorial inclusion"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Educational Graphic Archives"
+          ],
+          "fallback_queries": [
+            "3D territorial integration graphic map",
+            "isometric map territory accession concept"
+          ],
+          "motion": "Slow tilt across the isometric diagram showing the bridge connecting territories.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_3_shot_2",
+          "script_text": "दूसरा है - 'establish new States' (नए राज्यों की स्थापना)। यह उन राज्यों की स्थापना से जुड़ा है जो पहले अस्तित्व में नहीं थे, जिन्हें नए सिरे से स्थापित किया जाता है।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "3D cutaway cross-section graphic of a newly designated region developing administrative infrastructure, a miniature state assembly building, and civic icons appearing from a master plan.",
+          "search_queries": [
+            "3D cutaway cross section new state development",
+            "administrative region creation diagram 3D",
+            "isometric educational state establishment graphic"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Educational Infographic Archives"
+          ],
+          "fallback_queries": [
+            "3D state creation concept diagram",
+            "isometric new territory establishment illustration"
+          ],
+          "motion": "Gentle orbit shot around the 3D cutaway diagram revealing civic infrastructure icons.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "isometric 3D territory admission diagram",
+      "alternate_search_queries": [
+        "external state joining union graphic diagram",
+        "educational map diagram territorial inclusion"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके साथ ही, वाक्यांश 'on such terms and conditions as it thinks fit' (ऐसी शर्तों और निबंधनों पर जो वह ठीक समझे) संसद को यह शक्ति देता है कि वह किसी नए राज्य को शामिल करते समय उचित नियम और शर्तें तय कर सके।",
+      "shots": [
+        {
+          "shot_id": "scene_4_shot_1",
+          "script_text": "इसके साथ ही, वाक्यांश 'on such terms and conditions as it thinks fit' (ऐसी शर्तों और निबंधनों पर जो वह ठीक समझे) संसद को यह शक्ति देता है कि वह किसी नए राज्य को शामिल करते समय उचित नियम और शर्तें तय कर सके।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "Clean 3D concept art of a wooden gavel resting beside a legal scroll charter on a polished marble desk in a legislative hall, representing parliamentary authority to prescribe statutory terms.",
+          "search_queries": [
+            "3D gavel and legal scroll charter",
+            "parliamentary legislative authority concept 3D",
+            "legal terms conditions 3D concept art"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Legal Art Archives"
+          ],
+          "fallback_queries": [
+            "wooden gavel on marble desk 3D render",
+            "law charter scroll concept illustration"
+          ],
+          "motion": "Slow focus pull from the legal scroll to the wooden gavel.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3D gavel and legal scroll charter",
+      "alternate_search_queries": [
+        "parliamentary legislative authority concept 3D",
+        "legal terms conditions 3D concept art"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "ऐतिहासिक पृष्ठभूमि और संविधान सभा की बहस: संविधान सभा में इस पर 17 नवंबर 1948 को विस्तार से चर्चा हुई थी (Volume VII, pp. 432-437)। संविधान निर्माताओं का मुख्य उद्देश्य यह सुनिश्चित करना था कि भारत की संघीय व्यवस्था इतनी लचीली और मजबूत हो कि देश की सीमाओं के बाहर से यदि कोई क्षेत्र शांतिपूर्ण समझौते या जनइच्छा से भारत का हिस्सा बनना चाहे, तो संसद के पास उसे जोड़ने की पूर्ण कानूनी शक्ति हो।",
+      "shots": [
+        {
+          "shot_id": "scene_5_shot_1",
+          "script_text": "ऐतिहासिक पृष्ठभूमि और संविधान सभा की बहस: संविधान सभा में इस पर 17 नवंबर 1948 को विस्तार से चर्चा हुई थी (Volume VII, pp. 432-437)।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_purpose": "source_evidence_context",
+          "visual_description": "High-resolution clean PDF screenshot of official Constituent Assembly Debates Volume VII transcript dated 17 November 1948 showing Draft Article 2 deliberation.",
+          "search_queries": [
+            "Constituent Assembly Debates Volume VII 17 November 1948 page 432",
+            "Official transcript PDF Constituent Assembly Draft Article 2",
+            "Sansad digital library Constituent Assembly debate page 432"
+          ],
+          "preferred_sources": [
+            "Parliament Digital Library eparlib",
+            "Lok Sabha Secretariat Official Records"
+          ],
+          "fallback_queries": [
+            "Constituent Assembly Debates Vol VII page 432 transcript",
+            "Draft Article 2 debate official PDF transcript"
+          ],
+          "motion": "Static document viewer framing with gradual highlight on 17 November 1948 date header.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_5_shot_2",
+          "script_text": "संविधान निर्माताओं का मुख्य उद्देश्य यह सुनिश्चित करना था कि भारत की संघीय व्यवस्था इतनी लचीली और मजबूत हो",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_purpose": "named_person_context",
+          "visual_description": "Authentic black and white historical photograph of Dr. B.R. Ambedkar addressing assembly members inside Central Hall during the Constituent Assembly debates in 1948.",
+          "search_queries": [
+            "Dr BR Ambedkar addressing Constituent Assembly 1948 photo",
+            "Dr Ambedkar speaking in Parliament Constitution drafting historic",
+            "Constituent Assembly of India members session photograph 1948"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Photo Division Government of India",
+            "Press Information Bureau Archives"
+          ],
+          "fallback_queries": [
+            "Dr BR Ambedkar Constituent Assembly hall photo",
+            "Dr Ambedkar speech Constitution assembly 1948"
+          ],
+          "motion": "Slow subtle pan across the historic archival photograph of Dr. Ambedkar.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_5_shot_3",
+          "script_text": "कि देश की सीमाओं के बाहर से यदि कोई क्षेत्र शांतिपूर्ण समझौते या जनइच्छा से भारत का हिस्सा बनना चाहे, तो संसद के पास उसे जोड़ने की पूर्ण कानूनी शक्ति हो।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "3D symbolic editorial illustration of a flexible golden constitutional framework radiating protective light over a stylized map of India welcoming an incoming peaceful territory.",
+          "search_queries": [
+            "3D symbolic editorial illustration federal union",
+            "constitutional framework welcoming state 3D graphic",
+            "flexible federation concept art India map"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Educational Graphic Archives"
+          ],
+          "fallback_queries": [
+            "symbolic 3D map India federal expansion",
+            "constitutional law integration illustration"
+          ],
+          "motion": "Slow zoom out revealing the protective golden light over the map.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constituent Assembly Debates Volume VII 17 November 1948 page 432",
+      "alternate_search_queries": [
+        "Official transcript PDF Constituent Assembly Draft Article 2",
+        "Sansad digital library Constituent Assembly debate page 432"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "संशोधन इतिहास: कानूनी रूप से यह जानना बेहद जरूरी है कि अनुच्छेद 2 के अपने मूल पाठ में संविधान लागू होने के बाद से कोई प्रत्यक्ष संशोधन नहीं किया गया है। हालांकि, ऐतिहासिक रूप से सिक्किम को भारत में शामिल करने के लिए संविधान (पैंतीसवां संशोधन) अधिनियम, 1974 द्वारा अनुच्छेद 2A और दसवीं अनुसूची जोड़ी गई थी, जिसके तहत सिक्किम को एक 'सहबद्ध राज्य' (Associate State) का दर्जा दिया गया था। इसके तुरंत बाद, संविधान (छत्तीसवां संशोधन) अधिनियम, 1975 के माध्यम से सिक्किम को भारत का 22वां पूर्ण राज्य बना दिया गया, अनुच्छेद 2A और दसवीं अनुसूची को हटा दिया गया, और अनुच्छेद 371F जोड़ा गया।",
+      "shots": [
+        {
+          "shot_id": "scene_6_shot_1",
+          "script_text": "कानूनी रूप से यह जानना बेहद जरूरी है कि अनुच्छेद 2 के अपने मूल पाठ में संविधान लागू होने के बाद से कोई प्रत्यक्ष संशोधन नहीं किया गया है। हालांकि, ऐतिहासिक रूप से सिक्किम को भारत में शामिल करने के लिए संविधान (पैंतीसवां संशोधन) अधिनियम, 1974 द्वारा अनुच्छेद 2A और दसवीं अनुसूची जोड़ी गई थी, जिसके तहत सिक्किम को एक 'सहबद्ध राज्य' (Associate State) का दर्जा दिया गया था।",
+          "duration_seconds": 10.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "Isometric 3D educational infographic timeline showing pristine Article 2 text on the central spine, branching off to show the 35th Amendment Act 1974 temporary insertion of Article 2A for Associate State status.",
+          "search_queries": [
+            "isometric 3D timeline amendment history diagram",
+            "constitutional amendment tree 35th amendment graphic",
+            "educational timeline infographic Indian constitution"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Educational Infographic Archives"
+          ],
+          "fallback_queries": [
+            "3D amendment timeline concept graphic",
+            "isometric law timeline illustration"
+          ],
+          "motion": "Smooth horizontal tracking shot following the timeline branch.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_6_shot_2",
+          "script_text": "इसके तुरंत बाद, संविधान (छत्तीसवां संशोधन) अधिनियम, 1975 के माध्यम से सिक्किम को भारत का 22वां पूर्ण राज्य बना दिया गया, अनुच्छेद 2A और दसवीं अनुसूची को हटा दिया गया, और अनुच्छेद 371F जोड़ा गया।",
+          "duration_seconds": 10.0,
+          "asset_type": "image",
+          "visual_purpose": "source_evidence_context",
+          "visual_description": "High-resolution clean PDF document screenshot of the Constitution (Thirty-sixth Amendment) Act, 1975 Gazette PDF text inserting Article 371F and admitting Sikkim as the 22nd State of India.",
+          "search_queries": [
+            "Constitution Thirty-sixth Amendment Act 1975 official PDF",
+            "Gazette of India 36th Amendment Act 1975 text",
+            "Legislative Department 36th Amendment Act Gazette screenshot"
+          ],
+          "preferred_sources": [
+            "Legislative Department Government of India",
+            "Official Gazette Archives"
+          ],
+          "fallback_queries": [
+            "Constitution 36th Amendment Act official PDF text",
+            "Gazette PDF Sikkim 22nd state amendment 1975"
+          ],
+          "motion": "Static document viewer framing with subtle zoom on Section 2 inserting Sikkim entry in First Schedule.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "isometric 3D timeline amendment history diagram",
+      "alternate_search_queries": [
+        "constitutional amendment tree 35th amendment graphic",
+        "educational timeline infographic Indian constitution"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "अदालत की व्याख्या (Case Law): क्या संसद की यह शक्ति पूरी तरह से असीमित है? इस पर सुप्रीम कोर्ट ने आर.सी. पौड्याल बनाम भारत संघ (1993) के ऐतिहासिक मामले में स्पष्ट किया कि हालांकि अनुच्छेद 2 के तहत संसद को व्यापक अधिकार दिए गए हैं, लेकिन 'जैसा वह ठीक समझे' (as it thinks fit) वाली शक्ति अनियंत्रित या निरंकुश नहीं है। सुप्रीम कोर्ट ने निर्णय दिया कि संसद द्वारा लगाई जाने वाली शर्तें भारतीय संविधान के बुनियादी ढांचे (Basic Features) और मौलिक सिद्धांतों के विपरीत नहीं हो सकतीं।",
+      "shots": [
+        {
+          "shot_id": "scene_7_shot_1",
+          "script_text": "अदालत की व्याख्या (Case Law): क्या संसद की यह शक्ति पूरी तरह से असीमित है? इस पर सुप्रीम कोर्ट ने आर.सी. पौड्याल बनाम भारत संघ (1993) के ऐतिहासिक मामले में स्पष्ट किया",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_purpose": "source_evidence_context",
+          "visual_description": "High-resolution clean PDF page screenshot of page 5 of the official Supreme Court judgment in R.C. Poudyal v. Union of India (1993) from SCI JUDIS PDF.",
+          "search_queries": [
+            "RC Poudyal v Union of India 1993 Supreme Court judgment PDF page 5",
+            "Supreme Court judgment JUDIS PDF RC Poudyal 1993 page 5",
+            "Official Supreme Court judgment PDF RC Poudyal text"
+          ],
+          "preferred_sources": [
+            "Supreme Court of India JUDIS",
+            "e-SCR Official Archives"
+          ],
+          "fallback_queries": [
+            "RC Poudyal judgment Supreme Court official PDF",
+            "1993 SCR 1 891 judgment page 5 PDF"
+          ],
+          "motion": "Static document viewer framing highlighting paragraph on constitutional limitations under Article 2.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_7_shot_2",
+          "script_text": "कि हालांकि अनुच्छेद 2 के तहत संसद को व्यापक अधिकार दिए गए हैं, लेकिन 'जैसा वह ठीक समझे' (as it thinks fit) वाली शक्ति अनियंत्रित या निरंकुश नहीं है। सुप्रीम कोर्ट ने निर्णय दिया कि संसद द्वारा लगाई जाने वाली शर्तें भारतीय संविधान के बुनियादी ढांचे (Basic Features) और मौलिक सिद्धांतों के विपरीत नहीं हो सकतीं।",
+          "duration_seconds": 10.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "3D educational diagram showing golden balance scales outside the Supreme Court building of India, balancing a legislative document on one side against a glowing 3D pillar representing the Basic Structure doctrine.",
+          "search_queries": [
+            "3D Supreme Court scales of justice basic structure pillar",
+            "constitutional basic structure doctrine 3D artwork",
+            "Supreme Court of India 3D legal scales balance"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Legal Art Archives"
+          ],
+          "fallback_queries": [
+            "3D justice scales Supreme Court concept",
+            "basic structure doctrine legal illustration"
+          ],
+          "motion": "Slow upward tilt from the base of the scales to the Supreme Court dome.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "RC Poudyal v Union of India 1993 Supreme Court judgment PDF page 5",
+      "alternate_search_queries": [
+        "Supreme Court judgment JUDIS PDF RC Poudyal 1993 page 5",
+        "Official Supreme Court judgment PDF RC Poudyal text"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "नागरिक-केंद्रित उदाहरण: इसका सबसे बेहतरीन और जीवंत उदाहरण सिक्किम का भारत में विलय है। वर्ष 1974-1975 में सिक्किम की जनता की लोकतांत्रिक इच्छा और जनमत संग्रह के बाद, संसद ने कानूनी प्रक्रिया के तहत सिक्किम को भारत का अभिन्न अंग बनाया, जिससे वहां के नागरिकों को भारतीय नागरिकों के समान मौलिक अधिकार, लोकतांत्रिक स्वतंत्रता और विकास के अवसर प्राप्त हुए।",
+      "shots": [
+        {
+          "shot_id": "scene_8_shot_1",
+          "script_text": "इसका सबसे बेहतरीन और जीवंत उदाहरण सिक्किम का भारत में विलय है। वर्ष 1974-1975 में सिक्किम की जनता की लोकतांत्रिक इच्छा और जनमत संग्रह के बाद, संसद ने कानूनी प्रक्रिया के तहत सिक्किम को भारत का अभिन्न अंग बनाया,",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_purpose": "atmosphere",
+          "visual_description": "Authentic archival historical photograph or scenic documentary imagery beat of the Gangtok valley in Sikkim during the 1975 period, showing local citizens participating in civic assemblies.",
+          "search_queries": [
+            "Sikkim Gangtok historic 1975 referendum archive photo",
+            "Sikkim citizens voting democratic assembly 1975 historical",
+            "Gangtok Sikkim landscape 1970s documentary photo"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Photo Division Government of India",
+            "Sikkim State Archives"
+          ],
+          "fallback_queries": [
+            "Sikkim historic democracy rally 1975 photo",
+            "Gangtok valley historical archival view"
+          ],
+          "motion": "Slow horizontal pan across the historic Himalayan landscape and civic scene.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_8_shot_2",
+          "script_text": "जिससे वहां के नागरिकों को भारतीय नागरिकों के समान मौलिक अधिकार, लोकतांत्रिक स्वतंत्रता और विकास के अवसर प्राप्त हुए।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "Warm 3D educational concept illustration of diverse Sikkimese citizens engaging in voting, education, and civic development, framed by glowing icons of Fundamental Rights and equality.",
+          "search_queries": [
+            "3D educational illustration civic rights equality India",
+            "fundamental rights democratic freedom 3D artwork",
+            "citizens voting civic opportunities graphic illustration"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Educational Graphic Archives"
+          ],
+          "fallback_queries": [
+            "democratic rights citizens 3D concept illustration",
+            "fundamental rights icons civic equality graphic"
+          ],
+          "motion": "Gentle zoom in towards the central grouping of citizens and rights icons.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Sikkim Gangtok historic 1975 referendum archive photo",
+      "alternate_search_queries": [
+        "Sikkim citizens voting democratic assembly 1975 historical",
+        "Gangtok Sikkim landscape 1970s documentary photo"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "इस प्रकार अनुच्छेद 2 यह सुनिश्चित करता है कि भारत की संप्रभुता और भौगोलिक अखंडता सुरक्षित रहते हुए, देश शांतिपूर्ण और संवैधानिक तरीकों से नए क्षेत्रों का स्वागत कर सके। संविधान की अगली कड़ी में हम अनुच्छेद 3 पर चर्चा करेंगे। धन्यवाद!",
+      "shots": [
+        {
+          "shot_id": "scene_9_shot_1",
+          "script_text": "इस प्रकार अनुच्छेद 2 यह सुनिश्चित करता है कि भारत की संप्रभुता और भौगोलिक अखंडता सुरक्षित रहते हुए, देश शांतिपूर्ण और संवैधानिक तरीकों से नए क्षेत्रों का स्वागत कर सके।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "Clean 3D render of the Ashoka Lion Capital national emblem of India glowing with golden light above a stylized map of India, symbolizing national sovereignty and territorial integrity.",
+          "search_queries": [
+            "3D Ashoka Lion Capital emblem India map",
+            "National Emblem of India 3D render golden light",
+            "sovereignty territorial integrity 3D concept art"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Government Design Open Archives"
+          ],
+          "fallback_queries": [
+            "3D Ashoka emblem on Indian map graphic",
+            "National emblem India 3D glowing render"
+          ],
+          "motion": "Slow upward camera pedestal movement admiring the Ashoka emblem.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "scene_9_shot_2",
+          "script_text": "संविधान की अगली कड़ी में हम अनुच्छेद 3 पर चर्चा करेंगे। धन्यवाद!",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_purpose": "explanatory_visual",
+          "visual_description": "Isometric educational studio end-card visual showing the leather-bound book of the Constitution turning page smoothly from Article 2 to Article 3 on a warm mahogany table.",
+          "search_queries": [
+            "isometric 3D constitution book turning page",
+            "educational legal series end card 3D concept",
+            "Constitution of India book turning page studio render"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Educational Graphic Archives"
+          ],
+          "fallback_queries": [
+            "3D constitution book turning page graphic",
+            "legal video end card illustration 3D"
+          ],
+          "motion": "Slow pull back to complete end-card framing as the page turns.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3D Ashoka Lion Capital emblem India map",
+      "alternate_search_queries": [
+        "National Emblem of India 3D render golden light",
+        "sovereignty territorial integrity 3D concept art"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Constitution of India book on lectern",
+    "3D map diagram India state boundaries",
+    "India Code Constitution PDF page 2 Article 2",
+    "3D architectural model Indian Parliament exterior",
+    "isometric 3D territory admission diagram",
+    "3D cutaway cross section new state development",
+    "3D gavel and legal scroll charter",
+    "Constituent Assembly Debates Volume VII 17 November 1948 page 432",
+    "Dr BR Ambedkar addressing Constituent Assembly 1948 photo",
+    "3D symbolic editorial illustration federal union",
+    "isometric 3D timeline amendment history diagram",
+    "Constitution Thirty-sixth Amendment Act 1975 official PDF",
+    "RC Poudyal v Union of India 1993 Supreme Court judgment PDF page 5",
+    "3D Supreme Court scales of justice basic structure pillar",
+    "Sikkim Gangtok historic 1975 referendum archive photo",
+    "3D educational illustration civic rights equality India",
+    "3D Ashoka Lion Capital emblem India map",
+    "isometric 3D constitution book turning page"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}

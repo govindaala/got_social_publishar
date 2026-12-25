@@ -139,7 +139,13 @@ def load_registry(path=None):
 def choose_next_action(latest, progress, registry):
     """A confirmed social publication anchors resume; QA completion alone never advances."""
     sequence = registry.get("sequence") or []
-    active_ids = [str(x["id"]) for x in sequence if x.get("status") == "present"]
+    # Registry builder emits "present" for provisions printed in the current text.
+    # Some validated fixtures/older registries use "active". Treat both as selectable;
+    # only explicitly omitted historical provisions are skipped.
+    active_ids = [
+        str(x["id"]) for x in sequence
+        if str(x.get("status", "")).lower() in {"present", "active"}
+    ]
     if latest is None:
         if str(progress.get("article_status")) == "complete":
             return {"action": "await_publication_confirmation",

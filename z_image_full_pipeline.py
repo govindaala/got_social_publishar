@@ -76,47 +76,85 @@ def _enforce_educational_style(value: str) -> str:
     return prompt
 
 
-def build():
+def build(phase="full", target_keys=None):
+    """Build the storyboard first, then create FLUX prompts only for requested uncovered shots."""
     OUT.mkdir(parents=True, exist_ok=True)
-    cached = base.load_checkpoint("production_input")
     cached_path = OUT / "production_input.json"
-    if isinstance(cached, dict) and cached.get("jobs"):
-        cached_path.write_text(json.dumps(cached, ensure_ascii=False, indent=2), encoding="utf-8")
-        print("PRODUCTION_INPUT_SKIPPED: completed checkpoint already exists", flush=True)
-        return cached_path
 
-    history = []  # Constitution progress is tracked separately; never read legacy political-topic history.
-    research, script = base.discover_unique_script(history)
-    plan = base.make_visual_plan(script, research)
-    scenes = plan.get("scenes") or []
-    if not scenes:
-        raise RuntimeError("Storyboard has no scenes")
+    if phase == "flux":
+        cached = base.load_checkpoint("production_input")
+        if not isinstance(cached, dict) or not cached.get("visual_plan"):
+            raise RuntimeError("Storyboard checkpoint is missing; cannot build missing-shot FLUX prompts.")
+        script = cached["script"]
+        research = cached.get("research", {})
+        plan = cached["visual_plan"]
+        scenes = plan.get("scenes") or []
+        wanted = {(int(x[0]), str(x[1])) for x in (target_keys or [])}
+        if not wanted:
+            raise RuntimeError("FLUX phase requires at least one uncovered scene/shot key.")
+        jobs = [dict(job) for job in cached.get("jobs", [])
+                if (int(job.get("scene_no") or 0), str(job.get("shot_id") or "")) in wanted]
+        actual = {(int(job["scene_no"]), str(job["shot_id"])) for job in jobs}
+        if actual != wanted:
+            raise RuntimeError(f"Requested missing-shot IDs do not match storyboard; missing={sorted(wanted-actual)}, extra={sorted(actual-wanted)}")
+        print("FLUX_PROMPT_SCOPE_ONLY_UNCOVERED_SHOTS:", sorted(wanted), flush=True)
+    elif phase in {"storyboard", "full"}:
+        cached = base.load_checkpoint("production_input")
+        if phase == "full" and isinstance(cached, dict) and cached.get("jobs"):
+            cached_path.write_text(json.dumps(cached, ensure_ascii=False, indent=2), encoding="utf-8")
+            print("PRODUCTION_INPUT_SKIPPED: completed checkpoint already exists", flush=True)
+            return cached_path
 
-    jobs = []
-    for scene_index, scene in enumerate(scenes, 1):
-        scene_no = int(scene.get("scene_no") or scene_index)
-        shots = scene.get("shots") or []
-        if not shots:
-            shots = [{
-                "shot_id": f"{scene_no:02d}A",
-                "script_text": scene.get("narration_excerpt", ""),
-                "visual_description": scene.get("visual_description", ""),
-                "duration_seconds": 6
-            }]
-            scene["shots"] = shots
-        for shot_index, shot in enumerate(shots, 1):
-            shot_id = str(shot.get("shot_id") or f"{scene_no:02d}{chr(64 + shot_index)}")
-            shot["shot_id"] = shot_id
-            shot["asset_type"] = "video" if str(shot.get("asset_type","image")).lower()=="video" else "image"
-            jobs.append({
-                "scene_no": scene_no, "shot_id": shot_id,
-                "script_text": _shot_narration(shot, scene),
-                "visual_description": _clean(shot.get("visual_description") or scene.get("visual_description")),
-                "duration_seconds": float(shot.get("duration_seconds") or 6),
-                "motion": shot.get("motion") or "slow_zoom_in"
-            })
+        history = []  # Constitution progress is tracked separately; never read legacy political-topic history.
+        research, script = base.discover_unique_script(history)
+        plan = base.make_visual_plan(script, research)
+        scenes = plan.get("scenes") or []
+        if not scenes:
+            raise RuntimeError("Storyboard has no scenes")
 
-    result = base.load_checkpoint("flux_prompts_initial")
+        jobs = []
+        for scene_index, scene in enumerate(scenes, 1):
+            scene_no = int(scene.get("scene_no") or scene_index)
+            shots = scene.get("shots") or []
+            if not shots:
+                shots = [{
+                    "shot_id": f"{scene_no:02d}A",
+                    "script_text": scene.get("narration_excerpt", ""),
+                    "visual_description": scene.get("visual_description", ""),
+                    "duration_seconds": 6
+                }]
+                scene["shots"] = shots
+            for shot_index, shot in enumerate(shots, 1):
+                shot_id = str(shot.get("shot_id") or f"{scene_no:02d}{chr(64 + shot_index)}")
+                shot["shot_id"] = shot_id
+                shot["asset_type"] = "video" if str(shot.get("asset_type","image")).lower()=="video" else "image"
+                jobs.append({
+                    "scene_no": scene_no, "shot_id": shot_id,
+                    "script_text": _shot_narration(shot, scene),
+                    "visual_description": _clean(shot.get("visual_description") or scene.get("visual_description")),
+                    "duration_seconds": float(shot.get("duration_seconds") or 6),
+                    "motion": shot.get("motion") or "slow_zoom_in"
+                })
+
+        if phase == "storyboard":
+            package = {
+                "script": script, "research": research, "visual_plan": plan, "jobs": jobs,
+                "settings": {"enable_chatterbox": os.getenv("CHATTERBOX_ENABLED", "true").lower() == "true"}
+            }
+            script["visual_plan"] = plan
+            cached_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            (OUT / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+            (OUT / "visual_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+            base.save_checkpoint("production_input", package)
+            print("STORYBOARD_READY_WITHOUT_FLUX_PROMPTS: scenes=", len(scenes), "shots=", len(jobs), flush=True)
+            return cached_path
+    else:
+        raise ValueError("phase must be one of: storyboard, flux, full")
+
+    import hashlib
+    stage_digest = hashlib.sha1("|".join(f"{x['scene_no']}:{x['shot_id']}" for x in jobs).encode("utf-8")).hexdigest()[:12]
+    stage_key = "flux_prompts_" + stage_digest
+    result = base.load_checkpoint(stage_key + "_initial")
     if not isinstance(result, dict):
         prompt = (
             "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi Constitution education video. "
@@ -147,13 +185,13 @@ def build():
         if not isinstance(result.get("prompts"), list):
             raise RuntimeError("Gemini image prompts are not a JSON list.")
         save = {"result": result, "model": prompt_model}
-        base.save_checkpoint("flux_prompts_initial", save)
+        base.save_checkpoint(stage_key + "_initial", save)
     else:
         result, prompt_model = result["result"], result["model"]
         print("FLUX_PROMPT_GENERATION_SKIPPED: completed checkpoint already exists", flush=True)
     returned = result["prompts"]
 
-    review = base.load_checkpoint("flux_prompt_review")
+    review = base.load_checkpoint(stage_key + "_review")
     if not isinstance(review, dict):
         review_prompt = (
             "You are an independent QA reviewer for FLUX Constitution education visuals. Review every prompt against "
@@ -170,13 +208,13 @@ def build():
         review["model_used"] = review_model
         if not isinstance(review.get("approved"), bool) or not isinstance(review.get("issues"), list):
             raise RuntimeError("Gemini FLUX prompt review returned an invalid schema.")
-        base.save_checkpoint("flux_prompt_review", review)
+        base.save_checkpoint(stage_key + "_review", review)
     else:
         review_model = review.get("model_used", "")
         print("FLUX_PROMPT_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
 
     if not review["approved"] or review["issues"]:
-        revised = base.load_checkpoint("flux_prompts_revised")
+        revised = base.load_checkpoint(stage_key + "_revised")
         if not isinstance(revised, dict):
             revision_prompt = (
                 "Revise these FLUX image prompts using the QA findings. Preserve every scene_no and shot_id exactly once, "
@@ -192,10 +230,10 @@ def build():
             revised, revision_model = base._generate_json(revision_prompt, "FLUX_PROMPT_REVISION", task="image_prompt_revision")
             if not isinstance(revised.get("prompts"), list):
                 raise RuntimeError("Gemini FLUX prompt revision did not return a prompt list.")
-            base.save_checkpoint("flux_prompts_revised", {"result": revised, "model": revision_model})
+            base.save_checkpoint(stage_key + "_revised", {"result": revised, "model": revision_model})
         else:
             revised, revision_model = revised["result"], revised["model"]
-        final_review = base.load_checkpoint("flux_prompt_final_review")
+        final_review = base.load_checkpoint(stage_key + "_final_review")
         if not isinstance(final_review, dict):
             final_prompt = (
                 "Independently verify revised FLUX prompts against jobs and research. Return strict JSON "
@@ -206,7 +244,7 @@ def build():
             )
             final_review, final_model = base._generate_json(final_prompt, "FLUX_PROMPT_FINAL_REVIEW", task="image_prompt_review")
             final_review["model_used"] = final_model
-            base.save_checkpoint("flux_prompt_final_review", final_review)
+            base.save_checkpoint(stage_key + "_final_review", final_review)
         if (not final_review.get("approved") or final_review.get("issues")):
             raise RuntimeError("Revised FLUX prompts did not pass the final independent Gemini review; checkpoints retained.")
         returned = revised["prompts"]
@@ -228,6 +266,8 @@ def build():
     for scene in scenes:
         no = int(scene.get("scene_no") or 0)
         for shot in scene.get("shots", []):
+            if (no, str(shot.get("shot_id") or "")) not in lookup:
+                continue
             value = lookup[(no, str(shot["shot_id"]))]
             # Normalize first: Gemini may return a concise but relevant prompt.
             # Deterministic framing and the mandatory educational-style contract
@@ -260,6 +300,8 @@ def build():
     final_jobs = []
     for scene in scenes:
         for shot in scene.get("shots", []):
+            if not shot.get("image_prompt"):
+                continue
             final_jobs.append({
                 "scene_no": int(scene.get("scene_no")), "shot_id": str(shot["shot_id"]),
                 "image_prompt": shot["image_prompt"],
@@ -274,13 +316,15 @@ def build():
         "script": script, "research": research, "visual_plan": plan, "jobs": final_jobs,
         "settings": {"enable_chatterbox": os.getenv("CHATTERBOX_ENABLED", "true").lower() == "true"}
     }
-    cached_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path = OUT / ("flux_production_input.json" if phase == "flux" else "production_input.json")
+    output_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "visual_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
-    base.save_checkpoint("production_input", package)
-    print("FULL_SYSTEM_READY scenes=", len(scenes), "shots=", len(final_jobs), "prompt_model=", prompt_model, flush=True)
-    print("IMAGE_SEARCH_DISABLED: all shot images are generated by FLUX.2 Klein.", flush=True)
-    return cached_path
+    if phase != "flux":
+        base.save_checkpoint("production_input", package)
+    print("FLUX_PROMPTS_READY_FOR_UNCOVERED_SHOTS:" if phase == "flux" else "FULL_SYSTEM_READY",
+          "scenes=", len(scenes), "shots=", len(final_jobs), "prompt_model=", prompt_model, flush=True)
+    return output_path
 
 if __name__ == "__main__":
     build()

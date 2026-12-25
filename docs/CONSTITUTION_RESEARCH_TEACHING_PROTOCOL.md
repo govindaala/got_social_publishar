@@ -21,6 +21,17 @@ For each provision, independently research:
 
 Use Exa for discovery, not as final legal authority. Search each material issue separately. Search official primary sources first and then use secondary sources to discover leads. Search for contrary authority, later amendments, overruling, stays, and conflicting interpretations. Re-run targeted searches whenever a source is missing, stale, contradictory, secondary-only, or lacks the exact passage/locator. Gemini may synthesize only the retrieved source bundle and must never claim it browsed independently.
 
+### Open-web discovery and browser retrieval
+- Do not maintain a closed allowlist of research websites. Exa discovers candidate URLs; Gemini's independent gap review may recommend additional domains and precise site-scoped searches for each unresolved question.
+- Consider legal journalism (including LiveLaw, Bar & Bench and comparable specialist portals), law firms, university law reviews, academic journals, research institutes, specialist publishers, books and reputable archives. The list is illustrative, not exhaustive.
+- Gemini must return recommended website objects with domain, rationale, unresolved gap and a targeted query. Convert only syntactically valid domains into Exa site-scoped searches; never fetch a Gemini-invented URL directly.
+- Open only URLs returned by Exa. Browser retrieval extracts actual HTML article text or PDF text, stores the final URL, retrieval status, source classification and extracted text, and logs failures. Unsafe/private-network URLs and unsafe redirects must be blocked.
+- Browser extraction is retrieval, not legal verification. A website's domain/category is only a candidate classification; Gemini and independent QA must inspect the actual document, issuer, date, case number and primary/secondary status.
+- LiveLaw, Bar & Bench and similar reporting may identify judgments, developments and useful quotations, but a news report cannot replace the original judgment, Act, Gazette or official parliamentary record for a legal holding or statutory text.
+- Keep both Exa discovery text and browser-extracted text. Evidence quotes must be present in the retrieved source text. Quote matching may normalize whitespace and line breaks only; it must not rewrite words, punctuation or word order.
+- On resumed runs, upgrade older Exa-only source checkpoints by browser-fetching their already-discovered URLs before legal review or evidence generation.
+
+
 ### Adaptive search and anti-repetition contract
 - Maintain a persistent search ledger per provision containing every attempted query, cycle, status, returned result count, new-source count, and failure reason.
 - Maintain a canonical source registry keyed by normalized URL; record title, issuing authority, source type, date, and the claims/passages each source supports.

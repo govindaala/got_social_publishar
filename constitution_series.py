@@ -190,7 +190,9 @@ def build_article_episode(history=None):
     draft["research_scope"] = "भारतीय संविधान — अनुच्छेद 1"
     draft["article_number"] = "1"
     draft["article_complete"] = bool(draft.get("article_complete")) and not draft.get("remaining_learning_objectives")
-    required_dimensions = {"official_current_text", "clause_explanation", "historical_background",\n                           "verified_amendment_history", "relevant_case_law", "citizen_examples", "source_traceability"}\n    cumulative_coverage = set(state.get("article_coverage", []))\n    cumulative_coverage.update(x for x in (draft.get("covered_dimensions") or []) if isinstance(x, str))\n    state["article_coverage"] = sorted(cumulative_coverage)\n    missing_dimensions = sorted(required_dimensions - cumulative_coverage)\n    draft["remaining_required_dimensions"] = missing_dimensions\n    draft["article_complete"] = not missing_dimensions and not draft.get("remaining_learning_objectives")\n    draft["episode_number"] = len(state.get("episodes", [])) + 1\n    state["episodes"].append({"article":"1","title":draft["title"],
+    required_dimensions = {"official_current_text", "clause_explanation", "historical_background",
+                           "verified_amendment_history", "relevant_case_law", "citizen_examples", "source_traceability"}
+    cumulative_coverage = set(state.get("article_coverage", []))\n    cumulative_coverage.update(x for x in (draft.get("covered_dimensions") or []) if isinstance(x, str))\n    state["article_coverage"] = sorted(cumulative_coverage)\n    missing_dimensions = sorted(required_dimensions - cumulative_coverage)\n    draft["remaining_required_dimensions"] = missing_dimensions\n    draft["article_complete"] = not missing_dimensions and not draft.get("remaining_learning_objectives")\n    draft["episode_number"] = len(state.get("episodes", [])) + 1\n    state["episodes"].append({"article":"1","title":draft["title"],
        "learning_objective":draft["learning_objective"],"source_urls":draft["source_urls"],
        "status":"qa_approved","created_at":datetime.now(timezone.utc).isoformat()})
     if draft["article_complete"]:
@@ -199,7 +201,7 @@ def build_article_episode(history=None):
     else:
         state["article_status"] = "in_progress"
     state["research_cycles"] = research.get("cycle", 1)
-    state["draft_episode"] = draft
+    state["draft_episode"] = None
     save_state(state, sha)
     print("CONSTITUTION_ARTICLE_1_EPISODE_QA_APPROVED; ARTICLE_STATUS:", state["article_status"], flush=True)
     return research, draft

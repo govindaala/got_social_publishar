@@ -20,9 +20,17 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
 
     def test_exa_followups_are_required_for_research_gaps(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
-        self.assertIn("for cycle in range(int(research.get(\"cycle\", 1)), 5):", source)
+        self.assertIn("first_cycle = max(1, int(research.get(\"cycle\", 1)))", source)
+        self.assertIn("for review_attempt in range(4):", source)
+        self.assertIn("cycle = first_cycle + review_attempt", source)
         self.assertIn("if not queries:", source)
         self.assertIn("refusing to invent missing law", source)
+
+    def test_narration_has_no_fixed_word_count_limit(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertNotIn("len(str(draft[\"narration\"]).split()) < 200", source)
+        self.assertNotIn("shorter than 200 words", source)
+        self.assertIn("There is NO fixed word limit", source)
 
     def test_no_unverified_source_urls_can_enter_script(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")

@@ -9,13 +9,6 @@ on:
       - "tests/**"
       - ".github/workflows/space-reels-parallel-production.yml"
       - ".github/workflows/visual-pipeline-validation.yml"
-  push:
-    branches:
-      - "main"
-      - "fix/production-visual-evidence-editing"
-      - "rebuild/constitution-series"
-permissions:
-  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest

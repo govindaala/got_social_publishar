@@ -1052,6 +1052,12 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                         url = str(result.get("url", "")).strip()
                         if not url or url in {x.get("url") for x in records}:
                             continue
+                        if media_type == "image":
+                            rejection = _image_candidate_rejection(
+                                url, result.get("title", ""), result.get("description", ""), query)
+                            if rejection:
+                                print("IMAGE_CANDIDATE_REJECTED:", source_name, rejection, url[:150], flush=True)
+                                continue
                         slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
                         ext = Path(urlparse(url).path).suffix.lower()
                         if media_type == "image":
@@ -1073,6 +1079,14 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                                 downloaded = _screenshot_public_page_image(source_page, url, screenshot_target)
                         if not downloaded:
                             continue
+                        if media_type == "image":
+                            rejection = _image_candidate_rejection(
+                                url, result.get("title", ""), result.get("description", ""), query,
+                                int(downloaded.get("width") or 0), int(downloaded.get("height") or 0))
+                            if rejection:
+                                Path(downloaded["file"]).unlink(missing_ok=True)
+                                print("IMAGE_FILE_REJECTED:", source_name, rejection, url[:150], flush=True)
+                                continue
                         if downloaded["sha256"] in hashes:
                             Path(downloaded["file"]).unlink(missing_ok=True)
                             continue

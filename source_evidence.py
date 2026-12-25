@@ -137,8 +137,9 @@ def capture_evidence_passages(passages, output_dir):
         title = _norm(item["source_title"])[:110]
         draw.text((42, 28), title, fill=(20, 28, 40), font=font)
         draw.text((42, 70), locator_label[:150], fill=(75, 85, 100), font=small)
-        passage_image.thumbnail((1536, 930), Image.Resampling.LANCZOS)
-        canvas.paste(passage_image, ((1620-passage_image.width)//2, 125))
+        draw.text((42, 98), urlparse(url).netloc[:150], fill=(95, 105, 120), font=small)
+        passage_image.thumbnail((1536, 900), Image.Resampling.LANCZOS)
+        canvas.paste(passage_image, ((1620-passage_image.width)//2, 145))
         path = output_dir / f"evidence_{index:03d}_{name}.png"
         canvas.save(path, format="PNG", optimize=True)
         assets.append({

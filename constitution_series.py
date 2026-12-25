@@ -85,8 +85,22 @@ def _normalized_quote_text(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
-def _source_text(item):
-    return str(item.get("browser_text") or item.get("text") or "")
+def _source_text_candidates(item):
+    """Return every independently retrieved text version; browser extraction may be partial."""
+    candidates = []
+    for key in ("browser_text", "text"):
+        value = str(item.get(key) or "")
+        if value and value not in candidates:
+            candidates.append(value)
+    return candidates
+
+
+def _quote_matches_source(item, quote):
+    normalized_quote = _normalized_quote_text(quote)
+    if len(normalized_quote) < 35:
+        return False
+    return any(normalized_quote in _normalized_quote_text(text)
+               for text in _source_text_candidates(item))
 
 
 def _website_followup_queries(websites):
@@ -382,9 +396,17 @@ def build_article_episode(history=None):
                 raise ValueError(f"Evidence passage {index} missing: {', '.join(missing_evidence)}")
             if item["source_url"] not in valid_source_records or item["source_url"] not in draft["source_urls"]:
                 raise ValueError(f"Evidence passage {index} cites a URL not retained in the verified episode source register.")
-            source_text = _source_text(valid_source_records[item["source_url"]])
-            if len(_normalized_quote_text(item["exact_quote"])) < 35 or _normalized_quote_text(item["exact_quote"]) not in _normalized_quote_text(source_text):
-                raise ValueError(f"Evidence passage {index} quote is not an exact extract from the supplied source text.")
+            source_record = valid_source_records[item["source_url"]]
+            if not _quote_matches_source(source_record, item["exact_quote"]):
+                versions = _source_text_candidates(source_record)
+                print("EVIDENCE_QUOTE_MISMATCH:",
+                      json.dumps({"passage": index, "source_url": item["source_url"],
+                                  "source_title": item.get("source_title"),
+                                  "quote": item["exact_quote"],
+                                  "browser_status": source_record.get("browser_status"),
+                                  "text_lengths": [len(value) for value in versions]},
+                                 ensure_ascii=False), flush=True)
+                raise ValueError(f"Evidence passage {index} quote is not an exact extract from any retrieved version of the cited source.")
             if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
                 raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
         draft["model_used"] = model

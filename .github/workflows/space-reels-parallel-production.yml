@@ -44,7 +44,7 @@ jobs:
       - name: Preflight both isolated Kaggle notebooks and runner before any GPU request
         run: |
           set -euo pipefail
-          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py series_publication.py source_evidence.py research_sources.py scripts/run_kaggle_notebook.py scripts/build_constitution_registry.py scripts/reconcile_constitution_article1.py
+          python -m py_compile model_watchdog.py z_image_base_pipeline.py z_image_full_pipeline.py series_publication.py source_evidence.py research_sources.py scripts/run_kaggle_notebook.py scripts/build_constitution_registry.py scripts/reconcile_constitution_article1.py
           python - <<'PY'
           import ast,json,pathlib
           expected={

@@ -63,7 +63,7 @@ def _enforce_educational_style(value: str) -> str:
         prompt = re.sub(pattern, replacement, prompt, flags=re.IGNORECASE)
     prompt = _clean(prompt)
     suffix = (
-        "Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; "
+        "Mandatory visual treatment: research-grounded 3D editorial illustration / constitutional explainer; "
         "use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section "
         "only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. "
         "Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, "
@@ -85,7 +85,7 @@ def build():
         print("PRODUCTION_INPUT_SKIPPED: completed checkpoint already exists", flush=True)
         return cached_path
 
-    history = []  # Constitution progress is tracked separately; never read political-topic history.
+    history = []  # Constitution progress is tracked separately; never read legacy political-topic history.
     research, script = base.discover_unique_script(history)
     plan = base.make_visual_plan(script, research)
     scenes = plan.get("scenes") or []
@@ -253,7 +253,7 @@ def build():
             build._recent_camera_motions = recent
             shot["motion"] = requested_motion
 
-    plan["visual_style"] = "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
+    plan["visual_style"] = "Research-grounded 3D editorial illustration and constitutional explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
     plan["continuity_guide"] = _clean(result.get("continuity_guide")) or "Keep recurring subjects and locations visually consistent."
     plan["prompt_model"] = prompt_model
     script["visual_plan"] = plan

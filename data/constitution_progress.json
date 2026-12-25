@@ -96,9 +96,9 @@
       }
     ],
     "evidence_gaps": [],
-    "model_used": "gemini-3.5-flash-lite"
+    "model_used": "gemini-3.5-flash"
   },
-  "last_updated": "2026-12-25T14:05:54.950786+00:00",
+  "last_updated": "2026-12-25T14:10:07.146353+00:00",
   "skipped_articles": [
     "1"
   ],

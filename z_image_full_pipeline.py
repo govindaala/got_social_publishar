@@ -63,7 +63,7 @@ def _enforce_educational_style(value: str) -> str:
         prompt = re.sub(pattern, replacement, prompt, flags=re.IGNORECASE)
     prompt = _clean(prompt)
     suffix = (
-        "Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; "
+        "Mandatory visual treatment: research-grounded 3D editorial illustration / constitutional explainer; "
         "use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section "
         "only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. "
         "Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, "
@@ -132,7 +132,7 @@ def build():
             "(6) simple even explanatory lighting, (7) matte surfaces and restrained palette, "
             "and (8) landscape 3:2 framing with safe crop margins. "
             "Use compact technical English, but include enough concrete visual detail for FLUX.2 Klein to render "
-            "the intended shot without guessing. Compose every still as a motion-ready plate for later FFmpeg animation: keep the main subject away from frame edges, preserve clear foreground/midground/background separation, avoid tiny details, and leave enough surrounding scene for a 5-8% crop/zoom. Return camera_angle, depth_design, and camera_motion for each prompt. camera_motion must be one of slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax. Use clean 3D editorial illustration style, symbolic political visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections where relevant, matte surfaces, clean background, "
+            "the intended shot without guessing. Compose every still as a motion-ready plate for later FFmpeg animation: keep the main subject away from frame edges, preserve clear foreground/midground/background separation, avoid tiny details, and leave enough surrounding scene for a 5-8% crop/zoom. Return camera_angle, depth_design, and camera_motion for each prompt. camera_motion must be one of slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax. Use clean 3D editorial illustration style, symbolic constitutional and civic visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections where relevant, matte surfaces, clean background, "
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
             "scenes otherwise. Full-bleed landscape 3:2. Absolutely NO text of any kind: no letters, numbers, labels, captions; no typography, captions, subtitles or other text overlays are added at any stage; authentic source-page screenshots may retain their naturally visible webpage text. "
             "titles, legends, logos, watermarks, borders or UI. No captions, subtitles, titles or other text overlays at any later video-rendering stage. No cinematic or photorealistic-photo styling, "
@@ -253,7 +253,7 @@ def build():
             build._recent_camera_motions = recent
             shot["motion"] = requested_motion
 
-    plan["visual_style"] = "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
+    plan["visual_style"] = "Research-grounded 3D editorial illustration and constitutional explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
     plan["continuity_guide"] = _clean(result.get("continuity_guide")) or "Keep recurring subjects and locations visually consistent."
     plan["prompt_model"] = prompt_model
     script["visual_plan"] = plan

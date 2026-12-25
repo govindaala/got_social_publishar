@@ -1,7 +1,7 @@
 {
   "series": "Bharatiya Samvidhan",
   "current_article": "2",
-  "article_status": "in_progress",
+  "article_status": "complete",
   "completed_articles": [
     "1",
     "2"
@@ -50,6 +50,21 @@
       ],
       "status": "qa_approved",
       "created_at": "2026-12-25T14:51:44.770411+00:00"
+    },
+    {
+      "article": "2",
+      "title": "भारत का संविधान: अनुच्छेद 2 की गहन व्याख्या (नए राज्यों का प्रवेश, स्थापना और संवैधानिक सीमाएँ)",
+      "learning_objective": "भारतीय संविधान के अनुच्छेद 2 के सटीक वर्तमान पाठ, 'admit' और 'establish' शब्दों के अर्थ, संविधान सभा की पृष्ठभूमि (17 नवंबर 1948), संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 व संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 द्वारा सिक्किम के एकीकरण, आर.सी. पौड्याल (1993) मामले में सुप्रीम कोर्ट की व्याख्या तथा नागरिक-केंद्रित प्रभावों को सरल हिंदी में पूर्णतः समझना।",
+      "source_urls": [
+        "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+        "https://api.sci.gov.in/jonew/judis/12205.pdf",
+        "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf",
+        "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf",
+        "https://ruralindiaonline.org/library/resource/article-2-in-the-constituent-assembly-of-india-debates-proceedings-volume-vii---november-17-1948",
+        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf"
+      ],
+      "status": "qa_approved",
+      "created_at": "2026-12-25T16:38:38.278416+00:00"
     }
   ],
   "article_coverage": [
@@ -62,101 +77,8 @@
     "verified_amendment_history"
   ],
   "research_cycles": 5,
-  "draft_episode": {
-    "topic": "Article 2 of the Constitution of India",
-    "title": "भारत का संविधान: अनुच्छेद 2 की गहन व्याख्या (नए राज्यों का प्रवेश, स्थापना और संवैधानिक सीमाएँ)",
-    "narration": "नमस्कार साथियों! भारतीय संविधान की इस विशेष श्रृंखला में आपका स्वागत है। आज हम चर्चा करेंगे भारतीय संविधान के भाग 1 के अंतर्गत आने वाले बेहद महत्वपूर्ण 'अनुच्छेद 2' पर। आइए सबसे पहले अनुच्छेद 2 के सटीक वर्तमान पाठ को समझते हैं: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.' यानी, 'संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर, जो उसे ठीक लगें, संघ में नए राज्यों का प्रवेश या उनकी स्थापना कर सकेगी।' \n\nअब इस अनुच्छेद के मुख्य शब्दों और प्रावधानों को सरल हिंदी में समझते हैं। यहाँ दो मुख्य शक्तियाँ संसद को दी गई हैं—पहला है 'admit' यानी प्रवेश करना, जिसके तहत उन क्षेत्रों को भारतीय संघ में शामिल किया जाता है जो पहले से बाहर या स्वतंत्र अस्तित्व में थे। दूसरा है 'establish' यानी स्थापना करना, जिसके तहत ऐसे नए राज्यों का निर्माण किया जाता है जो पहले भारतीय संघ का हिस्सा नहीं थे। इसके साथ ही 'on such terms and conditions as it thinks fit' वाक्यांश संसद को यह अधिकार देता है कि वह नए राज्य को शामिल करते समय उचित शर्तें और नियम तय कर सके।\n\nऐतिहासिक पृष्ठभूमि की बात करें तो, संविधान सभा में 17 नवंबर 1948 को इस पर गहन चर्चा हुई थी और ड्राफ्ट अनुच्छेद 2 को बिना किसी संशोधन के स्वीकार किया गया था। इसके सबसे बड़े ऐतिहासिक उदाहरण के रूप में सिक्किम के एकीकरण को देखा जा सकता है। वर्ष 1974 के संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 द्वारा अनुच्छेद 2ए और दसवीं अनुसूची जोड़कर सिक्किम को 'सहबद्ध राज्य' (Associate State) का दर्जा दिया गया था। इसके पश्चात, सिक्किम की जनता की लोकतांत्रिक इच्छाओं और विधानसभा के प्रस्ताव के आधार पर, संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 के माध्यम से सिक्किम को भारत गणराज्य का 22वाँ पूर्ण राज्य बनाया गया तथा अनुच्छेद 2ए और दसवीं अनुसूची को निरस्त कर दिया गया।\n\nन्यायिक व्याख्या के संदर्भ में, ऐतिहासिक मुकदमे 'आर.सी. पौड्याल बनाम भारत संघ (1993)' में उच्चतम न्यायालय ने स्पष्ट किया कि यद्यपि अनुच्छेद 2 के तहत संसद की शक्ति बहुत व्यापक है, फिर भी यह शक्ति अनियंत्रित नहीं है। संसद द्वारा निर्धारित शर्तें भारतीय संविधानवाद के बुनियादी सिद्धांतों और मूल ढांचे के प्रतिकूल नहीं हो सकतीं।\n\nनागरिक-केंद्रित दृष्टियों से देखें तो अनुच्छेद 2 यह सुनिश्चित करता है कि जब भी कोई नया क्षेत्र भारत संघ में प्रवेश करता है या नया राज्य बनता है, तो वहाँ के निवासियों को भी भारत के अन्य नागरिकों के समान एकल नागरिकता, मौलिक अधिकार और लोकतांत्रिक सहभागिता के समान अवसर प्राप्त होते हैं।",
-    "caption": "भारतीय संविधान के अनुच्छेद 2 की पूरी व्याख्या: नए राज्यों का प्रवेश, स्थापना, सिक्किम का एकीकरण और सुप्रीम कोर्ट के फैसले।",
-    "hashtags": [
-      "#IndianConstitution",
-      "#Article2",
-      "#ConstitutionOfIndia",
-      "#IndianPolity",
-      "#LegalEducation",
-      "#SupremeCourt",
-      "#SikkimIntegration"
-    ],
-    "seo_keywords": [
-      "Article 2 of Constitution of India",
-      "Admission or establishment of new States",
-      "Article 2 Hindi explanation",
-      "RC Poudyal v Union of India",
-      "Thirty-sixth Amendment Act 1975",
-      "Thirty-fifth Amendment Act 1974",
-      "Constituent Assembly Debates 1948"
-    ],
-    "source_urls": [
-      "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
-      "https://api.sci.gov.in/jonew/judis/12205.pdf",
-      "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf",
-      "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf",
-      "https://ruralindiaonline.org/library/resource/article-2-in-the-constituent-assembly-of-india-debates-proceedings-volume-vii---november-17-1948",
-      "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf"
-    ],
-    "learning_objective": "भारतीय संविधान के अनुच्छेद 2 के सटीक वर्तमान पाठ, 'admit' और 'establish' शब्दों के अर्थ, संविधान सभा की पृष्ठभूमि (17 नवंबर 1948), संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 व संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 द्वारा सिक्किम के एकीकरण, आर.सी. पौड्याल (1993) मामले में सुप्रीम कोर्ट की व्याख्या तथा नागरिक-केंद्रित प्रभावों को सरल हिंदी में पूर्णतः समझना।",
-    "covered_dimensions": [
-      "official_current_text",
-      "clause_explanation",
-      "historical_background",
-      "verified_amendment_history",
-      "relevant_case_law",
-      "citizen_examples",
-      "source_traceability"
-    ],
-    "remaining_learning_objectives": [],
-    "article_complete": true,
-    "source_notes": "सभी विधिक दावे भारत के संविधान के आधिकारिक संस्करण, विधायी विभाग के प्राथमिक अभिलेखों, संसद की आधिकारिक डिबेट्स तथा उच्चतम न्यायालय के निर्णयों पर आधारित हैं।",
-    "evidence_passages": [
-      {
-        "claim_text": "Article 2 of the Constitution of India empowers Parliament to admit new States into the Union or establish new States on such terms and conditions as it thinks fit.",
-        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
-        "source_title": "The Constitution of India",
-        "exact_quote": "2. Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.",
-        "locator_type": "pdf_page",
-        "locator": "2",
-        "screenshot_instruction": "Capture the official text of Article 2 on page 2 of the India Code Constitution PDF."
-      },
-      {
-        "claim_text": "In R.C. Poudyal v. Union of India (1993), the Supreme Court held that Parliament's power under Article 2 is subject to constitutional limitations and the fundamentals of Indian constitutionalism.",
-        "source_url": "https://api.sci.gov.in/jonew/judis/12205.pdf",
-        "source_title": "Supreme Court Judgment - R.C. Poudyal v. Union of India",
-        "exact_quote": "The power is limited by the fundamentals of the Indian constitutionalism and those terms and conditions which the Parliament may deem fit to impose, cannot be inconsistent and irreconcilable with the foundational principles of the Constitution and cannot violate or subvert the Constitutional scheme.",
-        "locator_type": "pdf_page",
-        "locator": "896",
-        "screenshot_instruction": "Capture the paragraph on page 896 of the Supreme Court judgment PDF regarding the constitutional limitations on Article 2 power."
-      },
-      {
-        "claim_text": "The Constitution (Thirty-fifth Amendment) Act, 1974 inserted Article 2A to associate Sikkim with the Union on specified terms and conditions.",
-        "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf",
-        "source_title": "The Constitution (Thirty-fifth Amendment) Act, 1974",
-        "exact_quote": "\"2A. Sikkim to be associated with the Union.-Sikkim, which comprises the territories specified in the Tenth Schedule, shall be associated with the Union on the terms and conditions set out in that Schedule.\".",
-        "locator_type": "pdf_page",
-        "locator": "2",
-        "screenshot_instruction": "Capture section 2 inserting Article 2A in the Thirty-fifth Amendment Act PDF."
-      },
-      {
-        "claim_text": "The Constitution (Thirty-sixth Amendment) Act, 1975 included Sikkim as a full-fledged State in the First Schedule to the Constitution.",
-        "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf",
-        "source_title": "The Constitution (Thirty-sixth Amendment) Act, 1975",
-        "exact_quote": "\"22. Sikkim The territories which immediately before the commencement of the Constitution (Thirty-sixth Amendment) Act, 1975, were comprised in Sikkim.\".",
-        "locator_type": "pdf_page",
-        "locator": "2",
-        "screenshot_instruction": "Capture section 2 amending the First Schedule to include Sikkim as entry 22 in the Thirty-sixth Amendment Act PDF."
-      },
-      {
-        "claim_text": "Draft Article 2 was debated by the Constituent Assembly on November 17, 1948 and adopted into the Constitution.",
-        "source_url": "https://ruralindiaonline.org/library/resource/article-2-in-the-constituent-assembly-of-india-debates-proceedings-volume-vii---november-17-1948",
-        "source_title": "Article 2 in the Constituent Assembly of India Debates (Proceedings); Volume VII – November 17, 1948",
-        "exact_quote": "The Assembly debated Article 2 on November 17, 1948. The Article states that Parliament can establish a new state (but not a new union territory) by passing a law.",
-        "locator_type": "html_heading_or_paragraph",
-        "locator": "Focus",
-        "screenshot_instruction": "Capture the Focus section highlighting the November 17, 1948 Constituent Assembly debate on Article 2."
-      }
-    ],
-    "evidence_gaps": [],
-    "model_used": "gemini-3.5-flash-lite"
-  },
-  "last_updated": "2026-12-25T16:38:20.222495+00:00",
+  "draft_episode": null,
+  "last_updated": "2026-12-25T16:38:38.278449+00:00",
   "skipped_articles": [
     "1"
   ],

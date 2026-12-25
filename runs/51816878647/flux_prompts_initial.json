@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style, isometric explanatory compositions and authentic document screenshots, matte surfaces, restrained palette, landscape 3:2 framing, no photorealistic styling or lens flares.",
+    "continuity_guide": "Consistent clean 3D editorial style, matte surfaces, balanced pastel and neutral color palette, clear depth separation across foreground, midground, and background, uniform explanatory lighting.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A clean 3D isometric editorial illustration featuring a glowing topographic map of India centrally positioned as the primary subject, with subtle geometric nodes floating in the foreground. The midground showcases the illuminated map representing constitutional territory, set against a soft neutral background wall with subtle grid lines. The shot is a medium view from a three-quarter camera angle. Lighting is simple and even, illuminating matte surfaces with a restrained pastel color palette. The full-bleed landscape 3:2 composition maintains safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground features abstract geometric nodes; midground showcases the glowing topographic map of India; background features a soft neutral wall with subtle grid lines.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "An authentic digital article-page screenshot showing page two of the official Constitution of India PDF document, featuring clear English text and official Hindi translation. The subject is centrally framed with Article 2 highlighted inside a yellow bounding box. Foreground features a crisp document border, midground displays the official text on parchment paper, and background is a neutral grey canvas. Captured in a close-up shot from an eye-level camera angle. Lighting is flat and even. Matte surfaces with a restrained official palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground features a crisp document border; midground displays the official constitution page with Article 2 highlighted in a yellow box; background is a neutral grey canvas.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A clean 3D educational editorial illustration featuring a central Parliament building icon connected via a glowing pathway to a statutory legislative document symbol, symbolizing central law-making power. Foreground contains small floating legislative icons, midground displays the connected Parliament and law symbols, and background features a matte neutral wall. Captured in a medium shot from a three-quarter camera angle. Lighting is simple, even, and explanatory. Matte surfaces with a restrained slate and cream color palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground contains floating legislative icons; midground displays the connected Parliament building and statutory law symbols; background features a matte neutral wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "An isometric educational comparison diagram contrasting a pre-existing organized territory entering the Union labeled admit versus creating a new state from unorganized territory labeled establish. Foreground features abstract partition markers, midground displays two distinct 3D isometric diorama models representing the legal concepts, and background features a neutral matte backdrop. Captured in a wide shot from a high-angle camera angle. Lighting is simple and even. Matte surfaces with a restrained dual-tone pastel palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground features abstract partition markers; midground displays two distinct 3D isometric diorama models; background features a neutral matte backdrop.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "Symbolic 3D editorial illustration showing balanced constitutional scales representing terms and conditions set by Parliament for admitting a new state. Foreground displays abstract legislative tokens, midground features polished 3D balancing scales with subtle constitutional engravings, and background is a soft neutral grey wall. Captured in a medium shot from an eye-level camera angle. Lighting is simple and even. Matte surfaces with a restrained metallic and cream color palette. Landscape 3:2 framing with safe crop margins for animation.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground displays abstract legislative tokens; midground features polished 3D balancing scales with subtle constitutional engravings; background is a soft neutral grey wall.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "A clean 3D educational split infographic comparing Article 2 covering external territories entering the Union versus Article 3 covering internal reorganization of existing states. Foreground features floating comparison markers, midground shows two structured 3D sections representing both constitutional articles clearly, and background is a neutral matte backdrop. Captured in a medium shot from a three-quarter camera angle. Lighting is simple and even. Matte surfaces with a restrained blue and grey palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground features floating comparison markers; midground shows two structured 3D sections representing Article 2 and Article 3; background is a neutral matte backdrop.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot1",
+        "image_prompt": "A stylized vintage editorial illustration of the Constituent Assembly hall in 1948 with members deliberating on draft constitutional articles. Foreground features wooden delegate desks with stacked manuscript papers, midground shows stylized assembly members in active discussion, and background depicts high arched windows and classical pillars. Captured in a wide shot from an eye-level camera angle. Lighting is simple with a warm sepia tone. Matte textured surfaces with a restrained sepia palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground features wooden delegate desks with stacked manuscript papers; midground shows stylized assembly members in active discussion; background depicts high arched windows and classical pillars.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot1",
+        "image_prompt": "An authentic digital article-page screenshot of section 1 of the Constitution Thirty-fifth Amendment Act 1974 and Thirty-sixth Amendment Act 1975 PDFs showing official statutory titles regarding Sikkim integration. Foreground shows digital document margins, midground displays the official amendment act title headings in clear legal typography, and background is a neutral off-white canvas. Captured in a close-up shot from an eye-level camera angle. Lighting is flat and even. Matte paper texture with a restrained official palette. Landscape 3:2 framing.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground shows digital document margins; midground displays the official amendment act title headings in clear legal typography; background is a neutral off-white canvas.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot1",
+        "image_prompt": "An authentic digital article-page screenshot of page 5 of the Supreme Court judgment in R.C. Poudyal versus Union of India 1993 highlighting the ruling on constitutional limitations of Parliament power under Article 2. Foreground displays crisp digital viewer borders, midground features the judicial text with a yellow highlight box over the key ruling paragraph, and background is a neutral legal canvas. Captured in a close-up shot from an eye-level camera angle. Lighting is flat and even. Matte paper texture with a restrained palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground displays crisp digital viewer borders; midground features the judicial text with a yellow highlight box over the key ruling paragraph; background is a neutral legal canvas.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_shot1",
+        "image_prompt": "A clean 3D educational infographic concept art showing Indian citizenship, Fundamental Rights Part III, and democratic representation as benefits for residents of newly integrated regions. Foreground features floating civic symbols, midground displays structured 3D icons representing citizenship, rights, and parliamentary representation, and background features a soft glowing emblem symbol on a neutral matte wall. Captured in a medium shot from a three-quarter camera angle. Lighting is simple and even. Matte surfaces with a restrained gold and teal palette. Landscape 3:2 framing.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground features floating civic symbols; midground displays structured 3D icons representing citizenship, rights, and parliamentary representation; background features a soft glowing emblem symbol on a neutral matte wall.",
+        "camera_motion": "tilt_up"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

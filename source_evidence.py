@@ -12,6 +12,37 @@ def _safe_name(index, passage):
     seed = f"{index}-{passage.get('source_url','')}-{passage.get('exact_quote','')}"
     return hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12]
 
+
+def _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10):
+    """Retry transient fetches and bad PDF redirects; accept the first valid response."""
+    import time
+    expected_pdf = url.lower().split("?")[0].endswith(".pdf")
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            response = session.get(url, timeout=(20, 90), allow_redirects=True)
+            response.raise_for_status()
+            content_type = response.headers.get("content-type", "").lower()
+            is_pdf_payload = response.content[:5] == b"%PDF-"
+            if expected_pdf and not is_pdf_payload:
+                last_error = (f"expected PDF but received non-PDF response "
+                              f"(content_type={content_type!r}, final_url={response.url!r})")
+                print("SOURCE_EVIDENCE_FETCH_RETRY:", index, attempt, "of", attempts, last_error, flush=True)
+            else:
+                print("SOURCE_EVIDENCE_FETCH_SUCCESS:", index, "attempt", attempt,
+                      "final_url=", response.url, flush=True)
+                return response
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            print("SOURCE_EVIDENCE_FETCH_RETRY:", index, attempt, "of", attempts, last_error, flush=True)
+        if attempt < attempts:
+            time.sleep(retry_wait)
+    raise RuntimeError(
+        f"Evidence passage {index}: source could not be retrieved as a valid document after "
+        f"{attempts} attempts. Last error: {last_error}"
+    )
+
+
 def capture_evidence_passages(passages, output_dir):
     """Return image assets only after exact quote + locator verification succeeds."""
     from PIL import Image, ImageDraw, ImageFont
@@ -32,8 +63,7 @@ def capture_evidence_passages(passages, output_dir):
         name = _safe_name(index, item)
         raw = None
         locator_label = str(item["locator"])
-        response = session.get(url, timeout=(20, 90), allow_redirects=True)
-        response.raise_for_status()
+        response = _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10)
         content_type = response.headers.get("content-type", "").lower()
         is_pdf = url.lower().split("?")[0].endswith(".pdf") or "application/pdf" in content_type
         if is_pdf:

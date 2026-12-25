@@ -44,6 +44,48 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("if not queries:", source)
         self.assertIn("refusing to invent missing law", source)
 
+    def test_research_query_deduplication_blocks_exact_and_near_duplicates(self):
+        from constitution_series import _filter_unseen_queries
+
+        attempted = [
+            "Constituent Assembly Debates official transcript Volume VII 17 November 1948 pages 432-437",
+        ]
+        candidates = [
+            "constituent assembly debates official transcript volume vii 17 november 1948 pages 432 437",
+            "Official Gazette Constitution Thirty-Fifth Amendment Act 1974 India",
+        ]
+        self.assertEqual(
+            _filter_unseen_queries(candidates, attempted),
+            ["Official Gazette Constitution Thirty-Fifth Amendment Act 1974 India"],
+        )
+
+    def test_research_source_registry_only_accepts_new_source_urls(self):
+        from constitution_series import _new_source_results
+
+        existing = [{"url": "https://example.gov.in/record/1", "title": "Old"}]
+        incoming = [
+            {"url": "https://example.gov.in/record/1/", "title": "Duplicate"},
+            {"url": "https://example.gov.in/record/2", "title": "New"},
+            {"title": "No canonical URL"},
+        ]
+        self.assertEqual(
+            _new_source_results(existing, incoming),
+            [{"url": "https://example.gov.in/record/2", "title": "New"}],
+        )
+
+    def test_research_prompt_tracks_queries_and_new_source_yield(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        for marker in (
+            "ANTI-REPETITION RULES",
+            "KNOWN SOURCE URLS",
+            "query_log",
+            "new_source_count",
+            "zero new source URLs",
+            "_filter_unseen_queries",
+            "_new_source_results",
+        ):
+            self.assertIn(marker, source)
+
     def test_narration_has_no_fixed_word_count_limit(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertNotIn("len(str(draft[\"narration\"]).split()) < 200", source)

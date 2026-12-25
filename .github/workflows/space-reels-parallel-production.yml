@@ -7,6 +7,15 @@ on:
         required: true
         type: boolean
         default: false
+      reconcile_article1:
+        description: Reconcile an already-published Article 1 Facebook video into the publication ledger (does not publish again)
+        required: true
+        type: boolean
+        default: false
+      article1_facebook_media_id:
+        description: Existing Article 1 Facebook video ID; required only when reconcile_article1 is true
+        required: false
+        type: string
 permissions:
   contents: read
   actions: read
@@ -15,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.reconcile_article1 != true
     outputs:
       flux_needed: ${{ steps.source_media.outputs.flux_needed }}
     permissions:
@@ -707,3 +716,32 @@ jobs:
             echo "::error::One or more required production stages failed. See the stage summary above."
             exit 1
           fi
+
+  reconcile-article1-publication:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.reconcile_article1 == true }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify existing Article 1 Facebook media ID and write publication ledger
+        env:
+          ARTICLE1_FACEBOOK_MEDIA_ID: ${{ inputs.article1_facebook_media_id }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '116287034717040'
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: constitution-series-progress
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          test -n "$ARTICLE1_FACEBOOK_MEDIA_ID" || (echo "::error::Enter the existing Article 1 Facebook video ID; no new post will be created." && exit 1)
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python -m pip install --disable-pip-version-check requests
+          python scripts/reconcile_constitution_article1.py

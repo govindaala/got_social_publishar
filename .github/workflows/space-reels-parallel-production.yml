@@ -55,6 +55,8 @@ jobs:
               if name.endswith('chatterbox_hindi_voice_only.ipynb'):
                   if 'Flux2KleinPipeline' in code: raise SystemExit('Voice notebook must not load FLUX')
                   if "onnx==1.18.0" not in code: raise SystemExit('Chatterbox ONNX pin missing')
+                  for marker in ['faster-whisper-medium','speech_quality_passed','speech_match_score>=0.70','max_chars=120']:
+                      if marker not in code: raise SystemExit('Chatterbox speech-quality protection missing: '+marker)
           print('NOTEBOOK_AND_RUNNER_PREFLIGHT_PASS: no Kaggle GPU request has been made')
           PY
           python -m unittest discover -s tests -p 'test_*.py' -v
@@ -392,6 +394,10 @@ jobs:
           wavs=list(vr.rglob('narration.wav')); srts=list(vr.rglob('narration.srt'))
           if not all((amf,wavs,srts)): raise SystemExit('Required voice outputs missing: audio manifest, WAV and timestamped narration SRT are all required for Gemini edit planning')
           am=json.loads(amf[0].read_text(encoding='utf-8'))
+          if am.get('speech_quality_passed') is not True:
+              raise SystemExit('Hindi speech quality gate missing or failed; refusing to render this Reel.')
+          if float(am.get('speech_script_similarity',0)) < 0.70:
+              raise SystemExit('Hindi speech does not sufficiently match the source script; refusing to render.')
           script=json.loads((root/'script.json').read_text(encoding='utf-8'))
           p.OUT.mkdir(parents=True,exist_ok=True)
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')

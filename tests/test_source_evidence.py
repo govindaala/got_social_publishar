@@ -172,9 +172,7 @@ class SourceEvidenceTests(unittest.TestCase):
             "locator": "PDF page 1",
             "screenshot_instruction": "Highlight the exact sentence",
         }
-        with tempfile.TemporaryDirectory() as temp, \\
-             patch("requests.Session.get", side_effect=[bad, bad, good]) as get, \\
-             patch("time.sleep"):
+        with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", side_effect=[bad, bad, good]) as get, patch("time.sleep"):
             assets = capture_evidence_passages([passage], Path(temp))
             self.assertEqual(len(assets), 1)
             self.assertEqual(get.call_count, 3)
@@ -199,9 +197,7 @@ class SourceEvidenceTests(unittest.TestCase):
             "locator": "PDF page 1",
             "screenshot_instruction": "Capture the quote",
         }
-        with tempfile.TemporaryDirectory() as temp, \\
-             patch("requests.Session.get", return_value=bad) as get, \\
-             patch("time.sleep"):
+        with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=bad) as get, patch("time.sleep"):
             with self.assertRaisesRegex(RuntimeError, "after 3 attempts"):
                 capture_evidence_passages([passage], Path(temp))
             self.assertEqual(get.call_count, 3)

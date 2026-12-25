@@ -49,7 +49,7 @@ def parse_contents(text: str) -> list[dict]:
         entries.append({
             "id": article_id,
             "title": title,
-            "status": "omitted" if omitted else "active",
+            "status": "omitted" if omitted else "present",
             "part": current_part,
             "source_locator": "Contents, Legislative Department edition as on 10 September 2026",
         })
@@ -100,7 +100,7 @@ def build_registry(pdf_bytes: bytes) -> dict:
         },
         "sequence": sequence,
         "provisions": sequence,
-        "registry_status_note": "The ordered Article identifiers and omitted markers are parsed from the official Contents. Titles are retained only when printed on the same line as the identifier; individual current text, amendment effects, commencement, cases and historical wording must still be researched separately for each provision.",
+        "registry_status_note": "The ordered Article identifiers and omitted markers are parsed from the official Contents. present means printed in the current official text, not necessarily judicially enforceable; judicial status, commencement, amendments and historical wording must be researched separately. Titles are retained only when printed on the same line as the identifier.",
     }
 
 
@@ -113,7 +113,7 @@ def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("CONSTITUTION_REGISTRY_BUILT:", len(registry["sequence"]), "entries",
-          "active=", sum(x["status"] == "active" for x in registry["sequence"]),
+          "active=", sum(x["status"] == "present" for x in registry["sequence"]),
           "omitted=", sum(x["status"] == "omitted" for x in registry["sequence"]),
           "edition=", registry["source"]["edition_as_on"], flush=True)
 

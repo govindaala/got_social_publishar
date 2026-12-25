@@ -81,5 +81,9 @@
     "feed_video_post_not_reel": true,
     "verify_platform_aspect_ratio_and_crop_before_publish": true,
     "do_not_publish_if_render_dimensions_or_source_legibility_fail": true
+  },
+  "content_requirements": {
+    "word_limits": "No fixed minimum or maximum word count, sentence count, or runtime. Length is determined by completeness, clarity, and the complexity of the Article. Never compress away a legal detail for brevity; avoid padding and repetition.",
+    "explanation_style": "Explain in simple spoken Hindi, define legal terms, proceed step by step, include relevant context and concrete examples, and split into multiple episodes by distinct learning objectives when necessary."
   }
 }

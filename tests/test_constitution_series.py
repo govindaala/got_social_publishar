@@ -152,6 +152,9 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
             self.assertIn(marker, source)
         self.assertIn('"source_evidence_screenshots"', config)
         self.assertIn('"highlight_exact_supporting_words_on_a_copy_only": true', config)
+        self.assertIn("SINGLE CONTIGUOUS, VERBATIM excerpt", source)
+        self.assertIn("do not add ellipses", source)
+        self.assertIn("do not stitch together text", source)
         self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": true', config)
 
     def test_render_dimensions_are_landscape_3_2(self):

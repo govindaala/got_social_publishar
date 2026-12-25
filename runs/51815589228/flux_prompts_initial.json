@@ -1,0 +1,113 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style, symbolic constitutional concepts, institutions, rights and civic-life visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections, matte surfaces, clean neutral background, restrained palette, landscape 3:2 framing with safe crop margins.",
+    "continuity_guide": "Consistent use of a restrained editorial color palette (muted blues, warm creams, greys, slate, and terracotta), even explanatory studio lighting, matte object finishes, clear foreground-midground-background depth separation, and motion-ready framing across all scenes to ensure seamless FFmpeg animation flow.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A clean 3D editorial illustration in landscape three-quarter view, featuring a thick bound legislative volume resting centrally on a matte surface with a glowing amber bookmark on Part I. The foreground has soft grounded shadows; the midground displays the textured book cover and clean pages under simple even overhead studio lighting with a restrained palette of muted blues and creams; the background is a seamless neutral grey matte studio wall. The composition maintains wide safe crop margins for smooth motion plates.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground grounded shadow plane, midground book volume plane, background neutral studio wall plane.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A clean digital document screenshot of page two of an official legislative publication in landscape eye-level view, featuring clear legal text with Article two highlighted in a soft translucent box. The foreground features clean document margins; the midground displays legible statutory text blocks under flat even digital illumination with a restrained neutral palette; the background is a solid off-white document plane. The composition maintains wide safe crop margins for subtle pan motion plates.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground document margin plane, midground highlighted text block plane, background off-white document plane.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_3",
+        "image_prompt": "A clean 3D editorial infographic illustration in landscape overhead view, displaying a centralized legislative authority node connected via branching geometric lines to emerging state symbols. The foreground features floating matte architectural nodes; the midground contains a central parliamentary block casting soft contact shadows onto a matte plane with a restrained palette of teal, slate grey, and white; the background is a pale minimalist grid backdrop. The composition maintains wide safe crop margins for gentle zoom plates.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground floating matte nodes, midground central parliamentary block plane, background minimalist grid backdrop plane.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A clean 3D editorial conceptual illustration in landscape three-quarter isometric view, depicting detached geographic territory blocks sliding smoothly along guiding tracks into a central federal union structure. The foreground contains matte boundary lines and directional arrows; the midground features the central union core receiving outer zones under simple even explanatory lighting with a restrained palette of deep blue, soft orange, and white matte surfaces; the background is a uniform light grey neutral studio backdrop. The composition maintains wide safe crop margins for horizontal panning plates.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground guiding track lines, midground integrating territory blocks and central union core, background uniform grey studio backdrop.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A clean 3D architectural cutaway diagram in landscape eye-level view, revealing internal structural layers where a brand new administrative state unit is being formed within a larger federal framework. The foreground features cutaway sectional edges with matte finishes; the midground displays rising modular building blocks and legislative pillars under simple even explanatory lighting with a restrained palette of terracotta, slate, and off-white; the background is a clean neutral backdrop. The composition maintains wide safe crop margins for smooth zoom plates.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground cutaway sectional edges, midground rising modular building blocks, background clean neutral backdrop.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_3",
+        "image_prompt": "A clean 3D editorial symbolic illustration in landscape three-quarter view, showing a minimalist balance scale holding stacked legal documents and legislative scrolls on matte brass pans. The foreground features a polished matte surface with gentle contact shadows; the midground displays the perfectly balanced scales under simple even explanatory lighting with a restrained palette of golden brass, deep charcoal, and soft cream; the background is a neutral light stone wall backdrop. The composition maintains wide safe crop margins for panning plates.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground polished matte surface, midground balance scale with legal documents, background neutral stone wall backdrop.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A clean digital document screenshot of an official historical constituent assembly debate record page in landscape eye-level view, featuring formal archival typography with highlighted archival text passages. The foreground features paper margins and aged archival borders; the midground contains dense columns of historical legislative proceedings rendered under flat even digital illumination with a restrained sepia and dark charcoal palette; the background is an archival paper texture plane. The composition maintains wide safe crop margins for vertical pan motion plates.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground paper margins, midground archival text columns, background paper texture plane.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A clean digital document screenshot of page two of the official legislative amendment act PDF in landscape eye-level view, highlighting section two inserting Article 2A concerning Sikkim. The foreground features document boundary edges; the midground displays clear statutory amendment clauses displayed under flat even digital lighting with a restrained neutral document palette of dark grey text on off-white paper; the background is a solid archival paper background plane. The composition maintains wide safe crop margins for smooth zoom plates.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground document boundary edges, midground statutory amendment text block, background archival paper plane.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_3",
+        "image_prompt": "A clean digital document screenshot of the official constitutional amendment act PDF in landscape eye-level view, highlighting the First Schedule amendment adding Sikkim as entry twenty-two. The foreground features clean page margins; the midground contains legible legislative text and tabular schedule entries under flat even digital illumination with a restrained neutral archival palette; the background is a neutral document background plane. The composition maintains wide safe crop margins for horizontal pan motion plates.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground clean page margins, midground schedule amendment table entries, background neutral document plane.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A clean digital document screenshot of page eight hundred ninety-six of a supreme court judgment PDF in landscape eye-level view, highlighting judicial ratio regarding Article two limitations. The foreground features clean judicial document margins; the midground displays formal legal paragraph text rendered under flat even digital illumination with a restrained grayscale and charcoal palette; the background is a neutral paper document background plane. The composition maintains wide safe crop margins for vertical downward pan plates.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground judicial margins, midground formal legal paragraph text, background neutral paper document plane.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A clean 3D editorial conceptual illustration in landscape three-quarter isometric view, depicting a legislative power column securely contained within a translucent architectural boundary frame representing constitutional principles. The foreground features matte geometric floor grids; the midground contains the central legislative structure framed by structural boundary walls under simple even explanatory lighting with a restrained palette of deep navy, muted gold, and matte white; the background is a neutral light grey studio backdrop. The composition maintains wide safe crop margins for zoom plates.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground geometric floor grids, midground legislative structure within boundary frame, background neutral studio backdrop.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A clean 3D editorial infographic illustration in landscape three-quarter view, featuring symbolic icons of a unified passport and rights emblems radiating outwards to diverse regional silhouettes. The foreground features matte geometric connection nodes; the midground displays central citizenship emblems linked to regional blocks under simple even explanatory lighting with a restrained palette of turquoise, warm ochre, and matte white surfaces; the background is a seamless neutral light grey wall. The composition maintains wide safe crop margins for smooth zoom plates.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground geometric connection nodes, midground central citizenship emblems and regional blocks, background seamless neutral wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A clean 3D editorial symbolic illustration in landscape three-quarter view, showing stylized civic ballot boxes and diverse citizen figures engaged in democratic participation across a stylized territorial map. The foreground features matte ground planes with soft contact shadows; the midground displays sculptural civic symbols and ballot boxes under simple even explanatory lighting with a restrained palette of vibrant saffron, deep green, and slate grey; the background is a neutral soft grey studio backdrop. The composition maintains wide safe crop margins for panning plates.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground matte ground plane, midground sculptural civic symbols and ballot boxes, background neutral studio backdrop.",
+        "camera_motion": "pan_right_to_left"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

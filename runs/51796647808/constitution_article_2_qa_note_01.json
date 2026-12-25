@@ -1,0 +1,42 @@
+{
+  "approved": false,
+  "issues": [
+    {
+      "claim": "संविधान (छियालीसवां संशोधन) अधिनियम, 1975 के माध्यम से सिक्किम को भारत का 22वां पूर्ण राज्य बना दिया गया",
+      "defect": "सिक्किम को पूर्ण राज्य का दर्जा देने वाला अधिनियम 'संविधान (छत्तीसवां संशोधन) अधिनियम, 1975' (Thirty-sixth Amendment Act, 1975) था, न कि 'छियालीसवां संशोधन' (Forty-sixth Amendment). 'छियालीसवां' 46वां संशोधन है।"
+    }
+  ],
+  "unsupported_claims": [],
+  "corrections_required": [
+    {
+      "original_text": "संविधान (छियालीसवां संशोधन) अधिनियम, 1975",
+      "corrected_text": "संविधान (छत्तीसवां संशोधन) अधिनियम, 1975",
+      "reason": "सिक्किम को पूर्ण राज्य बनाने वाला अधिनियम 36वां (Thirty-sixth) संशोधन था, 46वां (Forty-sixth) नहीं।"
+    }
+  ],
+  "evidence_passage_findings": [
+    {
+      "index": 0,
+      "claim_match": true,
+      "exact_quote_verbatim": true,
+      "source_url_retained": true,
+      "locator_exact": true,
+      "screenshot_instruction_valid": true,
+      "notes": "Evidence passage 1 correctly matches India Code text for Article 2."
+    },
+    {
+      "index": 1,
+      "claim_match": true,
+      "exact_quote_verbatim": true,
+      "source_url_retained": true,
+      "locator_exact": true,
+      "screenshot_instruction_valid": true,
+      "notes": "Evidence passage 2 correctly matches R.C. Poudyal v. Union of India judgment text."
+    }
+  ],
+  "verdict": "Episode is well-researched and accurately cites Article 2 text, Constituent Assembly debates, and the Poudyal case law, but contains a material numbering error referring to the 36th Constitutional Amendment Act as 'छियालीसवां' (46th) instead of 'छत्तीसवां' (36th). Requires correction before approval.",
+  "content_sha256": "db8d486eae400f6f3376ebba09a880e9a2a5a5c150837cbb50c4dce187ce026f",
+  "article": "2",
+  "cycle": 1,
+  "created_at": "2026-12-25T14:05:29.908623+00:00"
+}

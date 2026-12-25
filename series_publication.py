@@ -139,7 +139,7 @@ def load_registry(path=None):
 def choose_next_action(latest, progress, registry):
     """A confirmed social publication anchors resume; QA completion alone never advances."""
     sequence = registry.get("sequence") or []
-    active_ids = [str(x["id"]) for x in sequence if x.get("status") == "active"]
+    active_ids = [str(x["id"]) for x in sequence if x.get("status") == "present"]
     if latest is None:
         if str(progress.get("article_status")) == "complete":
             return {"action": "await_publication_confirmation",

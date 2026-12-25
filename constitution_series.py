@@ -86,11 +86,33 @@ def _source_bundle(results):
             seen.add(url); out.append(item)
     return out
 
+def _normalized_skip_numbers(*collections):
+    """Accept legacy string markers and structured ledger skip records."""
+    numbers = []
+    for collection in collections:
+        if not isinstance(collection, list):
+            continue
+        for item in collection:
+            if isinstance(item, dict):
+                number = item.get("article_number") or item.get("article") or item.get("id")
+            else:
+                number = item
+            if number is not None and str(number).strip():
+                value = str(number).strip()
+                if value not in numbers:
+                    numbers.append(value)
+    return numbers
+
+
 def _select_provision_from_publication_ledger(state, sha):
     registry = publication.load_registry()
     ledger, _ = publication.load_ledger()
     latest = publication.latest_published(ledger)
-    decision = publication.choose_next_action(latest, state, registry, list(dict.fromkeys(list(ledger.get("skipped_articles", [])) + list(state.get("skipped_articles", [])))))
+    skipped = _normalized_skip_numbers(
+        ledger.get("skipped_articles", []), state.get("skipped_articles", [])
+    )
+    print("CONSTITUTION_SKIP_MARKERS_NORMALIZED:", json.dumps(skipped), flush=True)
+    decision = publication.choose_next_action(latest, state, registry, skipped)
     action = decision.get("action")
     print("CONSTITUTION_RESUME_DECISION:", json.dumps(decision, ensure_ascii=False), flush=True)
     if action == "await_publication_confirmation":

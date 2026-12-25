@@ -54,11 +54,14 @@ def capture_evidence_passages(passages, output_dir):
                 if not rects:
                     # Try individual quote lines only when every meaningful line is present.
                     words = [x for x in re.split(r"\s+", quote) if len(x) > 3]
-                    rects = []
-                    for word in words:
-                        rects.extend(page.search_for(word))
-                    if len({round(r.y0, 1) for r in rects}) < 1 or len(rects) < max(2, int(len(words) * 0.65)):
+                    page_words = page.get_text("words", sort=True)
+                    normalized_words = [re.sub(r"[^\w]", "", str(row[4])).casefold() for row in page_words]
+                    wanted_words = [re.sub(r"[^\w]", "", word).casefold() for word in quote.split()]
+                    start_at = next((i for i in range(len(normalized_words) - len(wanted_words) + 1)
+                                     if normalized_words[i:i + len(wanted_words)] == wanted_words), None)
+                    if start_at is None:
                         continue
+                    rects = [fitz.Rect(*page_words[i][:4]) for i in range(start_at, start_at + len(wanted_words))]
                 found = (page_index, page, rects)
                 break
             if not found:
@@ -158,7 +161,7 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
     inventory = editing_plan.get("asset_inventory", [])
     clips = editing_plan.get("clips", [])
     def tokens(value):
-        return {x for x in re.findall(r"[^\\W_]+", _norm(value).casefold()) if len(x) > 1}
+        return {x for x in re.findall(r"[^\W_]+", _norm(value).casefold()) if len(x) > 1}
     used = set()
     assignments = []
     for asset in evidence_assets:

@@ -85,7 +85,7 @@ def build():
         print("PRODUCTION_INPUT_SKIPPED: completed checkpoint already exists", flush=True)
         return cached_path
 
-    history = base.load_published_history()
+    history = []  # Constitution progress is tracked separately; never read political-topic history.
     research, script = base.discover_unique_script(history)
     plan = base.make_visual_plan(script, research)
     scenes = plan.get("scenes") or []
@@ -156,7 +156,7 @@ def build():
     review = base.load_checkpoint("flux_prompt_review")
     if not isinstance(review, dict):
         review_prompt = (
-            "You are an independent QA reviewer for FLUX political-satire visuals. Review every prompt against "
+            "You are an independent QA reviewer for FLUX Constitution education visuals. Review every prompt against "
             "its exact shot job and research. Check narration match, factual and contextual plausibility, one clear subject/action, "
             "camera angle, foreground/midground/background separation, motion-safe crop margins, a valid camera_motion value, "
             "educational 3D style, matte surfaces, clean background, no cinematic/photo styling, "

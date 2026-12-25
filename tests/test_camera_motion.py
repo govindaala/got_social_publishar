@@ -13,7 +13,7 @@ class CameraMotionFilterTests(unittest.TestCase):
             with self.subTest(motion=motion):
                 value = pipeline._camera_motion_filter(motion, 5.0)
                 self.assertIn("zoompan=", value)
-                self.assertIn("s=1080x1920", value)
+                self.assertIn("s=1620x1080", value)
                 self.assertIn("fps=30", value)
 
     def test_unknown_motion_fails_soft_to_slow_zoom_in(self):

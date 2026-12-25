@@ -48,6 +48,61 @@ def _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10):
     )
 
 
+
+_HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
+                      const collapse = s => (s || '').replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+                      const q = collapse(quote);
+                      if (!q) return null;
+                      // Search semantic text blocks. Text-node mapping lets an exact quote
+                      // span nested <strong>/<span>/<a> nodes without weakening word matching.
+                      const selectors = 'p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"]';
+                      const nodes = [...document.querySelectorAll(selectors)];
+                      for (const el of nodes) {
+                        if (!el.getClientRects().length) continue;
+                        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+                          acceptNode(node) {
+                            const parent = node.parentElement;
+                            if (!parent || parent.closest('script,style,noscript,template,svg')) return NodeFilter.FILTER_REJECT;
+                            return NodeFilter.FILTER_ACCEPT;
+                          }
+                        });
+                        let node, text = '', map = [], pendingSpace = null;
+                        while ((node = walker.nextNode())) {
+                          const value = node.nodeValue || '';
+                          for (let i = 0; i < value.length; i++) {
+                            const ch = value[i];
+                            if (/\s|\u00a0|\u202f/.test(ch)) {
+                              if (text.length && pendingSpace === null) pendingSpace = {node, off:i};
+                              continue;
+                            }
+                            if (pendingSpace !== null) {
+                              text += ' ';
+                              map.push(pendingSpace);
+                              pendingSpace = null;
+                            }
+                            text += ch;
+                            map.push({node, off:i});
+                          }
+                        }
+                        const at = text.indexOf(q);
+                        if (at < 0 || map.length < at + q.length) continue;
+                        const start = map[at];
+                        const end = map[at + q.length - 1];
+                        const range = document.createRange();
+                        range.setStart(start.node, start.off);
+                        range.setEnd(end.node, end.off + 1);
+                        const mark = document.createElement('mark');
+                        mark.style.cssText = 'background:#ffe66d;color:#111;padding:1px 2px;border-radius:2px';
+                        // extractContents supports ranges crossing nested inline elements.
+                        mark.appendChild(range.extractContents());
+                        range.insertNode(mark);
+                        mark.scrollIntoView({block:'center', inline:'nearest'});
+                        const container = mark.closest('p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"]') || el;
+                        return {ok:true, tag:container.tagName, title:document.title, text:container.innerText};
+                      }
+                      return null;
+                    }"""
+
 def capture_evidence_passages(passages, output_dir):
     """Return image assets only after exact quote + locator verification succeeds."""
     from PIL import Image, ImageDraw, ImageFont
@@ -143,59 +198,7 @@ def capture_evidence_passages(passages, output_dir):
                 try:
                     page.goto(response.url, wait_until="domcontentloaded", timeout=60000)
                     page.wait_for_timeout(700)
-                    result = page.evaluate("""quote => {
-                      const collapse = s => (s || '').replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
-                      const q = collapse(quote);
-                      if (!q) return null;
-                      // Search semantic text blocks. Text-node mapping lets an exact quote
-                      // span nested <strong>/<span>/<a> nodes without weakening word matching.
-                      const selectors = 'p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"]';
-                      const nodes = [...document.querySelectorAll(selectors)];
-                      for (const el of nodes) {
-                        if (!el.getClientRects().length) continue;
-                        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-                          acceptNode(node) {
-                            const parent = node.parentElement;
-                            if (!parent || parent.closest('script,style,noscript,template,svg')) return NodeFilter.FILTER_REJECT;
-                            return NodeFilter.FILTER_ACCEPT;
-                          }
-                        });
-                        let node, text = '', map = [], pendingSpace = null;
-                        while ((node = walker.nextNode())) {
-                          const value = node.nodeValue || '';
-                          for (let i = 0; i < value.length; i++) {
-                            const ch = value[i];
-                            if (/\s|\u00a0|\u202f/.test(ch)) {
-                              if (text.length && pendingSpace === null) pendingSpace = {node, off:i};
-                              continue;
-                            }
-                            if (pendingSpace !== null) {
-                              text += ' ';
-                              map.push(pendingSpace);
-                              pendingSpace = null;
-                            }
-                            text += ch;
-                            map.push({node, off:i});
-                          }
-                        }
-                        const at = text.indexOf(q);
-                        if (at < 0 || map.length < at + q.length) continue;
-                        const start = map[at];
-                        const end = map[at + q.length - 1];
-                        const range = document.createRange();
-                        range.setStart(start.node, start.off);
-                        range.setEnd(end.node, end.off + 1);
-                        const mark = document.createElement('mark');
-                        mark.style.cssText = 'background:#ffe66d;color:#111;padding:1px 2px;border-radius:2px';
-                        // extractContents supports ranges crossing nested inline elements.
-                        mark.appendChild(range.extractContents());
-                        range.insertNode(mark);
-                        mark.scrollIntoView({block:'center', inline:'nearest'});
-                        const container = mark.closest('p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"]') || el;
-                        return {ok:true, tag:container.tagName, title:document.title, text:container.innerText};
-                      }
-                      return null;
-                    }""", quote)
+                    result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
                     if not result or not result.get("ok"):
                         raise RuntimeError(
                             f"Evidence passage {index}: exact quote not found in visible semantic HTML text "

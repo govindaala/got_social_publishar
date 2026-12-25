@@ -158,8 +158,10 @@ def build_article_episode(history=None):
           "Do not claim a dimension is covered if it is only briefly mentioned or unsupported. "
           "Return JSON: topic,title,narration,caption,hashtags,seo_keywords,source_urls,learning_objective,covered_dimensions,"
           "remaining_learning_objectives,article_complete,source_notes. narration must be at least 200 Hindi words. "
-          "source_urls must be copied only from supplied records.\nVERIFIED RESEARCH:\n"
-          + json.dumps(research, ensure_ascii=False))
+          "source_urls must be copied only from supplied records."
+          + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)
+          + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)
+          + "\\nVERIFIED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
         draft, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_1_WRITER", task="narration")
         required = ("topic","title","narration","caption","learning_objective")
         if any(not str(draft.get(k,"")).strip() for k in required):

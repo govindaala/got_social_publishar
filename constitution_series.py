@@ -38,7 +38,7 @@ def save_state(state, sha):
     repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
     url = f"https://api.github.com/repos/{repo}/contents/{STATE_FILE}"
     state["last_updated"] = datetime.now(timezone.utc).isoformat()
-    body = {"message": "Persist Constitution series Article 1 progress",
+    body = {"message": "Persist Constitution series Article progress",
             "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode()).decode(),
             "branch": STATE_BRANCH}
     if sha: body["sha"] = sha
@@ -53,7 +53,7 @@ def save_state(state, sha):
 def exa_search(query, cycle):
     key = os.getenv("EXA_AI", "").strip()
     if not key:
-        raise RuntimeError("EXA_AI secret missing; Article 1 legal research cannot continue.")
+        raise RuntimeError("EXA_AI secret missing; constitutional research cannot continue.")
     payload = {"query": query, "type": "auto", "numResults": 10,
                "contents": {"text": {"maxCharacters": 3500}}}
     last = None
@@ -94,8 +94,8 @@ def build_article_episode(history=None):
     if not isinstance(research, dict) or not research.get("results"):
         initial = (f"Research the CURRENT and historical text of Article {article} of the Constitution of India. "
           "Prioritize Legislative Department official Constitution editions, India Code, Constitution (Seventh Amendment) Act 1956 and Gazette, "
-          "Supreme Court and High Court judgments interpreting Article 1, Constituent Assembly debates, official Parliament records. "
-          "Identify every amendment that actually changed Article 1 itself; do not assume an amendment did so merely because it changed the First Schedule. "
+          f"Supreme Court and High Court judgments interpreting Article {article}, relevant Constituent Assembly debates, official Parliament records. "
+          f"Identify every amendment that actually changed Article {article} itself; do not assume a related Schedule change amended the Article text. "
           "Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 1 text from Schedule changes.")
         research = {"article":"1", "results":exa_search(initial, 1), "queries":[initial], "cycle":1}
         base.save_checkpoint(f"constitution_article_{article}_research", research)
@@ -109,7 +109,7 @@ def build_article_episode(history=None):
           "Use exclusively the supplied Exa source records; do not browse or fill gaps from memory. " 
           "The Article 1 debate spans 17 and 18 September 1949: on 17 September it was reached and adjourned for lack of quorum; on 18 September it continued and Article 1 was adopted. " 
           "Verify both sittings from the official Lok Sabha Secretariat record; do not treat the 18 September transcript alone as the complete two-day record. "
-          "Check official current text, historical text, exact amendment history affecting Article 1 (not merely Schedule I), "
+          f"Check official current text, historical text, exact amendment history affecting Article {article}, "
           "commencement dates, case law, Constituent Assembly context, and whether each source is primary. "
           "Return strict JSON: verified_claims (array with claim, source_url, exact_support, source_type), "
           "gaps (array), contradictions (array), amendment_findings (array), case_law_findings (array), "
@@ -135,7 +135,7 @@ def build_article_episode(history=None):
             research["results"] = _source_bundle(research["results"] + exa_search(query, cycle + 1))
             research.setdefault("queries", []).append(query)
         research["cycle"] = cycle + 1
-        base.save_checkpoint("constitution_article_1_research", research)
+        base.save_checkpoint(f"constitution_article_{article}_research", research)
         state["research"] = research
         sha = save_state(state, sha)
     else:
@@ -144,7 +144,7 @@ def build_article_episode(history=None):
         raise RuntimeError(f"Article {article} research did not pass legal completeness within four review cycles; progress remains blocked.")
     if not research.get("legal_review", {}).get("research_complete"):
         raise RuntimeError(f"Article {article} legal research not complete; production stopped.")
-    base.save_checkpoint("constitution_article_1_research", research)
+    base.save_checkpoint(f"constitution_article_{article}_research", research)
 
     draft = base.load_checkpoint(f"constitution_article_{article}_episode") or state.get("draft_episode")
     if not isinstance(draft, dict):
@@ -153,8 +153,8 @@ def build_article_episode(history=None):
           "historical background, verified amendment history, relevant court interpretation and citizen-facing examples. "
           "Do not state a violation unless a court has made that finding; label allegations, pending cases and policy debates separately. "
           "Every legal claim must map to a URL in the supplied research. Do not fabricate any text, case, date, quote or example. "
-          "There is no word-count or duration cap: use the space needed to teach clearly without padding. One episode must have one learning objective; if Article 1 needs more episodes, explicitly list remaining learning objectives "
-          "and keep article_status=in_progress. Do not claim Article 1 is complete unless every required dimension is covered. "
+          f"There is no word-count or duration cap: use the space needed to teach clearly without padding. One episode must have one learning objective; if Article {article} needs more episodes, explicitly list remaining learning objectives "
+          f"and keep article_status=in_progress. Do not claim Article {article} is complete unless every required dimension is covered. "
           "Use these exact covered_dimensions keys where supported: official_current_text, clause_explanation, historical_background, "
           "verified_amendment_history, relevant_case_law, citizen_examples, source_traceability. "
           "Do not claim a dimension is covered if it is only briefly mentioned or unsupported. "

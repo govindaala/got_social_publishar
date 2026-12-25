@@ -64,7 +64,18 @@
     "preserve_document_legibility_and_full_context": true,
     "do_not_fabricate_documents_or_evidence": true,
     "use_ai_illustrations_only_for_explanatory_visuals_not_real_evidence": true,
-    "no_burned_in_titles_captions_or_subtitles": true
+    "no_burned_in_titles_captions_or_subtitles": true,
+    "source_evidence_screenshots": {
+      "required": true,
+      "tie_each_material_narrated_claim_to_exact_source_passage": true,
+      "capture_original_pdf_page_or_html_article_paragraph": true,
+      "highlight_exact_supporting_words_on_a_copy_only": true,
+      "preserve_page_number_source_title_and_surrounding_context": true,
+      "never_use_search_result_page_logo_ad_or_social_preview": true,
+      "never_reconstruct_or_fabricate_document_text": true,
+      "block_render_when_source_quote_or_locator_cannot_be_verified": true,
+      "one_evidence_passage_per_claim_or_group_of_directly_related_claims": true
+    }
   },
   "prompt_engineering": {
     "role_specific_prompts": true,

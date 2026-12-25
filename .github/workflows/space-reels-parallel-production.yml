@@ -100,6 +100,9 @@ jobs:
               raise SystemExit('No claim-linked source evidence passages; refusing to start GPU jobs.')
           evidence_dir=pathlib.Path('parallel_input/source_evidence')
           evidence_assets=capture_evidence_passages(passages,evidence_dir)
+          # Artifact download extracts this folder under parallel-input/ in the render job.
+          for item in evidence_assets:
+              item['file']=str(item['file']).replace('parallel_input/','parallel-input/',1)
           pathlib.Path('parallel_input/source_evidence.json').write_text(json.dumps(evidence_assets,ensure_ascii=False,indent=2),encoding='utf-8')
           print('SOURCE_EVIDENCE_PREFLIGHT_COMPLETE:',len(evidence_assets),'passages captured before any Kaggle GPU request',flush=True)
           PY

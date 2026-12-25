@@ -70,7 +70,7 @@ jobs:
           import series_publication as p
           r=p.load_registry()
           print("OFFICIAL_REGISTRY_VALIDATION_PASS:",len(r["sequence"]),
-                "active=",sum(x["status"]=="active" for x in r["sequence"]),
+                "present_in_official_text=",sum(x["status"]=="present" for x in r["sequence"]),
                 "omitted=",sum(x["status"]=="omitted" for x in r["sequence"]))
           PY
       - name: Verify FFmpeg and subtitle filter availability

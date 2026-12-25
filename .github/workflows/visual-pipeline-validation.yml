@@ -7,10 +7,13 @@ on:
       - "tests/**"
       - ".github/workflows/space-reels-parallel-production.yml"
       - ".github/workflows/visual-pipeline-validation.yml"
+      - "docs/CONSTITUTION_SERIES_SPEC.md"
+      - "data/constitution_progress.json"
   push:
     branches:
       - "main"
       - "fix/production-visual-evidence-editing"
+      - "constitution-series-rebuild"
 permissions:
   contents: read
 jobs:

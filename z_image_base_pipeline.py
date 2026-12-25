@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Research foreign coverage of BJP-led governments and create Hindi political satire Reels."""
+"""Produce evidence-first Hindi Constitution of India learning episodes."""
 from __future__ import annotations
 import argparse, json, os, re, sys, time, random
 from datetime import date, datetime, timezone
@@ -242,7 +242,7 @@ def review_research(research: dict) -> dict:
     for key in ("supported_findings","uncertain_or_unverified","source_quality_notes","contradictions"):
         if not isinstance(review.get(key),list): raise ValueError(f"Research review field {key} must be a list.")
     review["model_used"]=model; research["model_review"]=review
-    print("POLITICAL_RESEARCH_REVIEW_VALIDATED:",model,flush=True)
+    print("CONSTITUTION_RESEARCH_REVIEW_VALIDATED:",model,flush=True)
     return research
 
 def _normal_topic(value: str) -> str:
@@ -312,7 +312,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             prompt += "\nWRITING QUALITY CONTROL: Before drafting, internally identify the strongest documented contradiction, the central public-interest consequence actually supported by evidence, and the single most memorable satirical metaphor. Draft from those anchors; do not expose private chain-of-thought. Use a natural spoken-Hindi rhythm: varied sentence lengths, concrete verbs, smooth transitions, restrained irony, and no bureaucratic phrasing. Do not pad to reach 200 words by repeating the same point. Prefer a coherent narrative arc over bullet-like facts. The first sentence must be declarative, specific to this story, and witty without distorting the evidence. If the evidence is weak or one-sided, narrow the claim rather than making the satire louder.\n";
             obj,model = _generate_json(prompt,"SCRIPT",task="narration")
             if any(not str(obj.get(k,"")).strip() for k in ("topic","title","narration","caption")): raise ValueError("Required script fields missing.")
-            if len(obj["narration"].split())<200: raise ValueError("Political satire narration must contain at least 200 words.")
+            if len(obj["narration"].split())<200: raise ValueError("Constitution narration must contain at least 200 words.")
             sentences=[x.strip() for x in re.split(r"(?<=[।?!])\s*",obj["narration"]) if x.strip()]
             if not sentences or re.search(r"[?？]\s*$", sentences[0]): raise ValueError("Narration must begin with a declarative satirical statement, not a question.")
             if re.match(r"^(क्या आपको पता है|क्या आप जानते हैं|क्या कभी आपने)", sentences[0], re.I): raise ValueError("Generic question-hook opener is not allowed.")
@@ -320,7 +320,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             obj["source_urls"]=[u for u in (obj.get("source_urls") or []) if u in allowed]
             obj["research_scope"]=research.get("selected_branch",{}).get("research_scope","BJP-led governments")
             obj["model_used"]=model
-            print("POLITICAL_SATIRE_SCRIPT_GENERATED:",model,"words",len(obj["narration"].split()),flush=True)
+            print("CONSTITUTION_EPISODE_GENERATED:",model,"words",len(obj["narration"].split()),flush=True)
             return obj
         except Exception as exc:
             last=exc; prompt+="\nCorrection: return evidence-grounded political satire JSON satisfying all requirements. "+str(exc)[:250]
@@ -343,11 +343,11 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
         query=f"{topic} {title} scientific research"
         scenes.append({
             "scene_no":i+1,"narration_excerpt":excerpt,"asset_type":kind,
-            "visual_description":f"Illustrative political/editorial visual directly explaining: {excerpt[:220]}",
+            "visual_description":f"Illustrative constitutional educational visual directly explaining: {excerpt[:220]}",
             "duration_seconds":6,"illustrative":True,
             "shots":[{
                 "shot_id":f"{i+1:02d}A","script_text":excerpt,"duration_seconds":6,
-                "asset_type":kind,"visual_description":f"Clear, literal political/editorial visual for {excerpt[:180]}",
+                "asset_type":kind,"visual_description":f"Clear, literal constitutional educational visual for {excerpt[:180]}",
                 "search_queries":[query, f"{topic} public administration illustration", f"{topic} public policy infographic"],
                 "preferred_sources":["Wikimedia Commons","Openverse","Pexels","Pixabay","NIH"],
                 "fallback_queries":[f"{topic} educational animation",f"{topic} microscopy"],
@@ -417,7 +417,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         print("VISUAL_PLAN_SKIPPED: completed checkpoint already exists", flush=True)
         return cached
     prompt = (
-        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; वीडियो render में भी कोई title, caption, subtitle, attribution label या अन्य text overlay न जोड़ें; स्रोत का प्रमाण केवल वास्तविक article-page screenshot के रूप में दिखाएं। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। मूल समाचार/लेख स्रोतों का collage वीडियो की शुरुआत में opening visual beat के रूप में रखें; render में gentle zoom/pan और smooth transition से इसे जीवंत बनाएं। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
+        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; वीडियो render में भी कोई title, caption, subtitle, attribution label या अन्य text overlay न जोड़ें; स्रोत का प्रमाण केवल वास्तविक article-page screenshot के रूप में दिखाएं। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। हर frame में एक मुख्य वास्तविक स्रोत-दस्तावेज़ या एक explanatory visual रखें; collage न बनाएं। दस्तावेज़ का पूरा जरूरी संदर्भ और अक्षर पठनीय रखें। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
         "\\nResearch: " + json.dumps(research, ensure_ascii=False) +
         (("\\nSchema correction: " + correction) if correction else "")
     )
@@ -596,66 +596,14 @@ def qa_script(script: dict, research: dict) -> dict:
     if not isinstance(report.get("approved"),bool): raise ValueError("Final QA requires boolean approved.")
     if not isinstance(report.get("issues"),list) or not isinstance(report.get("unsupported_claims"),list): raise ValueError("Final QA arrays missing.")
     script["final_qa"]={**report,"model_used":model}
-    print("POLITICAL_SATIRE_QA:", "approved" if report["approved"] else "rejected","model",model,flush=True)
+    print("CONSTITUTION_EPISODE_QA:", "approved" if report["approved"] else "rejected","model",model,flush=True)
     if not report["approved"]: raise ValueError("Final political satire QA rejected script: "+"; ".join(str(x) for x in report["issues"][:5]))
     return script
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
-    """Resume the exact current run at its last completed research/script stage."""
-    history = published_history or []
-    research = load_checkpoint("exa_research")
-    if research is None:
-        selected_branch = choose_political_scope(history)
-        print("POLITICAL_RESEARCH_SCOPE_SELECTED:", selected_branch["research_scope"], flush=True)
-        research = exa_topic(
-            [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-              "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],
-            selected_branch,
-        )
-        save_checkpoint("exa_research", research)
-        (OUT / "exa_research.json").write_text(
-            json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
-    else:
-        print("EXA_RESEARCH_SKIPPED: completed checkpoint already exists", flush=True)
-
-    reviewed = load_checkpoint("reviewed_research")
-    if reviewed is None:
-        reviewed = review_research(research)
-        save_checkpoint("reviewed_research", reviewed)
-    else:
-        print("RESEARCH_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
-    research = reviewed
-
-    script = load_checkpoint("draft_script")
-    if script is None:
-        script = make_script(research, history)
-        save_checkpoint("draft_script", script)
-    else:
-        print("NARRATION_GENERATION_SKIPPED: completed checkpoint already exists", flush=True)
-
-    approved = load_checkpoint("approved_script")
-    if approved is None:
-        approved = qa_script(script, research)
-        try:
-            record_topic_selection(approved)
-            approved["topic_history_recorded"] = True
-        except Exception as history_exc:
-            if "already exists in generated-topic history" in str(history_exc).lower():
-                raise
-            approved["topic_history_pending"] = True
-            approved["topic_history_error"] = f"{type(history_exc).__name__}: {str(history_exc)[:300]}"
-            pending = {"title": approved.get("title", ""), "topic": approved.get("topic", ""),
-                       "source_urls": approved.get("source_urls", []),
-                       "error": approved["topic_history_error"], "status": "history_write_pending"}
-            OUT.mkdir(parents=True, exist_ok=True)
-            (OUT / "topic_history_pending.json").write_text(
-                json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
-            print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
-                  pending["error"], flush=True)
-        save_checkpoint("approved_script", approved)
-    else:
-        print("SCRIPT_QA_AND_HISTORY_SKIPPED: completed checkpoint already exists", flush=True)
-    return research, approved
+    """Run the Constitution of India sequential Article workflow; political topic flow is retired."""
+    from constitution_series import build_article_episode
+    return build_article_episode(published_history or [])
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
@@ -1490,7 +1438,7 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
             with Image.open(io.BytesIO(raw)) as opened:
                 page_image=opened.convert("RGB")
                 page_image.thumbnail((1000,1760),Image.Resampling.LANCZOS)
-                slide=Image.new("RGB",(1080,1920),(12,16,24))
+                slide=Image.new("RGB",(1620,1080),(12,16,24))
                 slide.paste(page_image,((1080-page_image.width)//2,(1920-page_image.height)//2))
                 slide_path=frame_dir/f"page_{page_index:02d}.jpg"
                 slide.save(slide_path,quality=94,optimize=True)
@@ -1857,7 +1805,7 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
       "Create a NEW editing plan for THIS run; do not reuse a generic or previous plan. The editing style brief for this run is: "+style+". "
       "You are given the exact narration transcript, Chatterbox audio metadata, an asset inventory with descriptions and a contact sheet labelled with asset IDs. "
       "Inspect the actual contact sheet, match every selected asset to the spoken meaning, and decide which image/video belongs at each exact narration beat. "
-      "Build a complete, chronologically ordered edit decision list for a 9:16, 1080x1920, 30 fps Reel. "
+      "Build a complete, chronologically ordered edit decision list for a 9:16, 1620x1080, 30 fps Reel. "
       "Use only asset_id values present in the inventory. Prefer relevant original downloaded photographs and public footage; use FLUX/AI images only where real media does not cover the beat. "
       "Include original article-page screenshots where useful, but keep each article page as a large readable shot, not a tiny collage. "
       "Do not invent a photo's identity, event, date or context. Do not put any text on the published video: no titles, subtitles, captions, labels, lower-thirds, logos or watermarks. "
@@ -2072,7 +2020,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
     filters=[]; labels=[]
     for i,(_,is_image,duration,shot) in enumerate(sequence):
         if shot.get("article_source_collage"):
-            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            filters.append(f"[{i}:v]scale=1620:1080:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         else:
             motion = _camera_motion_filter(shot.get("motion", "slow_zoom_in"), duration) if is_image else ""
             motion_stage = f",{motion}" if motion else ""
@@ -2114,7 +2062,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
     subprocess.run(command,check=True)
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target)],text=True))
     video=next(x for x in probe["streams"] if x["codec_type"]=="video")
-    if (video.get("width"),video.get("height"))!=(1080,1920): raise RuntimeError("Rendered Reel is not 1080x1920.")
+    if (video.get("width"),video.get("height"))!=(1080,1920): raise RuntimeError("Rendered video is not 1620x1080 (3:2).")
     print("SHOT_LEVEL_RENDER_COMPLETE: shots=",len(sequence),"audio_seconds=",round(audio_duration,2),flush=True)
     return target
 

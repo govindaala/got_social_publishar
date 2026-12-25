@@ -8,6 +8,7 @@ from pathlib import Path
 import requests
 import z_image_base_pipeline as base
 import series_publication as publication
+from research_sources import extract_source_texts
 
 ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "space_reels_output" / "constitution_progress.json"
@@ -78,6 +79,29 @@ def exa_search(query, cycle):
             print("CONSTITUTION_EXA_RETRY:", cycle, attempt, type(exc).__name__, str(exc)[:180], flush=True)
             if attempt < 3: time.sleep(10)
     raise RuntimeError("Exa failed after three attempts for query: " + query[:180]) from last
+
+def _normalized_quote_text(value):
+    """Normalize whitespace only; preserve every word, punctuation mark and order."""
+    return re.sub(r"\\s+", " ", str(value or "")).strip()
+
+
+def _source_text(item):
+    return str(item.get("browser_text") or item.get("text") or "")
+
+
+def _website_followup_queries(websites):
+    """Turn Gemini's proposed domains into targeted Exa discovery queries, not trusted URLs."""
+    queries = []
+    for item in websites or []:
+        if not isinstance(item, dict):
+            continue
+        domain = str(item.get("domain") or "").strip().lower()
+        suggested = str(item.get("suggested_query") or "").strip()
+        gap = str(item.get("gap") or "").strip()
+        if domain and suggested and re.fullmatch(r"[a-z0-9.-]+", domain):
+            queries.append(f"site:{domain} {suggested}" + (f" {gap}" if gap else ""))
+    return queries
+
 
 def _source_bundle(results):
     seen = set(); out = []
@@ -197,7 +221,7 @@ def build_article_episode(history=None):
           f"Supreme Court and High Court judgments interpreting Article {article}, relevant Constituent Assembly debates, official Parliament records. "
           f"Identify every amendment that actually changed Article {article} itself; do not assume a related Schedule change amended the Article text. "
           f"Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article {article} text from related Schedule changes.")
-        initial_results = exa_search(initial, 1)
+        initial_results = extract_source_texts(exa_search(initial, 1))
         research = {
             "article": article, "results": initial_results, "queries": [initial],
             "query_log": [{

@@ -262,6 +262,27 @@ class SourceEvidenceTests(unittest.TestCase):
             finally:
                 browser.close()
 
+
+    def test_html_quote_matches_leaf_div_when_site_has_no_paragraph_tags(self):
+        from source_evidence import _HTML_QUOTE_MATCH_SCRIPT
+        from playwright.sync_api import sync_playwright
+
+        quote = "The State shall protect the interests of weaker sections."
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+            page = browser.new_page()
+            try:
+                page.set_content(
+                    "<html><body><main><div><div>The State shall protect "
+                    "<strong>the interests</strong> of weaker sections.</div></div></main></body></html>"
+                )
+                result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
+                self.assertTrue(result and result.get("ok"))
+                self.assertEqual(page.locator("mark").inner_text(), quote)
+            finally:
+                browser.close()
+
+
     def test_html_quote_matching_handles_decomposed_unicode(self):
         from source_evidence import _HTML_QUOTE_MATCH_SCRIPT, _norm
         from playwright.sync_api import sync_playwright

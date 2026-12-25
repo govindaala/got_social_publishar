@@ -151,13 +151,16 @@ def build_article_episode(history=None):
           "historical background, verified amendment history, relevant court interpretation and citizen-facing examples. "
           "Do not state a violation unless a court has made that finding; label allegations, pending cases and policy debates separately. "
           "Every legal claim must map to a URL in the supplied research. Do not fabricate any text, case, date, quote or example. "
-          "One episode must have one learning objective; if Article 1 needs more episodes, explicitly list remaining learning objectives "
+          "There is no word-count or duration cap: use the space needed to teach clearly without padding. One episode must have one learning objective; if Article 1 needs more episodes, explicitly list remaining learning objectives "
           "and keep article_status=in_progress. Do not claim Article 1 is complete unless every required dimension is covered. "
           "Use these exact covered_dimensions keys where supported: official_current_text, clause_explanation, historical_background, "
           "verified_amendment_history, relevant_case_law, citizen_examples, source_traceability. "
           "Do not claim a dimension is covered if it is only briefly mentioned or unsupported. "
           "Return JSON: topic,title,narration,caption,hashtags,seo_keywords,source_urls,learning_objective,covered_dimensions,"
-          "remaining_learning_objectives,article_complete,source_notes. narration must be at least 200 Hindi words. "
+          "remaining_learning_objectives,article_complete,source_notes. There is NO fixed word limit, minimum length, maximum length, sentence limit or forced runtime. " +
+          "Write as long as needed for complete, clear understanding; explain every legal term in plain Hindi, use step-by-step examples and context, " +
+          "and never omit important detail merely to make the episode shorter. If the Article needs multiple episodes, split by distinct learning objectives " +
+          "and clearly state what remains for later episodes. Avoid padding and repetition; completeness and clarity determine length. "
           "source_urls must be copied only from supplied records."
           + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)
           + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)

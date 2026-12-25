@@ -105,11 +105,47 @@ def latest_published(ledger):
     entries.sort(key=lambda x: (x.get("published_at", ""), int(x.get("run_number") or 0)))
     return entries[-1]
 
-def choose_next_action(latest, progress):
-    """Publication is the resume anchor; completion is accepted only from QA progress."""
+def load_registry(path=None):
+    """Load an official-source-derived registry; never infer the next Article arithmetically."""
+    path = Path(path or os.getenv("CONSTITUTION_REGISTRY_PATH", "data/constitution_provision_registry.json"))
+    if not path.is_file():
+        raise RuntimeError("Constitution provision registry is missing; refusing to guess the sequence.")
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    if registry.get("registry_status") != "verified":
+        raise RuntimeError("Constitution provision registry is not verified; production remains blocked.")
+    sequence = registry.get("sequence")
+    if not isinstance(sequence, list) or len(sequence) < 400:
+        raise RuntimeError("Constitution provision registry is incomplete; expected the full official index.")
+    ids = [str(x.get("id", "")).strip() for x in sequence if isinstance(x, dict)]
+    if len(ids) != len(sequence) or not all(ids) or len(ids) != len(set(ids)):
+        raise RuntimeError("Constitution provision registry has missing or duplicate provision IDs.")
+    if ids[0] != "1" or "21A" not in ids or "243A" not in ids or "330A" not in ids or "394A" not in ids:
+        raise RuntimeError("Constitution registry failed inserted-provision/sequence sentinels.")
+    if not any(x.get("status") == "omitted" for x in sequence):
+        raise RuntimeError("Constitution registry omitted historical provisions.")
+    return registry
+
+
+def choose_next_action(latest, progress, registry):
+    """A confirmed social publication anchors resume; QA completion alone never advances."""
+    sequence = registry.get("sequence") or []
+    active_ids = [str(x["id"]) for x in sequence if x.get("status") == "active"]
     if latest is None:
-        return {"action": "resume_progress", "reason": "No confirmed social publication exists."}
+        if str(progress.get("article_status")) == "complete":
+            return {"action": "await_publication_confirmation",
+                    "article": str(progress.get("current_article", "1")),
+                    "reason": "QA completion is not proof of publication; no confirmed Meta media ID exists."}
+        return {"action": "resume_progress", "article": str(progress.get("current_article", "1"))}
     article = str(latest.get("article_number") or progress.get("current_article") or "1")
-    if latest.get("article_complete") is True and article in set(map(str, progress.get("completed_articles", []))):
-        return {"action": "next_article", "article": str(int(article) + 1), "based_on": latest}
+    if article not in {str(x["id"]) for x in sequence}:
+        raise RuntimeError("Latest published Article is absent from the verified registry; refusing to advance.")
+    qa_completed = article in set(map(str, progress.get("completed_articles", [])))
+    if latest.get("article_complete") is True and qa_completed:
+        try:
+            next_index = active_ids.index(article) + 1
+        except ValueError:
+            raise RuntimeError("Latest published provision is omitted or not active in the current registry.")
+        if next_index >= len(active_ids):
+            return {"action": "series_complete", "article": article, "based_on": latest}
+        return {"action": "next_article", "article": active_ids[next_index], "based_on": latest}
     return {"action": "continue_article", "article": article, "based_on": latest}

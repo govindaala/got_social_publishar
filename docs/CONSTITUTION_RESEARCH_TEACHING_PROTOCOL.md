@@ -21,6 +21,17 @@ For each provision, independently research:
 
 Use Exa for discovery, not as final legal authority. Search each material issue separately. Search official primary sources first and then use secondary sources to discover leads. Search for contrary authority, later amendments, overruling, stays, and conflicting interpretations. Re-run targeted searches whenever a source is missing, stale, contradictory, secondary-only, or lacks the exact passage/locator. Gemini may synthesize only the retrieved source bundle and must never claim it browsed independently.
 
+### Adaptive search and anti-repetition contract
+- Maintain a persistent search ledger per provision containing every attempted query, cycle, status, returned result count, new-source count, and failure reason.
+- Maintain a canonical source registry keyed by normalized URL; record title, issuing authority, source type, date, and the claims/passages each source supports.
+- Before every Exa call, compare the proposed query with the full historical query ledger. Reject exact duplicates and near-duplicates after normalization; changing only punctuation, capitalization, word order, or superficial phrasing does not make a query new.
+- Every accepted follow-up query must name the unresolved evidence gap and change a meaningful search dimension (for example: exact document title, issuing authority, date, official repository/domain, case citation, quoted phrase, archive/catalog identifier, or alternate primary record).
+- Never rediscover already registered URLs as if they were new evidence. A repeat fetch is allowed only to retrieve a materially different version or missing passage, and that reason must be logged.
+- After each search, calculate the genuinely new canonical source URLs. Do not count duplicate URLs, search snippets, or repeated copies as research progress.
+- Persist the attempted query before network I/O and persist the result immediately afterward. A resumed workflow must continue from the ledger and must not blindly repeat an interrupted query.
+- If the reviewer proposes only duplicate searches, stop early and preserve the unresolved gap. If a batch returns zero new source URLs, stop rather than spend more API calls on the same result set. Do not weaken primary-source requirements to force completion.
+- The reviewer must receive the complete prior query history, known source URLs, current verified claims, and exact open gaps. It must explicitly propose a different strategy or state that no new search is justified.
+
 ## 3. Source priority and evidence
 Preferred primary sources: Legislative Department Constitution editions; Gazette of India and Constitution Amendment Acts; India Code; Supreme Court and High Court official judgment repositories; Parliament and Constituent Assembly official records; official ministry/commission reports and notifications.
 - Retain canonical source URLs, title, issuing authority, publication/decision date, access date, exact quotation, page/paragraph/section locator, and source type.

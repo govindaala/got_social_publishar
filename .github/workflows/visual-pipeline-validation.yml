@@ -1,5 +1,16 @@
 name: CPU-only Constitution 3:2 pipeline validation
 on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "z_image_base_pipeline.py"
+      - "z_image_full_pipeline.py"
+      - "constitution_series.py"
+      - "data/constitution_series_config.json"
+      - "tests/**"
+      - ".github/workflows/space-reels-parallel-production.yml"
+      - ".github/workflows/visual-pipeline-validation.yml"
   pull_request:
     paths:
       - "z_image_base_pipeline.py"

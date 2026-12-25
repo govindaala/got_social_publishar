@@ -75,6 +75,40 @@ class SourceEvidenceTests(unittest.TestCase):
             with Image.open(assets[0]["file"]) as image:
                 self.assertEqual(image.size, (1620, 1080))
 
+    def test_pdf_quote_falls_back_to_other_pages_in_the_same_pdf_when_locator_is_wrong(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock, patch
+        import fitz
+        from source_evidence import capture_evidence_passages
+
+        doc = fitz.open()
+        first = doc.new_page()
+        first.insert_text((60, 100), "Cover page without the requested quotation.")
+        second = doc.new_page()
+        quote = "Parliament may by law admit into the Union, or establish, new States."
+        second.insert_text((60, 100), quote, fontsize=12)
+        pdf_bytes = doc.tobytes()
+        doc.close()
+        response = Mock()
+        response.content = pdf_bytes
+        response.headers = {"content-type": "application/pdf"}
+        response.url = "https://example.test/one-constitution.pdf"
+        response.raise_for_status.return_value = None
+        passage = {
+            "claim_text": "Parliament may admit new States",
+            "source_url": response.url,
+            "source_title": "One Constitution PDF",
+            "exact_quote": quote,
+            "locator_type": "pdf_page",
+            "locator": "PDF page 1",
+            "screenshot_instruction": "Highlight the exact Article 2 sentence",
+        }
+        with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=response):
+            assets = capture_evidence_passages([passage], Path(temp))
+            self.assertEqual(len(assets), 1)
+            self.assertIn("PDF page 2 (actual; supplied locator: PDF page 1)", assets[0]["locator"])
+
     def test_pdf_capture_fails_closed_when_quote_is_not_present(self):
         import tempfile
         from pathlib import Path

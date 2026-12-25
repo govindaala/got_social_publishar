@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "Data-only provision registry contract for the universal Constitution engine.",
+  "source_of_truth": "Official Legislative Department Constitution of India edition, cross-checked against Gazette amendment Acts and official legal records.",
+  "sequence_policy": {
+    "never_calculate_next_provision_by_integer_increment": true,
+    "include_inserted_provisions_at_official_position": true,
+    "retain_omitted_provisions_as_historical_records": true,
+    "track_substituted_and_repealed_text": true,
+    "include_parts_and_schedules_as_context": true,
+    "block_if_registry_is_missing_or_unverified": true
+  },
+  "provisions": [],
+  "registry_status": "not_populated",
+  "population_rule": "Populate from a verified official Constitution edition and amendment record. Do not infer or auto-generate the full provision sequence from Article 1 alone."
+}

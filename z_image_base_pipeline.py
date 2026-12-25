@@ -235,7 +235,7 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
 def review_research(research: dict) -> dict:
     """Review foreign-media evidence, source type, context and government response."""
     prompt=(
-      "You are the evidence editor for a Hindi political-satire newsroom. Use ONLY the supplied Exa results; never browse, fill gaps from memory, or invent facts, figures, dates, quotations, motives, reactions or government replies. The editorial subject is the BJP-led Union government and BJP-governed state governments: their policies, decisions, announcements, public claims, administration and exercise of power. Do not make Indian opposition parties or opposition leaders a research subject, protagonist, counter-target or storyline. Classify every source accurately as straight reporting, editorial/opinion, satire/cartoon, interview/TV discussion, foreign-government/leader statement, or international-organisation statement. Separate verifiable events and attributed claims from an outlet’s opinion, humour and speculation. Check the exact outlet, author where supplied, publication date, direct URL, context, quote attribution and whether a relevant government/subject response is actually present. Treat one outlet’s allegation as an allegation, not an established fact; identify corroboration gaps, contradictions and missing context. Mark an unavailable response as unavailable; never manufacture a “both sides” quote. Return strict JSON with supported_findings, uncertain_or_unverified, source_quality_notes, contradictions, source_classification, government_response_notes and safe_topic_angle. Each finding must be traceable to the supplied source title, URL, date or text.\nEXA RESULTS:\n"+json.dumps(research,ensure_ascii=False)
+      "You are the evidence editor for a Hindi constitutional education desk. Use ONLY the supplied Exa results; never browse, fill gaps from memory, or invent facts, figures, dates, quotations, motives, reactions or government replies. The editorial subject is the BJP-led Union government and BJP-governed state governments: their policies, decisions, announcements, public claims, administration and exercise of power. Do not make Indian opposition parties or opposition leaders a research subject, protagonist, counter-target or storyline. Classify every source accurately as straight reporting, editorial/opinion, satire/cartoon, interview/TV discussion, foreign-government/leader statement, or international-organisation statement. Separate verifiable events and attributed claims from an outlet’s opinion, humour and speculation. Check the exact outlet, author where supplied, publication date, direct URL, context, quote attribution and whether a relevant government/subject response is actually present. Treat one outlet’s allegation as an allegation, not an established fact; identify corroboration gaps, contradictions and missing context. Mark an unavailable response as unavailable; never manufacture a “both sides” quote. Return strict JSON with supported_findings, uncertain_or_unverified, source_quality_notes, contradictions, source_classification, government_response_notes and safe_topic_angle. Each finding must be traceable to the supplied source title, URL, date or text.\nEXA RESULTS:\n"+json.dumps(research,ensure_ascii=False)
     )
     prompt += "\nWORKFLOW QUALITY RULES: Process the supplied payload in a fixed order: source inventory; source-type classification; claim extraction; corroboration and contradiction check; uncertainty register; editorial angle. Never infer source credibility from country or outlet reputation alone. Do not count duplicated wire copies as separate corroboration. For every supported finding, preserve a traceable URL and date. If the source text is insufficient, mark the claim uncertain rather than completing it from memory. Output concise evidence records, not hidden reasoning.\n";
     review,model = _generate_json(prompt,"RESEARCH_REVIEW",task="research_review")
@@ -417,7 +417,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         print("VISUAL_PLAN_SKIPPED: completed checkpoint already exists", flush=True)
         return cached
     prompt = (
-        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; वीडियो render में भी कोई title, caption, subtitle, attribution label या अन्य text overlay न जोड़ें; स्रोत का प्रमाण केवल वास्तविक article-page screenshot के रूप में दिखाएं। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। हर frame में एक मुख्य वास्तविक स्रोत-दस्तावेज़ या एक explanatory visual रखें; collage न बनाएं। दस्तावेज़ का पूरा जरूरी संदर्भ और अक्षर पठनीय रखें। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
+        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 3:2 landscape Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; वीडियो render में भी कोई title, caption, subtitle, attribution label या अन्य text overlay न जोड़ें; स्रोत का प्रमाण केवल वास्तविक article-page screenshot के रूप में दिखाएं। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। हर frame में एक मुख्य वास्तविक स्रोत-दस्तावेज़ या एक explanatory visual रखें; collage न बनाएं। दस्तावेज़ का पूरा जरूरी संदर्भ और अक्षर पठनीय रखें। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
         "\\nResearch: " + json.dumps(research, ensure_ascii=False) +
         (("\\nSchema correction: " + correction) if correction else "")
     )
@@ -526,7 +526,7 @@ def record_topic_selection(script: dict) -> None:
         })
         state["generated"] = generated[-500:]
         body = {
-            "message": "Record generated political satire Reel topic before rendering",
+            "message": "Record generated Constitution education video topic before rendering",
             "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"),
             "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history"),
         }
@@ -573,7 +573,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "research_subscope": script.get("research_subscope", "")
         })
         state["published"] = history
-        body = {"message": "Record published political satire Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}
+        body = {"message": "Record published Constitution education video topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}
         if sha: body["sha"] = sha
         saved = requests.put(url, headers=headers, json=body, timeout=30)
         if saved.status_code in (409, 422) and attempt < 2:
@@ -589,7 +589,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
 def qa_script(script: dict, research: dict) -> dict:
     """Final evidence, satire and attribution QA before persistence."""
     prompt=(
-      "You are final factual and editorial QA for a Hindi political satire Reel. Audit ONLY supplied research and script. Check every factual claim, exact quote, person/outlet attribution, publication date and context. Confirm media opinion, satire/cartoon and verified reporting are not conflated. Check whether relevant government/subject response is accurately represented or explicitly unavailable. Reject invented claims, quotes, statistics, motives, events or responses; reject unsupported allegations and misleading source-photo claims. Verify satire targets BJP-led central/state government decisions, policies, claims, administration and power—not opposition parties or leaders. Check that it is witty and satirical rather than a neutral news summary. Return strict JSON: approved boolean, issues array, unsupported_claims array, attribution_issues array, verdict string. Reject material factual, attribution or context errors.\nRESEARCH:\n"+json.dumps(research,ensure_ascii=False)+"\nSCRIPT:\n"+json.dumps(script,ensure_ascii=False)
+      "You are final factual and editorial QA for a Hindi Constitution education video. Audit ONLY supplied research and script. Check every factual claim, exact quote, person/outlet attribution, publication date and context. Confirm media opinion, satire/cartoon and verified reporting are not conflated. Check whether relevant government/subject response is accurately represented or explicitly unavailable. Reject invented claims, quotes, statistics, motives, events or responses; reject unsupported allegations and misleading source-photo claims. Verify satire targets BJP-led central/state government decisions, policies, claims, administration and power—not opposition parties or leaders. Check that it is witty and satirical rather than a neutral news summary. Return strict JSON: approved boolean, issues array, unsupported_claims array, attribution_issues array, verdict string. Reject material factual, attribution or context errors.\nRESEARCH:\n"+json.dumps(research,ensure_ascii=False)+"\nSCRIPT:\n"+json.dumps(script,ensure_ascii=False)
     )
     prompt += "\nAUDIT METHOD: Treat this as an independent pass, not a rubber stamp. Build a claim-to-source check for every material factual sentence. Distinguish unsupported, partly supported, contradicted and fully supported claims. Check whether the opening is a declarative satirical observation, not a question. Assess spoken-Hindi flow, originality, clarity, pacing, fairness and whether the punchline follows from the documented facts. Return only actionable defects and short evidence references; do not provide hidden chain-of-thought. A factual defect must cause rejection; a minor style suggestion may be recorded without rejecting an otherwise accurate script.\n";
     report,model = _generate_json(prompt,"FINAL_QA",task="qa")
@@ -1439,7 +1439,7 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
                 page_image=opened.convert("RGB")
                 page_image.thumbnail((1000,1760),Image.Resampling.LANCZOS)
                 slide=Image.new("RGB",(1620,1080),(12,16,24))
-                slide.paste(page_image,((1080-page_image.width)//2,(1920-page_image.height)//2))
+                slide.paste(page_image,((1620-page_image.width)//2,(1080-page_image.height)//2))
                 slide_path=frame_dir/f"page_{page_index:02d}.jpg"
                 slide.save(slide_path,quality=94,optimize=True)
                 slide_paths.append(slide_path)
@@ -1454,7 +1454,7 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
                     zoom=1.0+0.035*progress
                     crop_w=int(width/zoom); crop_h=int(height/zoom)
                     left=(width-crop_w)//2; top=(height-crop_h)//2
-                    view=base.crop((left,top,left+crop_w,top+crop_h)).resize((1080,1920),Image.Resampling.LANCZOS)
+                    view=base.crop((left,top,left+crop_w,top+crop_h)).resize((1620,1080),Image.Resampling.LANCZOS)
                     view.save(frame_dir/f"frame_{frame_no:05d}.jpg",quality=91,optimize=True)
                     frame_no+=1
         video_path=destination.with_suffix(".mp4")
@@ -1801,11 +1801,11 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
         "character-led political editorial with purposeful reaction and context shots"])
     nonce=f"{datetime.now(timezone.utc).isoformat()}-{random.SystemRandom().getrandbits(64):016x}"
     prompt=(
-      "You are the lead professional video editor and visual director for this one Hindi political satire Reel. "
+      "You are the lead professional video editor and visual director for this one Hindi Constitution education video. "
       "Create a NEW editing plan for THIS run; do not reuse a generic or previous plan. The editing style brief for this run is: "+style+". "
       "You are given the exact narration transcript, Chatterbox audio metadata, an asset inventory with descriptions and a contact sheet labelled with asset IDs. "
       "Inspect the actual contact sheet, match every selected asset to the spoken meaning, and decide which image/video belongs at each exact narration beat. "
-      "Build a complete, chronologically ordered edit decision list for a 9:16, 1620x1080, 30 fps Reel. "
+      "Build a complete, chronologically ordered edit decision list for a 3:2, 1620x1080, 30 fps Reel. "
       "Use only asset_id values present in the inventory. Prefer relevant original downloaded photographs and public footage; use FLUX/AI images only where real media does not cover the beat. "
       "Include original article-page screenshots where useful, but keep each article page as a large readable shot, not a tiny collage. "
       "Do not invent a photo's identity, event, date or context. Do not put any text on the published video: no titles, subtitles, captions, labels, lower-thirds, logos or watermarks. "
@@ -1913,18 +1913,18 @@ def _camera_motion_filter(motion: str, duration: float) -> str:
     frames = max(1, int(max(1.0, float(duration)) * 30))
     motion = str(motion or "slow_zoom_in").strip().lower()
     if motion == "slow_zoom_out":
-        return "zoompan=z='if(eq(on,1),1.08,max(1.0,zoom-0.0008))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        return "zoompan=z='if(eq(on,1),1.08,max(1.0,zoom-0.0008))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
     if motion == "pan_left_to_right":
-        return f"zoompan=z='1.06':x='(iw-iw/zoom)*min(on/{frames},1)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.06':x='(iw-iw/zoom)*min(on/{frames},1)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
     if motion == "pan_right_to_left":
-        return f"zoompan=z='1.06':x='(iw-iw/zoom)*(1-min(on/{frames},1))':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.06':x='(iw-iw/zoom)*(1-min(on/{frames},1))':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
     if motion == "tilt_up":
-        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-min(on/{frames},1))':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-min(on/{frames},1))':d=1:s=1620x1080:fps=30"
     if motion == "tilt_down":
-        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*min(on/{frames},1)':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*min(on/{frames},1)':d=1:s=1620x1080:fps=30"
     if motion == "subtle_parallax":
-        return f"zoompan=z='1.045':x='iw/2-(iw/zoom/2)+(iw-iw/zoom)*0.08*sin(on/{frames}*PI)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
-    return "zoompan=z='min(zoom+0.0008,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.045':x='iw/2-(iw/zoom/2)+(iw-iw/zoom)*0.08*sin(on/{frames}*PI)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
+    return "zoompan=z='min(zoom+0.0008,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
 
 
 def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict | None = None):
@@ -1982,7 +1982,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
                     fallback_dir.mkdir(parents=True, exist_ok=True)
                     card = fallback_dir / f"scene_{scene_no:03d}_shot_{shot_index:02d}_blank.png"
                     if not card.exists():
-                        Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
+                        Image.new("RGB", (1620, 1080), (12, 18, 28)).save(card)
                     print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
                     units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
     if not editing_plan:
@@ -2020,14 +2020,14 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
     filters=[]; labels=[]
     for i,(_,is_image,duration,shot) in enumerate(sequence):
         if shot.get("article_source_collage"):
-            filters.append(f"[{i}:v]scale=1620:1080:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            filters.append(f"[{i}:v]scale=1620:1080:force_original_aspect_ratio=decrease,pad=1620:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         else:
             motion = _camera_motion_filter(shot.get("motion", "slow_zoom_in"), duration) if is_image else ""
             motion_stage = f",{motion}" if motion else ""
             fit_mode=shot.get("fit_mode","contain")
-            foreground_scale=("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
-                if fit_mode=="cover" else "scale=1080:1920:force_original_aspect_ratio=decrease")
-            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]{foreground_scale}[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            foreground_scale=("scale=1620:1080:force_original_aspect_ratio=increase,crop=1620:1080"
+                if fit_mode=="cover" else "scale=1620:1080:force_original_aspect_ratio=decrease")
+            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1620:1080:force_original_aspect_ratio=increase,crop=1620:1080,boxblur=24:12[bg{i}];[fgraw{i}]{foreground_scale}[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
             if is_image:
                 print("FFMPEG_CAMERA_MOTION_APPLIED:", i, shot.get("motion", "slow_zoom_in"), flush=True)
         labels.append(f"[v{i}]")
@@ -2062,7 +2062,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
     subprocess.run(command,check=True)
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target)],text=True))
     video=next(x for x in probe["streams"] if x["codec_type"]=="video")
-    if (video.get("width"),video.get("height"))!=(1080,1920): raise RuntimeError("Rendered video is not 1620x1080 (3:2).")
+    if (video.get("width"),video.get("height"))!=(1620,1080): raise RuntimeError("Rendered video is not 1620x1080 (3:2).")
     print("SHOT_LEVEL_RENDER_COMPLETE: shots=",len(sequence),"audio_seconds=",round(audio_duration,2),flush=True)
     return target
 

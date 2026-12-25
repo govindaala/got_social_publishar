@@ -7,7 +7,7 @@
   "article_coverage": [],
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-25T03:46:05.499325+00:00",
+  "last_updated": "2026-12-25T03:46:18.088662+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -404,9 +404,12 @@
       "site:legislative.gov.in \"Article 1\" amendment history text",
       "\"Article 1\" site:legislative.gov.in \"Constitution (Amendment)\"",
       "\"Constituent Assembly Debates\" \"17 September 1949\" \"Article 1\" draft text",
+      "\"In re Berubari Union\" \"Article 1\" \"First Schedule\" Supreme Court judgment text",
+      "\"Article 1\" site:legislative.gov.in \"Constitution (Amendment)\"",
+      "\"Constituent Assembly Debates\" \"17 September 1949\" \"Article 1\" draft text",
       "\"In re Berubari Union\" \"Article 1\" \"First Schedule\" Supreme Court judgment text"
     ],
-    "cycle": 3,
+    "cycle": 4,
     "legal_review": {
       "verified_claims": [
         {
@@ -507,7 +510,7 @@
         "\"In re Berubari Union\" \"Article 1\" \"First Schedule\" Supreme Court judgment text"
       ],
       "research_complete": true,
-      "model_used": "gemini-3.5-flash"
+      "model_used": "gemini-3.5-flash-lite"
     }
   }
 }

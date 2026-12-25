@@ -1,0 +1,326 @@
+{
+  "topic": "$500 अरब का व्यापारिक समझौता और घरेलू सामाजिक सुरक्षा पर प्रशासनिक फेरबदल",
+  "title": "500 अरब डॉलर के विदेशी सौदे और 7 परत की बैरिकेडिंग: नीति का अनोखा संतुलन",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "वाशिंगटन से 500 अरब डॉलर के अमेरिकी विमान, ऊर्जा और कोयला खरीदने के समझौतों पर हस्ताक्षर करने वाली सरकार ने दिल्ली के जंतर-मंतर पर युवाओं की आवाज़ रोकने के लिए सात परतों वाली लोहे की दीवारें खड़ी कर दी हैं...",
+      "shots": [
+        {
+          "shot_id": "S01_SH01",
+          "script_text": "वाशिंगटन से 500 अरब डॉलर के अमेरिकी विमान, ऊर्जा और कोयला खरीदने के समझौतों पर हस्ताक्षर करने वाली सरकार...",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Clean opening visual stack showing verified news article headlines from BBC, Reuters, and The Telegraph regarding the India-US trade deal and rural employment scheme revamp. Smooth vertical tilt.",
+          "search_queries": [
+            "BBC news trade deal screenshot",
+            "Reuters news article India trade",
+            "Telegraph news article report"
+          ],
+          "preferred_sources": [
+            "Reuters",
+            "BBC News",
+            "The Telegraph"
+          ],
+          "fallback_queries": [
+            "news report article page screenshot",
+            "international media news clipping stack"
+          ],
+          "motion": "Gentle zoom-in with slight vertical pan across article headers",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "S01_SH02",
+          "script_text": "...ने दिल्ली के जंतर-मंतर पर युवाओं की आवाज़ रोकने के लिए सात परतों वाली लोहे की दीवारें खड़ी कर दी हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Isometric 3D editorial split concept art showing a high-tech international trade pipeline on one side, and seven concentric heavy steel barricade walls locking down a central city observatory plaza on the other side.",
+          "search_queries": [
+            "isometric 3d barricade wall graphic",
+            "concentric steel security barriers diagram",
+            "symbolic editorial trade vs barrier art"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "3d visual steel fence boundary artwork",
+            "conceptual security barricade illustration"
+          ],
+          "motion": "Slow horizontal pan from trade side to heavy barricade wall",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "S01_SH03",
+          "script_text": "एक तरफ फ्लोरिडा में जी-20 सम्मेलन के दौरान 500 अरब डॉलर की खरीदारी का खाका तैयार हुआ, तो दूसरी तरफ ग्रामीण रोजगार ढांचे की सामाजिक सुरक्षा योजना में प्रशासनिक फेरबदल कर दिया गया...",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "3D cutaway cross-section of a rural Indian village landscape showing a protective shield emblem around farm workers, showing subtle structural stress cracks under economic thunderbolts.",
+          "search_queries": [
+            "3d cross section rural economy diagram",
+            "social safety net protection shield concept",
+            "rural employment scheme graphic art"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "isometric rural safety net illustration",
+            "economic protection shield 3d visual"
+          ],
+          "motion": "Slow push-in toward the cracking protective shield icon",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "BBC news trade deal screenshot",
+      "alternate_search_queries": [
+        "Reuters news article India trade",
+        "Telegraph news article report"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "सत्यापित आंकड़ों के अनुसार, इस नए व्यापारिक समझौते के तहत भारत अगले पांच वर्षों में 500 अरब डॉलर का अमेरिकी सामान खरीदेगा...",
+      "shots": [
+        {
+          "shot_id": "S02_SH01",
+          "script_text": "सत्यापित आंकड़ों के अनुसार, इस नए व्यापारिक समझौते के तहत भारत अगले पांच वर्षों में 500 अरब डॉलर का अमेरिकी सामान खरीदेगा, जिसमें बोइंग विमान और जीपीयू शामिल हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Infographic 3D concept render displaying stylized high-tech transport streams of commercial aircraft engines, energy fuel drums, and semiconductor microchips across a global trade map.",
+          "search_queries": [
+            "3d trade route global import graphic",
+            "high tech cargo jet engine 3d render",
+            "semiconductor microchip import trade art"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "3d global trade import stream render",
+            "aircraft and semiconductor cargo vector illustration"
+          ],
+          "motion": "Smooth diagonal drift along trade arrows",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "S02_SH02",
+          "script_text": "सरकार का पक्ष है कि इससे भारतीय कृषि निर्यात और मसालों को शुल्क में राहत मिलेगी और द्विपक्षीय व्यापार 2030 तक दोगुना हो जाएगा।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Vibrant 3D vector artwork showing sacks of Indian spices and agricultural produce flowing smoothly through a green low-tariff doorway toward a rising economic growth chart target for 2030.",
+          "search_queries": [
+            "3d spice export agriculture illustration",
+            "tariff reduction trade portal graphic",
+            "2030 economic growth chart 3d art"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "agricultural trade export 3d graphic",
+            "spice sacks container export illustration"
+          ],
+          "motion": "Gentle upward zoom along the growth chart line",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d trade route global import graphic",
+      "alternate_search_queries": [
+        "high tech cargo jet engine 3d render",
+        "semiconductor microchip import trade art"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "लेकिन जब बात घरेलू मोर्चे की आती है, तो प्रशासनिक प्राथमिकताएं अलग ही नजर आती हैं...",
+      "shots": [
+        {
+          "shot_id": "S03_SH01",
+          "script_text": "परीक्षा प्रणाली और रोजगार को लेकर शुरू हुए युवा आंदोलनों के बाद जब तत्कालीन शिक्षा मंत्री को अपना पद छोड़ना पड़ा...",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D editorial art depicting stacked exam mark sheets transforming into youth megaphone shapes next to a vacant wooden ministerial desk with a folded resignation letter.",
+          "search_queries": [
+            "symbolic ministerial office vacant chair art",
+            "exam paper youth protest conceptual art",
+            "education policy paper resignation visual"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "conceptual vacant desk administrative illustration",
+            "exam paper protest artwork"
+          ],
+          "motion": "Slow zoom toward the vacant chair and desk",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "S03_SH02",
+          "script_text": "...तो राजधानी के मुख्य विरोध स्थल को 99 दिनों के लिए सात परत की बैरिकेडिंग से सील कर दिया गया।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Top-down 3D schematic architectural diagram of the historic Jantar Mantar monument encircled by seven impenetrable concentric ring walls made of yellow steel barricades and lock icons.",
+          "search_queries": [
+            "architectural top down 3d barricade diagram",
+            "seven layer steel fence perimeter map",
+            "jantar mantar schematic security wall art"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "concentric security fence top view graphic",
+            "3d blocked plaza perimeter vector visual"
+          ],
+          "motion": "Slow rotation around the central ring diagram",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "symbolic ministerial office vacant chair art",
+      "alternate_search_queries": [
+        "exam paper youth protest conceptual art",
+        "education policy paper resignation visual"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "विदेशी मीडिया की रिपोर्टों और विश्लेषणों का मानना है कि रोजगार और पारदर्शिता की मांग कर रहे युवाओं के इस प्रदर्शन ने सत्ता के प्रशासनिक ढांचे को गहरी असहजता में डाल दिया है...",
+      "shots": [
+        {
+          "shot_id": "S04_SH01",
+          "script_text": "विदेशी मीडिया की रिपोर्टों और विश्लेषणों का मानना है कि रोजगार और पारदर्शिता की मांग कर रहे युवाओं के इस प्रदर्शन ने सत्ता के प्रशासनिक ढांचे को गहरी असहजता में डाल दिया है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "3D cutaway cross-section of a classical government building pillar, showing glowing yellow pressure gauge meters and stress lines reacting to floating transparent question mark symbols.",
+          "search_queries": [
+            "3d building pillar stress cutaway diagram",
+            "administrative pressure visual concept art",
+            "government pillar architectural strain render"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "structural stress pillar 3d illustration",
+            "conceptual administrative pressure visual"
+          ],
+          "motion": "Subtle vertical tracking along the strained pillar",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "S04_SH02",
+          "script_text": "वहीं अंतरराष्ट्रीय स्तर पर अमेरिका के धार्मिक स्वतंत्रता आयोग द्वारा मतदाता सूची संशोधनों में अल्पसंख्यकों को निशाना बनाने के आरोपों पर सरकार का पूरा आधिकारिक जवाब उपलब्ध स्रोतों में नहीं मिला।",
+          "duration_seconds": 5.5,
+          "asset_type": "image",
+          "visual_description": "Split presentation showing an authentic screenshot of the Reuters report on US commission findings alongside a 3D visual of a locked grey archive cabinet representing missing official response text.",
+          "search_queries": [
+            "Reuters report voter roll news screenshot",
+            "3d locked archive cabinet concept art",
+            "official document file locked visual"
+          ],
+          "preferred_sources": [
+            "Reuters",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "news report article page screenshot",
+            "3d missing file cabinet graphic"
+          ],
+          "motion": "Gentle side-to-side pan between news clipping and locked cabinet",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d building pillar stress cutaway diagram",
+      "alternate_search_queries": [
+        "administrative pressure visual concept art",
+        "government pillar architectural strain render"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "आखिरकार, नीति बनाने की इस कला को मानना पड़ेगा जहाँ विदेशी बाजारों से महंगे विमान खरीदने की प्रशासनिक दरियादिली दिखाई जाती है, लेकिन अपने ही देश के युवाओं के सवालों के सामने सात परतों का लोहे का ढांचा खड़ा कर दिया जाता है।",
+      "shots": [
+        {
+          "shot_id": "S05_SH01",
+          "script_text": "आखिरकार, नीति बनाने की इस कला को मानना पड़ेगा जहाँ विदेशी बाजारों से महंगे विमान खरीदने की प्रशासनिक दरियादिली दिखाई जाती है...",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Satirical 3D conceptual balance scale: one golden pan weighted heavily down by a shiny luxury jet aircraft model wrapped in foreign trade ribbon.",
+          "search_queries": [
+            "3d scale jet aircraft heavy weight art",
+            "conceptual economic trade balance visual",
+            "golden scale high value trade item render"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "3d balance scale airplane visual",
+            "trade deal conceptual scale illustration"
+          ],
+          "motion": "Slow tilt downward toward the heavy aircraft side",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "S05_SH02",
+          "script_text": "...लेकिन अपने ही देश के युवाओं के सवालों के सामने सात परतों का लोहे का ढांचा खड़ा कर दिया जाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Satirical 3D conceptual visual: the opposite side of the balance scale shows a massive seven-layer iron cage tightly locking down a glowing megaphone symbol.",
+          "search_queries": [
+            "3d iron cage security barrier balance art",
+            "steel wall locking megaphone scale concept",
+            "political satire 3d editorial illustration"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "conceptual iron barrier scale render",
+            "3d satirical policy contrast illustration"
+          ],
+          "motion": "Slow zoom out revealing both sides of the contrasting balance scale",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3d scale jet aircraft heavy weight art",
+      "alternate_search_queries": [
+        "conceptual economic trade balance visual",
+        "golden scale high value trade item render"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "BBC news trade deal screenshot",
+    "isometric 3d barricade wall graphic",
+    "3d cross section rural economy diagram",
+    "3d trade route global import graphic",
+    "3d spice export agriculture illustration",
+    "symbolic ministerial office vacant chair art",
+    "architectural top down 3d barricade diagram",
+    "3d building pillar stress cutaway diagram",
+    "Reuters report voter roll news screenshot",
+    "3d scale jet aircraft heavy weight art",
+    "3d iron cage security barrier balance art"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}

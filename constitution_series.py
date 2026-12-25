@@ -96,8 +96,8 @@ def build_article_episode(history=None):
           "Prioritize Legislative Department official Constitution editions, India Code, Constitution (Seventh Amendment) Act 1956 and Gazette, "
           f"Supreme Court and High Court judgments interpreting Article {article}, relevant Constituent Assembly debates, official Parliament records. "
           f"Identify every amendment that actually changed Article {article} itself; do not assume a related Schedule change amended the Article text. "
-          "Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 1 text from Schedule changes.")
-        research = {"article":"1", "results":exa_search(initial, 1), "queries":[initial], "cycle":1}
+          f"Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article {article} text from related Schedule changes.")
+        research = {"article":article, "results":exa_search(initial, 1), "queries":[initial], "cycle":1}
         base.save_checkpoint(f"constitution_article_{article}_research", research)
         state["research"] = research
         sha = save_state(state, sha)
@@ -107,8 +107,7 @@ def build_article_episode(history=None):
         cycle = first_cycle + review_attempt
         prompt = (f"ROLE: Independent Indian constitutional-law research auditor. Article {article} only. "
           "Use exclusively the supplied Exa source records; do not browse or fill gaps from memory. " 
-          "The Article 1 debate spans 17 and 18 September 1949: on 17 September it was reached and adjourned for lack of quorum; on 18 September it continued and Article 1 was adopted. " 
-          "Verify both sittings from the official Lok Sabha Secretariat record; do not treat the 18 September transcript alone as the complete two-day record. "
+          "Identify the relevant Constituent Assembly debate for this provision if one exists. Verify the date and text from official Parliament records; do not assume a debate or invent historical details. " 
           f"Check official current text, historical text, exact amendment history affecting Article {article}, "
           "commencement dates, case law, Constituent Assembly context, and whether each source is primary. "
           "Return strict JSON: verified_claims (array with claim, source_url, exact_support, source_type), "

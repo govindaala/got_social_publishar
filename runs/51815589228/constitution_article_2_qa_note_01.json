@@ -1,0 +1,43 @@
+{
+  "approved": true,
+  "issues": [],
+  "unsupported_claims": [],
+  "corrections_required": [],
+  "evidence_passage_findings": [
+    {
+      "index": 0,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from page 2 of India Code Constitution PDF, source URL and locator are correct."
+    },
+    {
+      "index": 1,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from page 896 of Supreme Court judgment PDF, source URL and locator are correct."
+    },
+    {
+      "index": 2,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from page 2 of Thirty-fifth Amendment Act PDF, source URL and locator are correct."
+    },
+    {
+      "index": 3,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from page 2 of Thirty-sixth Amendment Act PDF, source URL and locator are correct."
+    },
+    {
+      "index": 4,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from the Focus section of the Rural India Online resource, source URL and locator are correct."
+    }
+  ],
+  "verdict": "APPROVED. All material claims in the Hindi episode regarding Article 2, Constituent Assembly debates, Sikkim's integration via the 35th and 36th Constitutional Amendments, and judicial interpretation in R.C. Poudyal v. Union of India are fully supported by the attached research and primary sources. All evidence passages meet verbatim quote, source traceability, and locator requirements.",
+  "content_sha256": "28755f907d500f6b618cab327ae090d3f45045d0c79a9852065c096860e76f89",
+  "article": "2",
+  "cycle": 1,
+  "created_at": "2026-12-25T16:38:36.431428+00:00"
+}

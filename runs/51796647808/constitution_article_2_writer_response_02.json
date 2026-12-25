@@ -1,0 +1,10 @@
+{
+  "items": [],
+  "declaration": "The QA review resulted in an approval verdict with no issues or corrections required. The submitted episode on Article 2 of the Constitution of India is fully compliant, textually accurate, and supported by primary legal sources.",
+  "model_used": "gemini-3.5-flash",
+  "previous_content_sha256": "427eea70cd9232d84da5075a3305920f68ee1df6229115b6a288d933494d74ce",
+  "returned_content_sha256": "c0e982f8781e06d03180dd00fbd98dcf5787bcadbe8ff7cdcad3d946a1483b0b",
+  "article": "2",
+  "cycle": 2,
+  "created_at": "2026-12-25T14:10:03.543954+00:00"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a research-grounded Hindi political-satire storyboard and motion-ready FLUX.2 Klein shot prompts."""
+"""Build a research-grounded Hindi Constitution education storyboard and motion-ready FLUX.2 Klein shot prompts."""
 import json, os, re
 from pathlib import Path
 import z_image_base_pipeline as base
@@ -119,7 +119,7 @@ def build():
     result = base.load_checkpoint("flux_prompts_initial")
     if not isinstance(result, dict):
         prompt = (
-            "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi political-satire Reel. "
+            "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi Constitution education video. "
             "The supplied Hindi narration is the source of truth. Translate each shot's intended meaning "
             "into one complete image-model-ready prompt in precise English. Keep wording efficient but NEVER make it too short. "
             "IMPORTANT PER-SHOT LENGTH: write 60-90 meaningful English words for EVERY image_prompt; absolute minimum "
@@ -130,11 +130,11 @@ def build():
             "(4) foreground, midground and background composition with visibly separated depth planes, "
             "(5) a deliberate camera angle (eye-level, low-angle, high-angle, overhead or three-quarter), "
             "(6) simple even explanatory lighting, (7) matte surfaces and restrained palette, "
-            "and (8) vertical 9:16 framing with safe crop margins. "
+            "and (8) landscape 3:2 framing with safe crop margins. "
             "Use compact technical English, but include enough concrete visual detail for FLUX.2 Klein to render "
             "the intended shot without guessing. Compose every still as a motion-ready plate for later FFmpeg animation: keep the main subject away from frame edges, preserve clear foreground/midground/background separation, avoid tiny details, and leave enough surrounding scene for a 5-8% crop/zoom. Return camera_angle, depth_design, and camera_motion for each prompt. camera_motion must be one of slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax. Use clean 3D editorial illustration style, symbolic political visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections where relevant, matte surfaces, clean background, "
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
-            "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; no typography, captions, subtitles or other text overlays are added at any stage; authentic source-page screenshots may retain their naturally visible webpage text. "
+            "scenes otherwise. Full-bleed landscape 3:2. Absolutely NO text of any kind: no letters, numbers, labels, captions; no typography, captions, subtitles or other text overlays are added at any stage; authentic source-page screenshots may retain their naturally visible webpage text. "
             "titles, legends, logos, watermarks, borders or UI. No captions, subtitles, titles or other text overlays at any later video-rendering stage. No cinematic or photorealistic-photo styling, "
             "dramatic rim lighting, film grain or lens flare. Do not invent scientific details. Ensure every prompt matches its matching narration beat. Silently correct weak prompts before returning. Return every "
             "scene_no and shot_id exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; "

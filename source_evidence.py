@@ -46,17 +46,21 @@ def capture_evidence_passages(passages, output_dir):
             match = re.search(r"(?:page|p\.?|पृष्ठ)\s*(\d+)", locator_label, re.I)
             if match:
                 page_number = int(match.group(1))
-            candidates = [page_number - 1] if page_number and 1 <= page_number <= len(doc) else range(len(doc))
+            # Honor the supplied locator first. If its page numbering is wrong
+            # (printed page vs physical PDF index), search the rest of THIS SAME PDF.
+            # Never silently switch documents or weaken exact-quote matching.
+            declared_index = page_number - 1 if page_number and 1 <= page_number <= len(doc) else None
+            candidates = ([declared_index] if declared_index is not None else [])
+            candidates.extend(i for i in range(len(doc)) if i != declared_index)
             found = None
             for page_index in candidates:
                 page = doc[page_index]
                 rects = page.search_for(quote)
                 if not rects:
-                    # Try individual quote lines only when every meaningful line is present.
-                    words = [x for x in re.split(r"\s+", quote) if len(x) > 3]
+                    # Accept only the complete exact word sequence, in order.
                     page_words = page.get_text("words", sort=True)
-                    normalized_words = [re.sub(r"[^\w]", "", str(row[4])).casefold() for row in page_words]
-                    wanted_words = [re.sub(r"[^\w]", "", word).casefold() for word in quote.split()]
+                    normalized_words = [re.sub(r"[^\\w]", "", str(row[4])).casefold() for row in page_words]
+                    wanted_words = [re.sub(r"[^\\w]", "", word).casefold() for word in quote.split()]
                     start_at = next((i for i in range(len(normalized_words) - len(wanted_words) + 1)
                                      if normalized_words[i:i + len(wanted_words)] == wanted_words), None)
                     if start_at is None:
@@ -65,13 +69,24 @@ def capture_evidence_passages(passages, output_dir):
                 found = (page_index, page, rects)
                 break
             if not found:
-                raise RuntimeError(f"Evidence passage {index}: exact quote not found on the declared PDF page/source.")
+                page_count = len(doc)
+                doc.close()
+                raise RuntimeError(
+                    f"Evidence passage {index}: exact quote is absent from the supplied PDF "
+                    f"(title={_norm(item['source_title'])[:100]!r}, url={url!r}, "
+                    f"final_url={response.url!r}, pages={page_count}). "
+                    "Check whether Gemini selected the wrong PDF/source URL or supplied a non-verbatim quote."
+                )
             page_index, page, rects = found
             for rect in rects:
                 page.draw_rect(rect + (-1, -1, 1, 1), color=(0.85, 0.55, 0.05), fill=(1, 0.9, 0.2), fill_opacity=0.30, overlay=True)
             pix = page.get_pixmap(matrix=fitz.Matrix(1.65, 1.65), alpha=False)
             raw = pix.tobytes("png")
-            locator_label = f"PDF page {page_index + 1}"
+            locator_label = (f"PDF page {page_index + 1}" if declared_index == page_index or declared_index is None
+                             else f"PDF page {page_index + 1} (actual; supplied locator: {locator_label})")
+            if declared_index is not None and declared_index != page_index:
+                print("SOURCE_EVIDENCE_LOCATOR_CORRECTED:", index, "declared=", page_number,
+                      "actual_pdf_page=", page_index + 1, "source=", url, flush=True)
             doc.close()
         else:
             try:

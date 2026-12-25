@@ -102,6 +102,21 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("best_score >= 0.30", workflow)
         self.assertIn("SHOT_REQUIRES_FLUX_SEMANTIC_GAP", workflow)
 
+    def test_image_filter_rejects_logos_ads_unlabelled_and_off_topic_previews(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        namespace = {}
+        exec(compile(source[:source.index("def _download_media(")], "image_filter_prefix", "exec"), namespace)
+        reject = namespace["_image_candidate_rejection"]
+        self.assertEqual(reject("https://site.test/assets/logo-main.png", "", "", "constitution"),
+                         "decorative_or_advertising_asset")
+        self.assertEqual(reject("https://ads.example/banner.jpg", "Advertisement", "", "constitution"),
+                         "decorative_or_advertising_asset")
+        self.assertEqual(reject("https://cdn.example/img/123.jpg", "", "", "constitution article"),
+                         "missing_descriptive_image_label")
+        self.assertEqual(reject("https://cdn.example/img/123.jpg", "football match", "", "constitution article"),
+                         "no_textual_topic_match")
+        self.assertIsNone(reject("https://cdn.example/img/parliament.jpg", "Indian parliament building", "", "Indian parliament", 1200, 800))
+
     def test_exa_source_search_has_no_fixed_domain_allowlist(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         exa = source[source.index("def _exa_source_images"):source.index("\ndef collect_media_for_scenes")]

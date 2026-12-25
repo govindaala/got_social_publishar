@@ -52,6 +52,16 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn('draft["article_complete"] = not missing_dimensions', source)
         self.assertIn('state["draft_episode"] = None', source)
 
+    def test_each_episode_requires_claim_linked_source_evidence_passages(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        config = (ROOT / "data/constitution_series_config.json").read_text(encoding="utf-8")
+        for marker in ("evidence_passages", "exact_quote", "locator_type", "screenshot_instruction",
+                       "Independent QA did not individually review every evidence screenshot passage"):
+            self.assertIn(marker, source)
+        self.assertIn('"source_evidence_screenshots"', config)
+        self.assertIn('"highlight_exact_supporting_words_on_a_copy_only": true', config)
+        self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": true', config)
+
     def test_render_dimensions_are_landscape_3_2(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         self.assertIn('(video.get("width"),video.get("height"))!=(1620,1080)', source)

@@ -29,10 +29,11 @@ class AutomaticReliabilityTests(unittest.TestCase):
 
     def test_constitution_research_and_episode_stages_use_durable_checkpoints(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
-        self.assertIn('base.load_checkpoint("constitution_article_1_research")', source)
-        self.assertIn('base.save_checkpoint("constitution_article_1_research"', source)
-        self.assertIn('base.load_checkpoint("constitution_article_1_episode")', source)
-        self.assertIn('base.save_checkpoint("constitution_article_1_episode"', source)
+        self.assertIn('base.load_checkpoint(f"constitution_article_{article}_research")', source)
+        self.assertIn('base.save_checkpoint(f"constitution_article_{article}_research"', source)
+        self.assertIn('base.load_checkpoint(f"constitution_article_{article}_episode")', source)
+        self.assertIn('base.save_checkpoint(f"constitution_article_{article}_episode"', source)
+        self.assertIn('article = str(state.get("current_article", "1"))', source)
         self.assertIn("load_state()", source)
         self.assertIn("save_state(state, sha)", source)
 
@@ -82,7 +83,8 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertNotIn("choose_political_scope", source)
         constitution = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertNotIn("political satire", constitution.lower())
-        self.assertIn("Article 1", constitution)
+        self.assertIn('f"about Article {article} of the Constitution of India.', constitution)
+        self.assertIn('"current_article": "1"', constitution)
 
 
 

@@ -148,28 +148,6 @@ def _read_constitution_progress() -> dict:
         "current_lesson_id":"article-1-original-text","status":"not_started",
         "completed_lessons":[],"generated_lessons":[],"articles":[]}
 
-def _read_constitution_progress() -> dict:
-    """Read the newest Constitution cursor from the persistent progress branch."""
-    import base64
-    token=(os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
-    repo=os.getenv("GITHUB_REPOSITORY","govindaala/got_social_publishar")
-    branch=os.getenv("GITHUB_HISTORY_BRANCH","constitution-progress").strip()
-    path="data/constitution_progress.json"
-    if token:
-        response=requests.get(f"https://api.github.com/repos/{repo}/contents/{path}",
-            headers={"Authorization":f"Bearer {token}","Accept":"application/vnd.github+json"},
-            params={"ref":branch},timeout=30)
-        if response.status_code==200:
-            state=json.loads(base64.b64decode(response.json().get("content","")).decode("utf-8"))
-            (ROOT/path).write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
-            return state
-        if response.status_code!=404: response.raise_for_status()
-    local=ROOT/path
-    return json.loads(local.read_text(encoding="utf-8")) if local.is_file() else {
-        "schema_version":1,"series":"constitution_of_india","current_article":1,
-        "current_lesson_id":"article-1-original-text","status":"not_started",
-        "completed_lessons":[],"generated_lessons":[],"articles":[]}
-
 def choose_political_scope(history: list[dict] | None = None) -> dict:
     """Read the sequential Article cursor; never randomly choose a political topic."""
     state=_read_constitution_progress()

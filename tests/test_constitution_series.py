@@ -158,6 +158,24 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": true', config)
 
 
+    def test_evidence_qa_gate_accepts_verified_status_and_legacy_approved_boolean(self):
+        from constitution_series import _evidence_findings_approved
+
+        self.assertTrue(_evidence_findings_approved([
+            {"status": "VERIFIED", "finding": "Verified exact match with primary source."},
+            {"approved": True},
+        ], 2))
+        self.assertTrue(_evidence_findings_approved([
+            {"approved": True},
+        ], 1))
+        self.assertFalse(_evidence_findings_approved([
+            {"status": "REJECTED", "approved": False},
+        ], 1))
+        self.assertFalse(_evidence_findings_approved([
+            {"status": "VERIFIED"},
+        ], 2))
+        self.assertFalse(_evidence_findings_approved([], 1))
+
     def test_qa_uses_separate_versioned_memos_and_bounded_correction_loop(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         for marker in (

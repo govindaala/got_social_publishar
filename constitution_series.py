@@ -10,7 +10,7 @@ import z_image_base_pipeline as base
 ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "space_reels_output" / "constitution_progress.json"
 STATE_FILE = "data/constitution_progress.json"
-STATE_BRANCH = os.getenv("GITHUB_PROGRESS_BRANCH", "rebuild/constitution-series")
+STATE_BRANCH = os.getenv("GITHUB_PROGRESS_BRANCH", "constitution-series-progress")
 EXA_URL = "https://api.exa.ai/search"
 
 def _headers():
@@ -46,7 +46,9 @@ def save_state(state, sha):
     if response.status_code in (409, 422):
         raise RuntimeError("Constitution progress write conflict; refusing to overwrite another run.")
     response.raise_for_status()
+    new_sha = (response.json().get("content") or {}).get("sha")
     print("CONSTITUTION_PROGRESS_PERSISTED:", STATE_FILE, "branch=", STATE_BRANCH, flush=True)
+    return new_sha
 
 def exa_search(query, cycle):
     key = os.getenv("EXA_AI", "").strip()
@@ -90,7 +92,7 @@ def build_article_episode(history=None):
         raise RuntimeError("This constitution-series build currently supports Article 1 only; later Articles are blocked until separately implemented and verified.")
     if state.get("article_status") == "complete":
         raise RuntimeError("Article 1 is marked complete. Article 2 must not start until the next sequential Article module is implemented.")
-    research = base.load_checkpoint("constitution_article_1_research")
+    research = base.load_checkpoint("constitution_article_1_research") or state.get("research")
     if not isinstance(research, dict) or not research.get("results"):
         initial = ("Research the CURRENT and historical text of Article 1 of the Constitution of India. "
           "Prioritize Legislative Department official Constitution editions, India Code, Constitution (Seventh Amendment) Act 1956 and Gazette, "
@@ -99,6 +101,8 @@ def build_article_episode(history=None):
           "Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 1 text from Schedule changes.")
         research = {"article":"1", "results":exa_search(initial, 1), "queries":[initial], "cycle":1}
         base.save_checkpoint("constitution_article_1_research", research)
+        state["research"] = research
+        sha = save_state(state, sha)
     # Independent legal gap review drives further Exa searches; Gemini never claims it searched.
     for cycle in range(int(research.get("cycle", 1)), 5):
         prompt = ("ROLE: Independent Indian constitutional-law research auditor. Article 1 only. "
@@ -122,19 +126,25 @@ def build_article_episode(history=None):
             break
         queries = [str(q).strip() for q in review["followup_exa_queries"] if str(q).strip()]
         if not queries:
+            state["research"] = research
+            sha = save_state(state, sha)
             raise RuntimeError("Article 1 research remains incomplete and Gemini supplied no actionable Exa follow-up queries; refusing to invent missing law.")
         for query in queries[:5]:
             research["results"] = _source_bundle(research["results"] + exa_search(query, cycle + 1))
             research.setdefault("queries", []).append(query)
         research["cycle"] = cycle + 1
         base.save_checkpoint("constitution_article_1_research", research)
+        state["research"] = research
+        sha = save_state(state, sha)
     else:
+        state["research"] = research
+        sha = save_state(state, sha)
         raise RuntimeError("Article 1 research did not pass legal completeness within four review cycles; progress remains blocked.")
     if not research.get("legal_review", {}).get("research_complete"):
         raise RuntimeError("Article 1 legal research not complete; production stopped.")
     base.save_checkpoint("constitution_article_1_research", research)
 
-    draft = base.load_checkpoint("constitution_article_1_episode")
+    draft = base.load_checkpoint("constitution_article_1_episode") or state.get("draft_episode")
     if not isinstance(draft, dict):
         prompt = ("ROLE: Hindi constitutional educator and scriptwriter. Create one accessible spoken-Hindi episode "
           "about Article 1 of the Constitution of India. Explain the exact current text, each phrase/clause, "
@@ -159,6 +169,8 @@ def build_article_episode(history=None):
             raise ValueError("Constitution episode has no traceable source URLs.")
         draft["model_used"] = model
         base.save_checkpoint("constitution_article_1_episode", draft)
+        state["draft_episode"] = draft
+        sha = save_state(state, sha)
 
     qa_prompt = ("ROLE: Independent constitutional-law fact checker, not the writer. Audit every material claim in this Hindi episode "
       "against only the attached research. Check exact Article 1 text, current/historical distinction, amendment scope, commencement, "
@@ -184,6 +196,7 @@ def build_article_episode(history=None):
     else:
         state["article_status"] = "in_progress"
     state["research_cycles"] = research.get("cycle", 1)
+    state["draft_episode"] = draft
     save_state(state, sha)
     print("CONSTITUTION_ARTICLE_1_EPISODE_QA_APPROVED; ARTICLE_STATUS:", state["article_status"], flush=True)
     return research, draft

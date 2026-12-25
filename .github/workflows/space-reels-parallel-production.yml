@@ -475,6 +475,8 @@ jobs:
   publish-facebook-page:
     needs: render
     if: ${{ inputs.publish == true }}
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 60
@@ -534,6 +536,8 @@ jobs:
   publish-instagram-sciencewala:
     needs: publish-facebook-page
     if: ${{ inputs.publish == true && needs.publish-facebook-page.result == 'success' }}
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 45

@@ -17,7 +17,7 @@ PART_RE = re.compile(r"^\s*PART\s+([IVX]+[A-Z]?)\b", re.I)
 
 
 def parse_contents(text: str) -> list[dict]:
-    lines = [re.sub(r"\s+", " ", x).strip() for x in text.splitlines()]
+    lines = [re.sub(r"\s+", " ", x.replace("|", " ")).strip() for x in text.splitlines()]
     start = next((i for i, line in enumerate(lines) if line.upper() == "CONTENTS"), None)
     if start is None:
         raise ValueError("Official PDF contents heading was not found.")

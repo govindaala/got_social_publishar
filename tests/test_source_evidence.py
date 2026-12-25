@@ -139,5 +139,69 @@ class SourceEvidenceTests(unittest.TestCase):
                 capture_evidence_passages([passage], Path(temp))
 
 
+
+    def test_pdf_fetch_retries_bad_redirect_then_uses_first_valid_pdf(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock, patch
+        import fitz
+        from source_evidence import capture_evidence_passages
+
+        doc = fitz.open()
+        page = doc.new_page()
+        quote = "India, that is Bharat, shall be a Union of States."
+        page.insert_text((60, 100), quote, fontsize=14)
+        pdf_bytes = doc.tobytes()
+        doc.close()
+        bad = Mock()
+        bad.content = b"<html>Moved to homepage</html>"
+        bad.headers = {"content-type": "text/html"}
+        bad.url = "https://indiacode.gov.in"
+        bad.raise_for_status.return_value = None
+        good = Mock()
+        good.content = pdf_bytes
+        good.headers = {"content-type": "application/pdf"}
+        good.url = "https://example.test/constitution.pdf"
+        good.raise_for_status.return_value = None
+        passage = {
+            "claim_text": "India shall be a Union of States",
+            "source_url": "https://example.test/constitution.pdf",
+            "source_title": "Constitution of India",
+            "exact_quote": quote,
+            "locator_type": "pdf_page",
+            "locator": "PDF page 1",
+            "screenshot_instruction": "Highlight the exact sentence",
+        }
+        with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", side_effect=[bad, bad, good]) as get, patch("time.sleep"):
+            assets = capture_evidence_passages([passage], Path(temp))
+            self.assertEqual(len(assets), 1)
+            self.assertEqual(get.call_count, 3)
+
+    def test_pdf_fetch_stops_after_three_non_pdf_redirects(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock, patch
+        from source_evidence import capture_evidence_passages
+
+        bad = Mock()
+        bad.content = b"<html>Moved to homepage</html>"
+        bad.headers = {"content-type": "text/html"}
+        bad.url = "https://indiacode.gov.in"
+        bad.raise_for_status.return_value = None
+        passage = {
+            "claim_text": "A claim",
+            "source_url": "https://example.test/constitution.pdf",
+            "source_title": "Constitution of India",
+            "exact_quote": "An exact quotation",
+            "locator_type": "pdf_page",
+            "locator": "PDF page 1",
+            "screenshot_instruction": "Capture the quote",
+        }
+        with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=bad) as get, patch("time.sleep"):
+            with self.assertRaisesRegex(RuntimeError, "after 3 attempts"):
+                capture_evidence_passages([passage], Path(temp))
+            self.assertEqual(get.call_count, 3)
+
+
 if __name__ == "__main__":
     unittest.main()

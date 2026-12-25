@@ -1,0 +1,85 @@
+{
+  "project_name": "Bharatiya Samvidhan: Article-by-Article Learning Series",
+  "language": "Hindi in Devanagari; accessible spoken Hindi with precise legal terminology explained",
+  "sequence": {
+    "start_article": 1,
+    "strict_sequential": true,
+    "advance_only_when_current_article_complete": true,
+    "include_inserted_articles_at_correct_position": true,
+    "track_omitted_repealed_and_substituted_articles": true,
+    "track_schedules_and_parts_as_context": true
+  },
+  "completion_requirements": [
+    "official_original_text_and_current_text",
+    "clause_and_subclause_explanation",
+    "all_verified_amendments_and_commencement_dates",
+    "relevant_supreme_court_and_high_court_decisions",
+    "real_world_examples",
+    "classify_each_issue_as_final_judicial_finding_pending_case_allegation_or_policy_debate",
+    "source_register",
+    "independent_fact_check",
+    "final_article_summary"
+  ],
+  "legal_accuracy": {
+    "primary_sources": [
+      "Legislative Department Constitution of India editions",
+      "Constitution Amendment Acts and Gazette of India",
+      "Supreme Court of India judgments",
+      "High Court judgments",
+      "India Code",
+      "Parliament debates and official records"
+    ],
+    "never_invent_case_numbers_quotes_dates_or_amendments": true,
+    "never_call_an_allegation_a_proven_violation": true,
+    "distinguish_current_law_from_historical_text": true,
+    "record_judgment_paragraphs_and_source_urls": true
+  },
+  "research": {
+    "exa_is_iterative": true,
+    "use_exa_again_when_evidence_is_missing_conflicting_outdated_or_needs_primary_source": true,
+    "search_each_material_claim_separately": true,
+    "search_amendment_act_and_commencement_separately": true,
+    "search_case_law_by_article_and_issue": true,
+    "search_for_counterevidence_and_later_overruling": true,
+    "do_not_stop_after_initial_research": true,
+    "gemini_must_not_claim_web_research_without_retrieved_sources": true
+  },
+  "story": {
+    "teach_one_article_at_a_time": true,
+    "split_long_articles_into_multiple_posts": true,
+    "do_not_force_fixed_episode_count": true,
+    "every_episode_has_one_clear_learning_objective": true,
+    "avoid_partisan_satire_and_political_campaigning": true,
+    "include_real_citizen_facing_examples": true
+  },
+  "visuals": {
+    "format": "landscape 3:2",
+    "width": 1620,
+    "height": 1080,
+    "one_primary_image_or_document_per_frame": true,
+    "no_arbitrary_image_search_source_restrictions": true,
+    "search_all_suitable_sources": true,
+    "open_large_previews_for_screenshot_fallback": true,
+    "never_use_low_resolution_thumbnails": true,
+    "preserve_document_legibility_and_full_context": true,
+    "do_not_fabricate_documents_or_evidence": true,
+    "use_ai_illustrations_only_for_explanatory_visuals_not_real_evidence": true,
+    "no_burned_in_titles_captions_or_subtitles": true
+  },
+  "prompt_engineering": {
+    "role_specific_prompts": true,
+    "explicit_context_and_scope": true,
+    "structured_json_schemas": true,
+    "claim_to_source_traceability": true,
+    "independent_critic_and_revision_pass": true,
+    "automated_schema_and_consistency_validation": true,
+    "adversarial_counterevidence_search": true,
+    "no_hidden_chain_of_thought_requests": true,
+    "retry_only_failed_stage_from_checkpoint": true
+  },
+  "publication": {
+    "feed_video_post_not_reel": true,
+    "verify_platform_aspect_ratio_and_crop_before_publish": true,
+    "do_not_publish_if_render_dimensions_or_source_legibility_fail": true
+  }
+}

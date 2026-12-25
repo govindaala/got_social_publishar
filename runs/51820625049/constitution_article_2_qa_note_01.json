@@ -1,0 +1,37 @@
+{
+  "approved": true,
+  "issues": [],
+  "unsupported_claims": [],
+  "corrections_required": [],
+  "evidence_passage_findings": [
+    {
+      "index": 0,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from India Code Constitution text, source URL retained, locator exact, and screenshot instruction requests original source passage."
+    },
+    {
+      "index": 1,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from Constitution (Thirty-fifth Amendment) Act, 1974, source URL retained, locator exact, and screenshot instruction requests original source passage."
+    },
+    {
+      "index": 2,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from Constitution (Thirty-sixth Amendment) Act, 1975, source URL retained, locator exact, and screenshot instruction requests original source passage."
+    },
+    {
+      "index": 3,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from Supreme Court judgment in R.C. Poudyal v. Union of India (1993), source URL retained, locator exact, and screenshot instruction requests original source passage."
+    }
+  ],
+  "verdict": "Approved. All material claims regarding Article 2 text, Constituent Assembly history, Sikkim integration amendments, and Supreme Court judicial review limitations are fully supported and verified against attached primary government and judicial sources.",
+  "content_sha256": "fff01520607464875d5bb7c9c4bba296f7802c394cafaa8ff73a197071c67598",
+  "article": "2",
+  "cycle": 1,
+  "created_at": "2026-12-25T17:19:39.382576+00:00"
+}

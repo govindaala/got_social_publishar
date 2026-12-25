@@ -13,6 +13,7 @@ on:
     branches:
       - "main"
       - "fix/production-visual-evidence-editing"
+      - "rebuild/constitution-series"
 permissions:
   contents: read
 jobs:

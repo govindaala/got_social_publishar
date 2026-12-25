@@ -550,47 +550,44 @@ def record_topic_selection(script: dict) -> None:
     raise RuntimeError("Could not save Constitution lesson progress after 3 attempts.")
 
 def record_published_topic(script: dict, facebook_video_id: str) -> None:
-    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
-    if not token: raise RuntimeError("GITHUB_TOKEN is required to save published-topic history.")
+    """Mark this lesson published but never advance the Article automatically."""
     import base64
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
-    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    token=(os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
+    repo=os.getenv("GITHUB_REPOSITORY","govindaala/got_social_publishar")
+    branch=os.getenv("GITHUB_HISTORY_BRANCH","constitution-progress").strip()
+    path="data/constitution_progress.json"
+    local=ROOT/path
+    state=json.loads(local.read_text(encoding="utf-8")) if local.is_file() else {}
+    article=int(script.get("article_number") or 0)
+    if article!=int(state.get("current_article") or 1):
+        raise RuntimeError("Publishing blocked: Constitution Article cursor mismatch.")
+    lesson_id=str(script.get("lesson_id") or "")
+    generated=state.setdefault("generated_lessons",[])
+    item=next((x for x in generated if str(x.get("lesson_id",""))==lesson_id),None)
+    if item is None: raise RuntimeError("Published lesson not found in generated progress history.")
+    item["status"]="published"; item["facebook_video_id"]=facebook_video_id
+    item["published_at"]=datetime.now(timezone.utc).isoformat()
+    state.setdefault("completed_lessons",[]).append(dict(item))
+    state["generated_lessons"]=[x for x in generated if str(x.get("lesson_id",""))!=lesson_id]
+    state["status"]="in_progress"
+    # Article cursor remains unchanged until an explicit complete-chapter audit is approved.
+    local.write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
+    if not token: raise RuntimeError("GitHub token required to persist published Constitution lesson.")
+    url=f"https://api.github.com/repos/{repo}/contents/{path}"
+    headers={"Authorization":f"Bearer {token}","Accept":"application/vnd.github+json"}
     for attempt in range(3):
-        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
-        if current.status_code == 404:
-            state, sha = {"published": []}, None
-        else:
-            current.raise_for_status()
-            payload = current.json()
-            state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
-            sha = payload.get("sha")
-        history = state.setdefault("published", [])
-        if _topic_is_duplicate(script.get("topic", ""), history, script.get("title", ""), script.get("source_urls", [])):
-            print("PUBLISHED_TOPIC_HISTORY_ALREADY_CONTAINS_TOPIC", script.get("topic"), flush=True)
-            return
-        history.append({
-            "topic": script.get("topic", ""), "title": script.get("title", ""),
-            "published_at": datetime.now(timezone.utc).isoformat(),
-            "facebook_video_id": facebook_video_id,
-            "source_urls": script.get("source_urls", []),
-            "research_scope_id": script.get("research_scope_id", ""),
-            "research_scope": script.get("research_scope", ""),
-            "research_subscope": script.get("research_subscope", "")
-        })
-        state["published"] = history
-        body = {"message": "Record published Constitution learning Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}
-        if sha: body["sha"] = sha
-        saved = requests.put(url, headers=headers, json=body, timeout=30)
-        if saved.status_code in (409, 422) and attempt < 2:
-            print("TOPIC_HISTORY_WRITE_CONFLICT_RETRY:", attempt + 1, flush=True)
-            time.sleep(10)
-            continue
-        saved.raise_for_status()
-        print("PUBLISHED_TOPIC_HISTORY_SAVED:", script.get("topic"), "facebook_video_id:", facebook_video_id, flush=True)
-        return
-    raise RuntimeError("Could not persist published topic history after 3 attempts.")
-
+        current=requests.get(url,headers=headers,params={"ref":branch},timeout=30)
+        if current.status_code==200: sha=current.json().get("sha")
+        elif current.status_code==404: sha=None
+        else: current.raise_for_status()
+        body={"message":"Record published Constitution lesson; keep Article cursor locked",
+              "content":base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode("ascii"),
+              "branch":branch}
+        if sha: body["sha"]=sha
+        saved=requests.put(url,headers=headers,json=body,timeout=30)
+        if saved.status_code in (409,422) and attempt<2: time.sleep(5); continue
+        saved.raise_for_status(); print("CONSTITUTION_LESSON_PUBLISHED:",lesson_id,"article remains",article,flush=True); return
+    raise RuntimeError("Could not persist published Constitution lesson after 3 attempts.")
 
 def qa_script(script: dict, research: dict) -> dict:
     """Final evidence, satire and attribution QA before persistence."""
@@ -607,315 +604,43 @@ def qa_script(script: dict, research: dict) -> dict:
     return script
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
-    """Resume the exact current run at its last completed research/script stage."""
-    history = published_history or []
-    research = load_checkpoint("exa_research")
-    if research is None:
-        selected_branch = choose_political_scope(history)
-        print("POLITICAL_RESEARCH_SCOPE_SELECTED:", selected_branch["research_scope"], flush=True)
-        research = exa_topic(
-            [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-              "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],
-            selected_branch,
-        )
-        save_checkpoint("exa_research", research)
-        (OUT / "exa_research.json").write_text(
-            json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
-    else:
-        print("EXA_RESEARCH_CHECKPOINT_REUSED_FOR_THIS_RUN", flush=True)
-
-    reviewed = load_checkpoint("reviewed_research")
-    if reviewed is None:
-        reviewed = review_research(research)
-        save_checkpoint("reviewed_research", reviewed)
-    else:
-        print("RESEARCH_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
-    research = reviewed
-
-    script = load_checkpoint("draft_script")
-    if script is None:
-        script = make_script(research, history)
-        save_checkpoint("draft_script", script)
-    else:
-        print("NARRATION_GENERATION_SKIPPED: completed checkpoint already exists", flush=True)
-
-    approved = load_checkpoint("approved_script")
-    if approved is None:
-        approved = qa_script(script, research)
-        try:
-            record_topic_selection(approved)
-            approved["topic_history_recorded"] = True
-        except Exception as history_exc:
-            if "already exists in generated-topic history" in str(history_exc).lower():
-                raise
-            approved["topic_history_pending"] = True
-            approved["topic_history_error"] = f"{type(history_exc).__name__}: {str(history_exc)[:300]}"
-            pending = {"title": approved.get("title", ""), "topic": approved.get("topic", ""),
-                       "source_urls": approved.get("source_urls", []),
-                       "error": approved["topic_history_error"], "status": "history_write_pending"}
-            OUT.mkdir(parents=True, exist_ok=True)
-            (OUT / "topic_history_pending.json").write_text(
-                json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
-            print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
-                  pending["error"], flush=True)
-        save_checkpoint("approved_script", approved)
-    else:
-        print("SCRIPT_QA_AND_HISTORY_SKIPPED: completed checkpoint already exists", flush=True)
-    return research, approved
-
-def nasa_items(query: str, media_type: str, page: int = 1):
-    data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
-    collection = data.get("collection", {})
-    return collection.get("items", []), int(collection.get("metadata", {}).get("total_pages", 1) or 1)
-
-
-def nasa_video_download(item: dict, destination: Path) -> dict | None:
-    data = item.get("data", [{}])[0]
-    nasa_id = data.get("nasa_id")
-    if not nasa_id:
-        return None
-    manifest = get_json(NASA_ASSET + requests.utils.quote(nasa_id, safe=""))
-    urls = manifest.get("collection", {}).get("items", [])
-    candidates = [x.get("href", "") for x in urls if str(x.get("href","")).lower().split("?")[0].endswith(".mp4")]
-    for url in candidates:
-        try:
-            with SESSION.get(url, stream=True, timeout=120) as response:
-                response.raise_for_status()
-                size = 0
-                with destination.open("wb") as handle:
-                    for chunk in response.iter_content(1024 * 1024):
-                        if chunk:
-                            handle.write(chunk); size += len(chunk)
-                if size > 100_000:
-                    return {"nasa_id": nasa_id, "title": data.get("title",""), "url": url,
-                            "bytes": size, "media_type": "video", "source": "NASA Image and Video Library",
-                            "rights_note": "NASA media; verify embedded third-party credits before reuse."}
-                destination.unlink(missing_ok=True)
-        except Exception as exc:
-            print("NASA_VIDEO_DOWNLOAD_FAILED:", type(exc).__name__, flush=True)
-            destination.unlink(missing_ok=True)
-    return None
-
-
-def _terms(text: str) -> set[str]:
-    return {x.lower() for x in re.findall(r"[a-z0-9]{3,}|[\u0900-\u097f]{3,}", text or "")}
-
-
-def _relevance(title: str, description: str, queries: list[str]) -> float:
-    haystack = _terms((title or "") + " " + (description or ""))
-    # Score against the best matching individual search phrase. Combining every
-    # phrase into one giant denominator unfairly penalizes relevant niche assets.
-    phrase_scores = []
-    for query in queries:
-        terms = _terms(query)
-        if terms:
-            phrase_scores.append(len(haystack & terms) / len(terms))
-    return max(phrase_scores, default=0.0)
-
-
-def _download_media(url: str, destination: Path, media_type: str, max_bytes: int) -> dict | None:
-    """Download and lightly validate a real media file; no browser/search-page captures."""
-    import hashlib
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    temp = destination.with_suffix(destination.suffix + ".part")
-    dimensions = None
-    try:
-        with SESSION.get(url, stream=True, timeout=(20, 90), allow_redirects=True) as response:
-            response.raise_for_status()
-            content_type = response.headers.get("Content-Type", "").split(";")[0].lower()
-            total = 0
-            with temp.open("wb") as handle:
-                for chunk in response.iter_content(1024 * 512):
-                    if not chunk:
-                        continue
-                    total += len(chunk)
-                    if total > max_bytes:
-                        raise ValueError(f"media exceeds {max_bytes} byte safety limit")
-                    handle.write(chunk)
-        if total < 8_000:
-            raise ValueError("downloaded media is too small")
-        if media_type == "image":
-            from PIL import Image
-            with Image.open(temp) as image:
-                image.verify()
-            with Image.open(temp) as image:
-                if image.width < 160 or image.height < 120:
-                    raise ValueError("image dimensions are too small")
-                dimensions = [image.width, image.height]
-                ext = (image.format or "").lower()
-                ext = {"jpeg": ".jpg", "png": ".png", "webp": ".webp", "gif": ".gif"}.get(ext, "")
-                if not ext:
-                    raise ValueError("unsupported image format")
-        else:
-            with temp.open("rb") as handle:
-                head = handle.read(32)
-            if not (b"ftyp" in head or head.startswith(b"\x1aE\xdf\xa3") or head.startswith(b"OggS")):
-                if not content_type.startswith("video/"):
-                    raise ValueError("download is not recognized as a video file")
-            path_ext = Path(urlparse(url).path).suffix.lower()
-            ext = path_ext if path_ext in {".mp4", ".m4v", ".webm", ".ogv", ".mov"} else ".mp4"
-        digest = hashlib.sha256(temp.read_bytes()).hexdigest()
-        destination = destination.with_suffix(ext)
-        temp.replace(destination)
-        return {
-            "file": str(destination.relative_to(ROOT)),
-            "bytes": total,
-            "sha256": digest,
-            "media_type": media_type,
-            "width": dimensions[0] if dimensions else None,
-            "height": dimensions[1] if dimensions else None,
-            "url": url,
-        }
-    except requests.HTTPError as exc:
-        temp.unlink(missing_ok=True)
-        destination.unlink(missing_ok=True)
-        if getattr(exc.response, "status_code", None) in (403, 429):
-            raise
-        print("MEDIA_DOWNLOAD_SKIPPED:", media_type, type(exc).__name__, str(exc)[:140], flush=True)
-        return None
-    except Exception as exc:
-        temp.unlink(missing_ok=True)
-        destination.unlink(missing_ok=True)
-        print("MEDIA_DOWNLOAD_SKIPPED:", media_type, type(exc).__name__, str(exc)[:140], flush=True)
-        return None
-
-
-def _commons_results(query: str, media_type: str) -> list[dict]:
-    filetype = "bitmap" if media_type == "image" else "video"
-    payload = get_json("https://commons.wikimedia.org/w/api.php", params={
-        "action": "query", "format": "json", "generator": "search",
-        "gsrsearch": f"filetype:{filetype} {query}", "gsrnamespace": 6,
-        "gsrlimit": 30, "prop": "imageinfo", "iiprop": "url|mime|size"
-    })
-    pages = (payload.get("query") or {}).get("pages") or {}
-    output = []
-    for page in pages.values():
-        info = (page.get("imageinfo") or [{}])[0]
-        url = info.get("url")
-        mime = str(info.get("mime", "")).lower()
-        if not url:
-            continue
-        if media_type == "image" and not mime.startswith("image/"):
-            continue
-        if media_type == "video" and not mime.startswith("video/"):
-            continue
-        output.append({"url": url, "title": page.get("title", ""), "description": page.get("title", "")})
-    return output
-
-
-def _archive_results(query: str, media_type: str) -> list[dict]:
-    mediatype = "image" if media_type == "image" else "movies"
-    search = get_json("https://archive.org/advancedsearch.php", params={
-        "q": f'({query}) AND mediatype:{mediatype}',
-        "fl[]": ["identifier", "title"], "rows": 20, "page": 1, "output": "json"
-    })
-    docs = (search.get("response") or {}).get("docs") or []
-    output = []
-    allowed = {".jpg", ".jpeg", ".png", ".webp"} if media_type == "image" else {".mp4", ".m4v", ".webm", ".ogv"}
-    for doc in docs:
-        identifier = str(doc.get("identifier", "")).strip()
-        if not identifier:
-            continue
-        try:
-            metadata = get_json(f"https://archive.org/metadata/{requests.utils.quote(identifier, safe='')}")
-            files = metadata.get("files") or []
-            candidates = []
-            for item in files:
-                name = str(item.get("name", ""))
-                ext = Path(name).suffix.lower()
-                if ext not in allowed or item.get("private") == "true":
-                    continue
-                try:
-                    size = int(item.get("size", 0) or 0)
-                except Exception:
-                    size = 0
-                limit = 30 * 1024 * 1024 if media_type == "image" else 100 * 1024 * 1024
-                if size and size > limit:
-                    continue
-                candidates.append(name)
-            if candidates:
-                name = candidates[0]
-                output.append({
-                    "url": "https://archive.org/download/" + requests.utils.quote(identifier, safe="") + "/" + requests.utils.quote(name, safe="/"),
-                    "title": doc.get("title") or identifier,
-                    "description": doc.get("title") or identifier
-                })
-        except Exception as exc:
-            print("ARCHIVE_ITEM_SKIPPED:", identifier, type(exc).__name__, flush=True)
-    return output
-
-
-def _openverse_results(query: str) -> list[dict]:
-    payload = get_json("https://api.openverse.org/v1/images/", params={"q": query, "page_size": 20})
-    return [
-        {"url": x.get("url"), "title": x.get("title", ""), "description": x.get("title", "")}
-        for x in payload.get("results", []) if x.get("url")
-    ]
-
-
-def _pixabay_results(query: str, media_type: str) -> list[dict]:
-    key = os.getenv("PIXABAY_API_KEY", "").strip()
-    if not key:
-        return []
-    endpoint = "https://pixabay.com/api/" if media_type == "image" else "https://pixabay.com/api/videos/"
-    payload = get_json(endpoint, params={"key": key, "q": query, "per_page": 50, "safesearch": "true"})
-    output = []
-    for item in payload.get("hits", []):
-        if media_type == "image":
-            url = item.get("largeImageURL") or item.get("webformatURL")
-        else:
-            variants = item.get("videos") or {}
-            best = variants.get("large") or variants.get("medium") or variants.get("small") or {}
-            url = best.get("url")
-        if url:
-            output.append({"url": url, "title": item.get("tags", query), "description": item.get("tags", query)})
-    return output
-
-
-def _pexels_results(query: str, media_type: str) -> list[dict]:
-    key = os.getenv("PEXELS_API_KEY", "").strip()
-    if not key:
-        return []
-    if media_type == "image":
-        payload = get_json("https://api.pexels.com/v1/search", params={"query": query, "per_page": 40},
-                           headers={"Authorization": key})
-        return [{"url": (x.get("src") or {}).get("large2x") or (x.get("src") or {}).get("large"),
-                 "title": x.get("alt") or query, "description": x.get("alt") or query}
-                for x in payload.get("photos", []) if (x.get("src") or {}).get("large")]
-    payload = get_json("https://api.pexels.com/videos/search", params={"query": query, "per_page": 30},
-                       headers={"Authorization": key})
-    output = []
-    for item in payload.get("videos", []):
-        files = sorted(item.get("video_files", []), key=lambda x: (x.get("width", 0) * x.get("height", 0)), reverse=True)
-        if files and files[0].get("link"):
-            output.append({"url": files[0]["link"], "title": item.get("url", query), "description": query})
-    return output
-
-
-def _nasa_results(query: str, media_type: str) -> list[dict]:
-    payload = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 30, "page": 1})
-    items = (payload.get("collection") or {}).get("items") or []
-    output = []
-    allowed = {".jpg", ".jpeg", ".png"} if media_type == "image" else {".mp4"}
-    for item in items:
-        data = (item.get("data") or [{}])[0]
-        nasa_id = data.get("nasa_id")
-        if not nasa_id:
-            continue
-        try:
-            manifest = get_json(NASA_ASSET + requests.utils.quote(nasa_id, safe=""))
-            assets = (manifest.get("collection") or {}).get("items") or []
-            for asset in assets:
-                url = asset.get("href", "")
-                if Path(urlparse(url).path).suffix.lower() in allowed:
-                    output.append({"url": url, "title": data.get("title", query),
-                                   "description": data.get("description", "")})
-                    break
-        except Exception as exc:
-            print("NASA_ASSET_SKIPPED:", nasa_id, type(exc).__name__, flush=True)
-    return output
-
-
+    """Run initial Exa research, Gemini evidence review, targeted Exa follow-ups, then one lesson."""
+    history=published_history or []
+    selected=choose_political_scope(history)
+    article=int(selected["article_number"])
+    print("CONSTITUTION_ARTICLE_SEQUENCE_LOCK:",article,"lesson_cursor=",selected["current_lesson_id"],flush=True)
+    research=load_checkpoint("constitution_exa_research")
+    if not isinstance(research,dict) or int(research.get("article_number") or 0)!=article:
+        research=exa_topic(history,selected)
+        save_checkpoint("constitution_exa_research",research)
+    reviewed=load_checkpoint("constitution_reviewed_research")
+    if not isinstance(reviewed,dict):
+        reviewed=review_research(research)
+        save_checkpoint("constitution_reviewed_research",reviewed)
+    for round_no in range(1,4):
+        gaps=reviewed.get("model_review",{}).get("missing_research_queries",[])
+        if not gaps: break
+        print("CONSTITUTION_EXA_FOLLOWUP_REQUIRED:",round_no,"queries=",len(gaps),flush=True)
+        research=exa_followup_search(gaps,research,round_no)
+        save_checkpoint("constitution_exa_research",research)
+        reviewed=review_research(research)
+        save_checkpoint("constitution_reviewed_research",reviewed)
+    research=reviewed
+    if research.get("model_review",{}).get("missing_research_queries"):
+        print("CONSTITUTION_RESEARCH_GAPS_REMAIN:",len(research["model_review"]["missing_research_queries"]),
+              "must be identified in the lesson; no unsupported claim allowed",flush=True)
+    script=load_checkpoint("constitution_draft_lesson")
+    if not isinstance(script,dict):
+        script=make_script(research,history)
+        save_checkpoint("constitution_draft_lesson",script)
+    if int(script.get("article_number") or 0)!=article:
+        raise RuntimeError("Sequential Article gate rejected a lesson for a different Article.")
+    approved=load_checkpoint("constitution_approved_lesson")
+    if not isinstance(approved,dict):
+        approved=qa_script(script,research)
+        record_topic_selection(approved)
+        save_checkpoint("constitution_approved_lesson",approved)
+    return research,approved
 
 def _article_page_images(article_urls: list[str] | None) -> list[dict]:
     """Extract original image URLs embedded in research article pages."""

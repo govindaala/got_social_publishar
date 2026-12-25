@@ -441,6 +441,41 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
     return max(phrase_scores, default=0.0)
 
 
+def _image_candidate_rejection(url: str, title: str = "", description: str = "",
+                               query: str = "", width: int = 0, height: int = 0) -> str | None:
+    """Reject decorative, advertising, low-information and off-topic image candidates."""
+    from urllib.parse import urlparse
+    url_text = str(url or "").casefold()
+    label = (str(title or "") + " " + str(description or "")).casefold()
+    combined = url_text + " " + label
+    blocked = (
+        "logo", "logotype", "favicon", "sprite", "avatar", "icon", "brandmark",
+        "advert", "advertisement", "adserver", "doubleclick", "googlesyndication",
+        "adsystem", "tracking-pixel", "pixel.gif", "promo-banner", "cookie-banner",
+        "masthead", "site-header", "social-share", "newsletter", "sponsor",
+    )
+    if any(term in combined for term in blocked):
+        return "decorative_or_advertising_asset"
+    host = urlparse(url_text).netloc
+    if any(term in host for term in ("doubleclick", "googlesyndication", "adservice", "adserver")):
+        return "advertising_host"
+    if width and height:
+        ratio = width / max(1, height)
+        if width < 320 or height < 180:
+            return "image_dimensions_below_content_threshold"
+        if ratio > 3.2 or ratio < 0.30:
+            return "banner_or_strip_aspect_ratio"
+    if query:
+        query_terms = _terms(query)
+        label_terms = _terms(str(title or "") + " " + str(description or ""))
+        meaningful = {x for x in query_terms if len(x) >= 4}
+        if meaningful and label_terms:
+            overlap = len(meaningful & label_terms) / len(meaningful)
+            if overlap < 0.10 and not (meaningful & label_terms):
+                return "no_textual_topic_match"
+    return None
+
+
 def _download_media(url: str, destination: Path, media_type: str, max_bytes: int) -> dict | None:
     """Download and lightly validate a real media file; no browser/search-page captures."""
     import hashlib
@@ -656,9 +691,8 @@ def _article_page_images(article_urls: list[str] | None) -> list[dict]:
             if tag.lower() not in {"img", "meta"}: return
             a={str(k).lower():str(v) for k,v in attrs if k and v}
             if tag.lower()=="meta":
-                key=(a.get("property") or a.get("name") or "").lower()
-                if key in {"og:image","og:image:url","twitter:image","twitter:image:src"}:
-                    self.items.append((a.get("content",""), a.get("content","")))
+                # OpenGraph/Twitter images are frequently site logos or social banners,
+                # not the photograph embedded in the article body. Never treat them as evidence.
                 return
             raw=a.get("src") or a.get("data-src") or a.get("data-original") or a.get("data-lazy-src") or ""
             srcset=a.get("srcset") or a.get("data-srcset") or ""
@@ -672,7 +706,10 @@ def _article_page_images(article_urls: list[str] | None) -> list[dict]:
                     score=float(match.group(1))*(1 if match.group(2)=="w" else 1000) if match else 1
                     candidates.append((score,pieces[0]))
                 if candidates: raw=max(candidates,key=lambda x:x[0])[1]
-            if raw: self.items.append((raw, a.get("alt") or a.get("title") or ""))
+            label = a.get("alt") or a.get("title") or ""
+            context = " ".join((a.get("class", ""), a.get("id", ""), a.get("role", "")))
+            if raw and not _image_candidate_rejection(raw, label, context):
+                self.items.append((raw, label))
     output=[]; seen=set()
     for page_url in list(dict.fromkeys(str(x).strip() for x in (article_urls or []) if str(x).startswith(("http://","https://"))))[:20]:
         try:
@@ -684,7 +721,7 @@ def _article_page_images(article_urls: list[str] | None) -> list[dict]:
             for raw,alt in parser.items:
                 url=urljoin(response.url,raw.strip())
                 if not url.startswith(("http://","https://")) or url in seen: continue
-                if any(x in url.lower() for x in ("favicon","sprite","logo","avatar","icon")): continue
+                if _image_candidate_rejection(url, alt, page_url): continue
                 if urlparse(url).netloc.lower() == urlparse(response.url).netloc.lower() and urlparse(url).path.lower().endswith((".svg",".ico")): continue
                 seen.add(url)
                 output.append({"url":url,"title":alt or "Research article image","description":alt or page_url,
@@ -716,12 +753,27 @@ def _screenshot_public_page_image(page_url: str, image_url: str, destination: Pa
             image_locator = None
             for locator in page.locator("img").all():
                 try:
-                    info = locator.evaluate("(el) => ({src: el.src || '', currentSrc: el.currentSrc || '', width: el.naturalWidth || 0, height: el.naturalHeight || 0, complete: !!el.complete})")
+                    info = locator.evaluate("""(el) => {
+                      const parts=[]; let node=el;
+                      for(let i=0; node && i<5; i++, node=node.parentElement) {
+                        parts.push([node.id || '', typeof node.className==='string' ? node.className : '',
+                          node.getAttribute('aria-label') || '', node.getAttribute('role') || ''].join(' '));
+                      }
+                      return {src:el.src||'',currentSrc:el.currentSrc||'',alt:el.alt||'',
+                        width:el.naturalWidth||0,height:el.naturalHeight||0,complete:!!el.complete,
+                        boxWidth:el.getBoundingClientRect().width,boxHeight:el.getBoundingClientRect().height,
+                        context:parts.join(' ')};
+                    }""")
                     rendered = info.get("currentSrc") or info.get("src") or ""
-                    if info.get("complete") and info.get("width", 0) >= 160 and info.get("height", 0) >= 120:
-                        if rendered == image_url or image_url in rendered or rendered in image_url:
-                            image_locator = locator
-                            break
+                    same_image = (urlparse(rendered).netloc == urlparse(image_url).netloc and
+                                  urlparse(rendered).path == urlparse(image_url).path)
+                    reject = _image_candidate_rejection(rendered, info.get("alt", ""), info.get("context", ""),
+                                                        "", int(info.get("width", 0)), int(info.get("height", 0)))
+                    if (info.get("complete") and not reject and same_image
+                            and info.get("width", 0) >= 320 and info.get("height", 0) >= 180
+                            and info.get("boxWidth", 0) >= 260 and info.get("boxHeight", 0) >= 150):
+                        image_locator = locator
+                        break
                 except Exception:
                     continue
             if image_locator is None:
@@ -733,7 +785,11 @@ def _screenshot_public_page_image(page_url: str, image_url: str, destination: Pa
 
         with Image.open(io.BytesIO(raw)) as captured:
             captured = captured.convert("RGB")
-            if captured.width < 160 or captured.height < 120:
+            reject = _image_candidate_rejection(image_url, "", "", "", captured.width, captured.height)
+            if reject:
+                print("IMAGE_SCREENSHOT_FALLBACK_REJECTED:", reject, image_url[:160], flush=True)
+                return None
+            if captured.width < 320 or captured.height < 180:
                 print("IMAGE_SCREENSHOT_FALLBACK_TOO_SMALL:", captured.width, captured.height, flush=True)
                 return None
             captured.save(destination, format="JPEG", quality=92, optimize=True)
@@ -828,8 +884,14 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
                                             rh: el.getBoundingClientRect().height
                                         })""")
                                         area = int(info.get("w", 0)) * int(info.get("h", 0))
-                                        if (info.get("visible") and info.get("w", 0) >= 500
-                                                and info.get("h", 0) >= 300 and area > best_area):
+                                        reject = _image_candidate_rejection(
+                                        info.get("src", ""), info.get("alt", ""), "", query,
+                                        int(info.get("w", 0)), int(info.get("h", 0)))
+                                        if (info.get("visible") and not reject
+                                                and info.get("w", 0) >= 500
+                                                and info.get("h", 0) >= 300
+                                                and info.get("rw", 0) >= 260 and info.get("rh", 0) >= 180
+                                                and area > best_area):
                                             best, best_area, best_meta = candidate, area, info
                                     except Exception:
                                         continue
@@ -837,6 +899,11 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
                                 if best is None:
                                     continue
                                 preview_src = str(best_meta.get("src") or src)
+                                reject = _image_candidate_rejection(preview_src, best_meta.get("alt", ""), "", query,
+                                    int(best_meta.get("w", 0)), int(best_meta.get("h", 0)))
+                                if reject:
+                                    print("BROWSER_IMAGE_REJECTED:", reject, preview_src[:160], flush=True)
+                                    continue
                                 identity = preview_src.split("?")[0]
                                 if identity in seen:
                                     continue

@@ -42,7 +42,8 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("for review_attempt in range(4):", source)
         self.assertIn("cycle = first_cycle + review_attempt", source)
         self.assertIn("if not queries:", source)
-        self.assertIn("refusing to invent missing law", source)
+        self.assertIn("no genuinely new follow-up", source)
+        self.assertIn("legal evidence gap remains blocked", source)
 
     def test_research_query_deduplication_blocks_exact_and_near_duplicates(self):
         from constitution_series import _filter_unseen_queries

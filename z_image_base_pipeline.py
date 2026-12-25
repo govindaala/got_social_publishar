@@ -125,10 +125,32 @@ def get_json(url: str, **kwargs):
     raise RuntimeError(f"GET failed after 3 attempts: {url}") from last
 
 
+def _read_constitution_progress() -> dict:
+    """Read the latest durable cursor from the progress branch, falling back to the checked-out seed."""
+    import base64
+    token=(os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
+    repo=os.getenv("GITHUB_REPOSITORY","govindaala/got_social_publishar")
+    branch=os.getenv("GITHUB_HISTORY_BRANCH","constitution-progress").strip()
+    path="data/constitution_progress.json"
+    if token:
+        response=requests.get(f"https://api.github.com/repos/{repo}/contents/{path}",
+            headers={"Authorization":f"Bearer {token}","Accept":"application/vnd.github+json"},
+            params={"ref":branch},timeout=30)
+        if response.status_code==200:
+            payload=response.json()
+            state=json.loads(base64.b64decode(payload.get("content","")).decode("utf-8"))
+            (ROOT/path).write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
+            return state
+        if response.status_code!=404: response.raise_for_status()
+    local=ROOT/path
+    return json.loads(local.read_text(encoding="utf-8")) if local.is_file() else {
+        "schema_version":1,"series":"constitution_of_india","current_article":1,
+        "current_lesson_id":"article-1-original-text","status":"not_started",
+        "completed_lessons":[],"generated_lessons":[],"articles":[]}
+
 def choose_political_scope(history: list[dict] | None = None) -> dict:
     """Read the sequential Article cursor; never randomly choose a political topic."""
-    path=ROOT/CONSTITUTION_PROGRESS_FILE
-    state=json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"current_article":1}
+    state=_read_constitution_progress()
     article=int(state.get("current_article") or 1)
     if not 1 <= article <= 395:
         raise RuntimeError("Invalid Constitution Article cursor; refusing to guess.")
@@ -497,10 +519,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
 
 def load_published_history() -> list[dict]:
     """Load lesson history from the durable Constitution progress file."""
-    path=ROOT/CONSTITUTION_PROGRESS_FILE
-    if not path.is_file():
-        return []
-    state=json.loads(path.read_text(encoding="utf-8"))
+    state=_read_constitution_progress()
     history=list(state.get("completed_lessons",[]))+list(state.get("generated_lessons",[]))
     print("CONSTITUTION_LESSON_HISTORY_TOTAL:",len(history),"current_article=",state.get("current_article",1),flush=True)
     return history
@@ -513,9 +532,7 @@ def record_topic_selection(script: dict) -> None:
     branch=os.getenv("GITHUB_HISTORY_BRANCH","constitution-progress").strip()
     path="data/constitution_progress.json"
     local=ROOT/path
-    state=json.loads(local.read_text(encoding="utf-8")) if local.is_file() else {
-      "schema_version":1,"series":"constitution_of_india","current_article":1,
-      "completed_lessons":[],"generated_lessons":[],"articles":[],"status":"not_started"}
+    state=_read_constitution_progress()
     article=int(script.get("article_number") or 0)
     if article!=int(state.get("current_article") or 1):
         raise RuntimeError("Sequential Article gate rejected generated lesson.")
@@ -557,7 +574,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
     branch=os.getenv("GITHUB_HISTORY_BRANCH","constitution-progress").strip()
     path="data/constitution_progress.json"
     local=ROOT/path
-    state=json.loads(local.read_text(encoding="utf-8")) if local.is_file() else {}
+    state=_read_constitution_progress()
     article=int(script.get("article_number") or 0)
     if article!=int(state.get("current_article") or 1):
         raise RuntimeError("Publishing blocked: Constitution Article cursor mismatch.")

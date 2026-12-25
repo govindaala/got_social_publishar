@@ -448,7 +448,7 @@ jobs:
         with:
           name: got-constitution-final-${{ github.run_number }}
           path: space_reels_output
-      - name: Publish completed Reel to configured Facebook Page
+      - name: Publish completed Constitution feed video to configured Facebook Page
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '116287034717040'
@@ -478,16 +478,13 @@ jobs:
           tasks=target.get('tasks') or []
           if tasks and not any(str(x).upper() in {'CREATE_CONTENT','MANAGE'} for x in tasks):
               raise RuntimeError('Page token lacks publishing task: '+str(tasks))
-          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':page_token})
-          vid=start.get('video_id'); url=start.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
-          if not vid or not url: raise RuntimeError('Meta did not return a Reel upload session')
-          with video.open('rb') as source:
-              transfer=requests.post(url,data=source,headers={'Authorization':'OAuth '+page_token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
-          if not transfer.ok: raise RuntimeError('Facebook binary upload failed: HTTP '+str(transfer.status_code)+' '+transfer.text[:1000])
-          caption=(str(script.get('caption','')).strip()+'\n\n'+' '.join(script.get('hashtags',[]))).strip()
+          caption=(str(script.get('caption','')).strip()+'\\n\\n'+' '.join(script.get('hashtags',[]))).strip()
           if not caption: raise RuntimeError('Script caption/hashtags are empty')
-          done=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption,'access_token':page_token})
-          print('FACEBOOK_PAGE_REEL_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+          with video.open('rb') as source:
+              done=post(f'{base}/{page}/videos',data={'description':caption,'access_token':page_token},files={'source':('constitution-article-video.mp4',source,'video/mp4')})
+          vid=done.get('id')
+          if not vid: raise RuntimeError('Facebook feed-video upload returned no video ID')
+          print('FACEBOOK_PAGE_FEED_VIDEO_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
           PY
 
 
@@ -503,7 +500,7 @@ jobs:
         with:
           name: got-constitution-final-${{ github.run_number }}
           path: space_reels_output
-      - name: Upload the same rendered Reel to private Supabase Storage and publish to Instagram
+      - name: Upload the same rendered 3:2 feed video to private Supabase Storage and publish as an Instagram feed video
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_API_KEY: ${{ secrets.SUPABASE_API_KEY }}
@@ -601,8 +598,7 @@ jobs:
               if not first: raise RuntimeError("Signed video URL returned an empty response.")
               print("SUPABASE_SIGNED_URL_FETCH_TEST_PASS",flush=True)
               created=checked(session.post(f"{graph}/{ig_id}/media",data={
-                  "media_type":"REELS","video_url":signed_url,"caption":caption,
-                  "share_to_feed":"true","access_token":page_token},timeout=(30,120)),"Instagram Reel container creation")
+                  "media_type":"VIDEO","video_url":signed_url,"caption":caption,"access_token":page_token},timeout=(30,120)),"Instagram Reel container creation")
               creation_id=str(created.get("id","")).strip()
               if not creation_id: raise RuntimeError("Meta returned no Instagram media container ID.")
               print("INSTAGRAM_CONTAINER_CREATED:",creation_id,flush=True)
@@ -619,7 +615,7 @@ jobs:
               published=graph_post("/"+ig_id+"/media_publish",creation_id=creation_id,access_token=page_token)
               media_id=str(published.get("id","")).strip()
               if not media_id: raise RuntimeError("Instagram publish returned no media ID.")
-              print("INSTAGRAM_REEL_PUBLISHED:",media_id,"@"+expected_username,flush=True)
+              print("INSTAGRAM_FEED_VIDEO_PUBLISHED:",media_id,"@"+expected_username,flush=True)
           finally:
               # Delete the temporary object after success or failure; cleanup errors remain visible.
               deleted=session.delete(object_url,headers=storage_headers,timeout=(20,90))

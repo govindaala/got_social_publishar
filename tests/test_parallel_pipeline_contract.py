@@ -61,8 +61,8 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertRegex(workflow, r"render:\n\s+needs: \[prepare, image-generation, voice-generation\]")
         self.assertIn("notebooks/flux2_klein_image_only.ipynb", workflow)
         self.assertIn("notebooks/chatterbox_hindi_voice_only.ipynb", workflow)
-        self.assertIn("got-political-images-", workflow)
-        self.assertIn("got-political-voice-", workflow)
+        self.assertIn("got-constitution-images-", workflow)
+        self.assertIn("got-constitution-voice-", workflow)
 
     def test_storyboard_is_preserved_for_shot_level_renderer(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -102,13 +102,22 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("best_score >= 0.30", workflow)
         self.assertIn("SHOT_REQUIRES_FLUX_SEMANTIC_GAP", workflow)
 
-    def test_exa_source_search_uses_existing_political_registry_not_undefined_taxonomy_path(self):
+    def test_exa_media_search_has_no_domain_whitelist_and_article_research_repeats(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
-        self.assertIn('ROOT / "data" / "political_media_sources.json"', source)
-        self.assertNotIn("SCIENCE_TAXONOMY_PATH.with_name", source)
-        registry = json.loads((ROOT / "data/political_media_sources.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(registry.get("sources", [])), 20)
-        self.assertIn("reuters.com", [x["domain"] for x in registry["sources"]])
+        self.assertIn("EXA_OPEN_WEB_MEDIA_SEARCH", source)
+        self.assertNotIn('"includeDomains":domains', source)
+        self.assertIn("def exa_followup_search(", source)
+        self.assertIn("CONSTITUTION_EXA_FOLLOWUP_REQUIRED", source)
+        self.assertIn("missing_research_queries", source)
+
+    def test_constitution_progress_locks_the_article_until_explicit_completion(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn("CONSTITUTION_PROGRESS_FILE", source)
+        self.assertIn("CONSTITUTION_ARTICLE_SEQUENCE_LOCK", source)
+        self.assertIn("current_article", source)
+        self.assertIn("Article cursor remains unchanged", source)
+        progress = json.loads((ROOT / "data/constitution_progress.json").read_text(encoding="utf-8"))
+        self.assertEqual(progress["current_article"], 1)
 
     def test_browser_fallback_opens_large_image_previews_not_thumbnails(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
@@ -119,21 +128,28 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn('info.get("h", 0) >= 300', capture)
         self.assertIn("BROWSER_IMAGE_LARGE_PREVIEW_CAPTURED", capture)
         self.assertNotIn('thumb.screenshot(', capture)
-        self.assertIn("max_images=min(6, remaining)", source)
+        self.assertIn("max_images=remaining", source)
 
     def test_media_renderer_can_choose_relevant_public_video_and_keep_article_collage(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
-        self.assertIn('desired_video_count=1 if kind=="image" else 2', source)
+        self.assertIn('desired_video_count=15 if kind=="image" else 15', source)
         self.assertIn('x.get("media_type") in {kind,"video"}', source)
         self.assertIn("is_article_screenshot_collage", source)
 
     def test_article_screenshots_are_large_one_page_per_slide_without_added_titles(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         capture = source[source.index("def capture_article_screenshot_collage("):source.index("\ndef _gemini_cookie_list(", source.index("def capture_article_screenshot_collage("))]
-        self.assertIn("[:8]", capture)
+        self.assertNotIn("[:8]", capture)
         self.assertIn("One full-size article screenshot per slide", capture)
         self.assertNotIn("मूल समाचार स्रोत", capture)
         self.assertNotIn("रिपोर्ट और संदर्भ", capture)
+
+    def test_renderer_outputs_3_2_landscape_not_vertical_reel(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn("s=1620x1080:fps=30", source)
+        self.assertIn("!=(1620,1080)", source)
+        self.assertNotIn("1080x1920", source)
+        self.assertNotIn("s=1080x1920", source)
 
     def test_renderer_prefers_relevant_real_source_media_and_varies_transitions(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")

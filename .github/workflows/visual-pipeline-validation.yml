@@ -7,6 +7,8 @@ on:
       - "z_image_base_pipeline.py"
       - "z_image_full_pipeline.py"
       - "constitution_series.py"
+      - "series_publication.py"
+      - "scripts/build_constitution_registry.py"
       - "source_evidence.py"
       - "data/constitution_series_config.json"
       - "tests/**"
@@ -39,7 +41,7 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-core
       - name: Compile production Python
         run: |
-          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py source_evidence.py scripts/run_kaggle_notebook.py
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py series_publication.py source_evidence.py scripts/run_kaggle_notebook.py scripts/build_constitution_registry.py
       - name: Validate Chatterbox notebook syntax and speech-quality safeguards
         run: |
           python - <<'PY'

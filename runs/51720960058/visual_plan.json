@@ -1,0 +1,566 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "नमस्ते दोस्तों! भारत के संविधान की इस विशेष श्रृंखला में आपका स्वागत है। आज हम हमारे संविधान के सबसे पहले और बुनियादी प्रावधान — यानी अनुच्छेद 1 (Article 1) — को गहराई से और आसान भाषा में समझेंगे। अनुच्छेद 1 का आधिकारिक शीर्षक है: 'संघ का नाम और राज्यक्षेत्र' (Name and territory of the Union)।",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "नमस्ते दोस्तों! भारत के संविधान की इस विशेष श्रृंखला में आपका स्वागत है। आज हम हमारे संविधान के सबसे पहले और बुनियादी प्रावधान — यानी अनुच्छेद 1 (Article 1) — को गहराई से और आसान भाषा में समझेंगे।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D isometric conceptual artwork depicting the grand Indian Parliament building surrounded by an elegant floating golden emblem of the Ashoka Lion Capital against a soft navy blue backdrop.",
+          "search_queries": [
+            "Indian Parliament building 3D model",
+            "Ashoka pillar emblem 3D render",
+            "Indian Constitution concept artwork"
+          ],
+          "preferred_sources": [
+            "Parliament Digital Library",
+            "Legislative Department Portal"
+          ],
+          "fallback_queries": [
+            "Parliament of India architectural visual",
+            "Constitution of India symbolic art"
+          ],
+          "motion": "Slow inward push toward the central emblem",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "अनुच्छेद 1 का आधिकारिक शीर्षक है: 'संघ का नाम और राज्यक्षेत्र' (Name and territory of the Union)।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A high-resolution authentic photograph of the opening page of Part I of the Constitution of India document, showing the formal header 'THE UNION AND ITS TERRITORY' and Article 1 in elegant print.",
+          "search_queries": [
+            "Constitution of India Part I page",
+            "Article 1 Constitution official text page",
+            "India Code Constitution PDF document"
+          ],
+          "preferred_sources": [
+            "India Code",
+            "Legislative Department Portal"
+          ],
+          "fallback_queries": [
+            "Constitution of India original page scan",
+            "Article 1 legal text document"
+          ],
+          "motion": "Gentle pan from top title to Article 1 heading",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Indian Parliament building 3D model",
+      "alternate_search_queries": [
+        "Ashoka pillar emblem 3D render",
+        "Indian Constitution concept artwork"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "सबसे पहले, आइए अनुच्छेद 1 के वर्तमान कानूनी पाठ को देखते हैं। इसमें मुख्य रूप से तीन खंड (clauses) हैं: पहला खंड, अनुच्छेद 1(1) कहता है: 'India, that is Bharat, shall be a Union of States.' यानी 'इंडिया, अर्थात् भारत, राज्यों का संघ होगा।' दूसरा खंड, अनुच्छेद 1(2) कहता है: 'The States and the territories thereof shall be as specified in the First Schedule.' यानी 'राज्य और उनके राज्यक्षेत्र वे होंगे जो पहली अनुसूची में विनिर्दिष्ट हैं।' तीसरा खंड, अनुच्छेद 1(3) कहता है: 'The territory of India shall comprise— (a) the territories of the States; (b) the Union territories specified in the First Schedule; and (c) such other territories as may be acquired.' यानी भारत के राज्यक्षेत्र में तीन चीजें शामिल होंगी: पहला- राज्यों के राज्यक्षेत्र, दूसरा- पहली अनुसूची में दर्ज संघ राज्यक्षेत्र (Union Territories), और तीसरा- ऐसे अन्य राज्यक्षेत्र जो समय-समय पर अर्जित किए जाएं।",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "पहला खंड, अनुच्छेद 1(1) कहता है: 'India, that is Bharat, shall be a Union of States.' यानी 'इंडिया, अर्थात् भारत, राज्यों का संघ होगा।'",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Explanatory 3D infographic illustration showing a stylized geographic outline map of India where all state territories are seamlessly interconnected by luminous golden lines converging into a unified central shield.",
+          "search_queries": [
+            "India map interconnected network 3D",
+            "Union of states infographic vector",
+            "India states unity visual concept"
+          ],
+          "preferred_sources": [
+            "Survey of India",
+            "Legislative Department Portal"
+          ],
+          "fallback_queries": [
+            "India map graphic connected states",
+            "Union of states 3D diagram"
+          ],
+          "motion": "Slow pan across the interconnected state nodes",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "दूसरा खंड, अनुच्छेद 1(2) कहता है: 'The States and the territories thereof shall be as specified in the First Schedule.' यानी 'राज्य और उनके राज्यक्षेत्र वे होंगे जो पहली अनुसूची में विनिर्दिष्ट हैं।'",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Authentic legal document screenshot of the First Schedule section from the official Constitution of India publication by the Ministry of Law and Justice.",
+          "search_queries": [
+            "First Schedule Constitution of India page",
+            "Ministry of Law Constitution First Schedule",
+            "India Code First Schedule text PDF"
+          ],
+          "preferred_sources": [
+            "India Code",
+            "Legislative Department Portal"
+          ],
+          "fallback_queries": [
+            "First Schedule legal document page",
+            "Constitution of India schedule text scan"
+          ],
+          "motion": "Static focus with clean lighting blur on margins",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_3",
+          "script_text": "तीसरा खंड, अनुच्छेद 1(3) कहता है: 'The territory of India shall comprise— (a) the territories of the States; (b) the Union territories specified in the First Schedule; and (c) such other territories as may be acquired.' यानी भारत के राज्यक्षेत्र में तीन चीजें शामिल होंगी: पहला- राज्यों के राज्यक्षेत्र, दूसरा- पहली अनुसूची में दर्ज संघ राज्यक्षेत्र (Union Territories), और तीसरा- ऐसे अन्य राज्यक्षेत्र जो समय-समय पर अर्जित किए जाएं।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "A clean 3-tier isometric educational diagram displaying three distinct stacked layers: top layer showing State territories, middle layer showing Union Territories, and base layer showing acquired territories.",
+          "search_queries": [
+            "3 tier isometric diagram territory layers",
+            "States and Union territories infographic",
+            "Legal territory breakdown visual structure"
+          ],
+          "preferred_sources": [
+            "Legislative Department Portal",
+            "India Code"
+          ],
+          "fallback_queries": [
+            "3D stacked layer diagram educational",
+            "Territory of India 3 categories visual"
+          ],
+          "motion": "Slow tilt up revealing all three stacked layers",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "India map interconnected network 3D",
+      "alternate_search_queries": [
+        "Union of states infographic vector",
+        "India states unity visual concept"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "अब आइए इन तीनों खंडों और इसके कानूनी शब्दों का अर्थ समझते हैं। पहला महत्वपूर्ण सवाल: संविधान निर्माताओं ने 'Union of States' (राज्यों का संघ) शब्द का प्रयोग क्यों किया, 'Federation' शब्द का क्यों नहीं? संविधान सभा में डॉ. बी.आर. अंबेडकर ने स्पष्ट किया था कि यद्यपि भारत का ढांचा संघात्मक (federal) है, लेकिन भारत का संघ राज्यों के बीच किसी समझौते का परिणाम नहीं है। इसका सबसे बड़ा व्यावहारिक अर्थ यह है कि किसी भी राज्य (State) को भारत से अलग होने (secede होने) का कोई अधिकार नहीं है। अमेरिका की तरह भारत में राज्यों ने मिलकर देश नहीं बनाया, बल्कि देश ने प्रशासनिक सुविधा के लिए राज्य बनाए हैं। इसीलिए भारत को 'अविनाशी संघ' (Indestructible Union) कहा जाता है।",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "संविधान सभा में डॉ. बी.आर. अंबेडकर ने स्पष्ट किया था कि यद्यपि भारत का ढांचा संघात्मक (federal) है, लेकिन भारत का संघ राज्यों के बीच किसी समझौते का परिणाम नहीं है।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Historical archival photograph of Dr. B.R. Ambedkar addressing the Constituent Assembly of India during the constitutional debates.",
+          "search_queries": [
+            "BR Ambedkar Constituent Assembly speech photo",
+            "Dr Ambedkar addressing Constituent Assembly 1949",
+            "Constituent Assembly of India historical photo"
+          ],
+          "preferred_sources": [
+            "Parliament Digital Library",
+            "National Archives of India",
+            "BAWS Scholar Portal"
+          ],
+          "fallback_queries": [
+            "BR Ambedkar speech Constituent Assembly",
+            "Constituent Assembly debates historical photo"
+          ],
+          "motion": "Subtle zoom toward Dr. B.R. Ambedkar",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इसका सबसे बड़ा व्यावहारिक अर्थ यह है कि किसी भी राज्य (State) को भारत से अलग होने का कोई अधिकार नहीं है। इसीलिए भारत को 'अविनाशी संघ' (Indestructible Union) कहा जाता है।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration depicting a solid monolithic golden ring surrounding the map outline of India, representing an unbreakable and indestructible national union.",
+          "search_queries": [
+            "Indestructible Union symbolic artwork India map",
+            "Unbreakable union concept editorial illustration",
+            "Constitutional unity symbolic art"
+          ],
+          "preferred_sources": [
+            "Legislative Department Portal",
+            "Parliament Digital Library"
+          ],
+          "fallback_queries": [
+            "Indestructible bond map concept visual",
+            "Constitutional sovereignty symbolic visual"
+          ],
+          "motion": "Slow rotational camera pan around the glowing central ring",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "BR Ambedkar Constituent Assembly speech photo",
+      "alternate_search_queries": [
+        "Dr Ambedkar addressing Constituent Assembly 1949",
+        "Constituent Assembly of India historical photo"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "अब इसकी ऐतिहासिक पृष्ठभूमि को समझते हैं। 17 सितंबर 1949 को डॉ. अंबेडकर ने संविधान सभा में संशोधन प्रस्ताव रखा जिसमें 'India, that is, Bharat' लिखा गया था। उस दिन मौलाना हसरत मोहानी ने इस पर आपत्ति जताई और कोरम (Quorum) न होने का मुद्दा उठाया। उस समय 86 सदस्य मौजूद थे, जबकि कोरम के लिए 97 सदस्यों की जरूरत थी, इसलिए सभा अगले दिन तक के लिए स्थगित कर दी गई। अगले दिन, 18 सितंबर 1949 को जब बहस दोबारा शुरू हुई, तो एच.वी. कामथ (H.V. Kamath) ने आयरलैंड के संविधान का उदाहरण देते हुए संशोधन पेश किया कि देश का नाम 'Bharat, or, in the English language, India' होना चाहिए। सेठ गोविंद दास, शिब्बन लाल सक्सेना और कमलापति त्रिपाठी जैसे सदस्यों ने 'भारत' नाम के प्राचीन सांस्कृतिक और ऐतिहासिक महत्व पर जोर दिया। लेकिन जब एच.वी. कामथ के संशोधन पर मतदान हुआ, तो वह 38 के मुकाबले 51 वोटों से हार गया। इसके बाद डॉ. अंबेडकर का मूल पाठ 'India, that is Bharat' सर्वसम्मति से स्वीकार कर लिया गया।",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "17 सितंबर 1949 को डॉ. अंबेडकर ने संविधान सभा में संशोधन प्रस्ताव रखा जिसमें 'India, that is, Bharat' लिखा गया था। उस दिन मौलाना हसरत मोहानी ने इस पर आपत्ति जताई और कोरम न होने का मुद्दा उठाया।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Authentic page scan from the official Constituent Assembly Debates official transcript dated 17th September 1949, showing Dr. Ambedkar moving Article 1 and the discussion on quorum.",
+          "search_queries": [
+            "Constituent Assembly Debates 17 September 1949 page",
+            "CAD Volume IX 17 Sep 1949 Article 1",
+            "Sansad Constituent Assembly debates PDF"
+          ],
+          "preferred_sources": [
+            "Sansad Official Debates Archive",
+            "Bombay High Court Library Web"
+          ],
+          "fallback_queries": [
+            "Constituent Assembly Debates page 1671",
+            "Article 1 Constituent Assembly debate official text"
+          ],
+          "motion": "Slow vertical scroll down the official debate page",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "अगले दिन, 18 सितंबर 1949 को जब बहस दोबारा शुरू हुई, तो एच.वी. कामथ (H.V. Kamath) ने आयरलैंड के संविधान का उदाहरण देते हुए संशोधन पेश किया कि देश का नाम 'Bharat, or, in the English language, India' होना चाहिए।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Authentic page scan from the official Constituent Assembly Debates dated 18th September 1949, recording Shri H.V. Kamath's speech moving his amendment regarding the name Bharat.",
+          "search_queries": [
+            "Constituent Assembly Debates 18 September 1949 page",
+            "CAD Volume IX 18 Sep 1949 HV Kamath amendment",
+            "Sansad Constituent Assembly debates Volume 9"
+          ],
+          "preferred_sources": [
+            "Sansad Official Debates Archive",
+            "BAWS Scholar Portal"
+          ],
+          "fallback_queries": [
+            "HV Kamath amendment 18 Sep 1949 text page",
+            "Constituent Assembly debates official transcript scan"
+          ],
+          "motion": "Static view highlighting the official transcript line",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_4_3",
+          "script_text": "लेकिन जब एच.वी. कामथ के संशोधन पर मतदान हुआ, तो वह 38 के मुकाबले 51 वोटों से हार गया। इसके बाद डॉ. अंबेडकर का मूल पाठ 'India, that is Bharat' सर्वसम्मति से स्वीकार कर लिया गया।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "A elegant minimalist 3D infographic depicting a voting tally graphic showing two parliamentary vote bars (38 vs 51) leading to the final adoption of the draft text.",
+          "search_queries": [
+            "Parliamentary vote tally graphic 3D",
+            "Voting result infographic 38 vs 51",
+            "Democracy voting tally bar visual"
+          ],
+          "preferred_sources": [
+            "Sansad Official Debates Archive",
+            "Legislative Department Portal"
+          ],
+          "fallback_queries": [
+            "Minimalist vote count bar diagram",
+            "Parliamentary decision infographic 3D"
+          ],
+          "motion": "Horizontal pan from the vote tally to the central constitutional emblem",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constituent Assembly Debates 17 September 1949 page",
+      "alternate_search_queries": [
+        "CAD Volume IX 17 Sep 1949 Article 1",
+        "Sansad Constituent Assembly debates PDF"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "अब आते हैं इसके संशोधन इतिहास पर। अनुच्छेद 1 के मूल पाठ में सीधा बदलाव 7वें संविधान संशोधन अधिनियम, 1956 (Constitution Seventh Amendment Act, 1956) द्वारा किया गया। यह संशोधन 19 अक्टूबर 1956 को राष्ट्रपति की सहमति प्राप्त कर 1 नवंबर 1956 से लागू हुआ। इस संशोधन से पहले राज्यों को भाग 'क', 'ख', 'ग' और 'घ' (Part A, B, C, D) में बांटा गया था। 7वें संशोधन ने अनुच्छेद 1(2) और 1(3)(ख) को बदलकर इस चार-स्तरीय वर्गीकरण को खत्म कर दिया और केवल दो स्पष्ट श्रेणियां बनाईं: 'राज्य' (States) और 'संघ राज्यक्षेत्र' (Union Territories)।",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "अनुच्छेद 1 के मूल पाठ में सीधा बदलाव 7वें संविधान संशोधन अधिनियम, 1956 द्वारा किया गया। यह संशोधन 19 अक्टूबर 1956 को राष्ट्रपति की सहमति प्राप्त कर 1 नवंबर 1956 से लागू हुआ।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "High-resolution authentic document screenshot of the Gazette of India Extraordinary publication dated 19th October 1956 (No. 60) featuring The Constitution (Seventh Amendment) Act, 1956.",
+          "search_queries": [
+            "Gazette of India 1956 Seventh Amendment page",
+            "Constitution Seventh Amendment Act 1956 Gazette PDF",
+            "egazette gov in 1956 Seventh Amendment document"
+          ],
+          "preferred_sources": [
+            "Gazette of India (egazette.gov.in)",
+            "Legislative Department Portal"
+          ],
+          "fallback_queries": [
+            "Seventh Amendment Act 1956 official Gazette scan",
+            "Constitution Seventh Amendment official text"
+          ],
+          "motion": "Slow pan across the official Gazette header and presidential assent date",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "7वें संशोधन ने इस चार-स्तरीय वर्गीकरण (Part A, B, C, D) को खत्म कर दिया और केवल दो स्पष्ट श्रेणियां बनाईं: 'राज्य' (States) और 'संघ राज्यक्षेत्र' (Union Territories)।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Clean isometric 3D educational infographic illustrating four separate boxes labeled Part A, B, C, D consolidating into two streamlined categories: States and Union Territories.",
+          "search_queries": [
+            "States Reorganisation 1956 infographic 3D",
+            "Part A B C D states to UTs consolidation diagram",
+            "Indian federalism administrative reorganization visual"
+          ],
+          "preferred_sources": [
+            "Legislative Department Portal",
+            "India Code"
+          ],
+          "fallback_queries": [
+            "Administrative consolidation 3D diagram",
+            "State reorganisation visual infographic"
+          ],
+          "motion": "Smooth zoom out showing the transformation from 4 parts to 2 categories",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Gazette of India 1956 Seventh Amendment page",
+      "alternate_search_queries": [
+        "Constitution Seventh Amendment Act 1956 Gazette PDF",
+        "egazette gov in 1956 Seventh Amendment document"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "अब बात करते हैं सुप्रीम COURT के दो बेहद महत्वपूर्ण मुकदमों की, जिन्होंने अनुच्छेद 1 की व्याख्या की: पहला मामला है: 'In Re: The Berubari Union and Exchange of Enclaves' (1960)। 1958 के भारत-पाकिस्तान समझौते के तहत बेरूबाड़ी संघ को पाकिस्तान को सौंपने की बात थी। राष्ट्रपति ने अनुच्छेद 143(1) के तहत सुप्रीम कोर्ट से सलाह मांगी। 14 मार्च 1960 को सुप्रीम COURT की 8-न्यायाधीशों की पीठ ने फैसला दिया कि भारत के किसी भी हिस्से को विदेशी देश को सौंपना (cession of territory) अनुच्छेद 3 के तहत साधारण संसदीय कानून से नहीं हो सकता। क्योंकि ऐसा करने से अनुच्छेद 1 और पहली अनुसूची में भारत का राज्यक्षेत्र बदल जाता है, इसलिए इसके लिए अनुच्छेद 368 के तहत संविधान संशोधन करना अनिवार्य है।",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "पहला मामला है: 'In Re: The Berubari Union and Exchange of Enclaves' (1960)। 1958 के भारत-पाकिस्तान समझौते के तहत बेरूबाड़ी संघ को पाकिस्तान को सौंपने की बात थी।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Educational geographic map graphic depicting the Jalpaiguri border area and the historic enclave location of Berubari Union in a clean vector cartographic style.",
+          "search_queries": [
+            "Berubari Union border geography map diagram",
+            "Jalpaiguri West Bengal border enclave map graphic",
+            "India Pakistan 1958 border agreement map visual"
+          ],
+          "preferred_sources": [
+            "Supreme Court of India Archives",
+            "Survey of India"
+          ],
+          "fallback_queries": [
+            "Border enclave map illustration educational",
+            "Berubari location geographic graphic"
+          ],
+          "motion": "Subtle camera movement focusing on the border region",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "14 मार्च 1960 को सुप्रीम कोर्ट की 8-न्यायाधीशों की पीठ ने फैसला दिया कि भारत के किसी भी हिस्से को विदेशी देश को सौंपना अनुच्छेद 3 के तहत साधारण संसदीय कानून से नहीं हो सकता।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "High-resolution authentic document screenshot of the Supreme Court of India official judgment cover page 'In Re: The Berubari Union and Exchange of Enclaves' (1960) [1960] 3 S.C.R. 250.",
+          "search_queries": [
+            "In Re Berubari Union Supreme Court judgment 1960 page",
+            "api sci gov in Berubari judgment PDF",
+            "1960 3 SCR 250 Supreme Court official text"
+          ],
+          "preferred_sources": [
+            "Supreme Court of India (api.sci.gov.in)",
+            "Indian Kanoon"
+          ],
+          "fallback_queries": [
+            "Berubari Union Supreme Court judgment scan",
+            "Supreme Court judgment 1960 Berubari page"
+          ],
+          "motion": "Slow focus pull across the bench composition and judgment title",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_6_3",
+          "script_text": "क्योंकि ऐसा करने से अनुच्छेद 1 और पहली अनुसूची में भारत का राज्यक्षेत्र बदल जाता है, इसलिए इसके लिए अनुच्छेद 368 के तहत संविधान संशोधन करना अनिवार्य है।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D legal graphic showing scales of justice with two distinct paths: an ordinary law book for Article 3 (internal changes) and a heavy constitutional amendment key for Article 368 (cession of territory).",
+          "search_queries": [
+            "Article 3 vs Article 368 legal concept 3D",
+            "Constitutional amendment necessity scales of justice",
+            "Legal distinction infographic cession of territory"
+          ],
+          "preferred_sources": [
+            "Supreme Court of India Archives",
+            "Legislative Department Portal"
+          ],
+          "fallback_queries": [
+            "Scales of justice law concept visual",
+            "Constitutional law visual comparison 3D"
+          ],
+          "motion": "Slow tilt from scales toward the constitutional amendment symbol",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Berubari Union border geography map diagram",
+      "alternate_search_queries": [
+        "Jalpaiguri West Bengal border enclave map graphic",
+        "India Pakistan 1958 border agreement map visual"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "दूसरा मामला है: 'Maganbhai Ishwarbhai Patel v. Union of India' (1969)। कच्छ के रण (Rann of Kutch) सीमा विवाद पर सुप्रीम कोर्ट की 5-न्यायाधीशों की पीठ ने 9 जनवरी 1969 को फैसला दिया कि यदि केवल एक विवादित या अस्पष्ट सीमा का निर्धारण (demarcation of disputed boundary) किया जा रहा है और कोई स्थापित भारतीय क्षेत्र किसी दूसरे देश को नहीं दिया जा रहा, तो इसे क्षेत्र का समर्पण नहीं माना जाएगा। इसे सरकार के कार्यपालक आदेश (executive action) से ही लागू किया जा सकता है, इसके लिए अनुच्छेद 368 के तहत संविधान संशोधन की आवश्यकता नहीं है।",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "दूसरा मामला है: 'Maganbhai Ishwarbhai Patel v. Union of India' (1969)। कच्छ के रण (Rann of Kutch) सीमा विवाद पर सुप्रीम कोर्ट की 5-न्यायाधीशों की पीठ ने 9 जनवरी 1969 को फैसला दिया...",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Clean vector map diagram of the Great Rann of Kutch region illustrating a dotted line representing disputed boundary demarcation versus established national territory.",
+          "search_queries": [
+            "Rann of Kutch boundary demarcation map visual",
+            "Rann of Kutch border line graphic 3D",
+            "Boundary demarcation concept map diagram"
+          ],
+          "preferred_sources": [
+            "Supreme Court of India Archives",
+            "Survey of India"
+          ],
+          "fallback_queries": [
+            "Kutch border graphic map educational",
+            "Disputed boundary demarcation visual"
+          ],
+          "motion": "Slow tracking shot following the demarcation line",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "...कि यदि केवल एक विवादित या अस्पष्ट सीमा का निर्धारण किया जा रहा है, तो इसे सरकार के कार्यपालक आदेश (executive action) से ही लागू किया जा सकता है, इसके लिए अनुच्छेद 368 की आवश्यकता नहीं है।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "High-resolution authentic document screenshot of the Supreme Court of India official judgment page 'Maganbhai Ishwarbhai Patel v. Union of India' (1969 SCR (3) 254).",
+          "search_queries": [
+            "Maganbhai Ishwarbhai Patel v Union of India judgment page",
+            "1969 SCR 3 254 Supreme Court PDF",
+            "api sci gov in Maganbhai Patel judgment"
+          ],
+          "preferred_sources": [
+            "Supreme Court of India (api.sci.gov.in)",
+            "Indian Kanoon"
+          ],
+          "fallback_queries": [
+            "Maganbhai Patel case Supreme Court judgment scan",
+            "Supreme Court boundary judgment 1969 document"
+          ],
+          "motion": "Static focus with soft lighting highlight on the court holding text",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Rann of Kutch boundary demarcation map visual",
+      "alternate_search_queries": [
+        "Rann of Kutch border line graphic 3D",
+        "Boundary demarcation concept map diagram"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "नागरिकों के लिए इसका क्या अर्थ है? 1. एक अखंड राष्ट्र: अनुच्छेद 1 यह गारंटी देता है कि भारत एक भौगोलिक और कानूनी इकाई है। भारत का कोई भी राज्य देश से अलग होने का दावा नहीं कर सकता। 2. अर्जित क्षेत्र का नियम: जब भारत ने दिसंबर 1961 में गोवा, दमन और दीव को पुर्तगाली शासन से मुक्त कराया, तो वे पहले अनुच्छेद 1(3)(ग) के तहत 'अर्जित राज्यक्षेत्र' बने, और बाद में 12वें संशोधन 1962 से उन्हें पहली अनुसूची में संघ राज्यक्षेत्र के रूप में शामिल किया गया। 3. समान नागरिक अधिकार: भारत के राज्यक्षेत्र के भीतर हर भारतीय नागरिक को एक समान पहचान, पासपोर्ट और संवैधानिक अधिकार मिलते हैं। आशा है कि अनुच्छेद 1 के सभी पहलू आपको अच्छी तरह समझ आ गए होंगे। धन्यवाद!",
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "2. अर्जित क्षेत्र का नियम: जब भारत ने दिसंबर 1961 में गोवा, दमन और दीव को मुक्त कराया, तो वे पहले अनुच्छेद 1(3)(ग) के तहत 'अर्जित राज्यक्षेत्र' बने, और बाद में 12वें संशोधन 1962 से संघ राज्यक्षेत्र बने।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D educational map illustration showing Goa, Daman, and Diu highlighted, transitioning from an 'Acquired Territory' classification layer into the First Schedule Union Territories tier.",
+          "search_queries": [
+            "Goa Daman Diu 1961 acquisition infographic 3D",
+            "12th Amendment 1962 Goa Union Territory visual",
+            "Acquired territory to Union territory map concept"
+          ],
+          "preferred_sources": [
+            "Legislative Department Portal",
+            "Survey of India"
+          ],
+          "fallback_queries": [
+            "Goa liberation constitutional status visual",
+            "Acquired territory law diagram"
+          ],
+          "motion": "Slow zoom in on Goa on the 3D map",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "3. समान नागरिक अधिकार: भारत के राज्यक्षेत्र के भीतर हर भारतीय नागरिक को एक समान पहचान, पासपोर्ट और संवैधानिक अधिकार मिलते हैं।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial concept art depicting an elegant golden Indian emblem shield protecting a stylized blue globe with unified constitutional rights radiating across all states.",
+          "search_queries": [
+            "Indian citizenship equal rights concept visual 3D",
+            "Constitutional rights shield India artwork",
+            "Uniform national identity visual concept"
+          ],
+          "preferred_sources": [
+            "Legislative Department Portal",
+            "Parliament Digital Library"
+          ],
+          "fallback_queries": [
+            "Constitutional rights symbol 3D art",
+            "Indian passport emblem symbolic illustration"
+          ],
+          "motion": "Gentle glowing light pulse around the central emblem",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_8_3",
+          "script_text": "आशा है कि अनुच्छेद 1 के सभी पहलू आपको अच्छी तरह समझ आ गए होंगे। धन्यवाद!",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Grand architectural 3D rendering of the Supreme Court of India building combined with the Parliament complex at twilight with warm golden illuminated lighting.",
+          "search_queries": [
+            "Supreme Court of India 3D architectural render",
+            "Indian legal institutions visual concept",
+            "Parliament and Supreme Court artwork twilight"
+          ],
+          "preferred_sources": [
+            "Supreme Court of India Archives",
+            "Parliament Digital Library"
+          ],
+          "fallback_queries": [
+            "Supreme Court of India building visual",
+            "Indian Constitution series closing frame"
+          ],
+          "motion": "Slow upward camera crane movement to close the video",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Goa Daman Diu 1961 acquisition infographic 3D",
+      "alternate_search_queries": [
+        "12th Amendment 1962 Goa Union Territory visual",
+        "Acquired territory to Union territory map concept"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Indian Parliament building 3D model",
+    "Constitution of India Part I page",
+    "India map interconnected network 3D",
+    "First Schedule Constitution of India page",
+    "3 tier isometric diagram territory layers",
+    "BR Ambedkar Constituent Assembly speech photo",
+    "Indestructible Union symbolic artwork India map",
+    "Constituent Assembly Debates 17 September 1949 page",
+    "Constituent Assembly Debates 18 September 1949 page",
+    "Parliamentary vote tally graphic 3D",
+    "Gazette of India 1956 Seventh Amendment page",
+    "States Reorganisation 1956 infographic 3D",
+    "Berubari Union border geography map diagram",
+    "In Re Berubari Union Supreme Court judgment 1960 page",
+    "Article 3 vs Article 368 legal concept 3D",
+    "Rann of Kutch boundary demarcation map visual",
+    "Maganbhai Ishwarbhai Patel v Union of India judgment page",
+    "Goa Daman Diu 1961 acquisition infographic 3D",
+    "Indian citizenship equal rights concept visual 3D",
+    "Supreme Court of India 3D architectural render"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}

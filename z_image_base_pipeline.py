@@ -1615,6 +1615,8 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
             "source":item.get("source",""),"title":item.get("title",""),
             "description":item.get("description",""),"url":item.get("url",""),
             "ai_generated":bool(item.get("ai_generated")),"article_screenshot":bool(item.get("is_article_screenshot_collage")),
+            "source_evidence":bool(item.get("is_source_evidence")),"evidence_index":item.get("evidence_index"),
+            "claim_text":item.get("claim_text",""),"exact_quote":item.get("exact_quote",""),"locator":item.get("locator",""),
             "width":item.get("width") or (item.get("natural_dimensions") or [None,None])[0],
             "height":item.get("height") or (item.get("natural_dimensions") or [None,None])[1],
             "bytes":path.stat().st_size}
@@ -1814,6 +1816,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
             shot["motion"]=clip.get("motion","static")
             shot["transition_in"]=clip.get("transition_in","fade")
             shot["article_source_collage"]=bool(source.get("is_article_screenshot_collage") or asset.get("article_screenshot"))
+            shot["source_evidence"]=bool(source.get("is_source_evidence") or asset.get("source_evidence"))
             units.append((asset_path,asset.get("media_type")=="image",float(clip.get("render_duration_seconds") or clip["duration_seconds"]),shot))
         print("FFMPEG_APPLYING_GEMINI_EDITING_PLAN:",len(units),"ordered clips",flush=True)
     else:
@@ -1886,10 +1889,10 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
     inputs += ["-i",str(audio_path)]
     filters=[]; labels=[]
     for i,(_,is_image,duration,shot) in enumerate(sequence):
-        if shot.get("article_source_collage"):
+        if shot.get("article_source_collage") or shot.get("source_evidence"):
             filters.append(f"[{i}:v]scale=1620:1080:force_original_aspect_ratio=decrease,pad=1620:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         else:
-            motion = _camera_motion_filter(shot.get("motion", "slow_zoom_in"), duration) if is_image else ""
+            motion = _camera_motion_filter(shot.get("motion", "slow_zoom_in"), duration) if is_image and shot.get("motion") != "static" and not shot.get("source_evidence") else ""
             motion_stage = f",{motion}" if motion else ""
             fit_mode=shot.get("fit_mode","contain")
             foreground_scale=("scale=1620:1080:force_original_aspect_ratio=increase,crop=1620:1080"

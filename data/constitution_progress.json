@@ -7,7 +7,7 @@
   "article_coverage": [],
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-25T03:46:18.088662+00:00",
+  "last_updated": "2026-12-25T03:46:34.822844+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -407,107 +407,83 @@
       "\"In re Berubari Union\" \"Article 1\" \"First Schedule\" Supreme Court judgment text",
       "\"Article 1\" site:legislative.gov.in \"Constitution (Amendment)\"",
       "\"Constituent Assembly Debates\" \"17 September 1949\" \"Article 1\" draft text",
-      "\"In re Berubari Union\" \"Article 1\" \"First Schedule\" Supreme Court judgment text"
+      "\"In re Berubari Union\" \"Article 1\" \"First Schedule\" Supreme Court judgment text",
+      "\"Article 1\" site:legislative.gov.in \"Constitution (Amendment)\"",
+      "\"Constituent Assembly Debates\" \"17 September 1949\" \"Article 1\" draft text"
     ],
-    "cycle": 4,
+    "cycle": 5,
     "legal_review": {
       "verified_claims": [
         {
-          "claim": "Article 1(1) of the Constitution of India specifies that 'India, that is Bharat, shall be a Union of States.'",
+          "claim": "Article 1(1) of the Constitution of India provides that 'India, that is Bharat, shall be a Union of States.'",
           "source_url": "https://www.indiacode.nic.in/bitstream/123456789/19150/1/constitution_of_india.pdf",
           "exact_support": "1. (1) India, that is Bharat, shall be a Union of States.",
-          "source_type": "Primary (Official Legislative Text)"
+          "source_type": "Primary"
         },
         {
-          "claim": "The current text of Article 1(2) states that 'The States and the territories thereof shall be as specified in the First Schedule.'",
+          "claim": "Article 1(2) specifies that 'The States and the territories thereof shall be as specified in the First Schedule.'",
           "source_url": "https://www.indiacode.nic.in/bitstream/123456789/19150/1/constitution_of_india.pdf",
           "exact_support": "1[(2) The States and the territories thereof shall be as specified in the First Schedule.]",
-          "source_type": "Primary (Official Legislative Text)"
+          "source_type": "Primary"
         },
         {
-          "claim": "Article 1(3) provides that the territory of India shall comprise: (a) the territories of the States; (b) the Union territories specified in the First Schedule; and (c) such other territories as may be acquired.",
+          "claim": "Article 1(3) specifies that the territory of India comprises the territories of the States, the Union territories specified in the First Schedule, and such other territories as may be acquired.",
           "source_url": "https://www.indiacode.nic.in/bitstream/123456789/19150/1/constitution_of_india.pdf",
           "exact_support": "(3) The territory of India shall comprise— (a) the territories of the States; 2[(b) the Union territories specified in the First Schedule; and] (c) such other territories as may be acquired.",
-          "source_type": "Primary (Official Legislative Text)"
+          "source_type": "Primary"
         },
         {
-          "claim": "Section 2 of The Constitution (Seventh Amendment) Act, 1956 directly amended Article 1 by substituting clause (2) and sub-clause (b) of clause (3).",
+          "claim": "The Constitution (Seventh Amendment) Act, 1956 directly amended Article 1 by substituting clause (2) and sub-clause (b) of clause (3).",
           "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf",
           "exact_support": "2. (1) In article 1 of the Constitution,— (a) for clause (2), the following clause shall be substituted namely: — '\"(2) The States and the territories thereof shall be as specified in the First Schedule.\"' ; and (b) in clause (3), for sub-clause (b), the following sub-clause shall be substituted, namely: — '\"(b) the Union territories specified in the First Schedule; and\"'.",
-          "source_type": "Primary (Official Gazette)"
+          "source_type": "Primary"
         },
         {
           "claim": "The Constitution (Seventh Amendment) Act, 1956 received Presidential assent on October 19, 1956, and came into force on November 1, 1956.",
           "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf",
           "exact_support": "received the assent of the President on the 19th October, 1956... 1. (2) It shall come into force on the 1st day of November, 1956.",
-          "source_type": "Primary (Official Gazette)"
+          "source_type": "Primary"
         },
         {
-          "claim": "Prior to the Seventh Amendment in 1956, original Article 1(2) referenced States specified in Parts A, B, and C of the First Schedule, and original Article 1(3)(b) referenced territories specified in Part D of the First Schedule.",
-          "source_url": "https://www.casemine.com/act/in/5a979dac4a93263ca60b723b",
-          "exact_support": "1 Subs. for \"(2) The States and the territories thereof shall be the States and their territories specified in Parts A, B and C of the First Schedule\" by the Constitution (Seventh Amendment) Act, 1956, S. 2 for the original cl. (2) (w.e.f. 1-11-1956). 2 Subs. for \"(b) the territories specified in Part D of the First Schedule; and\" by the Constitution (Seventh Amendment) Act, 1956, S. 2 for the original sub-cl. (b) (w.e.f. 1-11-1956).",
-          "source_type": "Secondary (Annotated Legal Database Text)"
-        },
-        {
-          "claim": "In the Constituent Assembly on September 18, 1949, Dr. B.R. Ambedkar's text 'India, that is, Bharat shall be a Union of States' was adopted after rejecting Shri H.V. Kamath's amendment proposing 'Bharat or, in the English language, India'.",
+          "claim": "In the Constituent Assembly on September 18, 1949, Dr. B.R. Ambedkar's text 'India, that is, Bharat shall be a Union of States' was adopted after defeating Shri H.V. Kamath's amendment proposing 'Bharat or, in the English language, India'.",
           "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
           "exact_support": "Shri H. V. Kamath : I move 'That in amendment No. 130 of List IV (Eighth Week), for the proposed clause (1) of article 1, the following be substituted :-- '(1) Bharat or, in the English language, India, shall be a Union of States.''... Shri Kamath’s lost by 38 to 51 on a show of hands, and Dr. Ambedkar’s text was adopted.",
-          "source_type": "Primary (Constituent Assembly Debates Official Record)"
-        },
-        {
-          "claim": "In the Berubari Reference (1960), the Supreme Court held that cession of Indian territory to a foreign nation alters the boundary of a State and affects Entry in the First Schedule referenced under Article 1, requiring a Constitutional Amendment under Article 368 rather than ordinary legislation under Article 3.",
-          "source_url": "https://api.sci.gov.in/jonew/judis/401.pdf",
-          "exact_support": "There can be no doubt that the implementation of the Agreement would alter the boundary of West Bengal and affect Entry 13 in the First Schedule to the Constitution... Implementation of an agreement ceding a part of India's territory to a foreign State... cannot be effected by a law under Article 3 of the Constitution... Such cession requires an amendment of the Constitution under Article 368.",
-          "source_type": "Primary (Supreme Court Judgment)"
-        },
-        {
-          "claim": "In Maganbhai Ishwarbhai Patel v. Union of India (1969), the Supreme Court held that settling an un-demarcated boundary line does not amount to cession of Indian territory, distinguishing boundary settlement from cession of established territory defined under Article 1.",
-          "source_url": "https://api.sci.gov.in/jonew/judis/1860.pdf",
-          "exact_support": "The Constitution of India, Art. 1 defines the 'territory of India' as including the territories of the States; and the States and the territories thereof are as specified in the First Schedule... Award settling disputed boundary-If constitutional amendment necessary for implementation of award... settlement of and cession of territory difference between.",
-          "source_type": "Primary (Supreme Court Judgment)"
+          "source_type": "Primary"
         }
       ],
       "gaps": [
-        "Lack of direct primary source text for the full verbatim transcript of the Constituent Assembly debate of 17 September 1949."
+        "Full verbatim transcript of the Constituent Assembly debate of 17 September 1949 in complete detail is partially referenced but lacks full text within the provided sources."
       ],
       "contradictions": [],
       "amendment_findings": [
         {
           "amendment_act": "The Constitution (Seventh Amendment) Act, 1956",
-          "section_amended": "Article 1, Clause (2) and Clause (3)(b)",
+          "section_amended": "Article 1, clauses (2) and (3)(b)",
           "assent_date": "1956-10-19",
           "commencement_date": "1956-11-01",
-          "nature_of_change": "Substituted original Clause (2) and Sub-clause (3)(b) to eliminate Part A, Part B, Part C, and Part D categories of States and territories, creating a unified structure of 'States' and 'Union territories' as specified in the First Schedule.",
+          "nature_of_change": "Substituted clause (2) to specify that the States and their territories shall be as specified in the First Schedule, removing Part A, B, and C classifications; substituted clause (3)(b) to reference Union territories specified in the First Schedule.",
           "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
         }
       ],
       "case_law_findings": [
         {
-          "case_name": "In Re: The Berubari Union and Exchange of Enclaves (Reference Under Article 143(1) of the Constitution of India)",
-          "citation": "1960 INSC 49, [1960] 3 S.C.R. 250, AIR 1960 SC 845",
+          "case_name": "In Re: The Berubari Union and Exchange of Enclaves",
+          "citation": "[1960] 3 S.C.R. 250",
           "judgment_date": "1960-03-14",
-          "key_holding_re_article_1": "Implementation of an agreement involving cession of Indian territory to a foreign State alters the territory of the concerned State and affects the First Schedule referenced under Article 1. Such cession cannot be accomplished by ordinary legislation under Article 3, but requires a Constitutional Amendment under Article 368.",
+          "key_holding_re_article_1": "Implementation of an agreement involving cession of Indian territory to a foreign State alters the territory of the concerned State and affects the First Schedule under Article 1, requiring a constitutional amendment under Article 368 rather than ordinary legislation under Article 3.",
           "source_url": "https://api.sci.gov.in/jonew/judis/401.pdf"
         },
         {
-          "case_name": "Maganbhai Ishwarbhai Patel v. Union of India and Anr.",
+          "case_name": "Maganbhai Ishwarbhai Patel v. Union of India",
           "citation": "1969 AIR 783, 1969 SCR (3) 254",
           "judgment_date": "1969-01-09",
-          "key_holding_re_article_1": "Extent of territory under Article 1 and the First Schedule is defined by law; executive settlement of a disputed boundary line does not constitute a cession of territory requiring a constitutional amendment under Article 368.",
+          "key_holding_re_article_1": "Distinguished between boundary dispute settlement and cession of territory; the scope of territory under Article 1 and the First Schedule does not prevent executive settlement of an undefined or disputed boundary without a constitutional amendment under Article 368.",
           "source_url": "https://api.sci.gov.in/jonew/judis/1860.pdf"
-        },
-        {
-          "case_name": "Babulal Parate v. State of Bombay and Another",
-          "citation": "1959 INSC 105, [1960] 1 S.C.R. 605",
-          "judgment_date": "1959-08-28",
-          "key_holding_re_article_1": "The word 'State' in Article 3 of the Constitution has obvious reference to Article 1 and the States mentioned in the First Schedule to the Constitution.",
-          "source_url": "https://exa.ai/library/legal/opinion/vynh92ht34f"
         }
       ],
       "followup_exa_queries": [
         "\"Article 1\" site:legislative.gov.in \"Constitution (Amendment)\"",
-        "\"Constituent Assembly Debates\" \"17 September 1949\" \"Article 1\" draft text",
-        "\"In re Berubari Union\" \"Article 1\" \"First Schedule\" Supreme Court judgment text"
+        "\"Constituent Assembly Debates\" \"17 September 1949\" \"Article 1\" draft text"
       ],
       "research_complete": true,
       "model_used": "gemini-3.5-flash-lite"

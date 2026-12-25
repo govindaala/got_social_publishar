@@ -545,7 +545,7 @@ def record_topic_selection(script: dict) -> None:
       "article_number":article,"lesson_id":lesson_id,"lesson_title":script.get("lesson_title",""),
       "coverage_type":script.get("coverage_type",""),"coverage_item":script.get("coverage_item",""),
       "title":script.get("title",""),"source_urls":script.get("source_urls",[]),
-      "status":"generated_not_yet_completed","selected_at":datetime.now(timezone.utc).isoformat()})
+      "status":"generated_not_yet_completed","selected_at":datetime.now(timezone.utc).isoformat(),"script":script})
     state["current_lesson_id"]=lesson_id; state["status"]="in_progress"
     local.parent.mkdir(parents=True,exist_ok=True)
     local.write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -646,8 +646,16 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
     if research.get("model_review",{}).get("missing_research_queries"):
         print("CONSTITUTION_RESEARCH_GAPS_REMAIN:",len(research["model_review"]["missing_research_queries"]),
               "must be identified in the lesson; no unsupported claim allowed",flush=True)
+    pending=next((x for x in history if isinstance(x,dict)
+                  and int(x.get("article_number") or 0)==article
+                  and x.get("status")=="generated_not_yet_completed"
+                  and isinstance(x.get("script"),dict)),None)
     script=load_checkpoint("constitution_draft_lesson")
-    if not isinstance(script,dict):
+    if not isinstance(script,dict) and pending:
+        script=pending["script"]
+        print("CONSTITUTION_PENDING_LESSON_RESUMED:",script.get("lesson_id"),flush=True)
+        save_checkpoint("constitution_draft_lesson",script)
+    elif not isinstance(script,dict):
         script=make_script(research,history)
         save_checkpoint("constitution_draft_lesson",script)
     if int(script.get("article_number") or 0)!=article:

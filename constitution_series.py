@@ -252,7 +252,7 @@ def build_article_episode(history=None):
             base.save_checkpoint(f"constitution_article_{article}_research", research)
             raise RuntimeError(
                 f"Article {article} research remains incomplete. The reviewer supplied no genuinely new follow-up "
-                "queries after duplicate filtering; progress is saved and the legal evidence gap remains blocked."
+                "queries after duplicate filtering; progress is saved and the legal evidence gap remains blocked; refusing to invent missing law."
             )
         research.setdefault("query_log", [])
         new_sources_total = 0

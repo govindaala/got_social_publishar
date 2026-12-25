@@ -90,7 +90,10 @@ def build_article_episode(history=None):
     article = str(state.get("current_article", "1"))
     if state.get("article_status") == "complete":
         raise RuntimeError(f"Article {article} is already complete; the sequential registry must select the next provision before processing.")
-    research = base.load_checkpoint(f"constitution_article_{article}_research") or state.get("research")
+    research = base.load_checkpoint(f"constitution_article_{article}_research")
+    if not isinstance(research, dict) or str(research.get("article", "")) != article:
+        saved_research = state.get("research")
+        research = saved_research if isinstance(saved_research, dict) and str(saved_research.get("article", "")) == article else None
     if not isinstance(research, dict) or not research.get("results"):
         initial = (f"Research the CURRENT and historical text of Article {article} of the Constitution of India. "
           "Prioritize Legislative Department official Constitution editions, India Code, Constitution (Seventh Amendment) Act 1956 and Gazette, "
@@ -222,8 +225,12 @@ def build_article_episode(history=None):
     draft["article_complete"] = bool(draft.get("article_complete")) and not draft.get("remaining_learning_objectives")
     required_dimensions = {"official_current_text", "clause_explanation", "historical_background",
                            "verified_amendment_history", "relevant_case_law", "citizen_examples", "source_traceability"}
-    cumulative_coverage = set(state.get("article_coverage", []))
+    coverage_map = state.setdefault("article_coverage_by_provision", {})
+    if article not in coverage_map and article == "1" and state.get("article_coverage"):
+        coverage_map[article] = list(state.get("article_coverage", []))
+    cumulative_coverage = set(coverage_map.get(article, []))
     cumulative_coverage.update(x for x in (draft.get("covered_dimensions") or []) if isinstance(x, str))
+    coverage_map[article] = sorted(cumulative_coverage)
     state["article_coverage"] = sorted(cumulative_coverage)
     missing_dimensions = sorted(required_dimensions - cumulative_coverage)
     draft["remaining_required_dimensions"] = missing_dimensions
@@ -234,7 +241,7 @@ def build_article_episode(history=None):
        "status":"qa_approved","created_at":datetime.now(timezone.utc).isoformat()})
     if draft["article_complete"]:
         state["article_status"] = "complete"
-        state["completed_articles"] = sorted(set(state.get("completed_articles",[]) + [article]), key=lambda value: int(str(value).split("A")[0]))
+        state["completed_articles"] = list(dict.fromkeys(state.get("completed_articles", []) + [article]))
     else:
         state["article_status"] = "in_progress"
     state["research_cycles"] = research.get("cycle", 1)

@@ -1112,20 +1112,18 @@ def _europeana_results(query: str, media_type: str) -> list[dict]:
     return out
 
 def _exa_source_images(query: str, media_type: str) -> list[dict]:
-    """Search all registered science-source domains through Exa, then extract page images."""
+    """Search the open web through Exa without a provider/domain whitelist, then extract page images."""
     if media_type != "image": return []
     key=os.getenv("EXA_AI","").strip()
     if not key: return []
     try:
-        registry_path = ROOT / "data" / "political_media_sources.json"
-        registry=json.loads(registry_path.read_text(encoding="utf-8"))
-        domains=list(dict.fromkeys(x.get("domain","") for x in registry.get("sources",[]) if x.get("domain")))
-        payload=SESSION.post(EXA_SEARCH,json={"query":query,"type":"auto","numResults":12,"includeDomains":domains,"contents":{"text":{"maxCharacters":500}}},headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
+        payload=SESSION.post(EXA_SEARCH,json={"query":query,"type":"auto","numResults":20,
+            "contents":{"text":{"maxCharacters":1200}}},headers={"x-api-key":key,"Content-Type":"application/json"},timeout=60)
         payload.raise_for_status()
         pages=[x.get("url","") for x in payload.json().get("results",[]) if x.get("url","").startswith("http")][:12]
         images=_article_page_images(pages)
         for item in images: item["source"]="Science source websites via Exa"
-        print("EXA_SOURCE_DOMAIN_SEARCH:",len(domains),"domains; pages=",len(pages),"images=",len(images),flush=True)
+        print("EXA_OPEN_WEB_MEDIA_SEARCH: no domain whitelist; pages=",len(pages),"images=",len(images),flush=True)
         return images
     except Exception as exc:
         print("EXA_SOURCE_DOMAIN_SEARCH_FAILED:",type(exc).__name__,str(exc)[:160],flush=True)
@@ -1150,8 +1148,8 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
             use_articles=article_urls if kind=="image" and not article_urls_searched else []
             if use_articles: article_urls_searched=True
             shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
-            found=collect_media(queries[0],queries[1:],desired_image_count=2 if kind=="image" else 0,
-                desired_video_count=1 if kind=="image" else 2,article_urls=use_articles,
+            found=collect_media(queries[0],queries[1:],desired_image_count=30 if kind=="image" else 0,
+                desired_video_count=15 if kind=="image" else 15,article_urls=use_articles,
                 file_prefix=f"scene_{scene_no:03d}_shot_{shot_index:02d}")
             accepted=0
             for item in found:
@@ -1182,11 +1180,11 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
 
 def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:
     """Capture readable original article pages, one page per vertical slide, without added text."""
-    urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))[:8]
+    urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))
     if not urls: return None
     try:
         from playwright.sync_api import sync_playwright
-        from PIL import Image
+        from PIL import Image, ImageFilter
         import io, subprocess
         captures=[]
         with sync_playwright() as p:
@@ -1220,9 +1218,10 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
         for page_index,(raw,host) in enumerate(captures,1):
             with Image.open(io.BytesIO(raw)) as opened:
                 page_image=opened.convert("RGB")
-                page_image.thumbnail((1000,1760),Image.Resampling.LANCZOS)
-                slide=Image.new("RGB",(1620,1080),(12,16,24))
-                slide.paste(page_image,((1080-page_image.width)//2,(1920-page_image.height)//2))
+                page_image.thumbnail((780,1080),Image.Resampling.LANCZOS)
+                background=page_image.resize((1620,1080),Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(28))
+                slide=background.convert("RGB")
+                slide.paste(page_image,((1620-page_image.width)//2,(1080-page_image.height)//2))
                 slide_path=frame_dir/f"page_{page_index:02d}.jpg"
                 slide.save(slide_path,quality=94,optimize=True)
                 slide_paths.append(slide_path)
@@ -1389,12 +1388,12 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
                         "Generate one original, highly relevant, photorealistic editorial science image for a Hindi educational vertical video. "
                         "Visual subject: " + query + ". Scene details: " + description[:700] + ". "
                         "Make the central scientific subject unmistakable, visually rich, realistic and factually plausible. "
-                        "Create a true edge-to-edge full-bleed 9:16 image, not a poster, card, slide, screenshot, or framed illustration. "
+                        "Create a true edge-to-edge full-bleed 3:2 landscape image, not a poster, card, slide, screenshot, or framed illustration. "
                         "Absolutely no text, letters, numbers, captions, title, header, top banner, top strip, footer, watermark, logo, UI, "
                         "border, outline, frame, picture frame, rectangular box, inset panel, rounded card, white margin, black margin, "
                         "split-screen, collage, or decorative corner marks. Do not place any separate object or graphic bar at the top. "
                         "The scientific scene itself must fill the entire canvas naturally from edge to edge, with no visible enclosing box. "
-                        "Compose for a 9:16 portrait video frame, with the main subject centered and enough visual detail."
+                        "Compose for a 3:2 landscape video frame, with the main subject centered and enough visual detail."
                     )
                     before = set(page.locator("img").evaluate_all("(els) => els.map(e => e.currentSrc || e.src).filter(Boolean)"))
                     editor = page.locator("rich-textarea [contenteditable='true']").last

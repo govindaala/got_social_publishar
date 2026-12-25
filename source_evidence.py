@@ -70,11 +70,11 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                         while ((node = walker.nextNode())) {
                           const value = node.nodeValue || '';
                           // Normalize combining Unicode sequences while retaining DOM offsets.
-                          const segments = value.match(/(?:\\P{M}\\p{M}*)/gu) || [];
+                          const segments = value.match(/(?:\P{M}\p{M}*)/gu) || [];
                           let sourceOffset = 0;
                           for (const segment of segments) {
                             const normalized = segment.normalize('NFC');
-                            if (/^\\s+$/u.test(normalized) || /^[\\u00a0\\u202f]+$/u.test(normalized)) {
+                            if (/^\s+$/u.test(normalized) || /^[\u00a0\u202f]+$/u.test(normalized)) {
                               if (text.length && pendingSpace === null) pendingSpace = {node, off:sourceOffset};
                             } else {
                               if (pendingSpace !== null) {

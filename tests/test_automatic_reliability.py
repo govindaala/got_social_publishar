@@ -54,7 +54,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         source = function_source("discover_unique_script")
         self.assertIn("record_topic_selection(approved)", source)
         self.assertIn('save_checkpoint("constitution_approved_lesson"', source)
-        self.assertIn("CONSTITUTION_LESSON_REGISTERED", PIPELINE.read_text(encoding="utf-8"))
+        self.assertIn("CONSTITUTION_LESSON_PROGRESS_SAVED", PIPELINE.read_text(encoding="utf-8"))
 
     def test_history_branch_is_not_main(self):
         source = PIPELINE.read_text(encoding="utf-8")

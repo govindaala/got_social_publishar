@@ -213,7 +213,7 @@ def capture_evidence_passages(passages, output_dir):
                         )
                     locator = page.locator("mark").first
                     container = locator.locator(
-                        "xpath=ancestor::*[self::p or self::li or self::blockquote or self::td or self::th or self::dd or self::dt or self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6][1]"
+                        "xpath=ancestor::*[self::p or self::li or self::blockquote or self::td or self::th or self::dd or self::dt or self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6 or self::div][1]"
                     )
                     if container.count() == 0:
                         container = locator.locator("xpath=..")

@@ -10,6 +10,16 @@ class BrowserResearchSafetyTests(unittest.TestCase):
             "legal_news_secondary",
         )
 
+    def test_wikipedia_is_classified_as_secondary_encyclopedia_not_primary(self):
+        self.assertEqual(
+            _classify_source("https://en.wikipedia.org/wiki/Constitution_of_India", "Constitution of India"),
+            "encyclopedia_secondary_candidate",
+        )
+        self.assertEqual(
+            _classify_source("https://hi.wikipedia.org/wiki/भारत_का_संविधान", "भारत का संविधान"),
+            "encyclopedia_secondary_candidate",
+        )
+
     def test_official_legislative_domain_is_primary_candidate_not_auto_verified(self):
         self.assertEqual(
             _classify_source("https://legislative.gov.in/constitution.pdf", "Constitution"),

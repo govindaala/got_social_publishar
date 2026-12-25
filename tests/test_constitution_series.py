@@ -10,13 +10,26 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ast.parse(source)
         self.assertIn("build_article_episode", source)
         self.assertIn("followup_exa_queries", source)
-        self.assertIn("CONSTITUTION_ARTICLE_1_INDEPENDENT_QA", source)
+        self.assertIn("CONSTITUTION_ARTICLE_INDEPENDENT_QA", source)
 
-    def test_article_one_is_the_only_enabled_article(self):
+    def test_processor_uses_selected_article_without_article_one_guard(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
-        self.assertIn('if article != "1":', source)
-        self.assertIn("later Articles are blocked", source)
+        self.assertIn('article = str(state.get("current_article", "1"))', source)
+        self.assertNotIn('if article != "1":', source)
+        self.assertNotIn("Article 1 only", source)
         self.assertIn('state["article_status"] = "complete"', source)
+        self.assertIn("article_coverage_by_provision", source)
+        self.assertIn("constitution_article_{article}_research", source)
+
+
+    def test_universal_research_protocol_and_registry_contract_exist(self):
+        import json
+        protocol = (ROOT / "docs/CONSTITUTION_RESEARCH_TEACHING_PROTOCOL.md").read_text(encoding="utf-8")
+        registry = json.loads((ROOT / "data/constitution_provision_registry.json").read_text(encoding="utf-8"))
+        self.assertIn("Search for contrary authority", protocol)
+        self.assertIn("no fixed episode count", protocol)
+        self.assertTrue(registry["sequence_policy"]["never_calculate_next_provision_by_integer_increment"])
+        self.assertEqual(registry["registry_status"], "not_populated")
 
     def test_exa_followups_are_required_for_research_gaps(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")

@@ -559,5 +559,9 @@
       "research_complete": true,
       "model_used": "gemini-3.5-flash"
     }
-  }
+  },
+  "skipped_articles": [
+    "1"
+  ],
+  "quality_test_skip_reason": "Article 1 intentionally skipped for production quality evaluation; this is not a social publication."
 }

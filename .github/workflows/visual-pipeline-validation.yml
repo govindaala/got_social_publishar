@@ -20,6 +20,8 @@ on:
       - "z_image_base_pipeline.py"
       - "z_image_full_pipeline.py"
       - "constitution_series.py"
+      - "series_publication.py"
+      - "scripts/build_constitution_registry.py"
       - "data/constitution_series_config.json"
       - "tests/**"
       - "notebooks/chatterbox_hindi_voice_only.ipynb"

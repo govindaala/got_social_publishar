@@ -61,8 +61,8 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertRegex(workflow, r"render:\n\s+needs: \[prepare, image-generation, voice-generation\]")
         self.assertIn("notebooks/flux2_klein_image_only.ipynb", workflow)
         self.assertIn("notebooks/chatterbox_hindi_voice_only.ipynb", workflow)
-        self.assertIn("got-political-images-", workflow)
-        self.assertIn("got-political-voice-", workflow)
+        self.assertIn("got-constitution-images-", workflow)
+        self.assertIn("got-constitution-voice-", workflow)
 
     def test_storyboard_is_preserved_for_shot_level_renderer(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -102,13 +102,12 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("best_score >= 0.30", workflow)
         self.assertIn("SHOT_REQUIRES_FLUX_SEMANTIC_GAP", workflow)
 
-    def test_exa_source_search_uses_existing_political_registry_not_undefined_taxonomy_path(self):
+    def test_exa_source_search_has_no_fixed_domain_allowlist(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
-        self.assertIn('ROOT / "data" / "political_media_sources.json"', source)
-        self.assertNotIn("SCIENCE_TAXONOMY_PATH.with_name", source)
-        registry = json.loads((ROOT / "data/political_media_sources.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(registry.get("sources", [])), 20)
-        self.assertIn("reuters.com", [x["domain"] for x in registry["sources"]])
+        exa = source[source.index("def _exa_source_images"):source.index("\ndef collect_media_for_scenes")]
+        self.assertIn("unrestricted public sources", exa.lower())
+        self.assertNotIn("includeDomains", exa)
+        self.assertNotIn("political_media_sources.json", exa)
 
     def test_browser_fallback_opens_large_image_previews_not_thumbnails(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")

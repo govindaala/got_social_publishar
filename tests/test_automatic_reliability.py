@@ -29,12 +29,13 @@ class AutomaticReliabilityTests(unittest.TestCase):
 
     def test_research_and_script_stages_load_checkpoints_before_running(self):
         source = function_source("discover_unique_script")
-        self.assertLess(source.index('load_checkpoint("exa_research")'), source.index("exa_topic("))
-        self.assertLess(source.index('load_checkpoint("reviewed_research")'), source.index("review_research("))
-        self.assertLess(source.index('load_checkpoint("draft_script")'), source.index("make_script("))
-        self.assertLess(source.index('load_checkpoint("approved_script")'), source.index("qa_script("))
-        self.assertIn("save_checkpoint(\"exa_research\"", source)
-        self.assertIn("save_checkpoint(\"approved_script\"", source)
+        self.assertLess(source.index('load_checkpoint("constitution_exa_research")'), source.index("exa_topic("))
+        self.assertLess(source.index('load_checkpoint("constitution_reviewed_research")'), source.index("review_research("))
+        self.assertLess(source.index('load_checkpoint("constitution_draft_lesson")'), source.index("make_script("))
+        self.assertLess(source.index('load_checkpoint("constitution_approved_lesson")'), source.index("qa_script("))
+        self.assertIn("save_checkpoint(\"constitution_exa_research\"", source)
+        self.assertIn("save_checkpoint(\"constitution_approved_lesson\"", source)
+        self.assertIn("exa_followup_search(", source)
         self.assertNotIn("for attempt in range(5)", source)
 
     def test_visual_plan_is_resumed_and_no_local_fallback_is_used(self):

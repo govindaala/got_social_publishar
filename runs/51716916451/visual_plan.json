@@ -1,0 +1,359 @@
+{
+  "topic": "स्कूल की थाली से अंडा बाहर, गौशालाओं को अनुदान और मनरेगा का नया नामकरण",
+  "title": "थाली से अंडा गायब, गौशाला को एक लाख: फाइलों में विकास का नया गणित",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "सरकारी फाइलों में पोषण और विकास का संतुलन कुछ ऐसा बैठाया गया है कि बच्चों की थाली से अंडा गायब है और प्रशासनिक कागज़ों में नया नामकरण चमक रहा है। पश्चिम बंगाल में भाजपा सरकार ने कोलकाता नगर निगम के प्राथमिक स्कूलों के मध्याह्न भोजन का काम इस्कॉन की संस्था को सौंपने की पहल की है, जिससे बच्चों के मेनू से अंडा हटाकर शाकाहारी विकल्प देने का प्रस्ताव है। वहीं दूसरी तरफ, राज्य के मुख्यमंत्री शुभेंदु अधिकारी ने 'गौ सेवा योजना' की घोषणा करते हुए बुजुर्ग और बीमार गायों की देखभाल के लिए पंजीकृत गौशालाओं को हर साल एक लाख रुपये का सरकारी अनुदान देने का ऐलान किया है। इसी बीच केंद्र सरकार ने ग्रामीण रोजगार गारंटी योजना 'मनरेगा' का पुनर्गठन करके उसका नाम 'VB-G RAM G' कर दिया है।",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "सरकारी फाइलों में पोषण और विकास का संतुलन कुछ ऐसा बैठाया गया है कि बच्चों की थाली से अंडा गायब है और प्रशासनिक कागज़ों में नया नामकरण चमक रहा है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Dynamic opening visual collage of authentic news headline clippings from BBC, The Indian Express, Al Jazeera, and The Economist arranged in a neat vertical 9:16 layout with subtle depth, soft lighting, and clean background.",
+          "search_queries": [
+            "news media articles collage vertical",
+            "newspaper journalism visual montage",
+            "editorial news reports collection"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "AP News Archive",
+            "Reuters Pictures"
+          ],
+          "fallback_queries": [
+            "journalism paper layout render",
+            "clean news layout vertical grid"
+          ],
+          "motion": "Gentle zoom in towards the center with a smooth vertical glide.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "पश्चिम बंगाल में भाजपा सरकार ने कोलकाता नगर निगम के प्राथमिक स्कूलों के मध्याह्न भोजन का काम इस्कॉन की संस्था को सौंपने की पहल की है, जिससे बच्चों के मेनू से अंडा हटाकर शाकाहारी विकल्प देने का प्रस्ताव है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D isometric cutaway diagram of a stainless steel school lunch tray on a wooden desk. A hard-boiled egg vanishes from one compartment into a soft translucent aura, while a simple green leaf symbol appears in its place. Clean studio lighting, completely free of any text or labels.",
+          "search_queries": [
+            "isometric school lunch tray 3d",
+            "food nutrition swap 3d render",
+            "vegetarian menu replacement diagram"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "school meal tray concept art",
+            "3d dietary nutrition graphic"
+          ],
+          "motion": "Slow pan left to right across the lunch tray.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_3",
+          "script_text": "वहीं दूसरी तरफ, राज्य के मुख्यमंत्री शुभेंदु अधिकारी ने 'गौ सेवा योजना' की घोषणा करते हुए बुजुर्ग और बीमार गायों की देखभाल के लिए पंजीकृत गौशालाओं को हर साल एक लाख रुपये का सरकारी अनुदान देने का ऐलान किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D symbolic graphic of a rural cow shelter model under a protective wooden roof structure. Golden coin stacks float gently from an official government folder into the shelter building. Soft lighting, high detail, no text or numeric markers inside the artwork.",
+          "search_queries": [
+            "cow shelter grant 3d visual",
+            "bovine welfare financial aid symbol",
+            "rural shelter government grant concept"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock",
+            "iStock"
+          ],
+          "fallback_queries": [
+            "3d animal shelter coin stack",
+            "government welfare scheme illustration"
+          ],
+          "motion": "Subtle tilt upward towards the shelter roof.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_1_4",
+          "script_text": "इसी बीच केंद्र सरकार ने ग्रामीण रोजगार गारंटी योजना 'मनरेगा' का पुनर्गठन करके उसका नाम 'VB-G RAM G' कर दिया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Isometric 3D concept art of a traditional farming shovel and work helmet placed beside a polished brass seal stamp pressing onto a blank paper file. High contrast, warm lighting, minimalistic background, entirely without readable text.",
+          "search_queries": [
+            "rural employment shovel file stamp",
+            "workfare scheme rebranding 3d art",
+            "isometric labor tool official seal"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Midjourney AI Visuals"
+          ],
+          "fallback_queries": [
+            "government stamp labor concept",
+            "3d rural scheme modification visual"
+          ],
+          "motion": "Slow zoom out revealing the full isometric workspace.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "news media articles collage vertical",
+      "alternate_search_queries": [
+        "newspaper journalism visual montage",
+        "editorial news reports collection"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "सत्यापित तथ्यों के अनुसार, पश्चिम बंगाल में 1950 के पशु वध कानून को सख्ती से लागू करने और वध के लिए 14 वर्ष की आयु का प्रमाण पत्र अनिवार्य करने से कोलकाता का टंगड़ा बूचड़खाना बंद हो चुका है, जिससे 'शेख्स' और 'मोकैंबो' जैसे मशहूर रेस्तरां ने बीफ व्यंजन परोसना बंद कर दिया है।",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "सत्यापित तथ्यों के अनुसार, पश्चिम बंगाल में 1950 के पशु वध कानून को सख्ती से लागू करने और वध के लिए 14 वर्ष की आयु का प्रमाण पत्र अनिवार्य करने से कोलकाता का टंगड़ा बूचड़खाना बंद हो चुका है,",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D symbolic cutaway diagram of a locked heavy colonial-era iron gate wrapped with a large brass padlock. In the background, a stylised 14-year hourglass graphic glows softly. Moody lighting, crisp edges, completely text-free.",
+          "search_queries": [
+            "locked iron gate padlock 3d",
+            "14 years age limit hourglass symbol",
+            "closed facility gate concept illustration"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "locked gate visual metaphor",
+            "3d regulatory restriction artwork"
+          ],
+          "motion": "Slow forward push in towards the heavy padlock.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "जिससे 'शेख्स' और 'मोकैंबो' जैसे मशहूर रेस्तरां ने बीफ व्यंजन परोसना बंद कर दिया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Editorial 3D illustration of a retro restaurant menu board leaning on a dining table. Certain dish slots are obscured by blank wooden shields, while ambient dining room lamps cast warm light around cutlery. No text or readable letters anywhere.",
+          "search_queries": [
+            "restaurant menu board blank 3d",
+            "menu items removal concept art",
+            "dining table crossed dish illustration"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock",
+            "iStock"
+          ],
+          "fallback_queries": [
+            "diner menu board modification visual",
+            "3d dining table culinary shift"
+          ],
+          "motion": "Gentle pan down along the menu board surface.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "locked iron gate padlock 3d",
+      "alternate_search_queries": [
+        "14 years age limit hourglass symbol",
+        "closed facility gate concept illustration"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "सरकार का रुख भी रिकॉर्ड पर मौजूद है। मुख्यमंत्री शुभेंदु अधिकारी का कहना है कि गौशालाओं को वित्तीय सहायता पशुपालकों के अनुरोध पर दी जा रही है और अवैध वध पर सख्त कार्रवाई होगी। मध्याह्न भोजन के मुद्दे पर इस्कॉन के प्रतिनिधियों का तर्क है कि वे सोयाबीन और पनीर के माध्यम से बच्चों को गुणवत्तापूर्ण शाकाहारी पोषण प्रदान करेंगे।",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "सरकार का रुख भी रिकॉर्ड पर मौजूद है। मुख्यमंत्री शुभेंदु अधिकारी का कहना है कि गौशालाओं को वित्तीय सहायता पशुपालकों के अनुरोध पर दी जा रही है और अवैध वध पर सख्त कार्रवाई होगी।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Authentic, high-resolution news photograph of West Bengal Chief Minister Suvendu Adhikari speaking at an official press conference behind microphones. Clear documentary context.",
+          "search_queries": [
+            "Suvendu Adhikari press conference photo",
+            "Suvendu Adhikari speaking press meet",
+            "Suvendu Adhikari West Bengal news photo"
+          ],
+          "preferred_sources": [
+            "PTI Photo",
+            "Getty Images",
+            "ANI News Photo"
+          ],
+          "fallback_queries": [
+            "Suvendu Adhikari public address photo",
+            "West Bengal chief minister press meet"
+          ],
+          "motion": "Slow zoom in on the speaker for dramatic effect.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "मध्याह्न भोजन के मुद्दे पर इस्कॉन के प्रतिनिधियों का तर्क है कि वे सोयाबीन और पनीर के माध्यम से बच्चों को गुणवत्तापूर्ण शाकाहारी पोषण प्रदान करेंगे।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D infographic composition comparing nutritional elements. On a balanced wooden tray, a single boiled egg sits on one side, while fresh soybean seeds and diced cottage cheese cubes sit on the other side. Soft laboratory lighting, text-free layout.",
+          "search_queries": [
+            "protein nutrition balance egg soy 3d",
+            "cottage cheese paneer nutrition diagram",
+            "vegetarian protein comparison 3d visual"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "3d nutrition scale food bowl",
+            "soybean paneer food render"
+          ],
+          "motion": "Subtle rotation of the balanced tray scene.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Suvendu Adhikari press conference photo",
+      "alternate_search_queries": [
+        "Suvendu Adhikari speaking press meet",
+        "Suvendu Adhikari West Bengal news photo"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "विदेशी मीडिया और विश्लेषकों की राय इस प्रशासनिक बदलाव पर आलोचनात्मक है। 'द इकोनॉमिस्ट' की समीक्षा के अनुसार, मनरेगा का नाम बदलकर 'VB-G RAM G' करना केवल हिंदू साख चमकाने और नाम बदलने की राजनीति है, जिससे जमीनी योजना की आत्मा प्रभावित हुई है। वहीं 'बीबीसी' की रिपोर्ट में पोषण विशेषज्ञों के हवाले से कहा गया है कि गरीब परिवारों के बच्चों के लिए अंडा सबसे सस्ता और प्रभावी प्रोटीन स्रोत है।",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "विदेशी मीडिया और विश्लेषकों की राय इस प्रशासनिक बदलाव पर आलोचनात्मक है। 'द इकोनॉमिस्ट' की समीक्षा के अनुसार, मनरेगा का नाम बदलकर 'VB-G RAM G' करना केवल हिंदू साख चमकाने और नाम बदलने की राजनीति है, जिससे जमीनी योजना की आत्मा प्रभावित हुई है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Editorial symbolic illustration of a rustic rural employment signboard being coated with glowing gold decorative paint, while the dusty ground beneath remains unchanged. Satirical artistic perspective, rich colors, no text or readable words on the board.",
+          "search_queries": [
+            "rural employment signboard painting satire",
+            "rebranding policy symbolic illustration",
+            "gold paint on rustic sign concept art"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock",
+            "Editorial Illustration Repositories"
+          ],
+          "fallback_queries": [
+            "3d editorial political satire art",
+            "rebranding rural scheme graphic"
+          ],
+          "motion": "Slow horizontal pan across the painted signboard.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "वहीं 'बीबीसी' की रिपोर्ट में पोषण विशेषज्ञों के हवाले से कहा गया है कि गरीब परिवारों के बच्चों के लिए अंडा सबसे सस्ता और प्रभावी प्रोटीन स्रोत है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D educational infographic graphic showing a child silhouette standing next to an egg floating inside a green protective vitamin bubble. A small golden coin icon next to it indicates high value and low cost. Modern clean lighting, devoid of text.",
+          "search_queries": [
+            "child nutrition egg protein graphic 3d",
+            "affordable food nutrition chart concept",
+            "egg health benefit infographic 3d visual"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "3d health protein symbol child",
+            "infographic egg value render"
+          ],
+          "motion": "Slow zoom into the glowing egg shield icon.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "rural employment signboard painting satire",
+      "alternate_search_queries": [
+        "rebranding policy symbolic illustration",
+        "gold paint on rustic sign concept art"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "आम नागरिक के जीवन पर इसका सीधा असर यह पड़ा है कि जहाँ एक तरफ स्कूली बच्चों के दोपहर के भोजन से सस्ता प्रोटीन छीना जा रहा है, वहीं दूसरी तरफ भोजन की आपूर्ति बाधित होने से छोटे भोजनालय चलाने वालों और मजदूरों की थाली सूनी हो रही है। जब शासन की प्राथमिकता बच्चों के पोषण से ज्यादा धार्मिक नामकरण और अनुदान की फाइलों पर सिमट जाए, तो आम नागरिक का पेट कागजी दावों से नहीं भरता।",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "आम नागरिक के जीवन पर इसका सीधा असर यह पड़ा है कि जहाँ एक तरफ स्कूली बच्चों के दोपहर के भोजन से सस्ता प्रोटीन छीना जा रहा है, वहीं दूसरी तरफ भोजन की आपूर्ति बाधित होने से छोटे भोजनालय चलाने वालों और मजदूरों की थाली सूनी हो रही है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D split composition illustration. Left side: an empty metal plate on a wooden school desk under soft blue light. Right side: an empty brass serving pot in a small roadside diner under warm yellow light. High artistic quality, clean text-free visuals.",
+          "search_queries": [
+            "split composition empty lunch plates 3d",
+            "eatery and school lunch empty bowl visual",
+            "food supply impact conceptual illustration"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "3d split view dining plate render",
+            "empty food pot social impact art"
+          ],
+          "motion": "Smooth vertical tilt from top to bottom.",
+          "overlay_text": ""
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "जब शासन की प्राथमिकता बच्चों के पोषण से ज्यादा धार्मिक नामकरण और अनुदान की फाइलों पर सिमट जाए, तो आम नागरिक का पेट कागजी दावों से नहीं भरता।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "High-concept 3D editorial graphic showing a massive brass balance scale. One heavy scale pan holds floating paper files decorated with golden ribbons, tipping downward; the light scale pan holds a tiny empty dining plate floating in the air. Dramatic cinematic lighting, absolutely no text.",
+          "search_queries": [
+            "balance scale files versus empty plate 3d",
+            "governance priorities balance satire visual",
+            "policy files versus nutrition scale artwork"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock",
+            "Midjourney AI Visuals"
+          ],
+          "fallback_queries": [
+            "3d editorial balance scale render",
+            "political satire balance concept art"
+          ],
+          "motion": "Slow backward zoom revealing the full unbalanced scale.",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "split composition empty lunch plates 3d",
+      "alternate_search_queries": [
+        "eatery and school lunch empty bowl visual",
+        "food supply impact conceptual illustration"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "news media articles collage vertical",
+    "isometric school lunch tray 3d",
+    "cow shelter grant 3d visual",
+    "rural employment shovel file stamp",
+    "locked iron gate padlock 3d",
+    "restaurant menu board blank 3d",
+    "Suvendu Adhikari press conference photo",
+    "protein nutrition balance egg soy 3d",
+    "rural employment signboard painting satire",
+    "child nutrition egg protein graphic 3d",
+    "split composition empty lunch plates 3d",
+    "balance scale files versus empty plate 3d"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}

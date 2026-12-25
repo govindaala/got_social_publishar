@@ -55,7 +55,7 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                       if (!q) return null;
                       // Search semantic text blocks. Text-node mapping lets an exact quote
                       // span nested <strong>/<span>/<a> nodes without weakening word matching.
-                      const selectors = 'p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"]';
+                      const selectors = 'p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"], div:not(:has(div,p,li,blockquote,td,th,dd,dt,h1,h2,h3,h4,h5,h6))';
                       const nodes = [...document.querySelectorAll(selectors)];
                       for (const el of nodes) {
                         if (!el.getClientRects().length) continue;
@@ -126,6 +126,7 @@ def capture_evidence_passages(passages, output_dir):
         quote = _norm(item["exact_quote"])
         name = _safe_name(index, item)
         raw = None
+        final_url = response.url
         locator_label = str(item["locator"])
         response = _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10)
         content_type = response.headers.get("content-type", "").lower()
@@ -201,6 +202,7 @@ def capture_evidence_passages(passages, output_dir):
                 page = browser.new_page(viewport={"width": 1440, "height": 1200}, device_scale_factor=1.5)
                 try:
                     page.goto(response.url, wait_until="domcontentloaded", timeout=60000)
+                    final_url = page.url
                     page.wait_for_timeout(700)
                     result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
                     if not result or not result.get("ok"):
@@ -240,7 +242,7 @@ def capture_evidence_passages(passages, output_dir):
         assets.append({
             "file": str(path), "media_type": "image", "title": title,
             "description": f"Verified highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}",
-            "url": url, "final_url": response.url, "ai_generated": False, "is_source_evidence": True,
+            "url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
             "evidence_index": index, "claim_text": item["claim_text"],
             "exact_quote": item["exact_quote"], "locator": locator_label,
             "width": 1620, "height": 1080, "bytes": path.stat().st_size

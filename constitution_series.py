@@ -88,35 +88,24 @@ def _source_bundle(results):
 def build_article_episode(history=None):
     state, sha = load_state()
     article = str(state.get("current_article", "1"))
-    if article != "1":
-        raise RuntimeError("This constitution-series build currently supports Article 1 only; later Articles are blocked until separately implemented and verified.")
     if state.get("article_status") == "complete":
-        raise RuntimeError("Article 1 is marked complete. Article 2 must not start until the next sequential Article module is implemented.")
-    research = base.load_checkpoint("constitution_article_1_research") or state.get("research")
+        raise RuntimeError(f"Article {article} is already complete; the sequential registry must select the next provision before processing.")
+    research = base.load_checkpoint(f"constitution_article_{article}_research") or state.get("research")
     if not isinstance(research, dict) or not research.get("results"):
-        initial = ("Research the CURRENT and historical text of Article 1 of the Constitution of India. "
+        initial = (f"Research the CURRENT and historical text of Article {article} of the Constitution of India. "
           "Prioritize Legislative Department official Constitution editions, India Code, Constitution (Seventh Amendment) Act 1956 and Gazette, "
           "Supreme Court and High Court judgments interpreting Article 1, Constituent Assembly debates, official Parliament records. "
           "Identify every amendment that actually changed Article 1 itself; do not assume an amendment did so merely because it changed the First Schedule. "
           "Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 1 text from Schedule changes.")
         research = {"article":"1", "results":exa_search(initial, 1), "queries":[initial], "cycle":1}
-        base.save_checkpoint("constitution_article_1_research", research)
-        state["research"] = research
-        sha = save_state(state, sha)
-    # The Article 1 debate spans two sittings; retrieve the official 17 September record explicitly.
-    debate_17_url = "https://eparlib.sansad.in/bitstream/123456789/763284/1/cad_17-09-1949.pdf"
-    if not any(debate_17_url in str(item.get("url", "")) for item in research.get("results", []) if isinstance(item, dict)):
-        debate_query = 'site:eparlib.sansad.in/bitstream/123456789/763284/1/cad_17-09-1949.pdf "Article 1" "1671" "Constituent Assembly Debates"'
-        research["results"] = _source_bundle(research.get("results", []) + exa_search(debate_query, int(research.get("cycle", 1))))
-        research.setdefault("queries", []).append(debate_query)
-        base.save_checkpoint("constitution_article_1_research", research)
+        base.save_checkpoint(f"constitution_article_{article}_research", research)
         state["research"] = research
         sha = save_state(state, sha)
     # Independent legal gap review drives further Exa searches; Gemini never claims it searched.
     first_cycle = max(1, int(research.get("cycle", 1)))
     for review_attempt in range(4):
         cycle = first_cycle + review_attempt
-        prompt = ("ROLE: Independent Indian constitutional-law research auditor. Article 1 only. "
+        prompt = (f"ROLE: Independent Indian constitutional-law research auditor. Article {article} only. "
           "Use exclusively the supplied Exa source records; do not browse or fill gaps from memory. " 
           "The Article 1 debate spans 17 and 18 September 1949: on 17 September it was reached and adjourned for lack of quorum; on 18 September it continued and Article 1 was adopted. " 
           "Verify both sittings from the official Lok Sabha Secretariat record; do not treat the 18 September transcript alone as the complete two-day record. "
@@ -128,7 +117,7 @@ def build_article_episode(history=None):
           "Do not mark complete if any material legal claim lacks primary-source support. "
           "Never invent citations, cases, amendment effects or paragraph numbers.\\nSOURCES:\\n"
           + json.dumps(research, ensure_ascii=False))
-        review, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_1_REVIEW", task="legal_research")
+        review, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_RESEARCH_REVIEW", task="legal_research")
         for field in ("verified_claims","gaps","contradictions","followup_exa_queries"):
             if not isinstance(review.get(field), list):
                 raise ValueError("Legal review schema invalid: " + field)
@@ -141,7 +130,7 @@ def build_article_episode(history=None):
         if not queries:
             state["research"] = research
             sha = save_state(state, sha)
-            raise RuntimeError("Article 1 research remains incomplete and Gemini supplied no actionable Exa follow-up queries; refusing to invent missing law.")
+            raise RuntimeError(f"Article {article} research remains incomplete and Gemini supplied no actionable Exa follow-up queries; refusing to invent missing law.")
         for query in queries[:5]:
             research["results"] = _source_bundle(research["results"] + exa_search(query, cycle + 1))
             research.setdefault("queries", []).append(query)
@@ -152,15 +141,15 @@ def build_article_episode(history=None):
     else:
         state["research"] = research
         sha = save_state(state, sha)
-        raise RuntimeError("Article 1 research did not pass legal completeness within four review cycles; progress remains blocked.")
+        raise RuntimeError(f"Article {article} research did not pass legal completeness within four review cycles; progress remains blocked.")
     if not research.get("legal_review", {}).get("research_complete"):
-        raise RuntimeError("Article 1 legal research not complete; production stopped.")
+        raise RuntimeError(f"Article {article} legal research not complete; production stopped.")
     base.save_checkpoint("constitution_article_1_research", research)
 
-    draft = base.load_checkpoint("constitution_article_1_episode") or state.get("draft_episode")
+    draft = base.load_checkpoint(f"constitution_article_{article}_episode") or state.get("draft_episode")
     if not isinstance(draft, dict):
-        prompt = ("ROLE: Hindi constitutional educator and scriptwriter. Create one accessible spoken-Hindi episode "
-          "about Article 1 of the Constitution of India. Explain the exact current text, each phrase/clause, "
+        prompt = (f"ROLE: Hindi constitutional educator and scriptwriter. Create one accessible spoken-Hindi episode "
+          f"about Article {article} of the Constitution of India. Explain the exact current text, each phrase/clause, "
           "historical background, verified amendment history, relevant court interpretation and citizen-facing examples. "
           "Do not state a violation unless a court has made that finding; label allegations, pending cases and policy debates separately. "
           "Every legal claim must map to a URL in the supplied research. Do not fabricate any text, case, date, quote or example. "
@@ -179,7 +168,7 @@ def build_article_episode(history=None):
           + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)
           + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)
           + "\\nVERIFIED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
-        draft, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_1_WRITER", task="narration")
+        draft, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_WRITER", task="narration")
         required = ("topic","title","narration","caption","learning_objective")
         if any(not str(draft.get(k,"")).strip() for k in required):
             raise ValueError("Constitution episode missing required field.")
@@ -208,29 +197,29 @@ def build_article_episode(history=None):
             if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
                 raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
         draft["model_used"] = model
-        base.save_checkpoint("constitution_article_1_episode", draft)
+        base.save_checkpoint(f"constitution_article_{article}_episode", draft)
         state["draft_episode"] = draft
         sha = save_state(state, sha)
 
-    qa_prompt = ("ROLE: Independent constitutional-law fact checker, not the writer. Audit every material claim in this Hindi episode "
-      "against only the attached research. Check exact Article 1 text, current/historical distinction, amendment scope, commencement, "
+    qa_prompt = (f"ROLE: Independent constitutional-law fact checker, not the writer. Audit every material claim in this Hindi episode "
+      f"against only the attached research. Check exact Article {article} text, current/historical distinction, amendment scope, commencement, "
       "case citations, paragraph references, examples and source URL traceability. Reject unsupported or overclaimed violation statements. "
       "Also audit every evidence_passages item: the claim must match the narration, exact_quote must be verbatim in the cited retrieved source text, source_url must be a retained source, locator must identify the exact page/heading/paragraph, and screenshot_instruction must request the original source passage with enough surrounding context. Reject fabricated quotations, vague locators, logos, ads, search-result screenshots or AI-generated document imagery. "
       "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, verdict. "
       "No hidden reasoning; provide concise defects and source references.\nRESEARCH:\n"
       + json.dumps(research, ensure_ascii=False) + "\nEPISODE:\n" + json.dumps(draft, ensure_ascii=False))
-    qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_1_INDEPENDENT_QA", task="qa")
+    qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA", task="qa")
     if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
         raise ValueError("Independent constitutional QA schema invalid.")
     if not qa["approved"]:
-        raise RuntimeError("Independent constitutional QA rejected Article 1 episode: " + "; ".join(map(str, qa["issues"][:6])))
+        raise RuntimeError(f"Independent constitutional QA rejected Article {article} episode: " + "; ".join(map(str, qa["issues"][:6])))
     if not isinstance(qa.get("evidence_passage_findings"), list) or len(qa["evidence_passage_findings"]) != len(draft.get("evidence_passages", [])):
         raise RuntimeError("Independent QA did not individually review every evidence screenshot passage.")
     if any(not isinstance(x, dict) or x.get("approved") is not True for x in qa["evidence_passage_findings"]):
         raise RuntimeError("Independent QA rejected one or more source passages for on-screen evidence.")
     draft["final_qa"] = {**qa, "model_used": qa_model}
-    draft["research_scope"] = "भारतीय संविधान — अनुच्छेद 1"
-    draft["article_number"] = "1"
+    draft["research_scope"] = f"भारतीय संविधान — अनुच्छेद {article}"
+    draft["article_number"] = article
     draft["article_complete"] = bool(draft.get("article_complete")) and not draft.get("remaining_learning_objectives")
     required_dimensions = {"official_current_text", "clause_explanation", "historical_background",
                            "verified_amendment_history", "relevant_case_law", "citizen_examples", "source_traceability"}
@@ -241,16 +230,16 @@ def build_article_episode(history=None):
     draft["remaining_required_dimensions"] = missing_dimensions
     draft["article_complete"] = not missing_dimensions and not draft.get("remaining_learning_objectives")
     draft["episode_number"] = len(state.get("episodes", [])) + 1
-    state["episodes"].append({"article":"1","title":draft["title"],
+    state["episodes"].append({"article":article,"title":draft["title"],
        "learning_objective":draft["learning_objective"],"source_urls":draft["source_urls"],
        "status":"qa_approved","created_at":datetime.now(timezone.utc).isoformat()})
     if draft["article_complete"]:
         state["article_status"] = "complete"
-        state["completed_articles"] = sorted(set(state.get("completed_articles",[]) + ["1"]))
+        state["completed_articles"] = sorted(set(state.get("completed_articles",[]) + [article]), key=lambda value: int(str(value).split("A")[0]))
     else:
         state["article_status"] = "in_progress"
     state["research_cycles"] = research.get("cycle", 1)
     state["draft_episode"] = None
     save_state(state, sha)
-    print("CONSTITUTION_ARTICLE_1_EPISODE_QA_APPROVED; ARTICLE_STATUS:", state["article_status"], flush=True)
+    print(f"CONSTITUTION_ARTICLE_{article}_EPISODE_QA_APPROVED; ARTICLE_STATUS:", state["article_status"], flush=True)
     return research, draft

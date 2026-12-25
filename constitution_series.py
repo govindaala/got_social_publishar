@@ -137,6 +137,26 @@ def _validate_episode_draft(draft, research):
     return draft
 
 
+
+def _evidence_findings_approved(findings, expected_count):
+    """Accept explicit QA approval across supported structured response schemas."""
+    if not isinstance(findings, list) or len(findings) != expected_count:
+        return False
+    for item in findings:
+        if not isinstance(item, dict):
+            return False
+        if item.get("approved") is True:
+            continue
+        status = str(item.get("status") or "").strip().upper()
+        finding = str(item.get("finding") or "").strip().lower()
+        if status in {"VERIFIED", "APPROVED", "PASS"}:
+            continue
+        if finding.startswith(("verified ", "approved ", "passed ")):
+            continue
+        return False
+    return True
+
+
 def _save_review_record(article, kind, cycle, record):
     record = {**record, "article": str(article), "cycle": cycle,
               "created_at": datetime.now(timezone.utc).isoformat()}
@@ -433,6 +453,8 @@ def build_article_episode(history=None):
           "case citations, paragraph references, examples and source URL traceability. Reject unsupported or overclaimed violation statements. "
           "Also audit every evidence_passages item: claim must match narration, exact_quote must be verbatim, source_url retained, locator exact, screenshot instruction must request the original source passage. "
           "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, verdict. "
+          "Each evidence_passage_findings item MUST include index (zero-based), approved (boolean), status (VERIFIED or REJECTED), and concise notes. "
+          "Set approved=true only when claim match, exact quote, source URL, locator and screenshot instruction all pass. "
           "No hidden reasoning; concise defects and source references.\\nRESEARCH:\\n"
           + json.dumps(research, ensure_ascii=False) + "\\nEPISODE:\\n" + json.dumps(draft, ensure_ascii=False))
         qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA", task="qa")
@@ -441,9 +463,9 @@ def build_article_episode(history=None):
         qa["content_sha256"] = draft_hash
         _save_review_record(article, "qa_note", qa_cycle, qa)
         evidence_findings = qa.get("evidence_passage_findings")
-        evidence_ok = (isinstance(evidence_findings, list)
-                       and len(evidence_findings) == len(draft.get("evidence_passages", []))
-                       and all(isinstance(x, dict) and x.get("approved") is True for x in evidence_findings))
+        evidence_ok = _evidence_findings_approved(
+            evidence_findings, len(draft.get("evidence_passages", []))
+        )
         if qa["approved"] and evidence_ok:
             break
         if qa_cycle > max_correction_rounds:

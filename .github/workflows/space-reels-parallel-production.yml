@@ -7,6 +7,11 @@ on:
         required: true
         type: boolean
         default: false
+      bypass_publication_confirmation:
+        description: One-run override to resume the same QA-complete Article when its Meta media ID is missing; does not mark it published
+        required: true
+        type: boolean
+        default: false
       reconcile_article1:
         description: Reconcile an already-published Article 1 Facebook video into the publication ledger (does not publish again)
         required: true
@@ -90,6 +95,7 @@ jobs:
           GITHUB_CHECKPOINT_BRANCH: constitution-series-checkpoints
           GITHUB_RUN_ID: ${{ github.run_id }}
           CHATTERBOX_ENABLED: 'false'
+          CONSTITUTION_BYPASS_PUBLICATION_CONFIRMATION: ${{ inputs.bypass_publication_confirmation }}
         run: |
           set -euo pipefail
           test -n "$EXA_AI"; test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)

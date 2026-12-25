@@ -194,5 +194,16 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn('(video.get("width"),video.get("height"))!=(1620,1080)', source)
         self.assertNotIn('!=(1080,1920)', source)
 
+
+    def test_manual_publication_confirmation_bypass_is_explicit_and_does_not_fake_publication(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github/workflows/space-reels-parallel-production.yml").read_text(encoding="utf-8")
+        self.assertIn('CONSTITUTION_BYPASS_PUBLICATION_CONFIRMATION', source)
+        self.assertIn('state["article_status"] = "in_progress"', source)
+        self.assertIn('ledger_unchanged=true', source)
+        self.assertIn('bypass_publication_confirmation:', workflow)
+        self.assertIn('CONSTITUTION_BYPASS_PUBLICATION_CONFIRMATION: ${{ inputs.bypass_publication_confirmation }}', workflow)
+        self.assertIn('default: false', workflow[workflow.index('bypass_publication_confirmation:'):workflow.index('reconcile_article1:')])
+
 if __name__ == "__main__":
     unittest.main()

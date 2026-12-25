@@ -1,0 +1,32 @@
+import unittest
+from series_publication import latest_published, choose_next_action
+
+class PublicationLedgerTests(unittest.TestCase):
+    def test_unpublished_render_is_not_a_publication(self):
+        self.assertIsNone(latest_published({"publications": []}))
+
+    def test_facebook_and_instagram_same_episode_are_one_resume_anchor(self):
+        entries = [
+            {"platform":"facebook","media_id":"fb1","run_id":"7","run_number":7,
+             "published_at":"2026-12-25T10:00:00+00:00","article_number":"1","article_complete":False},
+            {"platform":"instagram","media_id":"ig1","run_id":"7","run_number":7,
+             "published_at":"2026-12-25T10:01:00+00:00","article_number":"1","article_complete":False},
+        ]
+        latest = latest_published({"publications": entries})
+        self.assertEqual(latest["run_id"], "7")
+        self.assertEqual(choose_next_action(latest, {"current_article":"1","completed_articles":[]})["action"],
+                         "continue_article")
+
+    def test_next_article_requires_both_publication_and_completed_progress(self):
+        latest = {"platform":"facebook","media_id":"fb2","article_number":"1","article_complete":True}
+        action = choose_next_action(latest, {"current_article":"1","completed_articles":["1"]})
+        self.assertEqual(action["action"], "next_article")
+        self.assertEqual(action["article"], "2")
+
+    def test_manifest_cannot_override_incomplete_qa_progress(self):
+        latest = {"platform":"instagram","media_id":"ig3","article_number":"1","article_complete":True}
+        action = choose_next_action(latest, {"current_article":"1","completed_articles":[]})
+        self.assertEqual(action["action"], "continue_article")
+
+if __name__ == "__main__":
+    unittest.main()

@@ -479,6 +479,11 @@ jobs:
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '116287034717040'
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: constitution-series-progress
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
@@ -512,6 +517,8 @@ jobs:
           vid=done.get('id')
           if not vid: raise RuntimeError('Facebook feed-video upload returned no video ID')
           print('FACEBOOK_PAGE_FEED_VIDEO_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+          from series_publication import record_publication
+          record_publication("facebook", vid, script)
           PY
 
 
@@ -536,6 +543,11 @@ jobs:
           FB_PAGE_ID: '116287034717040'
           IG_USER_ID: '17841440365887391'
           IG_USERNAME: 'sciencewala479'
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: constitution-series-progress
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
           test -n "$SUPABASE_API_KEY" || (echo "::error::SUPABASE_API_KEY missing in YT_TOKEN_ID" && exit 1)
@@ -643,6 +655,8 @@ jobs:
               media_id=str(published.get("id","")).strip()
               if not media_id: raise RuntimeError("Instagram publish returned no media ID.")
               print("INSTAGRAM_FEED_VIDEO_PUBLISHED:",media_id,"@"+expected_username,flush=True)
+              from series_publication import record_publication
+              record_publication("instagram", media_id, script)
           finally:
               # Delete the temporary object after success or failure; cleanup errors remain visible.
               deleted=session.delete(object_url,headers=storage_headers,timeout=(20,90))

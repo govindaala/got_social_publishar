@@ -86,8 +86,8 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
 
     def test_quote_matching_normalizes_whitespace_only(self):
         from constitution_series import _normalized_quote_text
-        quote = "Article 2\\nThe Parliament may by law admit"
-        source = "Article 2   The Parliament may\\nby law admit"
+        quote = "Article 2\nThe Parliament may by law admit"
+        source = "Article 2   The Parliament may\nby law admit"
         self.assertIn(_normalized_quote_text(quote), _normalized_quote_text(source))
         self.assertNotIn(_normalized_quote_text("The Parliament shall by law admit"),
                          _normalized_quote_text(source))

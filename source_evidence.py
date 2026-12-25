@@ -1,12 +1,12 @@
 """Capture and verify exact primary-source passages for Constitution video evidence."""
 from __future__ import annotations
-import json, re, hashlib
+import json, re, hashlib, unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
 
 def _norm(value):
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+    return unicodedata.normalize("NFC", re.sub(r"\s+", " ", str(value or "")).strip())
 
 def _safe_name(index, passage):
     seed = f"{index}-{passage.get('source_url','')}-{passage.get('exact_quote','')}"
@@ -48,6 +48,65 @@ def _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10):
     )
 
 
+
+_HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
+                      const collapse = s => (s || '').replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+                      const q = collapse(quote).normalize('NFC');
+                      if (!q) return null;
+                      // Search semantic text blocks. Text-node mapping lets an exact quote
+                      // span nested <strong>/<span>/<a> nodes without weakening word matching.
+                      const selectors = 'p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"], div:not(:has(div,p,li,blockquote,td,th,dd,dt,h1,h2,h3,h4,h5,h6))';
+                      const nodes = [...document.querySelectorAll(selectors)];
+                      for (const el of nodes) {
+                        if (!el.getClientRects().length) continue;
+                        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+                          acceptNode(node) {
+                            const parent = node.parentElement;
+                            if (!parent || parent.closest('script,style,noscript,template,svg')) return NodeFilter.FILTER_REJECT;
+                            return NodeFilter.FILTER_ACCEPT;
+                          }
+                        });
+                        let node, text = '', map = [], pendingSpace = null;
+                        while ((node = walker.nextNode())) {
+                          const value = node.nodeValue || '';
+                          // Normalize combining Unicode sequences while retaining DOM offsets.
+                          const segments = value.match(/(?:\P{M}\p{M}*)/gu) || [];
+                          let sourceOffset = 0;
+                          for (const segment of segments) {
+                            const normalized = segment.normalize('NFC');
+                            if (/^\s+$/u.test(normalized) || /^[\u00a0\u202f]+$/u.test(normalized)) {
+                              if (text.length && pendingSpace === null) pendingSpace = {node, start:sourceOffset, end:sourceOffset + segment.length};
+                            } else {
+                              if (pendingSpace !== null) {
+                                text += ' ';
+                                map.push(pendingSpace);
+                                pendingSpace = null;
+                              }
+                              text += normalized;
+                              for (let j = 0; j < normalized.length; j++) map.push({node, start:sourceOffset, end:sourceOffset + segment.length});
+                            }
+                            sourceOffset += segment.length;
+                          }
+                        }
+                        const at = text.indexOf(q);
+                        if (at < 0 || map.length < at + q.length) continue;
+                        const start = map[at];
+                        const end = map[at + q.length - 1];
+                        const range = document.createRange();
+                        range.setStart(start.node, start.start);
+                        range.setEnd(end.node, end.end);
+                        const mark = document.createElement('mark');
+                        mark.style.cssText = 'background:#ffe66d;color:#111;padding:1px 2px;border-radius:2px';
+                        // extractContents supports ranges crossing nested inline elements.
+                        mark.appendChild(range.extractContents());
+                        range.insertNode(mark);
+                        mark.scrollIntoView({block:'center', inline:'nearest'});
+                        const container = mark.closest('p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"]') || el;
+                        return {ok:true, tag:container.tagName, title:document.title, text:container.innerText};
+                      }
+                      return null;
+                    }"""
+
 def capture_evidence_passages(passages, output_dir):
     """Return image assets only after exact quote + locator verification succeeds."""
     from PIL import Image, ImageDraw, ImageFont
@@ -67,12 +126,20 @@ def capture_evidence_passages(passages, output_dir):
         quote = _norm(item["exact_quote"])
         name = _safe_name(index, item)
         raw = None
+        final_url = response.url
         locator_label = str(item["locator"])
         response = _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10)
         content_type = response.headers.get("content-type", "").lower()
         # Trust the received document, not the original filename: India Code may
         # redirect a .pdf URL to an official HTML Constitution page.
-        is_pdf = response.content[:5] == b"%PDF-" or "application/pdf" in content_type
+        has_pdf_signature = response.content[:5] == b"%PDF-"
+        claims_pdf = "application/pdf" in content_type
+        if claims_pdf and not has_pdf_signature:
+            raise RuntimeError(
+                f"Evidence passage {index}: server declared application/pdf but payload has no PDF signature "
+                f"(title={_norm(item['source_title'])[:100]!r}, final_url={response.url!r})."
+            )
+        is_pdf = has_pdf_signature
         if is_pdf:
             try:
                 import fitz
@@ -135,45 +202,23 @@ def capture_evidence_passages(passages, output_dir):
                 page = browser.new_page(viewport={"width": 1440, "height": 1200}, device_scale_factor=1.5)
                 try:
                     page.goto(response.url, wait_until="domcontentloaded", timeout=60000)
+                    final_url = page.url
                     page.wait_for_timeout(700)
-                    result = page.evaluate("""quote => {
-                      const norm = s => (s || '').replace(/\\s+/g,' ').trim();
-                      const q = norm(quote);
-                      const nodes = [...document.querySelectorAll('p, li, blockquote, td')];
-                      for (const el of nodes) {
-                        const txt = norm(el.innerText);
-                        const at = txt.indexOf(q);
-                        if (at < 0) continue;
-                        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-                        let node, offset = 0, start = null, end = null;
-                        while ((node = walker.nextNode())) {
-                          const value = node.nodeValue || '';
-                          const next = offset + value.length;
-                          if (!start && at >= offset && at < next) start = {node, off: at-offset};
-                          if (!end && at + q.length > offset && at + q.length <= next) end = {node, off: at+q.length-offset};
-                          offset = next;
-                        }
-                        if (!start || !end) continue;
-                        const range = document.createRange();
-                        range.setStart(start.node,start.off); range.setEnd(end.node,end.off);
-                        const mark = document.createElement('mark');
-                        mark.style.cssText = 'background:#ffe66d;color:#111;padding:1px 2px;border-radius:2px';
-                        try { range.surroundContents(mark); } catch(e) { return null; }
-                        el.scrollIntoView({block:'center'});
-                        return {ok:true, tag:el.tagName, title:document.title, text:el.innerText};
-                      }
-                      return null;
-                    }""", quote)
+                    result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
                     if not result or not result.get("ok"):
-                        raise RuntimeError(f"Evidence passage {index}: exact quote not found as a single HTML paragraph.")
+                        raise RuntimeError(
+                            f"Evidence passage {index}: exact quote not found in visible semantic HTML text "
+                            f"(title={_norm(item['source_title'])[:100]!r}, final_url={response.url!r}). "
+                            "The source may be a homepage, the quote may be inaccurate, or the page may require a different official URL."
+                        )
                     locator = page.locator("mark").first
-                    container = locator.locator("xpath=ancestor::p[1]")
+                    container = locator.locator(
+                        "xpath=ancestor::*[self::p or self::li or self::blockquote or self::td or self::th or self::dd or self::dt or self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6 or self::div][1]"
+                    )
                     if container.count() == 0:
-                        container = locator.locator("xpath=ancestor::*[self::li or self::blockquote or self::td][1]")
-                    if container.count() == 0:
-                        raise RuntimeError(f"Evidence passage {index}: could not isolate the source paragraph.")
+                        container = locator.locator("xpath=..")
                     raw = container.screenshot(type="png", timeout=20000)
-                    locator_label = f"HTML {result.get('tag','paragraph')} on {result.get('title') or item['source_title']}"
+                    locator_label = f"HTML {result.get('tag','text block')} on {result.get('title') or item['source_title']}"
                 finally:
                     browser.close()
         with Image.open(io.BytesIO(raw)) as opened:
@@ -197,7 +242,7 @@ def capture_evidence_passages(passages, output_dir):
         assets.append({
             "file": str(path), "media_type": "image", "title": title,
             "description": f"Verified highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}",
-            "url": url, "ai_generated": False, "is_source_evidence": True,
+            "url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
             "evidence_index": index, "claim_text": item["claim_text"],
             "exact_quote": item["exact_quote"], "locator": locator_label,
             "width": 1620, "height": 1080, "bytes": path.stat().st_size

@@ -59,8 +59,8 @@ def capture_evidence_passages(passages, output_dir):
                 if not rects:
                     # Accept only the complete exact word sequence, in order.
                     page_words = page.get_text("words", sort=True)
-                    normalized_words = [re.sub(r"[^\\w]", "", str(row[4])).casefold() for row in page_words]
-                    wanted_words = [re.sub(r"[^\\w]", "", word).casefold() for word in quote.split()]
+                    normalized_words = [re.sub(r"[^\w]", "", str(row[4])).casefold() for row in page_words]
+                    wanted_words = [re.sub(r"[^\w]", "", word).casefold() for word in quote.split()]
                     start_at = next((i for i in range(len(normalized_words) - len(wanted_words) + 1)
                                      if normalized_words[i:i + len(wanted_words)] == wanted_words), None)
                     if start_at is None:

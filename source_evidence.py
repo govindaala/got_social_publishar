@@ -1,12 +1,12 @@
 """Capture and verify exact primary-source passages for Constitution video evidence."""
 from __future__ import annotations
-import json, re, hashlib
+import json, re, hashlib, unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
 
 def _norm(value):
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+    return unicodedata.normalize("NFC", re.sub(r"\s+", " ", str(value or "")).strip())
 
 def _safe_name(index, passage):
     seed = f"{index}-{passage.get('source_url','')}-{passage.get('exact_quote','')}"
@@ -51,7 +51,7 @@ def _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10):
 
 _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                       const collapse = s => (s || '').replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
-                      const q = collapse(quote);
+                      const q = collapse(quote).normalize('NFC');
                       if (!q) return null;
                       // Search semantic text blocks. Text-node mapping lets an exact quote
                       // span nested <strong>/<span>/<a> nodes without weakening word matching.
@@ -69,19 +69,23 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                         let node, text = '', map = [], pendingSpace = null;
                         while ((node = walker.nextNode())) {
                           const value = node.nodeValue || '';
-                          for (let i = 0; i < value.length; i++) {
-                            const ch = value[i];
-                            if (/\s|\u00a0|\u202f/.test(ch)) {
-                              if (text.length && pendingSpace === null) pendingSpace = {node, off:i};
-                              continue;
+                          // Normalize combining Unicode sequences while retaining DOM offsets.
+                          const segments = value.match(/(?:\\P{M}\\p{M}*)/gu) || [];
+                          let sourceOffset = 0;
+                          for (const segment of segments) {
+                            const normalized = segment.normalize('NFC');
+                            if (/^\\s+$/u.test(normalized) || /^[\\u00a0\\u202f]+$/u.test(normalized)) {
+                              if (text.length && pendingSpace === null) pendingSpace = {node, off:sourceOffset};
+                            } else {
+                              if (pendingSpace !== null) {
+                                text += ' ';
+                                map.push(pendingSpace);
+                                pendingSpace = null;
+                              }
+                              text += normalized;
+                              for (let j = 0; j < normalized.length; j++) map.push({node, off:sourceOffset});
                             }
-                            if (pendingSpace !== null) {
-                              text += ' ';
-                              map.push(pendingSpace);
-                              pendingSpace = null;
-                            }
-                            text += ch;
-                            map.push({node, off:i});
+                            sourceOffset += segment.length;
                           }
                         }
                         const at = text.indexOf(q);

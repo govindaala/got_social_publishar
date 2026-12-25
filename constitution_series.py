@@ -449,6 +449,7 @@ def build_article_episode(history=None):
         if qa_cycle > max_correction_rounds:
             state["draft_episode"] = None
             state["last_rejected_draft_issues"] = [str(x) for x in qa.get("issues", [])][:12]
+            base.save_checkpoint(f"constitution_article_{article}_episode", None)
             sha = save_state(state, sha)
             raise RuntimeError(f"Article {article} failed after {max_correction_rounds} documented correction rounds. Memos and versions saved separately; manual review required.")
         findings = {"issues": qa.get("issues", []),
@@ -471,6 +472,7 @@ def build_article_episode(history=None):
         if not isinstance(corrected, dict) or not isinstance(response_note, dict) or not isinstance(response_note.get("items"), list):
             raise ValueError("Writer must return complete corrected_episode and separate structured writer_response memo.")
         corrected = _validate_episode_draft(corrected, research)
+        corrected["model_used"] = correction_model
         corrected_hash = _content_hash(corrected)
         response_note.update({"model_used": correction_model, "previous_content_sha256": draft_hash,
                               "returned_content_sha256": corrected_hash})
@@ -480,7 +482,6 @@ def build_article_episode(history=None):
         if findings["issues"] and len(response_note["items"]) < len(findings["issues"]):
             raise RuntimeError("Writer response memo did not address every QA issue; recheck blocked.")
         draft = corrected
-        draft["model_used"] = correction_model
         base.save_checkpoint(f"constitution_article_{article}_episode", draft)
         state["draft_episode"] = draft
         sha = save_state(state, sha)

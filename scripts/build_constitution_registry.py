@@ -41,19 +41,11 @@ def parse_contents(text: str) -> list[dict]:
         # Ignore page numbers and non-article numeric headings by requiring a plausible Article id.
         if int(re.match(r"\d+", article_id).group()) > 395:
             continue
-        title_parts = [match.group(4).strip()] if match.group(4).strip() else []
-        for following in lines[i + 1:i + 4]:
-            if ARTICLE_RE.match(following) or PART_RE.match(following) or following.upper().startswith("CHAPTER"):
-                break
-            if following and not following.upper().startswith(("THE CONSTITUTION OF INDIA", "ARTICLES")):
-                title_parts.append(following)
-                if len(" ".join(title_parts)) > 180:
-                    break
-        title = " ".join(title_parts).strip(" .—-")
-        context = " ".join([line] + title_parts)
-        omitted = bool(match.group(1)) or "OMITTED" in context.upper()
-        # Normalize OCR/layout hyphen variants but retain the official alphanumeric sequence.
-        article_id = article_id.replace("Z-I", "Z-I").replace("Z-O", "Z-O")
+        # Keep only a title printed on the same TOC line as the Article ID.
+        # Some inserted Articles have their title printed immediately before the ID in the PDF layout;
+        # attaching adjacent lines mechanically can assign the wrong title to a neighbouring Article.
+        title = match.group(4).strip(" .—-")
+        omitted = bool(match.group(1)) or "OMITTED" in line.upper()
         entries.append({
             "id": article_id,
             "title": title,
@@ -108,7 +100,7 @@ def build_registry(pdf_bytes: bytes) -> dict:
         },
         "sequence": sequence,
         "provisions": sequence,
-        "registry_status_note": "Article titles and order are parsed from the official Contents. Individual current text, amendment effects, commencement, cases and historical wording must still be researched separately for each provision.",
+        "registry_status_note": "The ordered Article identifiers and omitted markers are parsed from the official Contents. Titles are retained only when printed on the same line as the identifier; individual current text, amendment effects, commencement, cases and historical wording must still be researched separately for each provision.",
     }
 
 

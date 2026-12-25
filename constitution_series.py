@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Evidence-first, sequential Constitution of India learning-series research and script stages."""
 from __future__ import annotations
-import base64, json, os, time
+import base64, json, os, time, re
+from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
@@ -86,6 +87,55 @@ def _source_bundle(results):
             seen.add(url); out.append(item)
     return out
 
+def _query_key(query):
+    """Normalize query wording so punctuation/case/spacing changes do not bypass deduplication."""
+    return re.sub(r"[^a-z0-9]+", " ", str(query).lower()).strip()
+
+
+def _is_duplicate_query(query, attempted):
+    key = _query_key(query)
+    if not key:
+        return True
+    tokens = set(key.split())
+    for previous in attempted:
+        old = _query_key(previous)
+        if not old:
+            continue
+        if key == old or SequenceMatcher(None, key, old).ratio() >= 0.90:
+            return True
+        old_tokens = set(old.split())
+        union = tokens | old_tokens
+        if union and len(tokens & old_tokens) / len(union) >= 0.88:
+            return True
+    return False
+
+
+def _filter_unseen_queries(candidates, attempted):
+    """Keep only materially new searches; retain attempted history across workflow runs."""
+    accepted = []
+    history = list(attempted or [])
+    for candidate in candidates:
+        query = str(candidate).strip()
+        if not query or _is_duplicate_query(query, history):
+            continue
+        accepted.append(query)
+        history.append(query)
+    return accepted
+
+
+def _new_source_results(existing, incoming):
+    """Return only genuinely new, URL-identified sources."""
+    known = {str(x.get("url", "")).strip().rstrip("/").lower()
+             for x in existing if isinstance(x, dict) and x.get("url")}
+    added = []
+    for item in incoming:
+        url = str(item.get("url", "")).strip().rstrip("/").lower()
+        if url and url not in known:
+            known.add(url)
+            added.append(item)
+    return added
+
+
 def _normalized_skip_numbers(*collections):
     """Accept legacy string markers and structured ledger skip records."""
     numbers = []
@@ -147,7 +197,16 @@ def build_article_episode(history=None):
           f"Supreme Court and High Court judgments interpreting Article {article}, relevant Constituent Assembly debates, official Parliament records. "
           f"Identify every amendment that actually changed Article {article} itself; do not assume a related Schedule change amended the Article text. "
           f"Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article {article} text from related Schedule changes.")
-        research = {"article":article, "results":exa_search(initial, 1), "queries":[initial], "cycle":1}
+        initial_results = exa_search(initial, 1)
+        research = {
+            "article": article, "results": initial_results, "queries": [initial],
+            "query_log": [{
+                "cycle": 1, "query": initial, "status": "completed",
+                "returned_source_count": len(initial_results),
+                "new_source_count": len(initial_results)
+            }],
+            "cycle": 1
+        }
         base.save_checkpoint(f"constitution_article_{article}_research", research)
         state["research"] = research
         sha = save_state(state, sha)
@@ -164,8 +223,18 @@ def build_article_episode(history=None):
           "gaps (array), contradictions (array), amendment_findings (array), case_law_findings (array), "
           "followup_exa_queries (array of precise searches), research_complete (boolean). "
           "Do not mark complete if any material legal claim lacks primary-source support. "
-          "Never invent citations, cases, amendment effects or paragraph numbers.\\nSOURCES:\\n"
-          + json.dumps(research, ensure_ascii=False))
+          "Never invent citations, cases, amendment effects or paragraph numbers. "
+          "ANTI-REPETITION RULES: inspect the complete prior query history and source registry below. "
+          "Never return an identical, paraphrased, or near-duplicate search. Every follow-up must target a specific unresolved gap "
+          "and change at least one meaningful search dimension: exact document title, issuing authority, date, repository/domain, "
+          "case citation, quoted phrase, archive/catalog identifier, or alternate official record. "
+          "Do not search again for a source URL already present unless you are explicitly retrieving a different document/version; "
+          "if so, explain that distinction in the query. Prefer primary-source repositories and return no query rather than repeat a failed search. "
+          "For each gap, state what exact evidence is missing and what new source would close it. "
+          "\\nPRIOR SEARCH HISTORY (do not repeat):\\n" + json.dumps(research.get("queries", []), ensure_ascii=False) +
+          "\\nKNOWN SOURCE URLS (do not rediscover):\\n" +
+          json.dumps([x.get("url") for x in research.get("results", []) if x.get("url")], ensure_ascii=False) +
+          "\\nSOURCES AND CURRENT GAPS:\\n" + json.dumps(research, ensure_ascii=False))
         review, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_RESEARCH_REVIEW", task="legal_research")
         for field in ("verified_claims","gaps","contradictions","followup_exa_queries"):
             if not isinstance(review.get(field), list):
@@ -175,18 +244,58 @@ def build_article_episode(history=None):
         research["cycle"] = cycle
         if review.get("research_complete") is True and not review["gaps"] and not review["contradictions"]:
             break
-        queries = [str(q).strip() for q in review["followup_exa_queries"] if str(q).strip()]
+        attempted_queries = research.setdefault("queries", [])
+        queries = _filter_unseen_queries(review["followup_exa_queries"], attempted_queries)
         if not queries:
             state["research"] = research
             sha = save_state(state, sha)
-            raise RuntimeError(f"Article {article} research remains incomplete and Gemini supplied no actionable Exa follow-up queries; refusing to invent missing law.")
+            base.save_checkpoint(f"constitution_article_{article}_research", research)
+            raise RuntimeError(
+                f"Article {article} research remains incomplete. The reviewer supplied no genuinely new follow-up "
+                "queries after duplicate filtering; progress is saved and the legal evidence gap remains blocked."
+            )
+        research.setdefault("query_log", [])
+        new_sources_total = 0
         for query in queries[:5]:
-            research["results"] = _source_bundle(research["results"] + exa_search(query, cycle + 1))
-            research.setdefault("queries", []).append(query)
+            # Persist the attempted query before network I/O so an interrupted run will not repeat it blindly.
+            attempted_queries.append(query)
+            research["query_log"].append({
+                "cycle": cycle + 1, "query": query, "status": "started",
+                "new_source_count": 0
+            })
+            base.save_checkpoint(f"constitution_article_{article}_research", research)
+            state["research"] = research
+            sha = save_state(state, sha)
+            try:
+                found = exa_search(query, cycle + 1)
+                fresh = _new_source_results(research.get("results", []), found)
+                research["results"] = _source_bundle(research.get("results", []) + fresh)
+                research["query_log"][-1].update({
+                    "status": "completed" if fresh else "no_new_sources",
+                    "returned_source_count": len(found),
+                    "new_source_count": len(fresh)
+                })
+                new_sources_total += len(fresh)
+            except Exception as exc:
+                research["query_log"][-1].update({
+                    "status": "failed", "error": str(exc)[:400]
+                })
+                base.save_checkpoint(f"constitution_article_{article}_research", research)
+                state["research"] = research
+                sha = save_state(state, sha)
+                raise
+            base.save_checkpoint(f"constitution_article_{article}_research", research)
+            state["research"] = research
+            sha = save_state(state, sha)
         research["cycle"] = cycle + 1
-        base.save_checkpoint(f"constitution_article_{article}_research", research)
-        state["research"] = research
-        sha = save_state(state, sha)
+        if new_sources_total == 0:
+            state["research"] = research
+            sha = save_state(state, sha)
+            base.save_checkpoint(f"constitution_article_{article}_research", research)
+            raise RuntimeError(
+                f"Article {article} research is still incomplete and this search batch produced zero new source URLs. "
+                "Stopped early to prevent repeated API spend; the unresolved legal gap remains blocked."
+            )
     else:
         state["research"] = research
         sha = save_state(state, sha)

@@ -1,27 +1,32 @@
-# GOT Science Reel — standalone production
+# Constitution of India — Sequential Learning Video Series
 
-This repository contains an independent copy of the **GOT Science Reel** production pipeline only. It does not copy unrelated GOT projects or their workflows, and it does not modify `govindaala/got-project`.
+This repository produces a Hindi educational video series that studies the Constitution of India in official textual order, beginning with Article 1. It replaces the former political-satire editorial workflow.
 
-## Production stages
+## Production workflow
+1. Load the durable Constitution progress record and identify the first incomplete lesson in the current Article.
+2. Use Exa repeatedly for primary constitutional text, amendment acts, Gazette notifications, court judgments, official records and real-world examples.
+3. Ask Gemini to classify evidence, identify missing citations and request targeted follow-up research. Exa is called again whenever material evidence is missing or disputed.
+4. Draft one coherent Hindi lesson at a time. The next Article remains locked until the current Article's full completion audit passes.
+5. Search broadly for suitable authentic photographs, footage and source documents. There is no fixed source-provider whitelist. If a direct download fails, open the largest usable image/page and capture a high-resolution screenshot.
+6. Generate explanatory FLUX visuals only where authentic source material cannot explain the concept. AI visuals are never evidence.
+7. Generate Hindi narration with Chatterbox and render a landscape 3:2 video at 1620x1080 using FFmpeg.
+8. Publishing remains opt-in and must preserve source attribution/provenance.
 
-1. Exa discovers current science research and topics.
-2. Gemini reviews the supplied research, prepares the Hindi narration/script and visual storyboard.
-3. FLUX.2 Klein generates the storyboard images on Kaggle GPU.
-4. Chatterbox generates Hindi narration on Kaggle GPU in a separate parallel job.
-5. GitHub Actions downloads both outputs and renders the vertical Reel with FFmpeg.
-6. Optional publishing sends the rendered Reel to the configured Facebook Page and then Instagram account, using temporary Supabase Storage for Instagram's video URL.
+## Non-negotiable accuracy rules
+- Distinguish a judicial finding of unconstitutionality from a pending case, allegation, official finding, reporting, opinion or hypothetical example.
+- Never invent an amendment, case citation, paragraph number, date, quotation, document, statistic or government response.
+- Use primary sources wherever available; retain source URLs and relevant extracts.
+- Do not mark an Article complete until every amendment, relevant judgment, real example and unresolved research item has been audited.
+- Do not advance to the next Article because a Reel was merely generated or rendered.
 
-The active production workflow is **GOT Science Reel — Parallel Image + Voice + Render**:
+## Video format
+- Master output: 3:2 landscape, 1620x1080, 30 fps.
+- No 9:16 vertical Reel output.
+- One main photograph or one document page per visual screen; no tiny collages.
+- Fit/crop must preserve the relevant text and avoid blank top/bottom bars.
+- No added titles, captions, subtitles, lower-thirds, logos or watermarks.
+
+## Active workflow
 `.github/workflows/space-reels-parallel-production.yml`
 
-## Safety
-
-- Production is manual only; no schedule is enabled.
-- The workflow's `publish` input defaults to **false**. A normal run generates and renders a Reel without posting it.
-- Set `publish=true` only when you explicitly want the finished Reel published.
-- The separate manual publisher and read-only Meta token audit remain available.
-- API keys belong in GitHub Environment secrets, never in repository files.
-
-## Setup
-
-See [docs/SETUP.md](docs/SETUP.md) for the required GitHub Environments and secrets. The copied workflow has not yet been run in this new repository; successful file copying does not prove that credentials, Kaggle resources, or Meta publishing are configured.
+See [docs/CONSTITUTION_SERIES_SPEC.md](docs/CONSTITUTION_SERIES_SPEC.md) for the complete editorial, research, visual, progress and quality requirements.

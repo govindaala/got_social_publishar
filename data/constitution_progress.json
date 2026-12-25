@@ -34,7 +34,7 @@
   ],
   "research_cycles": 5,
   "draft_episode": null,
-  "last_updated": "2026-12-25T12:03:51.746205+00:00",
+  "last_updated": "2026-12-25T12:03:55.689493+00:00",
   "skipped_articles": [
     "1"
   ],
@@ -656,7 +656,8 @@
       "Constitution Thirty-fifth Amendment Act 1974 official Gazette text legislative.gov.in",
       "Constituent Assembly Debates official transcript Volume VII 17 November 1948 pages 432-437 Draft Article 2 eparlib",
       "Constitution Thirty-fifth Amendment Act 1974 official Gazette text legislative.gov.in",
-      "site:sansad.in \"Constituent Assembly Debates\" \"17 November 1948\" \"Draft Article 2\""
+      "site:sansad.in \"Constituent Assembly Debates\" \"17 November 1948\" \"Draft Article 2\"",
+      "site:eparlib.nic.in \"Volume VII\" \"17 November 1948\" \"Draft Article 2\""
     ],
     "cycle": 5,
     "legal_review": {
@@ -753,6 +754,12 @@
         "status": "completed",
         "new_source_count": 10,
         "returned_source_count": 10
+      },
+      {
+        "cycle": 6,
+        "query": "site:eparlib.nic.in \"Volume VII\" \"17 November 1948\" \"Draft Article 2\"",
+        "status": "started",
+        "new_source_count": 0
       }
     ]
   }

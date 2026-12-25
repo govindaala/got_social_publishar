@@ -41,9 +41,14 @@ def load_ledger(repo=None, branch=None):
     repo = repo or os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
     branch = branch or os.getenv("GITHUB_HISTORY_BRANCH", "constitution-series-progress")
     url = f"{API}/repos/{repo}/contents/{LEDGER_PATH}"
-    response = _request("GET", url, params={"ref": branch})
+    response = requests.get(url, headers=_headers(), params={"ref": branch}, timeout=30)
+    if response.status_code == 404:
+        return {"schema_version": 1, "publications": []}, None
+    response.raise_for_status()
     item = response.json()
     ledger = json.loads(base64.b64decode(item["content"]).decode("utf-8"))
+    if not isinstance(ledger, dict) or not isinstance(ledger.get("publications", []), list):
+        raise RuntimeError("Publication ledger has an invalid schema; refusing to guess resume position.")
     return ledger, item.get("sha")
 
 def record_publication(platform, media_id, script, artifact_name=None, run_id=None, run_number=None):

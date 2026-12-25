@@ -1580,14 +1580,14 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
         "visual contrast and match-cut driven editorial storytelling",
         "measured opening evidence sequence followed by varied rhythmic scene changes",
         "dynamic public-affairs explainer with occasional longer visual holds",
-        "character-led political editorial with purposeful reaction and context shots"])
+        "documentary-led constitutional education with purposeful source-document and context shots"])
     nonce=f"{datetime.now(timezone.utc).isoformat()}-{random.SystemRandom().getrandbits(64):016x}"
     prompt=(
       "You are the lead professional video editor and visual director for this one Hindi Constitution learning Reel. "
       "Create a NEW editing plan for THIS run; do not reuse a generic or previous plan. The editing style brief for this run is: "+style+". "
       "You are given the exact narration transcript, Chatterbox audio metadata, an asset inventory with descriptions and a contact sheet labelled with asset IDs. "
       "Inspect the actual contact sheet, match every selected asset to the spoken meaning, and decide which image/video belongs at each exact narration beat. "
-      "Build a complete, chronologically ordered edit decision list for a 9:16, 1620x1080, 30 fps Reel. "
+      "Build a complete, chronologically ordered edit decision list for a 3:2 landscape, 1620x1080, 30 fps educational video. "
       "Use only asset_id values present in the inventory. Prefer relevant original downloaded photographs and public footage; use FLUX/AI images only where real media does not cover the beat. "
       "Include original article-page screenshots where useful, but keep each article page as a large readable shot, not a tiny collage. "
       "Do not invent a photo's identity, event, date or context. Do not put any text on the published video: no titles, subtitles, captions, labels, lower-thirds, logos or watermarks. "

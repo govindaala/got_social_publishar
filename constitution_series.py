@@ -96,7 +96,7 @@ def build_article_episode(history=None):
         research = saved_research if isinstance(saved_research, dict) and str(saved_research.get("article", "")) == article else None
     if not isinstance(research, dict) or not research.get("results"):
         initial = (f"Research the CURRENT and historical text of Article {article} of the Constitution of India. "
-          "Prioritize Legislative Department official Constitution editions, India Code, Constitution (Seventh Amendment) Act 1956 and Gazette, "
+          "Prioritize the Legislative Department official Constitution editions, India Code, every potentially relevant Constitution Amendment Act and Gazette notification, "
           f"Supreme Court and High Court judgments interpreting Article {article}, relevant Constituent Assembly debates, official Parliament records. "
           f"Identify every amendment that actually changed Article {article} itself; do not assume a related Schedule change amended the Article text. "
           f"Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article {article} text from related Schedule changes.")

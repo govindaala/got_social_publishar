@@ -38,7 +38,8 @@ jobs:
           python-version: "3.11"
       - name: Install CPU-only validation dependencies
         run: |
-          python -m pip install --disable-pip-version-check google-genai requests pillow pymupdf
+          python -m pip install --disable-pip-version-check google-genai requests pillow pymupdf playwright
+          python -m playwright install --with-deps chromium
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-noto-core
       - name: Compile production Python

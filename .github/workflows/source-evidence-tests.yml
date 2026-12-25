@@ -1,0 +1,30 @@
+name: Source Evidence CPU Regression Tests
+
+on:
+  pull_request:
+    paths:
+      - "source_evidence.py"
+      - "tests/test_source_evidence.py"
+      - ".github/workflows/source-evidence-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-evidence-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU-only evidence dependencies
+        run: |
+          python -m pip install --disable-pip-version-check requests pillow playwright pymupdf
+          python -m playwright install --with-deps chromium
+      - name: Compile evidence module
+        run: python -m py_compile source_evidence.py
+      - name: Run source evidence regression tests
+        run: python -m unittest discover -s tests -p "test_source_evidence.py" -v

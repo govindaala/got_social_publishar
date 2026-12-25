@@ -240,5 +240,100 @@ class SourceEvidenceTests(unittest.TestCase):
             self.assertEqual(get.call_count, 3)
 
 
+    def test_html_quote_matches_across_nested_inline_nodes_and_whitespace(self):
+        from source_evidence import _HTML_QUOTE_MATCH_SCRIPT, _norm
+        from playwright.sync_api import sync_playwright
+
+        quote = "भारत अर्थात इंडिया, shall be a Union of States."
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+            page = browser.new_page()
+            try:
+                page.set_content(
+                    "<html><title>Official text</title><body><p>भारत अर्थात "
+                    "<strong>इंडिया</strong>,&nbsp;<span>shall be</span> "
+                    "a Union of States.</p></body></html>"
+                )
+                result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
+                self.assertTrue(result and result.get("ok"))
+                highlighted = page.locator("mark").inner_text()
+                self.assertEqual(_norm(highlighted), _norm(quote))
+                self.assertEqual(result.get("title"), "Official text")
+            finally:
+                browser.close()
+
+
+    def test_html_quote_matches_leaf_div_when_site_has_no_paragraph_tags(self):
+        from source_evidence import _HTML_QUOTE_MATCH_SCRIPT
+        from playwright.sync_api import sync_playwright
+
+        quote = "The State shall protect the interests of weaker sections."
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+            page = browser.new_page()
+            try:
+                page.set_content(
+                    "<html><body><main><div><div>The State shall protect "
+                    "<strong>the interests</strong> of weaker sections.</div></div></main></body></html>"
+                )
+                result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
+                self.assertTrue(result and result.get("ok"))
+                self.assertEqual(page.locator("mark").inner_text(), quote)
+            finally:
+                browser.close()
+
+
+    def test_html_quote_matching_handles_decomposed_unicode(self):
+        from source_evidence import _HTML_QUOTE_MATCH_SCRIPT, _norm
+        from playwright.sync_api import sync_playwright
+
+        quote = "Café shall be verified."
+        decomposed = "Cafe\u0301 shall be verified."
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+            page = browser.new_page()
+            try:
+                page.set_content("<html><body><p>" + decomposed + "</p></body></html>")
+                result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
+                self.assertTrue(result and result.get("ok"))
+                self.assertEqual(_norm(page.locator("mark").inner_text()), _norm(quote))
+            finally:
+                browser.close()
+
+    def test_html_quote_matching_does_not_accept_partial_or_changed_quote(self):
+        from source_evidence import _HTML_QUOTE_MATCH_SCRIPT
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+            page = browser.new_page()
+            try:
+                page.set_content("<html><body><p>India shall be a Union of States.</p></body></html>")
+                result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, "India shall be a Union of Territories.")
+                self.assertIsNone(result)
+            finally:
+                browser.close()
+
+    def test_application_pdf_header_without_pdf_signature_is_rejected(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock, patch
+        from source_evidence import capture_evidence_passages
+
+        response = Mock()
+        response.content = b"<html>not a PDF</html>"
+        response.headers = {"content-type": "application/pdf"}
+        response.url = "https://example.test/constitution.pdf"
+        response.raise_for_status.return_value = None
+        passage = {
+            "claim_text": "A claim", "source_url": response.url,
+            "source_title": "Constitution", "exact_quote": "An exact quote",
+            "locator_type": "pdf_page", "locator": "PDF page 1"
+        }
+        with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=response):
+            with self.assertRaisesRegex(RuntimeError, "no PDF signature"):
+                capture_evidence_passages([passage], Path(temp))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -136,9 +136,28 @@ def load_registry(path=None):
     return registry
 
 
-def choose_next_action(latest, progress, registry):
-    """A confirmed social publication anchors resume; QA completion alone never advances."""
+def choose_next_action(latest, progress, registry, skipped_articles=None):
+    """Confirmed publications anchor resume; explicit quality-test skips are distinct."""
     sequence = registry.get("sequence") or []
+    skipped = set(map(str, skipped_articles or []))
+    current = str(progress.get("current_article", "1"))
+    # A skip is never a publication. It advances only when QA completion is already recorded.
+    if latest is None and current in skipped:
+        if current not in set(map(str, progress.get("completed_articles", []))):
+            raise RuntimeError("A provision can only be skipped after its QA-complete checkpoint exists.")
+        active_ids = [
+            str(x["id"]) for x in sequence
+            if str(x.get("status", "")).lower() in {"present", "active"}
+        ]
+        try:
+            next_index = active_ids.index(current) + 1
+        except ValueError:
+            raise RuntimeError("Skipped provision is omitted or not active in the current registry.")
+        if next_index >= len(active_ids):
+            return {"action": "series_complete", "article": current,
+                    "reason": "Explicit quality-test skip at final provision."}
+        return {"action": "next_article", "article": active_ids[next_index],
+                "reason": "Explicit quality-test skip; no social publication is claimed."}
     # Registry builder emits "present" for provisions printed in the current text.
     # Some validated fixtures/older registries use "active". Treat both as selectable;
     # only explicitly omitted historical provisions are skipped.

@@ -244,7 +244,7 @@ class SourceEvidenceTests(unittest.TestCase):
         from source_evidence import _HTML_QUOTE_MATCH_SCRIPT, _norm
         from playwright.sync_api import sync_playwright
 
-        quote = "भारत अर्थात इंडिया shall be a Union of States."
+        quote = "भारत अर्थात इंडिया, shall be a Union of States."
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
             page = browser.new_page()
@@ -267,7 +267,7 @@ class SourceEvidenceTests(unittest.TestCase):
         from playwright.sync_api import sync_playwright
 
         quote = "Café shall be verified."
-        decomposed = "Cafe\\u0301 shall be verified."
+        decomposed = "Cafe\u0301 shall be verified."
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
             page = browser.new_page()

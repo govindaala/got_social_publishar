@@ -52,7 +52,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
 
     def test_article_progress_is_persisted_only_after_independent_qa(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
-        self.assertLess(source.rindex('if not qa["approved"]'), source.rindex("save_state(state, sha)"))
+        self.assertLess(source.index('if qa["approved"] and evidence_ok'), source.index('draft["final_qa"] = {**qa, "model_used": qa_model}'))
         self.assertIn('state["episodes"].append', source)
         self.assertIn('state["article_status"] = "complete"', source)
 

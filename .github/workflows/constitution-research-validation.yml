@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'constitution_series.py'
+      - 'model_watchdog.py'
+      - 'z_image_base_pipeline.py'
       - 'research_sources.py'
       - 'source_evidence.py'
       - 'tests/**'
@@ -33,7 +35,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Compile research modules
         run: |
-          python -m py_compile constitution_series.py research_sources.py source_evidence.py series_publication.py
+          python -m py_compile constitution_series.py model_watchdog.py z_image_base_pipeline.py research_sources.py source_evidence.py series_publication.py
       - name: Run complete CPU test suite
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Confirm no GPU or publication stage was invoked

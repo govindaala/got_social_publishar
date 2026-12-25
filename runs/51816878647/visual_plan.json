@@ -1,0 +1,361 @@
+{
+  "episode_number": 5,
+  "topic": "भारतीय संविधान का अनुच्छेद 2: नए राज्यों का प्रवेश या स्थापना",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "नमस्कार! भारतीय संविधान की इस विशेष शैक्षिक श्रृंखला में आपका स्वागत है। आज हम भारत के संविधान के भाग 1 के अंतर्गत आने वाले अति-महत्वपूर्ण 'अनुच्छेद 2' (Article 2) की गहराई से समीक्षा करेंगे। यह अनुच्छेद भारत के संघ में नए क्षेत्रों और राज्यों के प्रवेश तथा उनकी स्थापना से संबंधित है।",
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "नमस्कार! भारतीय संविधान की इस विशेष शैक्षिक श्रृंखला में आपका स्वागत है। आज हम भारत के संविधान के भाग 1 के अंतर्गत आने वाले अति-महत्वपूर्ण 'अनुच्छेद 2' (Article 2) की गहराई से समीक्षा करेंगे।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D educational isometric infographic showing Part I of the Constitution focusing on Union and its territory, highlighting Article 2 with subtle glowing map of India.",
+          "search_queries": [
+            "Indian Constitution Part 1 isometric",
+            "Article 2 Constitution of India graphic",
+            "Union and territory 3D diagram"
+          ],
+          "preferred_sources": [
+            "India Code",
+            "Legislative Department"
+          ],
+          "fallback_queries": [
+            "Constitution Part 1 diagram",
+            "Article 2 India graphic"
+          ],
+          "motion": "Subtle slow zoom-in",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Indian Constitution Part 1 isometric",
+      "alternate_search_queries": [
+        "Article 2 Constitution of India graphic",
+        "Union and territory 3D diagram"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "सबसे पहले, आइए अनुच्छेद 2 का सटीक और आधिकारिक वर्तमान पाठ समझते हैं। मूल संविधान में अनुच्छेद 2 में कहा गया है:\n\"Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.\"\nहिंदी में इसका प्रामाणिक अनुवाद है:\n\"संसद विधि द्वारा ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे, संघ में नए राज्यों का प्रवेश या उनकी स्थापना कर सकेगी।\"\n\nगौर करने वाली बात यह है कि 26 नवंबर 1949 को अपनाए जाने के बाद से अनुच्छेद 2 के मूल पाठ में कोई प्रत्यक्ष शाब्दिक बदलाव नहीं हुआ है।",
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "सबसे पहले, आइए अनुच्छेद 2 का सटीक और आधिकारिक वर्तमान पाठ समझते हैं। मूल संविधान में अनुच्छेद 2 में कहा गया है: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.' हिंदी में इसका प्रामाणिक अनुवाद है: 'संसद विधि द्वारा ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे, संघ में नए राज्यों का प्रवेश या उनकी स्थापना कर सकेगी।' गौर करने वाली बात यह है कि 26 नवंबर 1949 को अपनाए जाने के बाद से अनुच्छेद 2 के मूल पाठ में कोई प्रत्यक्ष शाब्दिक बदलाव नहीं हुआ है।",
+          "duration_seconds": 12.0,
+          "asset_type": "image",
+          "visual_description": "Authentic article-page screenshot of page 2 of the Constitution of India PDF from India Code, with Article 2 clearly highlighted in yellow bounding box showing English text and official Hindi translation.",
+          "search_queries": [
+            "India Code Constitution PDF page 2",
+            "Article 2 India Code official text screenshot",
+            "Constitution of India Part 1 Article 2 page"
+          ],
+          "preferred_sources": [
+            "India Code",
+            "Legislative Department"
+          ],
+          "fallback_queries": [
+            "Article 2 Constitution PDF screenshot",
+            "India Code Constitution document"
+          ],
+          "motion": "Static close-up on highlighted text",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "India Code Constitution PDF page 2",
+      "alternate_search_queries": [
+        "Article 2 India Code official text screenshot",
+        "Constitution of India Part 1 Article 2 page"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "पहला वाक्यांश है— 'संसद विधि द्वारा' (Parliament may by law):\nइसका अर्थ है कि नए राज्यों को भारतीय संघ में शामिल करने या स्थापित करने का अधिकार केवल भारत की संसद को प्राप्त है। संसद को यह कार्य एक कानून या विधेयक पारित करके करना होता है। किसी राज्य की विधानसभा या कार्यपालिका अकेले किसी विदेशी क्षेत्र को भारत में नहीं मिला सकती।",
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "पहला वाक्यांश है— 'संसद विधि द्वारा' (Parliament may by law): इसका अर्थ है कि नए राज्यों को भारतीय संघ में शामिल करने या स्थापित करने का अधिकार केवल भारत की संसद को प्राप्त है। संसद को यह कार्य एक कानून या विधेयक पारित करके करना होता है। किसी राज्य की विधानसभा या कार्यपालिका अकेले किसी विदेशी क्षेत्र को भारत में नहीं मिला सकती।",
+          "duration_seconds": 10.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D educational vector infographic showing Parliament building icon connected with legislative document symbol, emphasizing exclusive central law-making power under Article 2.",
+          "search_queries": [
+            "Parliament law making 3D infographic",
+            "Indian Parliament authority diagram",
+            "Article 2 legislative power graphic"
+          ],
+          "preferred_sources": [
+            "Constituent Assembly Debates",
+            "India Code"
+          ],
+          "fallback_queries": [
+            "Parliament legislative power illustration",
+            "Indian Constitution law infographic"
+          ],
+          "motion": "Gentle pan from parliament icon to statutory law symbol",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Parliament law making 3D infographic",
+      "alternate_search_queries": [
+        "Indian Parliament authority diagram",
+        "Article 2 legislative power graphic"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "दूसरा और तीसरा शब्द है— 'प्रवेश' (Admit) और 'स्थापना' (Establish):\nइन दोनों शब्दों के बीच एक स्पष्ट कानूनी अंतर है।\n'प्रवेश' (Admit) शब्द का प्रयोग तब किया जाता है जब कोई क्षेत्र पहले से ही एक संगठित राजनीतिक इकाई या विदेशी राज्य के रूप में अस्तित्व में हो और उसे भारतीय संघ का हिस्सा बनाया जाए। उदाहरण के लिए, 1975 में सिक्किम का भारत संघ में विलय।\nदूसरी ओर, 'स्थापना' (Establish) शब्द का प्रयोग तब होता है जब किसी ऐसे क्षेत्र में नए राज्य की स्थापना की जाती है जो पहले से किसी राज्य के रूप में संगठित नहीं था—जैसे किसी नए अधिग्रहित या असंगठित क्षेत्र को नया ढांचा देकर राज्य का दर्जा देना।",
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "दूसरा और तीसरा शब्द है— 'प्रवेश' (Admit) और 'स्थापना' (Establish): इन दोनों शब्दों के बीच एक स्पष्ट कानूनी अंतर है। 'प्रवेश' (Admit) शब्द का प्रयोग तब किया जाता है जब कोई क्षेत्र पहले से ही एक संगठित राजनीतिक इकाई या विदेशी राज्य के रूप में अस्तित्व में हो और उसे भारतीय संघ का हिस्सा बनाया जाए। उदाहरण के लिए, 1975 में सिक्किम का भारत संघ में विलय। दूसरी ओर, 'स्थापना' (Establish) शब्द का प्रयोग तब होता है जब किसी ऐसे क्षेत्र में नए राज्य की स्थापना की जाती है जो पहले से किसी राज्य के रूप में संगठित नहीं था—जैसे किसी नए अधिग्रहित या असंगठित क्षेत्र को नया ढांचा देकर राज्य का दर्जा देना।",
+          "duration_seconds": 14.0,
+          "asset_type": "image",
+          "visual_description": "Isometric educational comparison diagram contrasting 'Admit' (pre-existing organized territory entering Union, e.g. Sikkim) versus 'Establish' (creating a new state out of unorganized acquired territory).",
+          "search_queries": [
+            "Admit vs Establish new states diagram",
+            "Article 2 legal terms infographic",
+            "Constitutional comparison 3D diagram"
+          ],
+          "preferred_sources": [
+            "India Code",
+            "Constitution of India Net"
+          ],
+          "fallback_queries": [
+            "Article 2 admission establishment graphic",
+            "Constitutional law comparison chart"
+          ],
+          "motion": "Subtle horizontal split-screen pan",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Admit vs Establish new states diagram",
+      "alternate_search_queries": [
+        "Article 2 legal terms infographic",
+        "Constitutional comparison 3D diagram"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "चौथा कानूनी वाक्यांश है— 'ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे' (on such terms and conditions as it thinks fit):\nयह संसद को नए राज्य के प्रवेश के समय उसकी राजनीतिक, प्रशासनिक और संवैधानिक शर्तों को तय करने की व्यापक विवेकाधीन शक्ति देता है।",
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "चौथा कानूनी वाक्यांश है— 'ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे' (on such terms and conditions as it thinks fit): यह संसद को नए राज्य के प्रवेश के समय उसकी राजनीतिक, प्रशासनिक और संवैधानिक शर्तों को तय करने की व्यापक विवेकाधीन शक्ति देता है।",
+          "duration_seconds": 9.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic 3D concept art showing balancing scales representing constitutional terms and conditions set by Parliament for admitting a new state.",
+          "search_queries": [
+            "Constitutional terms and conditions graphic",
+            "Parliament discretionary power 3D art",
+            "Article 2 conditions infographic"
+          ],
+          "preferred_sources": [
+            "Supreme Court Judgment",
+            "India Code"
+          ],
+          "fallback_queries": [
+            "Legal terms and conditions icon 3D",
+            "Parliamentary power graphic"
+          ],
+          "motion": "Subtle floating tilt",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constitutional terms and conditions graphic",
+      "alternate_search_queries": [
+        "Parliament discretionary power 3D art",
+        "Article 2 conditions infographic"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यहाँ अनुच्छेद 2 और अनुच्छेद 3 के बीच का अंतर समझना भी अत्यंत आवश्यक है।\nअनुच्छेद 2 उन क्षेत्रों या राज्यों से संबंधित है जो वर्तमान में भारत संघ के भाग नहीं हैं, यानी जो बाहरी या विदेशी क्षेत्र हैं। वहीं, अनुच्छेद 3 भारत के मौजूदा राज्यों के पुनर्गठन, सीमाओं में बदलाव, नाम परिवर्तन या मौजूदा राज्यों को विभाजित कर नए राज्य बनाने की प्रक्रिया से संबंधित है।",
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "यहाँ अनुच्छेद 2 और अनुच्छेद 3 के बीच का अंतर समझना भी अत्यंत आवश्यक है। अनुच्छेद 2 उन क्षेत्रों या राज्यों से संबंधित है जो वर्तमान में भारत संघ के भाग नहीं हैं, यानी जो बाहरी या विदेशी क्षेत्र हैं। वहीं, अनुच्छेद 3 भारत के मौजूदा राज्यों के पुनर्गठन, सीमाओं में बदलाव, नाम परिवर्तन या मौजूदा राज्यों को विभाजित कर नए राज्य बनाने की प्रक्रिया से संबंधित है।",
+          "duration_seconds": 12.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D educational split infographic comparing Article 2 (external/new territories entering Union) versus Article 3 (internal reorganization of existing states).",
+          "search_queries": [
+            "Article 2 vs Article 3 comparison chart",
+            "Indian Constitution Part 1 infographic",
+            "States reorganization diagram 3D"
+          ],
+          "preferred_sources": [
+            "India Code",
+            "Constituent Assembly Debates"
+          ],
+          "fallback_queries": [
+            "Article 2 and 3 difference graphic",
+            "Constitutional articles comparison"
+          ],
+          "motion": "Slow vertical pan from Article 2 section to Article 3 section",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Article 2 vs Article 3 comparison chart",
+      "alternate_search_queries": [
+        "Indian Constitution Part 1 infographic",
+        "States reorganization diagram 3D"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "अब आइए इसकी ऐतिहासिक पृष्ठभूमि और संविधान सभा की बहस पर नज़र डालते हैं।\nसंविधान सभा में प्रारूप अनुच्छेद 2 (Draft Article 2) पर मुख्य चर्चा 17 नवंबर 1948 को हुई थी। चर्चा के दौरान कुछ सदस्यों, जैसे नज़ीरुद्दीन अहमद, ने सुझाव दिया था कि अनुच्छेद 2 और 3 को मिलाकर एक कर दिया जाए। श्री एच.वी. कामथ ने 'संसद' शब्द की जगह 'संघ की संसद' लिखने का प्रस्ताव रखा था। परंतु गहन विचार-विमर्श के बाद डॉ. बी.आर. अंबेडकर और संविधान सभा ने प्रारूप अनुच्छेद 2 को बिना किसी बदलाव के स्वीकार कर लिया। 17 नवंबर 1948 को यह अनुच्छेद संविधान का हिस्सा बन गया।",
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "अब आइए इसकी ऐतिहासिक पृष्ठभूमि और संविधान सभा की बहस पर नज़र डालते हैं। संविधान सभा में प्रारूप अनुच्छेद 2 (Draft Article 2) पर मुख्य चर्चा 17 नवंबर 1948 को हुई थी। चर्चा के दौरान कुछ सदस्यों, जैसे नज़ीरुद्दीन अहमद, ने सुझाव दिया था कि अनुच्छेद 2 और 3 को मिलाकर एक कर दिया जाए। श्री एच.वी. कामथ ने 'संसद' शब्द की जगह 'संघ की संसद' लिखने का प्रस्ताव रखा था। परंतु गहन विचार-विमर्श के बाद डॉ. बी.आर. अंबेडकर और संविधान सभा ने प्रारूप अनुच्छेद 2 को बिना किसी बदलाव के स्वीकार कर लिया। 17 नवंबर 1948 को यह अनुच्छेद संविधान का हिस्सा बन गया।",
+          "duration_seconds": 15.0,
+          "asset_type": "image",
+          "visual_description": "Stylized vintage editorial illustration of the Constituent Assembly hall in 1948 with members deliberating on draft constitutional articles under a warm sepia tone.",
+          "search_queries": [
+            "Constituent Assembly debate 1948 illustration",
+            "Draft Constitution discussion 1948 art",
+            "Constitutional assembly historical graphic"
+          ],
+          "preferred_sources": [
+            "Constituent Assembly Debates Volume VII",
+            "Constitution of India Net"
+          ],
+          "fallback_queries": [
+            "Constituent Assembly hall illustration",
+            "1948 constitution framing graphic"
+          ],
+          "motion": "Subtle zoom into document papers on desk",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constituent Assembly debate 1948 illustration",
+      "alternate_search_queries": [
+        "Draft Constitution discussion 1948 art",
+        "Constitutional assembly historical graphic"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "अब आइए सत्यापित संशोधन इतिहास को समझते हैं:\nहालाँकि अनुच्छेद 2 के अपने पाठ में कोई संशोधन नहीं हुआ, लेकिन सिक्किम के एकीकरण के समय इससे जुड़ा एक महत्वपूर्ण संवैधानिक घटनाक्रम हुआ।\nसिक्किम के लोगों की आकांक्षाओं को देखते हुए संसद ने 'संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974' पारित किया, जो 1 मार्च 1975 से प्रभावी हुआ। इसके द्वारा संविधान में एक नया अनुच्छेद 2A (Article 2A) और दसवीं अनुसूची जोड़ी गई, जिसके तहत सिक्किम को भारत के साथ एक 'सहयोगी राज्य' (Associate State) का दर्जा दिया गया।\nलेकिन इसके तुरंत बाद, सिक्किम विधानसभा के प्रस्ताव और जनमत संग्रह के आधार पर, संसद ने 'संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975' पारित किया। 26 अप्रैल 1975 से प्रभावी इस अधिनियम द्वारा सिक्किम को प्रथम अनुसूची के तहत भारत का 22वाँ पूर्ण राज्य बना दिया गया, और अनुच्छेद 2A तथा तत्कालीन दसवीं अनुसूची का लोप (Omitted) कर दिया गया।",
+      "shots": [
+        {
+          "shot_id": "s8_shot1",
+          "script_text": "अब आइए सत्यापित संशोधन इतिहास को समझते हैं: हालाँकि अनुच्छेद 2 के अपने पाठ में कोई संशोधन नहीं हुआ, लेकिन सिक्किम के एकीकरण के समय इससे जुड़ा एक महत्वपूर्ण संवैधानिक घटनाक्रम हुआ। सिक्किम के लोगों की आकांक्षाओं को देखते हुए संसद ने 'संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974' पारित किया, जो 1 मार्च 1975 से प्रभावी हुआ। इसके द्वारा संविधान में एक नया अनुच्छेद 2A (Article 2A) और दसवीं अनुसूची जोड़ी गई, जिसके तहत सिक्किम को भारत के साथ एक 'सहयोगी राज्य' (Associate State) का दर्जा दिया गया। लेकिन इसके तुरंत बाद, सिक्किम विधानसभा के प्रस्ताव और जनमत संग्रह के आधार पर, संसद ने 'संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975' पारित किया। 26 अप्रैल 1975 से प्रभावी इस अधिनियम द्वारा सिक्किम को प्रथम अनुसूची के तहत भारत का 22वाँ पूर्ण राज्य बना दिया गया, और अनुच्छेद 2A तथा तत्कालीन दसवीं अनुसूची का लोप (Omitted) कर दिया गया।",
+          "duration_seconds": 18.0,
+          "asset_type": "image",
+          "visual_description": "Authentic article-page screenshot of section 1 of the Constitution (Thirty-fifth Amendment) Act, 1974 and Thirty-sixth Amendment Act, 1975 PDFs from legislative.gov.in showing official statutory titles regarding Sikkim integration.",
+          "search_queries": [
+            "Constitution Thirty fifth Amendment Act 1974 PDF page 1",
+            "Constitution Thirty sixth Amendment Act 1975 PDF page 1",
+            "Sikkim integration constitutional amendment official document"
+          ],
+          "preferred_sources": [
+            "Legislative Department",
+            "India Code"
+          ],
+          "fallback_queries": [
+            "Thirty fifth Amendment Act Sikkim screenshot",
+            "Thirty sixth Amendment Act Sikkim PDF"
+          ],
+          "motion": "Subtle vertical scroll across amendment title headings",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constitution Thirty fifth Amendment Act 1974 PDF page 1",
+      "alternate_search_queries": [
+        "Constitution Thirty sixth Amendment Act 1975 PDF page 1",
+        "Sikkim integration constitutional amendment official document"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "अनुच्छेद 2 के तहत संसद की शक्तियों पर सर्वोच्च न्यायालय की क्या व्याख्या है?\nइस संबंध में सबसे ऐतिहासिक मामला है— 'आर.सी. पौड्याल बनाम भारत संघ' (R.C. Poudyal v. Union of India, 1993)।\nइस मामले में सुप्रीम कोर्ट की संविधान पीठ के सामने यह सवाल उठा कि क्या अनुच्छेद 2 के तहत संसद द्वारा नए राज्य के प्रवेश पर लगाई जाने वाली शर्तें असीमित हैं?\nउच्चतम न्यायालय ने 10 फरवरी 1993 को दिए अपने ऐतिहासिक फैसले में स्पष्ट किया कि हालाँकि अनुच्छेद 2 के अंतर्गत संसद को शर्तें तय करने की व्यापक शक्ति प्राप्त है, लेकिन यह शक्ति निरंकुश या असीमित नहीं है। संसद ऐसी शर्तें नहीं थोप सकती जो भारतीय संविधान के मूलभूत सिद्धांतों (Basic Structure) जैसे कि लोकतंत्र, धर्मनिरपेक्षता या कानून के शासन का उल्लंघन करती हों।",
+      "shots": [
+        {
+          "shot_id": "s9_shot1",
+          "script_text": "अनुच्छेद 2 के तहत संसद की शक्तियों पर सर्वोच्च न्यायालय की क्या व्याख्या है? इस संबंध में सबसे ऐतिहासिक मामला है— 'आर.सी. पौड्याल बनाम भारत संघ' (R.C. Poudyal v. Union of India, 1993)। इस मामले में सुप्रीम कोर्ट की संविधान पीठ के सामने यह सवाल उठा कि क्या अनुच्छेद 2 के तहत संसद द्वारा नए राज्य के प्रवेश पर लगाई जाने वाली शर्तें असीमित हैं? उच्चतम न्यायालय ने 10 फरवरी 1993 को दिए अपने ऐतिहासिक फैसले में स्पष्ट किया कि हालाँकि अनुच्छेद 2 के अंतर्गत संसद को शर्तें तय करने की व्यापक शक्ति प्राप्त है, लेकिन यह शक्ति निरंकुश या असीमित नहीं है। संसद ऐसी शर्तें नहीं थोप सकती जो भारतीय संविधान के मूलभूत सिद्धांतों (Basic Structure) जैसे कि लोकतंत्र, धर्मनिरपेक्षता या कानून के शासन का उल्लंघन करती हों।",
+          "duration_seconds": 16.0,
+          "asset_type": "image",
+          "visual_description": "Authentic article-page screenshot of page 5 of the Supreme Court judgment in R.C. Poudyal v. Union of India (1993) highlighting the ruling on constitutional limitations of Parliament's power under Article 2.",
+          "search_queries": [
+            "RC Poudyal v Union of India 1993 judgment PDF page 5",
+            "Supreme Court judgment Article 2 limitations screenshot",
+            "RC Poudyal judgment document page"
+          ],
+          "preferred_sources": [
+            "Supreme Court of India Judis",
+            "Legislative Department"
+          ],
+          "fallback_queries": [
+            "RC Poudyal v Union of India judgment screenshot",
+            "Supreme Court Article 2 PDF"
+          ],
+          "motion": "Slow zoom-in on the highlighted court ruling paragraph",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "RC Poudyal v Union of India 1993 judgment PDF page 5",
+      "alternate_search_queries": [
+        "Supreme Court judgment Article 2 limitations screenshot",
+        "RC Poudyal judgment document page"
+      ]
+    },
+    {
+      "scene_no": 10,
+      "narration_excerpt": "अंत में, आम नागरिकों के दृष्टिकोण से अनुच्छेद 2 का क्या महत्व है?\nजब अनुच्छेद 2 के तहत कोई नया क्षेत्र भारत में शामिल होता है, तो वहाँ के निवासियों को स्वतः भारत की नागरिकता और संविधान के भाग 3 के तहत मौलिक अधिकारों की पूर्ण सुरक्षा मिलती है। उन्हें भारतीय संसद और राज्य विधायिका में लोकतांत्रिक प्रतिनिधित्व प्राप्त होता है, जिससे वे देश के मुख्यधारा के शासन और विकास का हिस्सा बनते हैं।\n\nआशा है कि इस विस्तृत चर्चा से आपको अनुच्छेद 2 का कानूनी, ऐतिहासिक और व्यावहारिक अर्थ पूरी तरह स्पष्ट हो गया होगा। धन्यवाद!",
+      "shots": [
+        {
+          "shot_id": "s10_shot1",
+          "script_text": "अंत में, आम नागरिकों के दृष्टिकोण से अनुच्छेद 2 का क्या महत्व है? जब अनुच्छेद 2 के तहत कोई नया क्षेत्र भारत में शामिल होता है, तो वहाँ के निवासियों को स्वतः भारत की नागरिकता और संविधान के भाग 3 के तहत मौलिक अधिकारों की पूर्ण सुरक्षा मिलती है। उन्हें भारतीय संसद और राज्य विधायिका में लोकतांत्रिक प्रतिनिधित्व प्राप्त होता है, जिससे वे देश के मुख्यधारा के शासन और विकास का हिस्सा बनते हैं। आशा है कि इस विस्तृत चर्चा से आपको अनुच्छेद 2 का कानूनी, ऐतिहासिक और व्यावहारिक अर्थ पूरी तरह स्पष्ट हो गया होगा। धन्यवाद!",
+          "duration_seconds": 15.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D educational infographic concept art showing Indian citizenship, Fundamental Rights (Part III), and democratic representation as benefits for residents of newly integrated regions.",
+          "search_queries": [
+            "Indian citizenship and fundamental rights 3D graphic",
+            "Democratic representation infographic Constitution",
+            "Citizen rights integration 3D art"
+          ],
+          "preferred_sources": [
+            "India Code",
+            "Constituent Assembly Debates"
+          ],
+          "fallback_queries": [
+            "Fundamental rights and citizenship graphic",
+            "Indian Constitution citizen representation 3D"
+          ],
+          "motion": "Subtle upward pan towards glowing Indian emblem symbol",
+          "overlay_text": ""
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Indian citizenship and fundamental rights 3D graphic",
+      "alternate_search_queries": [
+        "Democratic representation infographic Constitution",
+        "Citizen rights integration 3D art"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Indian Constitution Part 1 isometric",
+    "India Code Constitution PDF page 2",
+    "Parliament law making 3D infographic",
+    "Admit vs Establish new states diagram",
+    "Constitutional terms and conditions graphic",
+    "Article 2 vs Article 3 comparison chart",
+    "Constituent Assembly debate 1948 illustration",
+    "Constitution Thirty fifth Amendment Act 1974 PDF page 1",
+    "RC Poudyal v Union of India 1993 judgment PDF page 5",
+    "Indian citizenship and fundamental rights 3D graphic"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

@@ -126,9 +126,10 @@ def capture_evidence_passages(passages, output_dir):
         quote = _norm(item["exact_quote"])
         name = _safe_name(index, item)
         raw = None
-        final_url = response.url
+        final_url = url
         locator_label = str(item["locator"])
         response = _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10)
+        final_url = response.url
         content_type = response.headers.get("content-type", "").lower()
         # Trust the received document, not the original filename: India Code may
         # redirect a .pdf URL to an official HTML Constitution page.

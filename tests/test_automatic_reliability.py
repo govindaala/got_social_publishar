@@ -47,12 +47,13 @@ class AutomaticReliabilityTests(unittest.TestCase):
         source = PIPELINE.read_text(encoding="utf-8")
         self.assertIn("GITHUB_RUN_ID", source)
         self.assertIn("temporary.replace(local)", source)
-        self.assertIn("political-reel-checkpoints", source)
+        self.assertIn("constitution-series-checkpoints", source)
 
     def test_topic_history_write_failure_does_not_discard_approved_script(self):
         source = function_source("discover_unique_script")
-        self.assertIn("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT", source)
-        self.assertIn('save_checkpoint("approved_script"', source)
+        self.assertIn("record_topic_selection(approved)", source)
+        self.assertIn('save_checkpoint("constitution_approved_lesson"', source)
+        self.assertIn("CONSTITUTION_LESSON_REGISTERED", PIPELINE.read_text(encoding="utf-8"))
 
     def test_history_branch_is_not_main(self):
         source = PIPELINE.read_text(encoding="utf-8")
@@ -64,7 +65,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         prepare = workflow.split("  image-generation:", 1)[0]
         self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", prepare)
         self.assertNotIn("NVIDIA_API_KEY", prepare)
-        self.assertIn("GITHUB_CHECKPOINT_BRANCH: political-reel-checkpoints", prepare)
+        self.assertIn("GITHUB_CHECKPOINT_BRANCH: constitution-series-checkpoints", prepare)
         self.assertIn("GITHUB_RUN_ID: ${{ github.run_id }}", prepare)
         self.assertNotIn("timeout-minutes: 90", prepare)
 
@@ -74,13 +75,13 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertIn("  voice-generation:\n    needs: [prepare, submit-kaggle]", workflow)
         self.assertIn("  render:\n    needs: [prepare, image-generation, voice-generation]", workflow)
 
-    def test_political_editorial_scope_excludes_opposition(self):
+    def test_constitution_editorial_scope_is_nonpartisan_and_legally_careful(self):
         source = PIPELINE.read_text(encoding="utf-8")
-        self.assertIn("EXCLUDE Indian opposition parties and opposition leaders", source)
-        self.assertIn("हास्य-व्यंग्य", source)
-        self.assertIn("सत्ता को आईना दिखाना", source)
-        self.assertIn("published_political_topics.json", source)
-        self.assertNotIn("published_science_topics.json", source)
+        self.assertIn("Non-partisan constitutional education", source)
+        self.assertIn("court-held unconstitutionality", source)
+        self.assertIn("Constitution of India Article", source)
+        self.assertNotIn("BJP-led", source)
+        self.assertNotIn("हास्य-व्यंग्य", source)
 
 
 if __name__ == "__main__":

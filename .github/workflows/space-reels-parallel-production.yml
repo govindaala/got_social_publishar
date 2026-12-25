@@ -34,7 +34,7 @@ jobs:
       - name: Preflight both isolated Kaggle notebooks and runner before any GPU request
         run: |
           set -euo pipefail
-          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py constitution_series.py scripts/run_kaggle_notebook.py
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py scripts/run_kaggle_notebook.py
           python - <<'PY'
           import ast,json,pathlib
           expected={
@@ -178,6 +178,7 @@ jobs:
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_PROGRESS_BRANCH: rebuild/constitution-series
+          GITHUB_HISTORY_BRANCH: rebuild/constitution-series
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg

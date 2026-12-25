@@ -62,6 +62,17 @@ jobs:
           PY
       - name: Run repository regression tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Build and verify the complete official provision registry (CPU only)
+        run: |
+          set -euo pipefail
+          python scripts/build_constitution_registry.py
+          python - <<'PY'
+          import series_publication as p
+          r=p.load_registry()
+          print("OFFICIAL_REGISTRY_VALIDATION_PASS:",len(r["sequence"]),
+                "active=",sum(x["status"]=="active" for x in r["sequence"]),
+                "omitted=",sum(x["status"]=="omitted" for x in r["sequence"]))
+          PY
       - name: Verify FFmpeg and subtitle filter availability
         run: |
           ffmpeg -hide_banner -filters | grep -E ' subtitles '

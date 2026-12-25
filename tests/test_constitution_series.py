@@ -77,15 +77,28 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
     def test_research_prompt_tracks_queries_and_new_source_yield(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         for marker in (
-            "ANTI-REPETITION RULES",
-            "KNOWN SOURCE URLS",
-            "query_log",
-            "new_source_count",
-            "zero new source URLs",
-            "_filter_unseen_queries",
-            "_new_source_results",
+            "ANTI-REPETITION RULES", "KNOWN SOURCE URLS", "OPEN WEB DISCOVERY",
+            "recommended_websites", "LiveLaw", "browser-extracted text", "query_log",
+            "new_source_count", "zero new source URLs", "_filter_unseen_queries",
+            "_new_source_results", "extract_source_texts",
         ):
             self.assertIn(marker, source)
+
+    def test_quote_matching_normalizes_whitespace_only(self):
+        from constitution_series import _normalized_quote_text
+        quote = "Article 2\\nThe Parliament may by law admit"
+        source = "Article 2   The Parliament may\\nby law admit"
+        self.assertIn(_normalized_quote_text(quote), _normalized_quote_text(source))
+        self.assertNotIn(_normalized_quote_text("The Parliament shall by law admit"),
+                         _normalized_quote_text(source))
+
+    def test_gemini_website_suggestions_become_domain_scoped_searches(self):
+        from constitution_series import _website_followup_queries
+        result = _website_followup_queries([{
+            "domain": "livelaw.in", "rationale": "case report",
+            "gap": "Article 2 debate", "suggested_query": "Constituent Assembly debate Article 2",
+        }, {"domain": "https://bad.example/path", "suggested_query": "ignore"}])
+        self.assertEqual(result, ["site:livelaw.in Constituent Assembly debate Article 2 Article 2 debate"])
 
     def test_narration_has_no_fixed_word_count_limit(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")

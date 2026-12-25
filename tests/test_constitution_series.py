@@ -34,6 +34,16 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("history = []  # Constitution progress is tracked separately", source)
         self.assertNotIn("history = base.load_published_history()", source)
 
+    def test_article_completion_requires_cumulative_required_dimensions(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        for key in ("official_current_text", "clause_explanation", "historical_background",
+                    "verified_amendment_history", "relevant_case_law", "citizen_examples",
+                    "source_traceability"):
+            self.assertIn(key, source)
+        self.assertIn("cumulative_coverage.update", source)
+        self.assertIn('draft["article_complete"] = not missing_dimensions', source)
+        self.assertIn('state["draft_episode"] = None', source)
+
     def test_render_dimensions_are_landscape_3_2(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         self.assertIn('(video.get("width"),video.get("height"))!=(1620,1080)', source)

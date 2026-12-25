@@ -1,4 +1,4 @@
-name: CPU-only visual pipeline validation
+name: CPU-only Constitution 3:2 pipeline validation
 on:
   pull_request:
     paths:

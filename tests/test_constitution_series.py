@@ -92,6 +92,24 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertNotIn(_normalized_quote_text("The Parliament shall by law admit"),
                          _normalized_quote_text(source))
 
+    def test_quote_verification_accepts_exact_match_in_either_source_version(self):
+        from constitution_series import _quote_matches_source
+        quote = "The Parliament may by law admit into the Union, or establish, new States"
+        record = {
+            "browser_text": "A short, incomplete browser extraction with no quoted passage.",
+            "text": "Constitution text: " + quote + ". Additional source material.",
+        }
+        self.assertTrue(_quote_matches_source(record, quote))
+        record["text"] = "Constitution text: The Parliament shall by law admit into the Union, or establish, new States."
+        self.assertFalse(_quote_matches_source(record, quote))
+
+    def test_quote_verification_does_not_accept_short_or_reworded_quotes(self):
+        from constitution_series import _quote_matches_source
+        source = "The Parliament may by law admit into the Union, or establish, new States"
+        self.assertFalse(_quote_matches_source({"text": source}, "The Parliament may by law"))
+        self.assertFalse(_quote_matches_source({"text": source},
+                         "The Parliament shall by law admit into the Union, or establish, new States"))
+
     def test_gemini_website_suggestions_become_domain_scoped_searches(self):
         from constitution_series import _website_followup_queries
         result = _website_followup_queries([{

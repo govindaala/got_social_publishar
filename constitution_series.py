@@ -113,8 +113,8 @@ def build_article_episode(history=None):
           "gaps (array), contradictions (array), amendment_findings (array), case_law_findings (array), "
           "followup_exa_queries (array of precise searches), research_complete (boolean). "
           "Do not mark complete if any material legal claim lacks primary-source support. "
-          "Never invent citations, cases, amendment effects or paragraph numbers.\nSOURCES:\n"
-          + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)\n          + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)\n          + "\\nVERIFIED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
+          "Never invent citations, cases, amendment effects or paragraph numbers.\\nSOURCES:\\n"
+          + json.dumps(research, ensure_ascii=False))
         review, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_1_REVIEW", task="legal_research")
         for field in ("verified_claims","gaps","contradictions","followup_exa_queries"):
             if not isinstance(review.get(field), list):

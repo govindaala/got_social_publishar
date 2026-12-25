@@ -104,7 +104,9 @@ def build_article_episode(history=None):
         state["research"] = research
         sha = save_state(state, sha)
     # Independent legal gap review drives further Exa searches; Gemini never claims it searched.
-    for cycle in range(int(research.get("cycle", 1)), 5):
+    first_cycle = max(1, int(research.get("cycle", 1)))
+    for review_attempt in range(4):
+        cycle = first_cycle + review_attempt
         prompt = ("ROLE: Independent Indian constitutional-law research auditor. Article 1 only. "
           "Use exclusively the supplied Exa source records; do not browse or fill gaps from memory. "
           "Check official current text, historical text, exact amendment history affecting Article 1 (not merely Schedule I), "

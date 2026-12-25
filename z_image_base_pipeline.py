@@ -126,40 +126,121 @@ def get_json(url: str, **kwargs):
 
 
 def choose_political_scope(history: list[dict] | None = None) -> dict:
-    """Rotate political issue areas; opposition parties and leaders are out of scope."""
-    areas = [
-        "foreign media coverage of Indian central government policies, decisions and administration",
-        "foreign reporting on BJP-governed state government policies, controversies and administration",
-        "foreign editorials, satire, cartoons and TV discussions about political parties or governments",
-        "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy",
-    ]
-    recent = [str(x.get("research_scope", "")) for x in (history or []) if isinstance(x, dict)]
-    eligible = [x for x in areas if not recent or x != recent[-1]]
-    return {"research_scope": random.SystemRandom().choice(eligible or areas)}
+    """Select the first incomplete Constitution Article from the durable progress cursor."""
+    progress_path = ROOT / CONSTITUTION_PROGRESS_FILE
+    progress = {}
+    if progress_path.is_file():
+        try:
+            progress = json.loads(progress_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise RuntimeError("Constitution progress file is unreadable; refusing to guess the Article cursor.") from exc
+    article = int(progress.get("current_article") or 1)
+    if article < 1 or article > 395:
+        raise RuntimeError(f"Invalid Constitution Article cursor: {article}")
+    return {
+        "article_number": article,
+        "current_lesson_id": progress.get("current_lesson_id") or f"article-{article}-original-text",
+        "progress_status": progress.get("status", "not_started"),
+        "progress": progress,
+        "research_scope": f"Constitution of India Article {article}: current text, amendments, case law and real-world application"
+    }
+
 
 def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | None = None) -> dict:
+    """Run several Exa searches for one Article; targeted follow-ups are a separate reusable operation."""
     key = os.getenv("EXA_AI", "").strip()
-    if not key: raise RuntimeError("EXA_AI is missing; Exa is required for political-media research.")
-    excluded=[]
-    for item in (excluded_topics or []):
-        if isinstance(item,dict):
-            excluded.append(" | ".join(str(v) for v in [item.get("title",""),item.get("topic",""),*(item.get("source_urls") or [])[:3]] if v))
-        else: excluded.append(str(item))
-    scope=(selected_branch or {}).get("research_scope","foreign coverage of political parties or governments in India")
-    query=(f"Find recent foreign media coverage about {scope}. Focus ONLY on BJP-led Union government and BJP-governed Indian state governments: policies, decisions, announcements, political events, claims, administration and controversies. Include foreign newspapers, broadcasters, editorials, interviews, TV discussions, political cartoons and satire, plus remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy. EXCLUDE Indian opposition parties and opposition leaders as research subjects; do not make them the story. Prefer original reporting and primary statements. Preserve outlet, author, publication date and direct URL. Distinguish reporting, opinion, satire and official remarks. Current date: "+date.today().isoformat()+". Do not repeat these topics or URLs: "+"; ".join(excluded[-35:]))
-    payload={"query":query,"type":"auto","numResults":12,"contents":{"text":{"maxCharacters":2200}}}
-    last=None
-    for attempt in range(3):
-        try:
-            response=SESSION.post(EXA_SEARCH,json=payload,headers={"x-api-key":key,"Content-Type":"application/json"},timeout=60)
-            response.raise_for_status()
-            results=response.json().get("results",[])
-            if not results: raise RuntimeError("Exa returned no relevant foreign-media results.")
-            return {"results":[{"title":x.get("title",""),"url":x.get("url",""),"published_date":x.get("publishedDate"),"text":(x.get("text") or "")[:2200]} for x in results[:12]],"excluded_recent_topics":excluded[-35:],"selected_branch":selected_branch or {},"editorial_scope":"BJP-led central and state governments only; opposition excluded"}
-        except Exception as exc:
-            last=exc; print("EXA_POLITICAL_RESEARCH_RETRY:",attempt+1,type(exc).__name__,str(exc)[:180],flush=True)
-            if attempt<2: time.sleep(10)
-    raise RuntimeError("Exa political-media research failed after 3 attempts.") from last
+    if not key:
+        raise RuntimeError("EXA_AI is missing; Exa is required for Constitution primary-source research.")
+    scope = selected_branch or choose_political_scope()
+    article = int(scope.get("article_number") or 1)
+    exclusions = json.dumps((excluded_topics or [])[-80:], ensure_ascii=False)[:12000]
+    queries = [
+        f'Official current Constitution of India text Article {article} clauses provisos explanations Legislative Department India',
+        f'Constitution of India Article {article} amendment history Constitutional Amendment Acts Gazette exact changes commencement',
+        f'Supreme Court of India High Courts landmark judgments interpreting Article {article} case citation paragraphs holding',
+        f'India real world examples Article {article} constitutional rights government action administration official records',
+        f'Article {article} Constitution of India legal controversies counterarguments later judgments overruling status'
+    ]
+    batches = []
+    for index, query in enumerate(queries, 1):
+        payload = {"query": query + "\nDo not repeat these previously covered lessons or sources: " + exclusions,
+                   "type": "auto", "numResults": 10,
+                   "contents": {"text": {"maxCharacters": 3500}}}
+        last = None
+        for attempt in range(1, 4):
+            try:
+                response = SESSION.post(EXA_SEARCH, json=payload,
+                    headers={"x-api-key": key, "Content-Type": "application/json"}, timeout=60)
+                response.raise_for_status()
+                raw = response.json().get("results", [])
+                if not raw:
+                    raise RuntimeError("Exa returned no results for this research category.")
+                results = [{"title": x.get("title", ""), "url": x.get("url", ""),
+                    "published_date": x.get("publishedDate"), "text": (x.get("text") or "")[:3500],
+                    "search_query": query, "research_category": ["official_text","amendments","judgments","real_world_examples","counter_evidence"][index-1]}
+                    for x in raw]
+                batches.append({"query": query, "results": results})
+                print("EXA_CONSTITUTION_SEARCH_BATCH:", index, "category=", results[0]["research_category"],
+                      "results=", len(results), flush=True)
+                break
+            except Exception as exc:
+                last = exc
+                print("EXA_CONSTITUTION_SEARCH_RETRY:", index, attempt, type(exc).__name__, str(exc)[:180], flush=True)
+                if attempt < 3:
+                    time.sleep(10)
+        else:
+            print("EXA_CONSTITUTION_SEARCH_CATEGORY_UNAVAILABLE:", index, type(last).__name__, str(last)[:160], flush=True)
+    combined = {}
+    for batch in batches:
+        for item in batch["results"]:
+            url = str(item.get("url") or "").strip()
+            key_url = url.casefold().split("#",1)[0].rstrip("/")
+            if key_url:
+                combined.setdefault(key_url, item)
+    if not combined:
+        raise RuntimeError(f"Exa found no usable evidence for Constitution Article {article}.")
+    return {
+        "results": list(combined.values()),
+        "search_batches": batches,
+        "selected_branch": scope,
+        "article_number": article,
+        "editorial_scope": "Non-partisan constitutional education; distinguish legal findings from allegations and unresolved disputes",
+        "previously_covered_lessons": excluded
+    }
+
+
+def exa_followup_search(queries: list[str], research: dict, round_number: int = 1) -> dict:
+    """Search again whenever Gemini identifies missing legal evidence or a source citation."""
+    key = os.getenv("EXA_AI", "").strip()
+    if not key:
+        raise RuntimeError("EXA_AI is missing during required follow-up research.")
+    article = int(research.get("article_number") or 1)
+    batches = research.setdefault("search_batches", [])
+    seen = {str(x.get("url","")).casefold().split("#",1)[0].rstrip("/")
+            for x in research.get("results",[]) if isinstance(x,dict)}
+    added = []
+    for query in list(dict.fromkeys(str(q).strip() for q in queries if str(q).strip()))[:8]:
+        payload = {"query": f"Constitution of India Article {article}: {query}",
+                   "type": "auto", "numResults": 10,
+                   "contents": {"text": {"maxCharacters": 4000}}}
+        response = SESSION.post(EXA_SEARCH, json=payload,
+            headers={"x-api-key": key, "Content-Type": "application/json"}, timeout=60)
+        response.raise_for_status()
+        results = []
+        for x in response.json().get("results", []):
+            url = str(x.get("url") or "").strip()
+            norm = url.casefold().split("#",1)[0].rstrip("/")
+            if not url or norm in seen:
+                continue
+            seen.add(norm)
+            item = {"title":x.get("title",""),"url":url,"published_date":x.get("publishedDate"),
+                    "text":(x.get("text") or "")[:4000],"search_query":query,
+                    "research_category":"targeted_follow_up","follow_up_round":round_number}
+            results.append(item); added.append(item)
+        batches.append({"query":query,"round":round_number,"results":results})
+        print("EXA_CONSTITUTION_FOLLOWUP:",round_number,"query=",query[:130],"new_results=",len(results),flush=True)
+    research.setdefault("results", []).extend(added)
+    return research
 
 def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -233,16 +314,31 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
             print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
 
 def review_research(research: dict) -> dict:
-    """Review foreign-media evidence, source type, context and government response."""
-    prompt=(
-      "You are the evidence editor for a Hindi political-satire newsroom. Use ONLY the supplied Exa results; never browse, fill gaps from memory, or invent facts, figures, dates, quotations, motives, reactions or government replies. The editorial subject is the BJP-led Union government and BJP-governed state governments: their policies, decisions, announcements, public claims, administration and exercise of power. Do not make Indian opposition parties or opposition leaders a research subject, protagonist, counter-target or storyline. Classify every source accurately as straight reporting, editorial/opinion, satire/cartoon, interview/TV discussion, foreign-government/leader statement, or international-organisation statement. Separate verifiable events and attributed claims from an outlet’s opinion, humour and speculation. Check the exact outlet, author where supplied, publication date, direct URL, context, quote attribution and whether a relevant government/subject response is actually present. Treat one outlet’s allegation as an allegation, not an established fact; identify corroboration gaps, contradictions and missing context. Mark an unavailable response as unavailable; never manufacture a “both sides” quote. Return strict JSON with supported_findings, uncertain_or_unverified, source_quality_notes, contradictions, source_classification, government_response_notes and safe_topic_angle. Each finding must be traceable to the supplied source title, URL, date or text.\nEXA RESULTS:\n"+json.dumps(research,ensure_ascii=False)
+    """Check legal evidence and explicitly request targeted Exa follow-up searches."""
+    prompt = (
+      "You are an independent constitutional-law research editor for a Hindi public-education series. "
+      "Audit ONLY the supplied source material. Do not answer from memory and do not invent constitutional wording, "
+      "amendment numbers, case citations, paragraph numbers, dates, holdings, statistics or quotations. "
+      "For Article " + str(research.get("article_number") or 1) + ", classify evidence into: exact_current_text, "
+      "amendments, judgments, real_world_examples, and unresolved_or_disputed. Distinguish a judicial holding of "
+      "unconstitutionality from a pending case, official finding, allegation, opinion or hypothetical. "
+      "For every legal proposition retain the exact source URL and the relevant extract. Identify missing primary "
+      "documents, cited cases not yet retrieved, missing commencement dates, later treatment/overruling and counter-evidence. "
+      "Return strict JSON with supported_findings, uncertain_or_unverified, source_quality_notes, contradictions, "
+      "amendment_records, judgment_records, real_world_examples, missing_research_queries (array of targeted Exa queries), "
+      "coverage_gaps (array), and article_completion_candidate (boolean). Only set article_completion_candidate true "
+      "if all discovered items are evidenced and no material coverage gap remains; this is not permission to advance the cursor.\n"
+      "RESEARCH PAYLOAD:\n" + json.dumps(research, ensure_ascii=False)[:50000]
     )
-    prompt += "\nWORKFLOW QUALITY RULES: Process the supplied payload in a fixed order: source inventory; source-type classification; claim extraction; corroboration and contradiction check; uncertainty register; editorial angle. Never infer source credibility from country or outlet reputation alone. Do not count duplicated wire copies as separate corroboration. For every supported finding, preserve a traceable URL and date. If the source text is insufficient, mark the claim uncertain rather than completing it from memory. Output concise evidence records, not hidden reasoning.\n";
-    review,model = _generate_json(prompt,"RESEARCH_REVIEW",task="research_review")
-    for key in ("supported_findings","uncertain_or_unverified","source_quality_notes","contradictions"):
-        if not isinstance(review.get(key),list): raise ValueError(f"Research review field {key} must be a list.")
-    review["model_used"]=model; research["model_review"]=review
-    print("POLITICAL_RESEARCH_REVIEW_VALIDATED:",model,flush=True)
+    review, model = _generate_json(prompt, "CONSTITUTION_RESEARCH_REVIEW", task="research_review")
+    for field in ("supported_findings","uncertain_or_unverified","source_quality_notes","contradictions",
+                  "amendment_records","judgment_records","real_world_examples","missing_research_queries","coverage_gaps"):
+        if not isinstance(review.get(field), list):
+            raise ValueError(f"Constitution research review field {field} must be a list.")
+    review["model_used"] = model
+    research["model_review"] = review
+    print("CONSTITUTION_RESEARCH_REVIEW_VALIDATED:", model,
+          "follow_up_queries=", len(review["missing_research_queries"]), flush=True)
     return research
 
 def _normal_topic(value: str) -> str:
@@ -301,30 +397,52 @@ def _topic_is_duplicate(topic: str, history: list[dict] | list[str],
 
 
 def make_script(research: dict, published_history: list[dict] | None = None) -> dict:
-    history=published_history or []
-    excluded=[{"topic":x.get("topic",""),"title":x.get("title",""),"source_urls":x.get("source_urls",[])} for x in history if isinstance(x,dict)]
-    prompt=(
-      "आप एक अनुभवी हिंदी राजनीतिक व्यंग्यकार, तथ्य-जाँच संपादक और स्वाभाविक कथावाचक हैं। आपका काम सत्ता को आईना दिखाना है—सरकार की जवाबदेही, नीतियों और सार्वजनिक दावों पर तीखा लेकिन तथ्य-आधारित हास्य-व्यंग्य लिखना। निशाना केवल BJP-नेतृत्व वाली केंद्र सरकार और BJP-शासित राज्य सरकारों की नीतियाँ, फैसले, घोषणाएँ, वादे, प्रशासनिक विरोधाभास और सत्ता का आचरण हों। भारतीय विपक्षी दलों या विपक्षी नेताओं को शोध-विषय, मुख्य पात्र, बराबर का निशाना या कहानी का केंद्र न बनाएं। उपलब्ध शोध और तथ्य-जाँच समीक्षा के बाहर कोई जानकारी न जोड़ें। सत्यापित तथ्य, किसी विदेशी मीडिया संस्थान की राय, व्यंग्य/कार्टून और किसी विदेशी नेता या संस्था का आधिकारिक कथन साफ-साफ अलग रखें। किसी आरोप को प्रमाणित तथ्य न बताएं; कोई उद्धरण, आँकड़ा, घटना, मंशा, प्रतिक्रिया या सरकारी जवाब न गढ़ें। सरकार या संबंधित पक्ष का जवाब स्रोत में उपलब्ध हो तभी संदर्भ सहित शामिल करें; नहीं हो तो “उपलब्ध स्रोतों में जवाब नहीं मिला” कहें। लेख का हास्य मौलिक, चुटीला और समझदार हो—सिर्फ गाली, व्यक्तिगत अपमान, नारा, प्रचार या खबर का सूखा सार नहीं। आम नागरिक के जीवन और सार्वजनिक हित से जुड़ा असर समझाएं, मगर स्रोत से बाहर का असर न गढ़ें। कम से कम 200 शब्द की सहज, बोलने योग्य हिंदी narration लिखें; अधिकतम शब्द-सीमा नहीं। शुरुआत किसी सवाल, “क्या आपको पता है” या “क्या आप जानते हैं” से बिल्कुल न करें। पहली पंक्ति में विषय की प्रमाणित विडंबना पर आधारित एक मौलिक, चुटीला और दृश्यात्मक कथन लिखें। पहले 2-3 वाक्यों में ठोस विरोधाभास, अप्रत्याशित तुलना या हल्के हास्य से दर्शक को बांधें। बीच में प्रमाणित तथ्य, आरोप और मीडिया-राय को साफ अलग रखें। अंत यादगार punchline या नागरिक-केंद्रित निष्कर्ष से करें; अनिवार्य सवाल न जोड़ें। देवनागरी और छोटे, स्वाभाविक वाक्य रखें। JSON fields: topic, title, narration, caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए गए शोध में मौजूद URLs), research_scope." +json.dumps(research,ensure_ascii=False)+"\nPreviously used topics: "+json.dumps(excluded[-80:],ensure_ascii=False)
+    article = int(research.get("article_number") or 1)
+    progress = research.get("selected_branch", {}).get("progress", {})
+    previous = (published_history or [])[-100:]
+    prompt = (
+      "आप भारतीय संविधान के शिक्षक, विधिक शोध-संपादक और सरल हिंदी कथावाचक हैं। यह भारतीय संविधान की क्रमबद्ध अध्ययन-श्रृंखला है। "
+      f"इस बार केवल अनुच्छेद {article} पढ़ाना है। अगले अनुच्छेद पर बिल्कुल न जाएँ। "
+      "दिए गए स्रोतों के बाहर कोई कानूनी तथ्य न जोड़ें। पहले अनुच्छेद का मूल वर्तमान पाठ और हर clause/proviso/explanation समझाएँ। "
+      "इस Article को एक ही वीडियो में समेटना जरूरी नहीं: इसके अलग-अलग coherent lessons बन सकते हैं। "
+      "हर lesson को lesson_id, article_number, lesson_title, coverage_type (original_text, clause_explanation, amendment, judgment, "
+      "real_world_example, dispute_or_violation_status, recap), coverage_item, and next_lesson_hint दें। "
+      "यदि संशोधन की बात हो तो Amendment Act number/name, year, exact change, commencement date और current status स्रोत से दें। "
+      "यदि केस की बात हो तो सही case name/citation, date, holding, relevant paragraph references और later treatment दें। "
+      "किसी सरकारी कार्रवाई को असंवैधानिक तभी कहें जब न्यायालय ने ऐसा घोषित किया हो; अन्यथा pending litigation, official finding, "
+      "documented event, allegation/opinion या hypothetical example के रूप में स्पष्ट वर्गीकृत करें। "
+      "नागरिक को सरल उदाहरणों से समझाएँ; कोई राजनीतिक व्यंग्य, दलगत पक्षधरता या व्यक्तिगत हमला नहीं। "
+      "स्वाभाविक बोली जाने वाली हिंदी में पर्याप्त व्याख्या दें, पर दोहराव करके शब्द न बढ़ाएँ। "
+      "पहली पंक्ति विषय-विशिष्ट और स्पष्ट हो; सामान्य 'क्या आप जानते हैं' से शुरुआत न करें। "
+      "JSON fields: topic, title, narration, caption, hashtags, seo_keywords, source_notes, source_urls, article_number, "
+      "lesson_id, lesson_title, coverage_type, coverage_item, next_lesson_hint, unresolved_questions. "
+      "source_urls केवल दिए गए शोध में मौजूद URLs हों।\n"
+      "PROGRESS AND PRIOR LESSONS:\n" + json.dumps(progress, ensure_ascii=False)[:14000] +
+      "\nPREVIOUS LESSONS TO AVOID REPEATING:\n" + json.dumps(previous, ensure_ascii=False)[:14000] +
+      "\nRESEARCH AND SOURCE EVIDENCE:\n" + json.dumps(research, ensure_ascii=False)[:42000]
     )
-    last=None
+    last = None
     for correction in range(3):
         try:
-            prompt += "\nWRITING QUALITY CONTROL: Before drafting, internally identify the strongest documented contradiction, the central public-interest consequence actually supported by evidence, and the single most memorable satirical metaphor. Draft from those anchors; do not expose private chain-of-thought. Use a natural spoken-Hindi rhythm: varied sentence lengths, concrete verbs, smooth transitions, restrained irony, and no bureaucratic phrasing. Do not pad to reach 200 words by repeating the same point. Prefer a coherent narrative arc over bullet-like facts. The first sentence must be declarative, specific to this story, and witty without distorting the evidence. If the evidence is weak or one-sided, narrow the claim rather than making the satire louder.\n";
-            obj,model = _generate_json(prompt,"SCRIPT",task="narration")
-            if any(not str(obj.get(k,"")).strip() for k in ("topic","title","narration","caption")): raise ValueError("Required script fields missing.")
-            if len(obj["narration"].split())<200: raise ValueError("Constitution learning narration must contain at least 200 words.")
-            sentences=[x.strip() for x in re.split(r"(?<=[।?!])\s*",obj["narration"]) if x.strip()]
-            if not sentences or re.search(r"[?？]\s*$", sentences[0]): raise ValueError("Narration must begin with a declarative satirical statement, not a question.")
-            if re.match(r"^(क्या आपको पता है|क्या आप जानते हैं|क्या कभी आपने)", sentences[0], re.I): raise ValueError("Generic question-hook opener is not allowed.")
-            allowed={x.get("url") for x in research.get("results",[]) if isinstance(x,dict)}
-            obj["source_urls"]=[u for u in (obj.get("source_urls") or []) if u in allowed]
-            obj["research_scope"]=research.get("selected_branch",{}).get("research_scope","political parties or governments")
-            obj["model_used"]=model
-            print("POLITICAL_SATIRE_SCRIPT_GENERATED:",model,"words",len(obj["narration"].split()),flush=True)
+            obj, model = _generate_json(prompt, "CONSTITUTION_LESSON", task="narration")
+            required = ("topic","title","narration","caption","lesson_id","lesson_title","coverage_type")
+            if any(not str(obj.get(k,"")).strip() for k in required):
+                raise ValueError("Required Constitution lesson fields missing.")
+            if int(obj.get("article_number") or 0) != article:
+                raise ValueError("Gemini attempted to switch away from the current Article.")
+            allowed = {x.get("url") for x in research.get("results",[]) if isinstance(x,dict)}
+            obj["source_urls"] = [u for u in (obj.get("source_urls") or []) if u in allowed]
+            if not obj["source_urls"]:
+                raise ValueError("Lesson has no traceable source URL.")
+            obj["research_scope"] = f"Constitution of India Article {article}"
+            obj["model_used"] = model
+            print("CONSTITUTION_LESSON_GENERATED:", model, "article=", article,
+                  "lesson=", obj["lesson_id"], "words=", len(obj["narration"].split()), flush=True)
             return obj
         except Exception as exc:
-            last=exc; prompt+="\nCorrection: return evidence-grounded Constitution learning JSON satisfying all requirements. "+str(exc)[:250]
-    raise RuntimeError("Gemini failed to produce a valid Constitution learning script after 3 correction prompts.") from last
+            last = exc
+            prompt += "\nCorrection: produce one evidence-grounded lesson for the same Article only. " + str(exc)[:260]
+    raise RuntimeError(f"Gemini could not produce a valid lesson for Article {article}.") from last
 
 def _fallback_visual_plan(script: dict, research: dict) -> dict:
     """Create a useful, shot-level fallback storyboard without model access."""

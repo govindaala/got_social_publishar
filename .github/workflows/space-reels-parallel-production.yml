@@ -64,7 +64,7 @@ jobs:
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_HISTORY_BRANCH: constitution-topic-history
+          GITHUB_HISTORY_BRANCH: constitution-progress
           GITHUB_CHECKPOINT_BRANCH: constitution-series-checkpoints
           GITHUB_RUN_ID: ${{ github.run_id }}
           CHATTERBOX_ENABLED: 'false'
@@ -176,7 +176,7 @@ jobs:
         env:
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_HISTORY_BRANCH: constitution-topic-history
+          GITHUB_HISTORY_BRANCH: constitution-progress
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg

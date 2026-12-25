@@ -14,7 +14,8 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
 
     def test_processor_uses_selected_article_without_article_one_guard(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
-        self.assertIn('article = str(state.get("current_article", "1"))', source)
+        self.assertIn("_select_provision_from_publication_ledger", source)
+        self.assertIn("publication.choose_next_action", source)
         self.assertNotIn('if article != "1":', source)
         self.assertNotIn("Article 1 only", source)
         self.assertIn('state["article_status"] = "complete"', source)

@@ -170,7 +170,8 @@ def build_article_episode(history=None):
           "verified_amendment_history, relevant_case_law, citizen_examples, source_traceability. "
           "Do not claim a dimension is covered if it is only briefly mentioned or unsupported. "
           "Return JSON: topic,title,narration,caption,hashtags,seo_keywords,source_urls,learning_objective,covered_dimensions,"
-          "remaining_learning_objectives,article_complete,source_notes. There is NO fixed word limit, minimum length, maximum length, sentence limit or forced runtime. " +
+          "remaining_learning_objectives,article_complete,source_notes,evidence_passages. There is NO fixed word limit, minimum length, maximum length, sentence limit or forced runtime. " +
+          "EVIDENCE SCREENSHOTS ARE REQUIRED: for each material factual/legal point narrated, provide at least one evidence_passages item linking that exact narration point to its primary source. Each item must contain claim_text (the exact narration sentence or a concise verbatim claim), source_url (copied from supplied research), source_title, exact_quote (verbatim text actually present in supplied source text; never reconstruct or invent), locator_type (pdf_page, html_heading_or_paragraph, or book_page), locator (exact PDF page number / heading and paragraph / printed page number when known), and screenshot_instruction (what visible passage must be captured). Use the original source page, not a search result, website logo, ad, social preview or generated illustration. If the supplied source text does not contain an exact passage or reliable locator, do not invent one: list it in evidence_gaps and keep production blocked until researched. Return evidence_gaps as an array too. " +
           "Write as long as needed for complete, clear understanding; explain every legal term in plain Hindi, use step-by-step examples and context, " +
           "and never omit important detail merely to make the episode shorter. If the Article needs multiple episodes, split by distinct learning objectives " +
           "and clearly state what remains for later episodes. Avoid padding and repetition; completeness and clarity determine length. "
@@ -186,6 +187,26 @@ def build_article_episode(history=None):
         draft["source_urls"] = [u for u in draft.get("source_urls", []) if u in valid_urls]
         if not draft["source_urls"]:
             raise ValueError("Constitution episode has no traceable source URLs.")
+        passages = draft.get("evidence_passages")
+        if not isinstance(passages, list) or not passages:
+            raise ValueError("Evidence screenshots missing: every episode needs source passages tied to narrated claims.")
+        if draft.get("evidence_gaps"):
+            raise ValueError("Evidence screenshots blocked by unresolved source passages: " + "; ".join(map(str, draft["evidence_gaps"][:5])))
+        valid_source_records = {x.get("url"): x for x in research.get("results", []) if isinstance(x, dict)}
+        for index, item in enumerate(passages, 1):
+            if not isinstance(item, dict):
+                raise ValueError(f"Evidence passage {index} is not a structured object.")
+            required_evidence = ("claim_text", "source_url", "source_title", "exact_quote", "locator_type", "locator", "screenshot_instruction")
+            missing_evidence = [key for key in required_evidence if not str(item.get(key, "")).strip()]
+            if missing_evidence:
+                raise ValueError(f"Evidence passage {index} missing: {', '.join(missing_evidence)}")
+            if item["source_url"] not in valid_source_records or item["source_url"] not in draft["source_urls"]:
+                raise ValueError(f"Evidence passage {index} cites a URL not retained in the verified episode source register.")
+            source_text = str(valid_source_records[item["source_url"]].get("text", ""))
+            if len(item["exact_quote"]) < 35 or item["exact_quote"] not in source_text:
+                raise ValueError(f"Evidence passage {index} quote is not an exact extract from the supplied source text.")
+            if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
+                raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
         draft["model_used"] = model
         base.save_checkpoint("constitution_article_1_episode", draft)
         state["draft_episode"] = draft
@@ -194,7 +215,8 @@ def build_article_episode(history=None):
     qa_prompt = ("ROLE: Independent constitutional-law fact checker, not the writer. Audit every material claim in this Hindi episode "
       "against only the attached research. Check exact Article 1 text, current/historical distinction, amendment scope, commencement, "
       "case citations, paragraph references, examples and source URL traceability. Reject unsupported or overclaimed violation statements. "
-      "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, verdict. "
+      "Also audit every evidence_passages item: the claim must match the narration, exact_quote must be verbatim in the cited retrieved source text, source_url must be a retained source, locator must identify the exact page/heading/paragraph, and screenshot_instruction must request the original source passage with enough surrounding context. Reject fabricated quotations, vague locators, logos, ads, search-result screenshots or AI-generated document imagery. "
+      "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, verdict. "
       "No hidden reasoning; provide concise defects and source references.\nRESEARCH:\n"
       + json.dumps(research, ensure_ascii=False) + "\nEPISODE:\n" + json.dumps(draft, ensure_ascii=False))
     qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_1_INDEPENDENT_QA", task="qa")
@@ -202,6 +224,10 @@ def build_article_episode(history=None):
         raise ValueError("Independent constitutional QA schema invalid.")
     if not qa["approved"]:
         raise RuntimeError("Independent constitutional QA rejected Article 1 episode: " + "; ".join(map(str, qa["issues"][:6])))
+    if not isinstance(qa.get("evidence_passage_findings"), list) or len(qa["evidence_passage_findings"]) != len(draft.get("evidence_passages", [])):
+        raise RuntimeError("Independent QA did not individually review every evidence screenshot passage.")
+    if any(not isinstance(x, dict) or x.get("approved") is not True for x in qa["evidence_passage_findings"]):
+        raise RuntimeError("Independent QA rejected one or more source passages for on-screen evidence.")
     draft["final_qa"] = {**qa, "model_used": qa_model}
     draft["research_scope"] = "भारतीय संविधान — अनुच्छेद 1"
     draft["article_number"] = "1"

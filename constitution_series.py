@@ -432,7 +432,6 @@ def build_article_episode(history=None):
         state["draft_episode"] = None
         state["last_rejected_draft_issues"] = rejected_issues[:12]
         sha = save_state(state, sha)
-        base.delete_checkpoint(f"constitution_article_{article}_episode")
         raise RuntimeError(f"Independent constitutional QA rejected Article {article} episode; rejected draft checkpoint cleared for regeneration: " + "; ".join(rejected_issues[:6]))
     if not isinstance(qa.get("evidence_passage_findings"), list) or len(qa["evidence_passage_findings"]) != len(draft.get("evidence_passages", [])):
         raise RuntimeError("Independent QA did not individually review every evidence screenshot passage.")

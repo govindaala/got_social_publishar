@@ -103,12 +103,23 @@ def build_article_episode(history=None):
         base.save_checkpoint("constitution_article_1_research", research)
         state["research"] = research
         sha = save_state(state, sha)
+    # The Article 1 debate spans two sittings; retrieve the official 17 September record explicitly.
+    debate_17_url = "https://eparlib.sansad.in/bitstream/123456789/763284/1/cad_17-09-1949.pdf"
+    if not any(debate_17_url in str(item.get("url", "")) for item in research.get("results", []) if isinstance(item, dict)):
+        debate_query = 'site:eparlib.sansad.in/bitstream/123456789/763284/1/cad_17-09-1949.pdf "Article 1" "1671" "Constituent Assembly Debates"'
+        research["results"] = _source_bundle(research.get("results", []) + exa_search(debate_query, int(research.get("cycle", 1))))
+        research.setdefault("queries", []).append(debate_query)
+        base.save_checkpoint("constitution_article_1_research", research)
+        state["research"] = research
+        sha = save_state(state, sha)
     # Independent legal gap review drives further Exa searches; Gemini never claims it searched.
     first_cycle = max(1, int(research.get("cycle", 1)))
     for review_attempt in range(4):
         cycle = first_cycle + review_attempt
         prompt = ("ROLE: Independent Indian constitutional-law research auditor. Article 1 only. "
-          "Use exclusively the supplied Exa source records; do not browse or fill gaps from memory. "
+          "Use exclusively the supplied Exa source records; do not browse or fill gaps from memory. " 
+          "The Article 1 debate spans 17 and 18 September 1949: on 17 September it was reached and adjourned for lack of quorum; on 18 September it continued and Article 1 was adopted. " 
+          "Verify both sittings from the official Lok Sabha Secretariat record; do not treat the 18 September transcript alone as the complete two-day record. "
           "Check official current text, historical text, exact amendment history affecting Article 1 (not merely Schedule I), "
           "commencement dates, case law, Constituent Assembly context, and whether each source is primary. "
           "Return strict JSON: verified_claims (array with claim, source_url, exact_support, source_type), "

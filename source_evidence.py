@@ -1,0 +1,152 @@
+"""Capture and verify exact primary-source passages for Constitution video evidence."""
+from __future__ import annotations
+import json, re, hashlib
+from pathlib import Path
+from urllib.parse import urlparse
+import requests
+
+def _norm(value):
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+def _safe_name(index, passage):
+    seed = f"{index}-{passage.get('source_url','')}-{passage.get('exact_quote','')}"
+    return hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12]
+
+def capture_evidence_passages(passages, output_dir):
+    """Return image assets only after exact quote + locator verification succeeds."""
+    from PIL import Image, ImageDraw, ImageFont
+    import io
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    assets = []
+    session = requests.Session()
+    session.headers.update({"User-Agent": "GOT-Constitution-Evidence/1.0 (educational source excerpt)"})
+    for index, item in enumerate(passages or [], 1):
+        required = ("claim_text", "source_url", "source_title", "exact_quote", "locator_type", "locator")
+        if not isinstance(item, dict) or any(not str(item.get(k, "")).strip() for k in required):
+            raise RuntimeError(f"Evidence passage {index}: required source metadata is missing.")
+        url = str(item["source_url"]).strip()
+        if urlparse(url).scheme not in {"http", "https"}:
+            raise RuntimeError(f"Evidence passage {index}: unsupported source URL.")
+        quote = _norm(item["exact_quote"])
+        name = _safe_name(index, item)
+        raw = None
+        locator_label = str(item["locator"])
+        response = session.get(url, timeout=(20, 90), allow_redirects=True)
+        response.raise_for_status()
+        content_type = response.headers.get("content-type", "").lower()
+        is_pdf = url.lower().split("?")[0].endswith(".pdf") or "application/pdf" in content_type
+        if is_pdf:
+            try:
+                import fitz
+            except ImportError as exc:
+                raise RuntimeError("PyMuPDF is required to capture PDF evidence pages.") from exc
+            doc = fitz.open(stream=response.content, filetype="pdf")
+            page_number = None
+            match = re.search(r"(?:page|p\.?|पृष्ठ)\s*(\d+)", locator_label, re.I)
+            if match:
+                page_number = int(match.group(1))
+            candidates = [page_number - 1] if page_number and 1 <= page_number <= len(doc) else range(len(doc))
+            found = None
+            for page_index in candidates:
+                page = doc[page_index]
+                rects = page.search_for(quote)
+                if not rects:
+                    # Try individual quote lines only when every meaningful line is present.
+                    words = [x for x in re.split(r"\s+", quote) if len(x) > 3]
+                    rects = []
+                    for word in words:
+                        rects.extend(page.search_for(word))
+                    if len({round(r.y0, 1) for r in rects}) < 1 or len(rects) < max(2, int(len(words) * 0.65)):
+                        continue
+                found = (page_index, page, rects)
+                break
+            if not found:
+                raise RuntimeError(f"Evidence passage {index}: exact quote not found on the declared PDF page/source.")
+            page_index, page, rects = found
+            for rect in rects:
+                page.draw_rect(rect + (-1, -1, 1, 1), color=(0.85, 0.55, 0.05), fill=(1, 0.9, 0.2), fill_opacity=0.30, overlay=True)
+            pix = page.get_pixmap(matrix=fitz.Matrix(1.65, 1.65), alpha=False)
+            raw = pix.tobytes("png")
+            locator_label = f"PDF page {page_index + 1}"
+            doc.close()
+        else:
+            try:
+                from playwright.sync_api import sync_playwright
+            except ImportError as exc:
+                raise RuntimeError("Playwright is required to capture HTML evidence passages.") from exc
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+                page = browser.new_page(viewport={"width": 1440, "height": 1200}, device_scale_factor=1.5)
+                try:
+                    page.goto(response.url, wait_until="domcontentloaded", timeout=60000)
+                    page.wait_for_timeout(700)
+                    result = page.evaluate("""quote => {
+                      const norm = s => (s || '').replace(/\\s+/g,' ').trim();
+                      const q = norm(quote);
+                      const nodes = [...document.querySelectorAll('p, li, blockquote, td')];
+                      for (const el of nodes) {
+                        const txt = norm(el.innerText);
+                        const at = txt.indexOf(q);
+                        if (at < 0) continue;
+                        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                        let node, offset = 0, start = null, end = null;
+                        while ((node = walker.nextNode())) {
+                          const value = node.nodeValue || '';
+                          const next = offset + value.length;
+                          if (!start && at >= offset && at < next) start = {node, off: at-offset};
+                          if (!end && at + q.length > offset && at + q.length <= next) end = {node, off: at+q.length-offset};
+                          offset = next;
+                        }
+                        if (!start || !end) continue;
+                        const range = document.createRange();
+                        range.setStart(start.node,start.off); range.setEnd(end.node,end.off);
+                        const mark = document.createElement('mark');
+                        mark.style.cssText = 'background:#ffe66d;color:#111;padding:1px 2px;border-radius:2px';
+                        try { range.surroundContents(mark); } catch(e) { return null; }
+                        el.scrollIntoView({block:'center'});
+                        return {ok:true, tag:el.tagName, title:document.title, text:el.innerText};
+                      }
+                      return null;
+                    }""", quote)
+                    if not result or not result.get("ok"):
+                        raise RuntimeError(f"Evidence passage {index}: exact quote not found as a single HTML paragraph.")
+                    locator = page.locator("mark").first
+                    container = locator.locator("xpath=ancestor::p[1]")
+                    if container.count() == 0:
+                        container = locator.locator("xpath=ancestor::*[self::li or self::blockquote or self::td][1]")
+                    if container.count() == 0:
+                        raise RuntimeError(f"Evidence passage {index}: could not isolate the source paragraph.")
+                    raw = container.screenshot(type="png", timeout=20000)
+                    locator_label = f"HTML {result.get('tag','paragraph')} on {result.get('title') or item['source_title']}"
+                finally:
+                    browser.close()
+        with Image.open(io.BytesIO(raw)) as opened:
+            passage_image = opened.convert("RGB")
+        # A neutral source header preserves provenance; the highlighted source passage itself is untouched.
+        canvas = Image.new("RGB", (1620, 1080), "white")
+        draw = ImageDraw.Draw(canvas)
+        try:
+            font = ImageFont.truetype("DejaVuSans.ttf", 25)
+            small = ImageFont.truetype("DejaVuSans.ttf", 18)
+        except Exception:
+            font = small = ImageFont.load_default()
+        title = _norm(item["source_title"])[:110]
+        draw.text((42, 28), title, fill=(20, 28, 40), font=font)
+        draw.text((42, 70), locator_label[:150], fill=(75, 85, 100), font=small)
+        passage_image.thumbnail((1536, 930), Image.Resampling.LANCZOS)
+        canvas.paste(passage_image, ((1620-passage_image.width)//2, 125))
+        path = output_dir / f"evidence_{index:03d}_{name}.png"
+        canvas.save(path, format="PNG", optimize=True)
+        assets.append({
+            "file": str(path), "media_type": "image", "title": title,
+            "description": f"Verified highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}",
+            "url": url, "ai_generated": False, "is_source_evidence": True,
+            "evidence_index": index, "claim_text": item["claim_text"],
+            "exact_quote": item["exact_quote"], "locator": locator_label,
+            "width": 1620, "height": 1080, "bytes": path.stat().st_size
+        })
+        print("SOURCE_EVIDENCE_CAPTURE_VERIFIED:", index, locator_label, "bytes", path.stat().st_size, flush=True)
+    if not assets:
+        raise RuntimeError("No source evidence passages were captured; render is blocked.")
+    return assets

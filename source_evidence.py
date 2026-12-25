@@ -72,7 +72,14 @@ def capture_evidence_passages(passages, output_dir):
         content_type = response.headers.get("content-type", "").lower()
         # Trust the received document, not the original filename: India Code may
         # redirect a .pdf URL to an official HTML Constitution page.
-        is_pdf = response.content[:5] == b"%PDF-" or "application/pdf" in content_type
+        has_pdf_signature = response.content[:5] == b"%PDF-"
+        claims_pdf = "application/pdf" in content_type
+        if claims_pdf and not has_pdf_signature:
+            raise RuntimeError(
+                f"Evidence passage {index}: server declared application/pdf but payload has no PDF signature "
+                f"(title={_norm(item['source_title'])[:100]!r}, final_url={response.url!r})."
+            )
+        is_pdf = has_pdf_signature
         if is_pdf:
             try:
                 import fitz
@@ -137,43 +144,72 @@ def capture_evidence_passages(passages, output_dir):
                     page.goto(response.url, wait_until="domcontentloaded", timeout=60000)
                     page.wait_for_timeout(700)
                     result = page.evaluate("""quote => {
-                      const norm = s => (s || '').replace(/\\s+/g,' ').trim();
-                      const q = norm(quote);
-                      const nodes = [...document.querySelectorAll('p, li, blockquote, td')];
+                      const collapse = s => (s || '').replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+                      const q = collapse(quote);
+                      if (!q) return null;
+                      // Search semantic text blocks. Text-node mapping lets an exact quote
+                      // span nested <strong>/<span>/<a> nodes without weakening word matching.
+                      const selectors = 'p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"]';
+                      const nodes = [...document.querySelectorAll(selectors)];
                       for (const el of nodes) {
-                        const txt = norm(el.innerText);
-                        const at = txt.indexOf(q);
-                        if (at < 0) continue;
-                        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-                        let node, offset = 0, start = null, end = null;
+                        if (!el.getClientRects().length) continue;
+                        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+                          acceptNode(node) {
+                            const parent = node.parentElement;
+                            if (!parent || parent.closest('script,style,noscript,template,svg')) return NodeFilter.FILTER_REJECT;
+                            return NodeFilter.FILTER_ACCEPT;
+                          }
+                        });
+                        let node, text = '', map = [], pendingSpace = null;
                         while ((node = walker.nextNode())) {
                           const value = node.nodeValue || '';
-                          const next = offset + value.length;
-                          if (!start && at >= offset && at < next) start = {node, off: at-offset};
-                          if (!end && at + q.length > offset && at + q.length <= next) end = {node, off: at+q.length-offset};
-                          offset = next;
+                          for (let i = 0; i < value.length; i++) {
+                            const ch = value[i];
+                            if (/\s|\u00a0|\u202f/.test(ch)) {
+                              if (text.length && pendingSpace === null) pendingSpace = {node, off:i};
+                              continue;
+                            }
+                            if (pendingSpace !== null) {
+                              text += ' ';
+                              map.push(pendingSpace);
+                              pendingSpace = null;
+                            }
+                            text += ch;
+                            map.push({node, off:i});
+                          }
                         }
-                        if (!start || !end) continue;
+                        const at = text.indexOf(q);
+                        if (at < 0 || map.length < at + q.length) continue;
+                        const start = map[at];
+                        const end = map[at + q.length - 1];
                         const range = document.createRange();
-                        range.setStart(start.node,start.off); range.setEnd(end.node,end.off);
+                        range.setStart(start.node, start.off);
+                        range.setEnd(end.node, end.off + 1);
                         const mark = document.createElement('mark');
                         mark.style.cssText = 'background:#ffe66d;color:#111;padding:1px 2px;border-radius:2px';
-                        try { range.surroundContents(mark); } catch(e) { return null; }
-                        el.scrollIntoView({block:'center'});
-                        return {ok:true, tag:el.tagName, title:document.title, text:el.innerText};
+                        // extractContents supports ranges crossing nested inline elements.
+                        mark.appendChild(range.extractContents());
+                        range.insertNode(mark);
+                        mark.scrollIntoView({block:'center', inline:'nearest'});
+                        const container = mark.closest('p, li, blockquote, td, th, dd, dt, h1, h2, h3, h4, h5, h6, [role="paragraph"]') || el;
+                        return {ok:true, tag:container.tagName, title:document.title, text:container.innerText};
                       }
                       return null;
                     }""", quote)
                     if not result or not result.get("ok"):
-                        raise RuntimeError(f"Evidence passage {index}: exact quote not found as a single HTML paragraph.")
+                        raise RuntimeError(
+                            f"Evidence passage {index}: exact quote not found in visible semantic HTML text "
+                            f"(title={_norm(item['source_title'])[:100]!r}, final_url={response.url!r}). "
+                            "The source may be a homepage, the quote may be inaccurate, or the page may require a different official URL."
+                        )
                     locator = page.locator("mark").first
-                    container = locator.locator("xpath=ancestor::p[1]")
+                    container = locator.locator(
+                        "xpath=ancestor::*[self::p or self::li or self::blockquote or self::td or self::th or self::dd or self::dt or self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6][1]"
+                    )
                     if container.count() == 0:
-                        container = locator.locator("xpath=ancestor::*[self::li or self::blockquote or self::td][1]")
-                    if container.count() == 0:
-                        raise RuntimeError(f"Evidence passage {index}: could not isolate the source paragraph.")
+                        container = locator.locator("xpath=..")
                     raw = container.screenshot(type="png", timeout=20000)
-                    locator_label = f"HTML {result.get('tag','paragraph')} on {result.get('title') or item['source_title']}"
+                    locator_label = f"HTML {result.get('tag','text block')} on {result.get('title') or item['source_title']}"
                 finally:
                     browser.close()
         with Image.open(io.BytesIO(raw)) as opened:

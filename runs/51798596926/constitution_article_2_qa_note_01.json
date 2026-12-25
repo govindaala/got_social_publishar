@@ -1,0 +1,25 @@
+{
+  "approved": true,
+  "issues": [],
+  "unsupported_claims": [],
+  "corrections_required": [],
+  "evidence_passage_findings": [
+    {
+      "index": 0,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration, exact quote is verbatim from India Code Article 2 text, URL is valid primary government source, locator is exact, and screenshot instruction requests original source passage."
+    },
+    {
+      "index": 1,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Claim matches narration regarding R.C. Poudyal (1993), exact quote is verbatim from page 5 of the official Supreme Court JUDIS PDF text, source URL is retained, locator is exact, and screenshot instruction is proper."
+    }
+  ],
+  "verdict": "The episode script is fully accurate and completely supported by primary constitutional texts, Constituent Assembly records, statutory amendment records, and Supreme Court jurisprudence.",
+  "content_sha256": "c0e982f8781e06d03180dd00fbd98dcf5787bcadbe8ff7cdcad3d946a1483b0b",
+  "article": "2",
+  "cycle": 1,
+  "created_at": "2026-12-25T14:23:50.823243+00:00"
+}

@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 import z_image_base_pipeline as base
+import series_publication as publication
 
 ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "space_reels_output" / "constitution_progress.json"
@@ -85,9 +86,33 @@ def _source_bundle(results):
             seen.add(url); out.append(item)
     return out
 
+def _select_provision_from_publication_ledger(state, sha):
+    registry = publication.load_registry()
+    ledger, _ = publication.load_ledger()
+    latest = publication.latest_published(ledger)
+    decision = publication.choose_next_action(latest, state, registry)
+    action = decision.get("action")
+    print("CONSTITUTION_RESUME_DECISION:", json.dumps(decision, ensure_ascii=False), flush=True)
+    if action == "await_publication_confirmation":
+        raise RuntimeError("Article " + str(decision.get("article")) +
+            " is QA-complete but has no confirmed Facebook/Instagram media ID in the publication ledger. " +
+            "Refusing to start the next Article until the existing publication is reconciled.")
+    if action == "series_complete":
+        raise RuntimeError("The verified Constitution provision registry is complete; the series has reached its final active provision.")
+    selected = str(decision.get("article") or state.get("current_article") or "1")
+    if selected != str(state.get("current_article", "1")):
+        state["current_article"] = selected
+        state["article_status"] = "in_progress"
+        state["draft_episode"] = None
+        state.pop("research", None)
+        sha = save_state(state, sha)
+        print("CONSTITUTION_NEXT_PROVISION_SELECTED_FROM_REGISTRY:", selected, flush=True)
+    return state, sha, selected
+
+
 def build_article_episode(history=None):
     state, sha = load_state()
-    article = str(state.get("current_article", "1"))
+    state, sha, article = _select_provision_from_publication_ledger(state, sha)
     if state.get("article_status") == "complete":
         raise RuntimeError(f"Article {article} is already complete; the sequential registry must select the next provision before processing.")
     research = base.load_checkpoint(f"constitution_article_{article}_research")

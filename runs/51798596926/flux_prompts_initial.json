@@ -1,0 +1,153 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with matte surfaces, restrained color palettes, soft even studio lighting, clear foreground-midground-background depth separation, and symbolic civic visual metaphors.",
+    "continuity_guide": "Maintain consistent maroon leather texture for the Constitution book, rich mahogany wood surfaces, cohesive pastel map tones, standardized 3D visual representations of parliamentary and judicial institutions, and soft diffuse studio lighting throughout.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_1",
+        "image_prompt": "Medium long shot in clean 3D editorial illustration style. In the foreground, a dark polished wooden tabletop sits with soft ambient reflection. In the midground, an open maroon leather-bound Constitution book rests on a slanted dark wood lectern, its gilded edges catching soft studio light. The background features a smooth deep blue gradient wall with subtle golden geometric line patterns. Frame shot from a three-quarter angle with balanced depth separation, matte textures, and soft even lighting. Safe framing allows margins for zooming without clipping the central lectern.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground wooden desk edge; midground maroon Constitution book on wooden lectern; background soft blue gradient wall with golden lines.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_2",
+        "image_prompt": "Wide isometric shot in refined 3D editorial graphic style. In the foreground, stylized translucent grid lines mark a neutral cream background floor. In the midground, a stylized 3D map of India is displayed with distinct clay-like pastel geographic regions, while colorful puzzle-piece territory blocks gently slide into place along the border seamlessly. The background remains a minimalist, soft grey matte canvas. Photographed from an elevated three-quarter high-angle perspective, featuring soft diffuse lighting, matte clay surfaces, restrained pastel tones, and safe landscape framing with clear depth planes.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground translucent grid floor; midground 3D map of India with joining territory puzzle pieces; background minimalist soft grey backdrop.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "scene_2_shot_1",
+        "image_prompt": "Medium close-up view in 3D graphic document design style. The foreground presents a clean desk surface where a digital tablet screen rests at a comfortable viewing incline. In the midground, the high-resolution digital page screenshot of the India Code Constitution PDF is clearly centered, displaying the official legal text of Article 2 under Part I with crisp typography. The background shows a soft, out-of-focus legal library bookshelf with subdued teal and navy books. Captured at an eye-level angle, featuring uniform neutral light, matte textures, and balanced compositional margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground desk edge with tablet bezel; midground digital page document view of Article 2; background blurred library bookshelf.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "scene_2_shot_2",
+        "image_prompt": "Wide architectural scene in smooth 3D editorial graphic style. In the foreground, a pristine stone courtyard features two distinct glowing pastel paths leading forward. In the midground, a magnificent stylized circular Parliament House building stands illuminated under bright, soft daylight, with one pathway entering the main archways for territorial admission and another branching for new state creation. The background presents a clear, light cyan sky with soft ambient clouds. Shot from an elevated low-angle perspective, using matte architectural surfaces, restrained color tones, and generous crop margins for animation flexibility.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground stone courtyard with dual glowing paths; midground 3D circular Sansad Bhavan building; background light cyan daylight sky.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "scene_3_shot_1",
+        "image_prompt": "High-angle isometric diagram shot in clean 3D illustration style. In the foreground, a stylized compass rose motif lies on a light beige studio floor. In the midground, an external landmass represented as a textured green terrain block connects smoothly across an illuminated arched bridge into an established national territory map, visualizing the admission of pre-existing external territories. The background consists of a smooth gradient wall with subtle geometric grid lines. Filmed from a high-angle three-quarter viewpoint, featuring diffuse even studio lighting, matte clay materials, restrained colors, and separated depth planes with safe edge padding.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground compass motif floor; midground external landmass block connecting across bridge to national map; background neutral studio wall.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "scene_3_shot_2",
+        "image_prompt": "Medium shot of an isometric 3D cutaway cross-section in editorial visual style. The foreground shows layered geological strata beneath the terrain surface. In the midground, a newly designated state region features miniature 3D administrative assembly buildings, roads, and civic icons rising smoothly from a master urban blueprint model. The background is a clean, neutral grey studio backdrop with soft shadow casting. Captured from a three-quarter elevated camera angle, utilizing flat matte render finishes, controlled pastel palettes, soft uniform illumination, and generous outer framing margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground geological terrain cross-section layers; midground rising 3D miniature administrative buildings and roads; background neutral grey backdrop.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "scene_4_shot_1",
+        "image_prompt": "Close-up tabletop composition in refined 3D editorial illustration style. In the foreground, a polished dark oak legal gavel rests on its matching sounding block. In the midground, an unrolled parchment charter scroll displaying symbolic parliamentary seals sits neatly across a smooth matte marble desk. The background displays shadowy architectural columns of a legislative chamber bathed in soft ambient studio light. Framed from an eye-level angle, using tactile matte textures, a dignified slate-grey and rich wood palette, balanced lighting, and spacious border margins for seamless camera movement.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground wooden gavel on sounding block; midground unrolled legal scroll charter on marble desk; background out-of-focus legislative chamber pillars.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_1",
+        "image_prompt": "Eye-level medium view in clean graphic presentation style. In the foreground, the edge of a neat wooden desk holds a pair of reading glasses. In the midground, an authentic document page displaying the transcript of the Constituent Assembly Debates Volume VII dated 17 November 1948 is centered on a digital display frame. The background is composed of a soft-focus studio office backdrop in muted warm cream tones. Photographed from an eye-level viewpoint with flat even illumination, sharp legible visual details, matte surrounding elements, and wide safety margins around the central document frame.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground wooden desk edge with reading glasses; midground Constituent Assembly Debates transcript document; background soft cream office wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_2",
+        "image_prompt": "Medium wide shot in editorial 3D historical illustration style with soft monochrome warm sepia tones. In the foreground, silhouetted seated assembly delegates listen attentively. In the midground, a stylized historical figure of Dr. B.R. Ambedkar stands confidently at a wooden podium in Central Hall, gesturing persuasively during the 1948 constitutional debates. The background reveals high arched windows and classical hall architecture with soft ambient light filtering through. Framed from a three-quarter perspective, featuring matte surfaces, low-contrast shadows, restrained sepia color palette, and safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground silhouetted seated delegates; midground Dr. B.R. Ambedkar speaking at podium; background Central Hall arched windows.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_3",
+        "image_prompt": "Wide symbolic 3D editorial scene. In the foreground, a stylized decorative golden border frames the lower camera plane. In the midground, a glowing golden lattice structure representing the protective constitutional framework extends gently over a 3D topographic map of India, smoothly welcoming a neighboring peaceful territory into its boundaries. The background consists of a soft deep indigo gradient sky with subtle luminous particles. Shot from an elevated high-angle perspective, showcasing matte map textures, radiant soft light, restrained metallic tones, and safe landscape framing tailored for panning.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground decorative golden frame border; midground 3D map of India under golden constitutional framework; background deep indigo gradient sky.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "scene_6_shot_1",
+        "image_prompt": "Wide isometric educational diagram in 3D vector visual style. In the foreground, a floating baseline marker indicates constitutional history. In the midground, a central timeline spine representing Article 2 extends horizontally, branching upward to highlight a glowing node for the 35th Amendment Act 1974, illustrating the temporary associate state status of Sikkim. The background is a clean, light mint-grey backdrop with subtle geometric grid lines. Recorded from a three-quarter high-angle perspective, utilizing smooth matte materials, a restrained teal and golden palette, even explanatory lighting, and broad margin boundaries.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground historical timeline marker; midground 3D timeline spine branching to 35th Amendment node; background light mint-grey backdrop.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "scene_6_shot_2",
+        "image_prompt": "Medium shot in clean digital presentation style. In the foreground, a sleek minimalist desk surface frames the bottom of the shot. In the midground, a high-resolution PDF document screenshot of the official Gazette showing the Constitution Thirty-sixth Amendment Act 1975 text, which introduced Article 371F and granted Sikkim full statehood, is neatly centered. The background features a subtle, out-of-focus background wall in neutral slate grey. Shot from an eye-level camera angle, using clear even illumination, matte screen surroundings, a restrained professional palette, and safe margins around text block edges.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground minimalist desk rim; midground Gazette PDF document view of 36th Amendment Act; background neutral slate grey wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "scene_7_shot_1",
+        "image_prompt": "Eye-level medium shot in high-definition document display style. In the foreground, the corner of an oak desk holds a polished wooden paperweight. In the midground, a clean PDF page screenshot of the Supreme Court of India judgment in R.C. Poudyal v. Union of India (1993) is framed centrally, emphasizing judicial interpretation of constitutional limits under Article 2. The background shows a blurred judicial chamber wall in rich mahogany tones. Captured from an eye-level angle, featuring soft non-glare illumination, matte paper textures, restrained color contrast, and ample outer crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground oak desk corner with paperweight; midground Supreme Court judgment PDF document view; background blurred mahogany chamber wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "scene_7_shot_2",
+        "image_prompt": "Medium wide shot in clean 3D editorial graphic style. In the foreground, a smooth marble podium sits on manicured green lawns. In the midground, golden balance scales stand prominently before the stylized facade of the Supreme Court of India building, balancing a parliamentary charter scroll on one pan against a glowing 3D pillar representing the Basic Structure doctrine. The background displays a soft, clear blue sky with ambient sunlight. Shot from a low-angle perspective, featuring matte stone finishes, balanced warm tones, simple explanatory lighting, and safe edge framing.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground marble podium on lawn; midground golden scales before Supreme Court building facade; background soft clear blue sky.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "scene_8_shot_1",
+        "image_prompt": "Wide panoramic scene in stylized 3D editorial documentary visual style. In the foreground, mountain wildflowers and lush green terraced slopes border the frame gently. In the midground, a picturesque valley view of Gangtok, Sikkim during the 1975 era shows stylized citizens gathering peacefully outside a traditional mountain assembly hall under a bright sky. The background displays majestic snow-capped Himalayan peaks under soft diffuse daylight. Filmed from an eye-level vantage point, using natural matte environmental textures, a rich mountain color palette, soft even lighting, and wide safe margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground mountain wildflowers and terraced slopes; midground Gangtok valley civic assembly scene; background snow-capped Himalayan peaks.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "scene_8_shot_2",
+        "image_prompt": "Medium shot in warm 3D educational illustration style. In the foreground, a ballot box sits on a clean wooden table. In the midground, a group of diverse Sikkimese citizens participate happily in civic activities including voting and reading, surrounded by soft glowing 3D icons representing Fundamental Rights, democratic equality, and development opportunities. The background is a soft beige interior wall with subtle decorative motifs. Captured from an eye-level three-quarter perspective, featuring smooth matte clay figures, a vibrant yet restrained pastel palette, soft explanatory lighting, and balanced safe margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground ballot box on wooden table; midground Sikkimese citizens with glowing civic rights icons; background soft beige interior wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "scene_9_shot_1",
+        "image_prompt": "Medium shot in majestic 3D editorial illustration style. In the foreground, the polished base of a pedestal anchors the composition. In the midground, the golden Ashoka Lion Capital national emblem glows with soft ambient warmth above a stylized 3D map of India, symbolizing national sovereignty and territorial integrity under constitutional law. The background is a sophisticated deep navy gradient canvas with subtle radiating light rays. Photographed from a low-angle viewpoint looking upward, featuring matte bronze and gold textures, smooth surface rendering, balanced even lighting, and safe crop margins.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground pedestal base rim; midground golden Ashoka Lion emblem above 3D map of India; background deep navy gradient wall with light rays.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "scene_9_shot_2",
+        "image_prompt": "Close-up isometric view in refined 3D educational illustration style. In the foreground, the polished surface of a rich mahogany wooden desk spans the camera view. In the midground, a heavy maroon leather-bound Constitution book lies open as its page turns smoothly from Article 2 to reveal Article 3, creating an engaging educational transition. The background consists of a warm neutral studio backdrop with soft ambient glow. Framed from a three-quarter high-angle perspective, featuring realistic matte leather textures, gold foil embossing, soft even lighting, and spacious border margins for closing credits.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground mahogany desk surface; midground maroon Constitution book turning page from Article 2 to 3; background warm neutral studio wall.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash"
+}

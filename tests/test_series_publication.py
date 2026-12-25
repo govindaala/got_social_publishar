@@ -4,7 +4,7 @@ from series_publication import latest_published, choose_next_action
 class PublicationLedgerTests(unittest.TestCase):
     def setUp(self):
         self.registry = {"sequence": [
-            {"id":"1","status":"active"}, {"id":"2","status":"active"},
+            {"id":"1","status":"present"}, {"id":"2","status":"active"},
             {"id":"3","status":"active"}
         ]}
 

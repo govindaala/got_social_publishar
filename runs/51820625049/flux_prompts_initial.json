@@ -1,0 +1,81 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with isometric explanatory compositions, matte surfaces, restrained color palette, simple even explanatory lighting, and clear depth separation across foreground, midground, and background.",
+    "continuity_guide": "Maintain consistent matte 3D material textures, proportional scaling of constitutional elements, uniform studio lighting, and safe 3:2 landscape framing margins across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "1.1",
+        "image_prompt": "An isometric 3D editorial illustration showcasing a stylized open legal volume with a highlighted chapter section, viewed from a three-quarter angle. In the foreground, floating matte geometric legal icons rest above the primary subject. In the midground, a structured constitutional text block features subtle graphical highlights. In the background, a flat neutral architectural plane provides clean depth separation. Simple even studio lighting illuminates all matte surfaces with a restrained palette. Full-bleed landscape 3:2 framing with safe crop margins for motion.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground floating legal icons, midground 3D isometric constitutional volume with highlighted chapter block, background minimalist neutral plane with soft depth separation",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2.1",
+        "image_prompt": "A clean 3D editorial illustration of a legislative document leaf featuring abstract horizontal line graphics, captured at eye-level. The foreground contains floating minimalist document slabs casting soft shadows. The midground presents a structured abstract paper model with precise horizontal graphics. The background is a uniform muted solid backdrop ensuring distinct visual separation. Simple even explanatory lighting illuminates the matte paper surfaces under a restrained palette. Landscape 3:2 framing with safe crop margins designed for smooth horizontal panning.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground floating minimalist document slabs, midground structured abstract legislative paper leaf with clean parallel line graphics, background uniform muted solid backdrop",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3.1",
+        "image_prompt": "A clean 3D educational concept illustration comparing territory integration and state establishment blocks, viewed from a three-quarter angle. The foreground features two converging spatial arrows symbolizing admission and creation. The midground showcases dual 3D structural blocks representing an existing territory merging and a new foundation forming from scratch. The background displays a pale architectural grid plane with clear depth layering. Simple even explanatory lighting illuminates matte surfaces with a restrained palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground two converging spatial arrows, midground dual 3D territorial integration and formation blocks, background pale architectural grid plane",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4.1",
+        "image_prompt": "An isometric 3D editorial illustration representing parliamentary legislative authority and condition setting, viewed from a low-angle viewpoint. The foreground features a tiered legislative platform structure. The midground displays a stylized 3D parliamentary gavel interacting with floating condition parameter cubes. The background reveals an expansive soft-lit professional hall backdrop with distinct depth separation. Simple even explanatory lighting highlights matte surfaces across a restrained professional palette. Landscape 3:2 framing with safe crop margins for animation.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground tiered legislative platform structure, midground 3D parliamentary gavel and condition parameters model, background expansive soft-lit professional hall backdrop",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5.1",
+        "image_prompt": "A symbolic historical 3D editorial illustration of the 1948 Constituent Assembly hall during a legislative debate, captured from a high-angle viewpoint. The foreground shows a polished wooden assembly desk edge. The midground features a miniature 3D assembly hall model with stylized delegate figures seated in orderly rows. The background consists of muted vintage architectural wall paneling providing atmospheric depth separation. Simple even explanatory lighting illuminates matte surfaces with a restrained historical palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "foreground wooden assembly desk edge, midground miniature 3D Constituent Assembly hall layout with delegates, background muted vintage architectural wall paneling",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "6.1",
+        "image_prompt": "A clean 3D editorial illustration of a historical legislative amendment document with an inserted index marker, viewed at eye-level. The foreground features floating abstract legislative paper leaves. The midground displays a structured 3D document stack with a clearly highlighted insertion slot representing constitutional integration. The background is a neutral solid studio plane with precise depth separation. Simple even explanatory lighting illuminates matte paper surfaces using a restrained palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground floating abstract legislative amendment leaf, midground 3D document stack with highlighted insertion index slot, background neutral solid studio plane",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "6.2",
+        "image_prompt": "A clean 3D editorial illustration representing the transition of a region into a full-fledged State under constitutional amendments, viewed from a three-quarter angle. The foreground features a floating abstract statehood insignia badge. The midground showcases a 3D constitutional schedule volume undergoing a smooth modular transformation into a sovereign state unit. The background consists of a soft neutral gradient backdrop with clear depth planes. Simple even explanatory lighting illuminates matte surfaces with a restrained palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground floating statehood insignia badge, midground 3D constitutional schedule transformation model with full state status symbols, background soft neutral gradient backdrop",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "7.1",
+        "image_prompt": "An isometric 3D educational editorial illustration depicting judicial review and constitutional limitations, viewed from a low-angle viewpoint. The foreground features a minimalist judicial scales emblem model. The midground presents a 3D supreme court cutaway model resting upon foundational constitutional pillars. The background displays a dignified institutional wall texture with distinct depth separation. Simple even explanatory lighting illuminates matte architectural surfaces using a restrained palette. Landscape 3:2 framing with safe crop margins for cinematic motion.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground judicial scales emblem model, midground 3D supreme court architectural cutaway with fundamental constitutional foundation pillars, background dignified institutional wall texture",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "8.1",
+        "image_prompt": "An inspiring 3D educational editorial illustration depicting citizen integration, constitutional rights, and national unity across diverse regions, viewed from a three-quarter angle. The foreground displays abstract civic integration symbols. The midground showcases a harmonious 3D unity bridge connecting diverse regional landscape modules into a cohesive national whole. The background features a bright expansive sky plane with a soft color gradient. Simple even explanatory lighting illuminates matte surfaces with a restrained palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground diverse civic integration symbols, midground 3D national unity bridge connecting regional landscape blocks, background bright expansive sky plane with soft gradient",
+        "camera_motion": "subtle_parallax"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

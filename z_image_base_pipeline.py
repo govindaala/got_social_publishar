@@ -469,9 +469,11 @@ def _image_candidate_rejection(url: str, title: str = "", description: str = "",
         query_terms = _terms(query)
         label_terms = _terms(str(title or "") + " " + str(description or ""))
         meaningful = {x for x in query_terms if len(x) >= 4}
-        if meaningful and label_terms:
+        if meaningful:
+            if not label_terms:
+                return "missing_descriptive_image_label"
             overlap = len(meaningful & label_terms) / len(meaningful)
-            if overlap < 0.10 and not (meaningful & label_terms):
+            if not (meaningful & label_terms) or overlap < 0.10:
                 return "no_textual_topic_match"
     return None
 
@@ -708,7 +710,7 @@ def _article_page_images(article_urls: list[str] | None) -> list[dict]:
                 if candidates: raw=max(candidates,key=lambda x:x[0])[1]
             label = a.get("alt") or a.get("title") or ""
             context = " ".join((a.get("class", ""), a.get("id", ""), a.get("role", "")))
-            if raw and not _image_candidate_rejection(raw, label, context):
+            if raw and label.strip() and not _image_candidate_rejection(raw, label, context):
                 self.items.append((raw, label))
     output=[]; seen=set()
     for page_url in list(dict.fromkeys(str(x).strip() for x in (article_urls or []) if str(x).startswith(("http://","https://"))))[:20]:
@@ -885,8 +887,8 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
                                         })""")
                                         area = int(info.get("w", 0)) * int(info.get("h", 0))
                                         reject = _image_candidate_rejection(
-                                        info.get("src", ""), info.get("alt", ""), "", query,
-                                        int(info.get("w", 0)), int(info.get("h", 0)))
+                                            info.get("src", ""), info.get("alt", ""), "", query,
+                                            int(info.get("w", 0)), int(info.get("h", 0)))
                                         if (info.get("visible") and not reject
                                                 and info.get("w", 0) >= 500
                                                 and info.get("h", 0) >= 300

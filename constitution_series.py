@@ -192,7 +192,10 @@ def build_article_episode(history=None):
     draft["article_complete"] = bool(draft.get("article_complete")) and not draft.get("remaining_learning_objectives")
     required_dimensions = {"official_current_text", "clause_explanation", "historical_background",
                            "verified_amendment_history", "relevant_case_law", "citizen_examples", "source_traceability"}
-    cumulative_coverage = set(state.get("article_coverage", []))\n    cumulative_coverage.update(x for x in (draft.get("covered_dimensions") or []) if isinstance(x, str))\n    state["article_coverage"] = sorted(cumulative_coverage)\n    missing_dimensions = sorted(required_dimensions - cumulative_coverage)\n    draft["remaining_required_dimensions"] = missing_dimensions\n    draft["article_complete"] = not missing_dimensions and not draft.get("remaining_learning_objectives")\n    draft["episode_number"] = len(state.get("episodes", [])) + 1\n    state["episodes"].append({"article":"1","title":draft["title"],
+    cumulative_coverage = set(state.get("article_coverage", []))
+    cumulative_coverage.update(x for x in (draft.get("covered_dimensions") or []) if isinstance(x, str))
+    state["article_coverage"] = sorted(cumulative_coverage)
+    missing_dimensions = sorted(required_dimensions - cumulative_coverage)\n    draft["remaining_required_dimensions"] = missing_dimensions\n    draft["article_complete"] = not missing_dimensions and not draft.get("remaining_learning_objectives")\n    draft["episode_number"] = len(state.get("episodes", [])) + 1\n    state["episodes"].append({"article":"1","title":draft["title"],
        "learning_objective":draft["learning_objective"],"source_urls":draft["source_urls"],
        "status":"qa_approved","created_at":datetime.now(timezone.utc).isoformat()})
     if draft["article_complete"]:

@@ -1,0 +1,121 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with isometric explanatory compositions, matte surfaces, restrained corporate and historical color palettes, clear foreground, midground, and background depth separation, and simple even explanatory lighting.",
+    "continuity_guide": "Maintain consistent matte textures, subdued color palettes featuring slate blues, neutrals, teals, and sepia tones across historical and legal scenes, with uniform flat or soft ambient lighting and balanced landscape 3:2 composition throughout the entire video series.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "Clean isometric 3D editorial illustration of a thick bound legal book representing the constitution, featuring a prominent glowing bookmark highlighting the opening section, positioned centrally in the midground. The foreground features a minimalist polished wooden desk surface with soft ambient shadows. The background is a solid neutral grey professional wall with soft gradient lighting. Shot size is medium close-up from a three-quarter elevated angle. Lighting is even and explanatory. Matte surfaces, restrained blue and grey palette. Landscape three-by-two framing with generous safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground polished desk, midground bound legal book, background neutral professional wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "Clean isometric 3D infographic illustration displaying three distinct vertical pillar blocks connected by glowing geometric pathway lines, representing constitutional pillars set in the midground. The foreground contains a smooth matte plane with subtle grid lines. The background consists of a clean solid pastel blue wall providing high contrast. Shot size is wide angle viewed from a high-angle perspective. Lighting is uniform, bright, and explanatory. Matte textures, restrained corporate color palette of teal, grey, and navy. Landscape three-by-two framing with wide safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "foreground smooth matte plane, midground three vertical pillar blocks, background solid pastel blue wall",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "Authentic official government webpage screenshot displaying structured legal text from India Code regarding constitutional provisions, positioned centrally in the midground against a clean digital document background. The foreground shows the subtle rounded edge of a modern computer screen bezel. The background features a neutral pale grey digital canvas with soft drop shadows. Shot size is medium close-up from an eye-level viewpoint. Lighting is flat, even, and clear for maximum legibility of source text. Restrained monochrome palette. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground computer screen bezel, midground official webpage document, background pale grey canvas",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "Clean isometric 3D comparative concept illustration showing two distinct diverging architectural pathways built from matte blocks, positioned in the midground against a sterile backdrop. The foreground features a smooth grey geometric base plane with clean grid demarcations. The background is a uniform soft beige vertical wall providing clear depth separation. Shot size is wide angle from a three-quarter elevated perspective. Lighting is even, bright, and educational. Matte surfaces, restrained palette of slate blue and ochre. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground grey geometric base plane, midground diverging architectural pathways, background soft beige vertical wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "Clean 3D editorial illustration representing territorial integration into a federal union, featuring stylized geographic landmass blocks seamlessly merging into a central core structure located in the midground. The foreground displays a polished matte grey tabletop surface with crisp ambient shadows. The background is a clean solid turquoise wall creating strong visual separation. Shot size is medium shot from an overhead viewpoint. Lighting is flat, even, and explanatory. Matte surfaces, restrained color palette of teal, orange, and white. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "foreground matte grey tabletop, midground merging geographic landmass blocks, background solid turquoise wall",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot3",
+        "image_prompt": "Clean isometric 3D architectural illustration of a balanced analytical scale structure with geometric weights symbolizing legislative authority, positioned centrally in the midground. The foreground consists of a minimalist matte dark grey plinth surface. The background is a smooth neutral cream-colored wall providing clean depth separation. Shot size is medium shot from an eye-level viewpoint. Lighting is even, soft, and explanatory. Matte surfaces throughout, restrained palette of charcoal, gold, and white. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground matte dark grey plinth, midground balanced analytical scale, background smooth neutral cream wall",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "Authentic historical archival document title page screenshot displaying official legislative debate records from November 1948, positioned centrally in the midground on a dark wooden archival desk. The foreground features the blurred edge of a researcher's notebook page. The background shows a dimly lit archival library wall in neutral tones. Shot size is medium close-up from a high-angle viewpoint. Lighting is even, soft, and documentary. Restrained vintage sepia and off-white palette. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "foreground notebook edge, midground historical archival document title page, background library wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "Clean 3D illustrative historical concept art depicting a grand assembly hall with stylized seated delegates engaged in constitutional debate, positioned across the midground. The foreground features polished wooden floorboards with soft directional shadows. The background shows towering classical arches rendered in a flat architectural style. Shot size is wide shot from a low-angle viewpoint looking forward. Lighting is even, warm, and explanatory. Matte surfaces, restrained sepia and terracotta color palette. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground polished wooden floorboards, midground assembly hall delegates, background classical arches",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot3",
+        "image_prompt": "Authentic legislative gazette document title page screenshot displaying official text regarding constitutional amendments and associate state status, positioned centrally in the midground against a clean digital background. The foreground shows a smooth neutral grey desk plane. The background consists of a solid pale cream vertical wall providing clear contrast. Shot size is medium close-up from an eye-level viewpoint. Lighting is flat, even, and clear for text legibility. Restrained monochrome palette. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground neutral grey desk plane, midground legislative gazette document, background pale cream vertical wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot4",
+        "image_prompt": "Authentic historical gazette enactment document title page screenshot displaying official statutory text regarding statehood establishment, positioned centrally in the midground on a flat digital platform. The foreground features a clean minimalist matte grey surface edge. The background is a solid light grey professional wall providing sharp textual contrast. Shot size is medium close-up from an eye-level viewpoint. Lighting is flat, bright, and even for perfect legibility. Restrained monochrome palette. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground matte grey surface edge, midground gazette enactment document, background light grey professional wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "Authentic official Supreme Court law report judgment page screenshot displaying legal reasoning text, positioned centrally in the midground on a digital reading platform. The foreground displays the soft edge of a polished wooden desk. The background consists of a solid neutral white legal archive wall. Shot size is medium close-up from an eye-level viewpoint. Lighting is flat, even, and clear for high text readability. Restrained black and white palette. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground polished wooden desk edge, midground Supreme Court law report judgment page, background neutral white legal archive wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "Clean isometric 3D architectural graphic representing constitutional basic structure doctrine, featuring sturdy classical pillars supporting a solid horizontal lintel structure positioned in the midground. The foreground displays a polished matte grey geometric base platform. The background is a solid soft pastel blue wall providing clean spatial depth. Shot size is wide angle from a three-quarter elevated viewpoint. Lighting is even, soft, and explanatory. Matte surfaces, restrained color palette of stone grey, navy, and white. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground polished matte grey base platform, midground classical pillars and lintel, background solid soft pastel blue wall",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "Clean isometric 3D editorial illustration depicting diverse stylized citizens participating in a democratic voting process around a ballot box located in the midground. The foreground features a smooth matte grey podium base with clean geometric lines. The background is a solid soft beige vertical wall creating clear depth separation. Shot size is medium shot from an overhead three-quarter perspective. Lighting is even, bright, and educational. Matte surfaces, restrained color palette of teal, coral, and grey. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground smooth matte grey podium base, midground citizens voting around ballot box, background solid soft beige vertical wall",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "Clean isometric 3D editorial illustration representing a resilient federal network, featuring interconnected geometric nodes and pulsing communication links spanning across the midground space. The foreground presents a polished matte grey geometric base plate. The background is a solid deep teal professional wall providing sharp visual contrast. Shot size is wide angle from an overhead perspective. Lighting is even, soft, and explanatory. Matte surfaces, restrained color palette of blue, green, and white. Landscape three-by-two framing with safe crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "foreground polished matte grey base plate, midground interconnected geometric nodes, background solid deep teal professional wall",
+        "camera_motion": "slow_zoom_in"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Research foreign coverage of BJP-led governments and create Hindi political satire Reels."""
+"""Produce evidence-first Hindi Constitution of India learning episodes."""
 from __future__ import annotations
 import argparse, json, os, re, sys, time, random
 from datetime import date, datetime, timezone
@@ -15,11 +15,10 @@ NASA_SEARCH = "https://images-api.nasa.gov/search"
 NASA_ASSET = "https://images-api.nasa.gov/asset/"
 EXA_SEARCH = "https://api.exa.ai/search"
 BRAVE_WEB_SEARCH = "https://search.brave.com"
-POLITICAL_HISTORY_FILE = "data/published_political_topics.json"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and education)"})
 
-CHECKPOINT_BRANCH = os.getenv("GITHUB_CHECKPOINT_BRANCH", "political-reel-checkpoints").strip()
+CHECKPOINT_BRANCH = os.getenv("GITHUB_CHECKPOINT_BRANCH", "constitution-series-checkpoints").strip()
 CHECKPOINT_RUN_ID = os.getenv("GITHUB_RUN_ID", "").strip()
 
 def _checkpoint_local_path(name: str) -> Path:
@@ -125,42 +124,12 @@ def get_json(url: str, **kwargs):
     raise RuntimeError(f"GET failed after 3 attempts: {url}") from last
 
 
-def choose_political_scope(history: list[dict] | None = None) -> dict:
-    """Rotate political issue areas; opposition parties and leaders are out of scope."""
-    areas = [
-        "foreign media coverage of Indian central government policies, decisions and administration",
-        "foreign reporting on BJP-governed state government policies, controversies and administration",
-        "foreign editorials, satire, cartoons and TV discussions about BJP-led governments",
-        "remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy",
-    ]
-    recent = [str(x.get("research_scope", "")) for x in (history or []) if isinstance(x, dict)]
-    eligible = [x for x in areas if not recent or x != recent[-1]]
-    return {"research_scope": random.SystemRandom().choice(eligible or areas)}
-
-def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | None = None) -> dict:
-    key = os.getenv("EXA_AI", "").strip()
-    if not key: raise RuntimeError("EXA_AI is missing; Exa is required for political-media research.")
-    excluded=[]
-    for item in (excluded_topics or []):
-        if isinstance(item,dict):
-            excluded.append(" | ".join(str(v) for v in [item.get("title",""),item.get("topic",""),*(item.get("source_urls") or [])[:3]] if v))
-        else: excluded.append(str(item))
-    scope=(selected_branch or {}).get("research_scope","foreign coverage of BJP-led governments in India")
-    query=(f"Find recent foreign media coverage about {scope}. Focus ONLY on BJP-led Union government and BJP-governed Indian state governments: policies, decisions, announcements, political events, claims, administration and controversies. Include foreign newspapers, broadcasters, editorials, interviews, TV discussions, political cartoons and satire, plus remarks by foreign leaders, parliamentarians, diplomats and international organisations about Indian government policy. EXCLUDE Indian opposition parties and opposition leaders as research subjects; do not make them the story. Prefer original reporting and primary statements. Preserve outlet, author, publication date and direct URL. Distinguish reporting, opinion, satire and official remarks. Current date: "+date.today().isoformat()+". Do not repeat these topics or URLs: "+"; ".join(excluded[-35:]))
-    payload={"query":query,"type":"auto","numResults":12,"contents":{"text":{"maxCharacters":2200}}}
-    last=None
-    for attempt in range(3):
-        try:
-            response=SESSION.post(EXA_SEARCH,json=payload,headers={"x-api-key":key,"Content-Type":"application/json"},timeout=60)
-            response.raise_for_status()
-            results=response.json().get("results",[])
-            if not results: raise RuntimeError("Exa returned no relevant foreign-media results.")
-            return {"results":[{"title":x.get("title",""),"url":x.get("url",""),"published_date":x.get("publishedDate"),"text":(x.get("text") or "")[:2200]} for x in results[:12]],"excluded_recent_topics":excluded[-35:],"selected_branch":selected_branch or {},"editorial_scope":"BJP-led central and state governments only; opposition excluded"}
-        except Exception as exc:
-            last=exc; print("EXA_POLITICAL_RESEARCH_RETRY:",attempt+1,type(exc).__name__,str(exc)[:180],flush=True)
-            if attempt<2: time.sleep(10)
-    raise RuntimeError("Exa political-media research failed after 3 attempts.") from last
-
+def choose_political_scope(history: list[dict] | None = None):
+    """Retired legacy political workflow; Constitution series uses constitution_series.py."""
+    raise RuntimeError("Political topic selection is disabled; Article sequence is controlled by Constitution progress.")
+def exa_topic(history: list[dict], selected_branch: dict | None = None):
+    """Retired legacy political workflow; Constitution series uses constitution_series.py."""
+    raise RuntimeError("Legacy political Exa search is disabled; use Constitution Article research.")
 def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
@@ -232,19 +201,9 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                                       str(close_exc)[:160], flush=True)
             print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
 
-def review_research(research: dict) -> dict:
-    """Review foreign-media evidence, source type, context and government response."""
-    prompt=(
-      "You are the evidence editor for a Hindi political-satire newsroom. Use ONLY the supplied Exa results; never browse, fill gaps from memory, or invent facts, figures, dates, quotations, motives, reactions or government replies. The editorial subject is the BJP-led Union government and BJP-governed state governments: their policies, decisions, announcements, public claims, administration and exercise of power. Do not make Indian opposition parties or opposition leaders a research subject, protagonist, counter-target or storyline. Classify every source accurately as straight reporting, editorial/opinion, satire/cartoon, interview/TV discussion, foreign-government/leader statement, or international-organisation statement. Separate verifiable events and attributed claims from an outlet’s opinion, humour and speculation. Check the exact outlet, author where supplied, publication date, direct URL, context, quote attribution and whether a relevant government/subject response is actually present. Treat one outlet’s allegation as an allegation, not an established fact; identify corroboration gaps, contradictions and missing context. Mark an unavailable response as unavailable; never manufacture a “both sides” quote. Return strict JSON with supported_findings, uncertain_or_unverified, source_quality_notes, contradictions, source_classification, government_response_notes and safe_topic_angle. Each finding must be traceable to the supplied source title, URL, date or text.\nEXA RESULTS:\n"+json.dumps(research,ensure_ascii=False)
-    )
-    prompt += "\nWORKFLOW QUALITY RULES: Process the supplied payload in a fixed order: source inventory; source-type classification; claim extraction; corroboration and contradiction check; uncertainty register; editorial angle. Never infer source credibility from country or outlet reputation alone. Do not count duplicated wire copies as separate corroboration. For every supported finding, preserve a traceable URL and date. If the source text is insufficient, mark the claim uncertain rather than completing it from memory. Output concise evidence records, not hidden reasoning.\n";
-    review,model = _generate_json(prompt,"RESEARCH_REVIEW",task="research_review")
-    for key in ("supported_findings","uncertain_or_unverified","source_quality_notes","contradictions"):
-        if not isinstance(review.get(key),list): raise ValueError(f"Research review field {key} must be a list.")
-    review["model_used"]=model; research["model_review"]=review
-    print("POLITICAL_RESEARCH_REVIEW_VALIDATED:",model,flush=True)
-    return research
-
+def review_research(research: dict):
+    """Retired legacy political workflow; Constitution series uses constitution_series.py."""
+    raise RuntimeError("Legacy political research review is disabled; use Constitution legal research review.")
 def _normal_topic(value: str) -> str:
     stopwords = {
         "the", "and", "for", "with", "from", "into", "new", "latest", "study",
@@ -300,32 +259,9 @@ def _topic_is_duplicate(topic: str, history: list[dict] | list[str],
     return False
 
 
-def make_script(research: dict, published_history: list[dict] | None = None) -> dict:
-    history=published_history or []
-    excluded=[{"topic":x.get("topic",""),"title":x.get("title",""),"source_urls":x.get("source_urls",[])} for x in history if isinstance(x,dict)]
-    prompt=(
-      "आप एक अनुभवी हिंदी राजनीतिक व्यंग्यकार, तथ्य-जाँच संपादक और स्वाभाविक कथावाचक हैं। आपका काम सत्ता को आईना दिखाना है—सरकार की जवाबदेही, नीतियों और सार्वजनिक दावों पर तीखा लेकिन तथ्य-आधारित हास्य-व्यंग्य लिखना। निशाना केवल BJP-नेतृत्व वाली केंद्र सरकार और BJP-शासित राज्य सरकारों की नीतियाँ, फैसले, घोषणाएँ, वादे, प्रशासनिक विरोधाभास और सत्ता का आचरण हों। भारतीय विपक्षी दलों या विपक्षी नेताओं को शोध-विषय, मुख्य पात्र, बराबर का निशाना या कहानी का केंद्र न बनाएं। उपलब्ध शोध और तथ्य-जाँच समीक्षा के बाहर कोई जानकारी न जोड़ें। सत्यापित तथ्य, किसी विदेशी मीडिया संस्थान की राय, व्यंग्य/कार्टून और किसी विदेशी नेता या संस्था का आधिकारिक कथन साफ-साफ अलग रखें। किसी आरोप को प्रमाणित तथ्य न बताएं; कोई उद्धरण, आँकड़ा, घटना, मंशा, प्रतिक्रिया या सरकारी जवाब न गढ़ें। सरकार या संबंधित पक्ष का जवाब स्रोत में उपलब्ध हो तभी संदर्भ सहित शामिल करें; नहीं हो तो “उपलब्ध स्रोतों में जवाब नहीं मिला” कहें। लेख का हास्य मौलिक, चुटीला और समझदार हो—सिर्फ गाली, व्यक्तिगत अपमान, नारा, प्रचार या खबर का सूखा सार नहीं। आम नागरिक के जीवन और सार्वजनिक हित से जुड़ा असर समझाएं, मगर स्रोत से बाहर का असर न गढ़ें। कम से कम 200 शब्द की सहज, बोलने योग्य हिंदी narration लिखें; अधिकतम शब्द-सीमा नहीं। शुरुआत किसी सवाल, “क्या आपको पता है” या “क्या आप जानते हैं” से बिल्कुल न करें। पहली पंक्ति में विषय की प्रमाणित विडंबना पर आधारित एक मौलिक, चुटीला और दृश्यात्मक कथन लिखें। पहले 2-3 वाक्यों में ठोस विरोधाभास, अप्रत्याशित तुलना या हल्के हास्य से दर्शक को बांधें। बीच में प्रमाणित तथ्य, आरोप और मीडिया-राय को साफ अलग रखें। अंत यादगार punchline या नागरिक-केंद्रित निष्कर्ष से करें; अनिवार्य सवाल न जोड़ें। देवनागरी और छोटे, स्वाभाविक वाक्य रखें। JSON fields: topic, title, narration, caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए गए शोध में मौजूद URLs), research_scope." +json.dumps(research,ensure_ascii=False)+"\nPreviously used topics: "+json.dumps(excluded[-80:],ensure_ascii=False)
-    )
-    last=None
-    for correction in range(3):
-        try:
-            prompt += "\nWRITING QUALITY CONTROL: Before drafting, internally identify the strongest documented contradiction, the central public-interest consequence actually supported by evidence, and the single most memorable satirical metaphor. Draft from those anchors; do not expose private chain-of-thought. Use a natural spoken-Hindi rhythm: varied sentence lengths, concrete verbs, smooth transitions, restrained irony, and no bureaucratic phrasing. Do not pad to reach 200 words by repeating the same point. Prefer a coherent narrative arc over bullet-like facts. The first sentence must be declarative, specific to this story, and witty without distorting the evidence. If the evidence is weak or one-sided, narrow the claim rather than making the satire louder.\n";
-            obj,model = _generate_json(prompt,"SCRIPT",task="narration")
-            if any(not str(obj.get(k,"")).strip() for k in ("topic","title","narration","caption")): raise ValueError("Required script fields missing.")
-            if len(obj["narration"].split())<200: raise ValueError("Political satire narration must contain at least 200 words.")
-            sentences=[x.strip() for x in re.split(r"(?<=[।?!])\s*",obj["narration"]) if x.strip()]
-            if not sentences or re.search(r"[?？]\s*$", sentences[0]): raise ValueError("Narration must begin with a declarative satirical statement, not a question.")
-            if re.match(r"^(क्या आपको पता है|क्या आप जानते हैं|क्या कभी आपने)", sentences[0], re.I): raise ValueError("Generic question-hook opener is not allowed.")
-            allowed={x.get("url") for x in research.get("results",[]) if isinstance(x,dict)}
-            obj["source_urls"]=[u for u in (obj.get("source_urls") or []) if u in allowed]
-            obj["research_scope"]=research.get("selected_branch",{}).get("research_scope","BJP-led governments")
-            obj["model_used"]=model
-            print("POLITICAL_SATIRE_SCRIPT_GENERATED:",model,"words",len(obj["narration"].split()),flush=True)
-            return obj
-        except Exception as exc:
-            last=exc; prompt+="\nCorrection: return evidence-grounded political satire JSON satisfying all requirements. "+str(exc)[:250]
-    raise RuntimeError("Gemini failed to produce a valid political satire script after 3 correction prompts.") from last
-
+def make_script(research: dict, history: list[dict]):
+    """Retired legacy political workflow; Constitution series uses constitution_series.py."""
+    raise RuntimeError("Legacy political satire writer is disabled; use Constitution episode writer.")
 def _fallback_visual_plan(script: dict, research: dict) -> dict:
     """Create a useful, shot-level fallback storyboard without model access."""
     narration = str(script.get("narration", "")).strip()
@@ -343,11 +279,11 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
         query=f"{topic} {title} scientific research"
         scenes.append({
             "scene_no":i+1,"narration_excerpt":excerpt,"asset_type":kind,
-            "visual_description":f"Illustrative political/editorial visual directly explaining: {excerpt[:220]}",
+            "visual_description":f"Illustrative constitutional educational visual directly explaining: {excerpt[:220]}",
             "duration_seconds":6,"illustrative":True,
             "shots":[{
                 "shot_id":f"{i+1:02d}A","script_text":excerpt,"duration_seconds":6,
-                "asset_type":kind,"visual_description":f"Clear, literal political/editorial visual for {excerpt[:180]}",
+                "asset_type":kind,"visual_description":f"Clear, literal constitutional educational visual for {excerpt[:180]}",
                 "search_queries":[query, f"{topic} public administration illustration", f"{topic} public policy infographic"],
                 "preferred_sources":["Wikimedia Commons","Openverse","Pexels","Pixabay","NIH"],
                 "fallback_queries":[f"{topic} educational animation",f"{topic} microscopy"],
@@ -417,14 +353,14 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         print("VISUAL_PLAN_SKIPPED: completed checkpoint already exists", flush=True)
         return cached
     prompt = (
-        "आप इस हिंदी राजनीतिक व्यंग्य Reel के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 9:16 vertical Reel के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; वीडियो render में भी कोई title, caption, subtitle, attribution label या अन्य text overlay न जोड़ें; स्रोत का प्रमाण केवल वास्तविक article-page screenshot के रूप में दिखाएं। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। मूल समाचार/लेख स्रोतों का collage वीडियो की शुरुआत में opening visual beat के रूप में रखें; render में gentle zoom/pan और smooth transition से इसे जीवंत बनाएं। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
+        "आप भारतीय संविधान की हिंदी शैक्षिक वीडियो के visual director हैं। स्वीकृत narration का अर्थ, क्रम या तथ्य न बदलें। 3:2 landscape 1620x1080 feed video के लिए हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। इस pipeline में FLUX से AI-generated visuals बनते हैं; इसलिए किसी काल्पनिक अखबार, वेबसाइट, टीवी स्क्रीन, headline, logo, दस्तावेज़, quote या screenshot को असली स्रोत-साक्ष्य की तरह चित्रित न करें। किसी AI image को वास्तविक घटना या वास्तविक फोटो बताने का संकेत न दें। हर shot में narration के विचार को साफ समझाने वाला मौलिक illustrative visual दें—जैसे 3D cutaway cross-section, isometric educational diagram, simple infographic-style composition, symbolic editorial illustration या साफ 3D concept art। सरकारी इमारत, सार्वजनिक infrastructure, policy-related objects और आम नागरिकों के गैर-पहचान योग्य दृश्य तभी दिखाएं जब narration से उनका सीधा संबंध हो। किसी व्यक्ति की गलत या भ्रामक likeness न बनाएं। AI image के अंदर कोई text, caption, subtitle, watermark, logo या readable lettering बिल्कुल न रखें; वीडियो render में भी कोई title, caption, subtitle, attribution label या अन्य text overlay न जोड़ें; स्रोत का प्रमाण केवल वास्तविक article-page screenshot के रूप में दिखाएं। दृश्य शोध में दिए तथ्य से मेल खाएं, उन्हें बढ़ा-चढ़ाकर या उल्टा न दिखाएं। हर scene में scene_no, narration_excerpt और shots दें। हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image), visual_description, search_queries (2-4 छोटे English visual-description queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), motion और overlay_text (खाली string)। एक ही दृश्य की पुनरावृत्ति न करें; narration के अलग-अलग beats के लिए अलग दृश्य-रूपक चुनें। हर frame में एक मुख्य वास्तविक स्रोत-दस्तावेज़ या एक explanatory visual रखें; collage न बनाएं। दस्तावेज़ का पूरा जरूरी संदर्भ और अक्षर पठनीय रखें। JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
         "\\nResearch: " + json.dumps(research, ensure_ascii=False) +
         (("\\nSchema correction: " + correction) if correction else "")
     )
     last = None
     for attempt in range(1, 4):
         try:
-            prompt += "\nVISUAL DIRECTOR CHECKLIST: Plan visuals in narration order. For each shot, identify the exact spoken beat, the main subject, what the viewer should understand in one glance, and a fresh composition. Prefer explanatory diagrams and symbolic editorial visuals over generic stock-photo descriptions. Use visual metaphors only when their meaning is clear and fair. Keep every image free of text and fabricated evidence. Ensure the first visual beat complements the article-source collage/opening sequence and does not falsely imply that an illustrative image is a real source screenshot. Do not omit any important narration beat. Assign each shot a visual_purpose: named_person_context, source_evidence_context, explanatory_visual, or atmosphere. If the narration names a real public leader or describes a specific meeting/interaction, search for an authentic, context-matched photograph of that exact person/event; include the exact names and event in search_queries, and never substitute an unrelated politician or generic crowd. A real leader photo is documentary context, not decoration. Never generate or fabricate a real leader likeness, a meeting, a handshake, or a historical event with FLUX. If authentic matching footage/photo is unavailable, use a clearly symbolic non-identifiable explanatory illustration instead. For factual claims, the authentic article-page screenshot is evidence context; never create fake headlines, fake article pages or AI evidence. A large number of unrelated downloaded assets must not count as coverage; every shot needs a semantically matching asset.\n";
+            prompt += "\nVISUAL DIRECTOR CHECKLIST: Plan visuals in narration order. For each shot, identify the exact spoken beat, the main subject, what the viewer should understand in one glance, and a fresh composition. Prefer explanatory diagrams and symbolic editorial visuals over generic stock-photo descriptions. Use visual metaphors only when their meaning is clear and fair. Keep every image free of text and fabricated evidence. Use one main source document or one explanatory visual per frame; never make a collage. Keep document text and page context legible. Do not omit any important narration beat. Assign each shot a visual_purpose: named_person_context, source_evidence_context, explanatory_visual, or atmosphere. If the narration names a real public leader or describes a specific meeting/interaction, search for an authentic, context-matched photograph of that exact person/event; include the exact names and event in search_queries, and never substitute an unrelated politician or generic crowd. A real leader photo is documentary context, not decoration. Never generate or fabricate a real leader likeness, a meeting, a handshake, or a historical event with FLUX. If authentic matching footage/photo is unavailable, use a clearly symbolic non-identifiable explanatory illustration instead. For factual claims, the authentic article-page screenshot is evidence context; never create fake headlines, fake article pages or AI evidence. A large number of unrelated downloaded assets must not count as coverage; every shot needs a semantically matching asset.\n";
             raw, model = _generate_json(prompt, "VISUAL_PLAN", task="storyboard")
             if isinstance(raw, list): raw = {"scenes": raw}
             if not isinstance(raw, dict): raise ValueError("Storyboard must be a JSON object.")
@@ -438,224 +374,22 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
             prompt += "\\nSchema correction: every scene needs shots; every shot needs 2-4 short search_queries and required fields."
     raise RuntimeError("Gemini did not return a valid storyboard after 3 schema-correction prompts; prior checkpoints remain saved.") from last
 
-def load_published_history() -> list[dict]:
-    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
-    if not token:
-        raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
-    response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
-    if response.status_code == 404:
-        history = []
-    else:
-        response.raise_for_status()
-        import base64
-        data = json.loads(base64.b64decode(response.json().get("content", "")).decode("utf-8"))
-        if isinstance(data, dict):
-            history = list(data.get("published", [])) + list(data.get("generated", []))
-        else:
-            history = []
-
-    # Best-effort first-run/backfill: include Page videos already published
-    # outside this workflow so old topics are not accidentally repeated.
-    fb_token = os.getenv("FB_TOKEN", "").strip()
-    page_id = os.getenv("FB_PAGE_ID", "116287034717040").strip()
-    if fb_token and page_id:
-        try:
-            endpoint = f"https://graph.facebook.com/v27.0/{page_id}/videos"
-            params = {"fields": "id,title,description,created_time", "limit": 100, "access_token": fb_token}
-            known_ids = {str(x.get("facebook_video_id")) for x in history if isinstance(x, dict)}
-            imported = 0
-            for page_no in range(5):
-                page_response = requests.get(endpoint, params=params, timeout=30)
-                page_response.raise_for_status()
-                payload = page_response.json()
-                for item in payload.get("data", []):
-                    video_id = str(item.get("id", ""))
-                    if not video_id or video_id in known_ids: continue
-                    title = str(item.get("title") or "").strip()
-                    caption = str(item.get("description") or "").strip()
-                    topic_text = title or caption[:500]
-                    if not topic_text: continue
-                    history.append({"topic": topic_text, "title": title, "published_at": item.get("created_time", ""),
-                                    "facebook_video_id": video_id, "source_urls": [], "history_source": "existing_facebook_page"})
-                    known_ids.add(video_id); imported += 1
-                next_url = (payload.get("paging") or {}).get("next")
-                if not next_url: break
-                endpoint, params = next_url, {}
-            print("EXISTING_FACEBOOK_PAGE_VIDEOS_IMPORTED_TO_DEDUP_CONTEXT:", imported, flush=True)
-        except Exception as exc:
-            print("FACEBOOK_HISTORY_BACKFILL_WARNING: existing Page videos could not be read; using repository history only:", type(exc).__name__, str(exc)[:180], flush=True)
-    print("PUBLISHED_TOPIC_HISTORY_TOTAL:", len(history), flush=True)
-    return history
-
-
-def record_topic_selection(script: dict) -> None:
-    """Persist every accepted topic before rendering, even when Facebook publishing is disabled."""
-    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
-    if not token:
-        raise RuntimeError("GITHUB_TOKEN is required to persist generated-topic history.")
-    import base64
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
-    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
-    for attempt in range(3):
-        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
-        if current.status_code == 404:
-            state, sha = {"published": [], "generated": []}, None
-        else:
-            current.raise_for_status()
-            payload = current.json()
-            state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
-            sha = payload.get("sha")
-        generated = state.setdefault("generated", [])
-        title = str(script.get("title", "")).strip()
-        source_urls = list(script.get("source_urls", []) or [])
-        if any(_topic_is_duplicate(title, [entry], source_urls) for entry in generated):
-            raise RuntimeError("Selected topic already exists in generated-topic history; rejecting repeat before rendering: " + title[:180])
-        generated.append({
-            "topic": title or str(script.get("topic", "")),
-            "topic_category": str(script.get("topic", "")),
-            "research_scope_id": script.get("research_scope_id", ""),
-            "research_scope": script.get("research_scope", ""),
-            "research_subscope": script.get("research_subscope", ""),
-            "title": title,
-            "selected_at": datetime.now(timezone.utc).isoformat(),
-            "source_urls": source_urls,
-            "status": "generated_not_yet_published",
-        })
-        state["generated"] = generated[-500:]
-        body = {
-            "message": "Record generated political satire Reel topic before rendering",
-            "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"),
-            "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history"),
-        }
-        if sha:
-            body["sha"] = sha
-        saved = requests.put(url, headers=headers, json=body, timeout=30)
-        if saved.status_code in (409, 422) and attempt < 2:
-            print("GENERATED_TOPIC_HISTORY_WRITE_CONFLICT_RETRY:", attempt + 1, flush=True)
-            time.sleep(10)
-            continue
-        saved.raise_for_status()
-        print("GENERATED_TOPIC_HISTORY_SAVED:", title, "source_urls=", len(source_urls), flush=True)
-        return
-    raise RuntimeError("Could not persist generated topic history after 3 attempts.")
-
-
-def record_published_topic(script: dict, facebook_video_id: str) -> None:
-    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
-    if not token: raise RuntimeError("GITHUB_TOKEN is required to save published-topic history.")
-    import base64
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
-    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
-    for attempt in range(3):
-        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
-        if current.status_code == 404:
-            state, sha = {"published": []}, None
-        else:
-            current.raise_for_status()
-            payload = current.json()
-            state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
-            sha = payload.get("sha")
-        history = state.setdefault("published", [])
-        if _topic_is_duplicate(script.get("topic", ""), history, script.get("title", ""), script.get("source_urls", [])):
-            print("PUBLISHED_TOPIC_HISTORY_ALREADY_CONTAINS_TOPIC", script.get("topic"), flush=True)
-            return
-        history.append({
-            "topic": script.get("topic", ""), "title": script.get("title", ""),
-            "published_at": datetime.now(timezone.utc).isoformat(),
-            "facebook_video_id": facebook_video_id,
-            "source_urls": script.get("source_urls", []),
-            "research_scope_id": script.get("research_scope_id", ""),
-            "research_scope": script.get("research_scope", ""),
-            "research_subscope": script.get("research_subscope", "")
-        })
-        state["published"] = history
-        body = {"message": "Record published political satire Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}
-        if sha: body["sha"] = sha
-        saved = requests.put(url, headers=headers, json=body, timeout=30)
-        if saved.status_code in (409, 422) and attempt < 2:
-            print("TOPIC_HISTORY_WRITE_CONFLICT_RETRY:", attempt + 1, flush=True)
-            time.sleep(10)
-            continue
-        saved.raise_for_status()
-        print("PUBLISHED_TOPIC_HISTORY_SAVED:", script.get("topic"), "facebook_video_id:", facebook_video_id, flush=True)
-        return
-    raise RuntimeError("Could not persist published topic history after 3 attempts.")
-
-
-def qa_script(script: dict, research: dict) -> dict:
-    """Final evidence, satire and attribution QA before persistence."""
-    prompt=(
-      "You are final factual and editorial QA for a Hindi political satire Reel. Audit ONLY supplied research and script. Check every factual claim, exact quote, person/outlet attribution, publication date and context. Confirm media opinion, satire/cartoon and verified reporting are not conflated. Check whether relevant government/subject response is accurately represented or explicitly unavailable. Reject invented claims, quotes, statistics, motives, events or responses; reject unsupported allegations and misleading source-photo claims. Verify satire targets BJP-led central/state government decisions, policies, claims, administration and power—not opposition parties or leaders. Check that it is witty and satirical rather than a neutral news summary. Return strict JSON: approved boolean, issues array, unsupported_claims array, attribution_issues array, verdict string. Reject material factual, attribution or context errors.\nRESEARCH:\n"+json.dumps(research,ensure_ascii=False)+"\nSCRIPT:\n"+json.dumps(script,ensure_ascii=False)
-    )
-    prompt += "\nAUDIT METHOD: Treat this as an independent pass, not a rubber stamp. Build a claim-to-source check for every material factual sentence. Distinguish unsupported, partly supported, contradicted and fully supported claims. Check whether the opening is a declarative satirical observation, not a question. Assess spoken-Hindi flow, originality, clarity, pacing, fairness and whether the punchline follows from the documented facts. Return only actionable defects and short evidence references; do not provide hidden chain-of-thought. A factual defect must cause rejection; a minor style suggestion may be recorded without rejecting an otherwise accurate script.\n";
-    report,model = _generate_json(prompt,"FINAL_QA",task="qa")
-    if not isinstance(report.get("approved"),bool): raise ValueError("Final QA requires boolean approved.")
-    if not isinstance(report.get("issues"),list) or not isinstance(report.get("unsupported_claims"),list): raise ValueError("Final QA arrays missing.")
-    script["final_qa"]={**report,"model_used":model}
-    print("POLITICAL_SATIRE_QA:", "approved" if report["approved"] else "rejected","model",model,flush=True)
-    if not report["approved"]: raise ValueError("Final political satire QA rejected script: "+"; ".join(str(x) for x in report["issues"][:5]))
-    return script
-
+def load_published_history():
+    """Retired legacy political workflow; Constitution series uses constitution_series.py."""
+    raise RuntimeError("Political topic history is retired; Constitution progress has its own state file.")
+def record_topic_selection(script: dict, research: dict):
+    """Retired legacy political workflow; Constitution series uses constitution_series.py."""
+    raise RuntimeError("Political topic history is retired; use Constitution progress.")
+def record_published_topic(script: dict, research: dict):
+    """Retired legacy political workflow; Constitution series uses constitution_series.py."""
+    raise RuntimeError("Political topic history is retired; use Constitution progress.")
+def qa_script(script: dict, research: dict):
+    """Retired legacy political workflow; Constitution series uses constitution_series.py."""
+    raise RuntimeError("Legacy political satire QA is disabled; use independent Constitution QA.")
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
-    """Resume the exact current run at its last completed research/script stage."""
-    history = published_history or []
-    research = load_checkpoint("exa_research")
-    if research is None:
-        selected_branch = choose_political_scope(history)
-        print("POLITICAL_RESEARCH_SCOPE_SELECTED:", selected_branch["research_scope"], flush=True)
-        research = exa_topic(
-            [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-              "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],
-            selected_branch,
-        )
-        save_checkpoint("exa_research", research)
-        (OUT / "exa_research.json").write_text(
-            json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
-    else:
-        print("EXA_RESEARCH_SKIPPED: completed checkpoint already exists", flush=True)
-
-    reviewed = load_checkpoint("reviewed_research")
-    if reviewed is None:
-        reviewed = review_research(research)
-        save_checkpoint("reviewed_research", reviewed)
-    else:
-        print("RESEARCH_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
-    research = reviewed
-
-    script = load_checkpoint("draft_script")
-    if script is None:
-        script = make_script(research, history)
-        save_checkpoint("draft_script", script)
-    else:
-        print("NARRATION_GENERATION_SKIPPED: completed checkpoint already exists", flush=True)
-
-    approved = load_checkpoint("approved_script")
-    if approved is None:
-        approved = qa_script(script, research)
-        try:
-            record_topic_selection(approved)
-            approved["topic_history_recorded"] = True
-        except Exception as history_exc:
-            if "already exists in generated-topic history" in str(history_exc).lower():
-                raise
-            approved["topic_history_pending"] = True
-            approved["topic_history_error"] = f"{type(history_exc).__name__}: {str(history_exc)[:300]}"
-            pending = {"title": approved.get("title", ""), "topic": approved.get("topic", ""),
-                       "source_urls": approved.get("source_urls", []),
-                       "error": approved["topic_history_error"], "status": "history_write_pending"}
-            OUT.mkdir(parents=True, exist_ok=True)
-            (OUT / "topic_history_pending.json").write_text(
-                json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
-            print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
-                  pending["error"], flush=True)
-        save_checkpoint("approved_script", approved)
-    else:
-        print("SCRIPT_QA_AND_HISTORY_SKIPPED: completed checkpoint already exists", flush=True)
-    return research, approved
+    """Run the Constitution of India sequential Article workflow; political topic flow is retired."""
+    from constitution_series import build_article_episode
+    return build_article_episode(published_history or [])
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
@@ -1381,20 +1115,18 @@ def _europeana_results(query: str, media_type: str) -> list[dict]:
     return out
 
 def _exa_source_images(query: str, media_type: str) -> list[dict]:
-    """Search all registered science-source domains through Exa, then extract page images."""
+    """Search unrestricted public sources through Exa, then extract relevant page images."""
     if media_type != "image": return []
     key=os.getenv("EXA_AI","").strip()
     if not key: return []
     try:
-        registry_path = ROOT / "data" / "political_media_sources.json"
-        registry=json.loads(registry_path.read_text(encoding="utf-8"))
-        domains=list(dict.fromkeys(x.get("domain","") for x in registry.get("sources",[]) if x.get("domain")))
-        payload=SESSION.post(EXA_SEARCH,json={"query":query,"type":"auto","numResults":12,"includeDomains":domains,"contents":{"text":{"maxCharacters":500}}},headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
+        # No fixed allowlist or includeDomains filter: search all suitable public sources.
+        payload=SESSION.post(EXA_SEARCH,json={"query":query,"type":"auto","numResults":12,"contents":{"text":{"maxCharacters":900}}},headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
         payload.raise_for_status()
         pages=[x.get("url","") for x in payload.json().get("results",[]) if x.get("url","").startswith("http")][:12]
         images=_article_page_images(pages)
-        for item in images: item["source"]="Science source websites via Exa"
-        print("EXA_SOURCE_DOMAIN_SEARCH:",len(domains),"domains; pages=",len(pages),"images=",len(images),flush=True)
+        for item in images: item["source"]="Public source pages discovered through unrestricted Exa search"
+        print("EXA_UNRESTRICTED_SOURCE_SEARCH: pages=",len(pages),"images=",len(images),flush=True)
         return images
     except Exception as exc:
         print("EXA_SOURCE_DOMAIN_SEARCH_FAILED:",type(exc).__name__,str(exc)[:160],flush=True)
@@ -1489,9 +1221,9 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
         for page_index,(raw,host) in enumerate(captures,1):
             with Image.open(io.BytesIO(raw)) as opened:
                 page_image=opened.convert("RGB")
-                page_image.thumbnail((1000,1760),Image.Resampling.LANCZOS)
-                slide=Image.new("RGB",(1080,1920),(12,16,24))
-                slide.paste(page_image,((1080-page_image.width)//2,(1920-page_image.height)//2))
+                page_image.thumbnail((1500,1000),Image.Resampling.LANCZOS)
+                slide=Image.new("RGB",(1620,1080),(12,16,24))
+                slide.paste(page_image,((1620-page_image.width)//2,(1080-page_image.height)//2))
                 slide_path=frame_dir/f"page_{page_index:02d}.jpg"
                 slide.save(slide_path,quality=94,optimize=True)
                 slide_paths.append(slide_path)
@@ -1506,7 +1238,7 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
                     zoom=1.0+0.035*progress
                     crop_w=int(width/zoom); crop_h=int(height/zoom)
                     left=(width-crop_w)//2; top=(height-crop_h)//2
-                    view=base.crop((left,top,left+crop_w,top+crop_h)).resize((1080,1920),Image.Resampling.LANCZOS)
+                    view=base.crop((left,top,left+crop_w,top+crop_h)).resize((1620,1080),Image.Resampling.LANCZOS)
                     view.save(frame_dir/f"frame_{frame_no:05d}.jpg",quality=91,optimize=True)
                     frame_no+=1
         video_path=destination.with_suffix(".mp4")
@@ -1658,12 +1390,12 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
                         "Generate one original, highly relevant, photorealistic editorial science image for a Hindi educational vertical video. "
                         "Visual subject: " + query + ". Scene details: " + description[:700] + ". "
                         "Make the central scientific subject unmistakable, visually rich, realistic and factually plausible. "
-                        "Create a true edge-to-edge full-bleed 9:16 image, not a poster, card, slide, screenshot, or framed illustration. "
+                        "Create a clear 3:2 landscape educational visual, not a poster, card, slide, screenshot, or framed illustration. "
                         "Absolutely no text, letters, numbers, captions, title, header, top banner, top strip, footer, watermark, logo, UI, "
                         "border, outline, frame, picture frame, rectangular box, inset panel, rounded card, white margin, black margin, "
                         "split-screen, collage, or decorative corner marks. Do not place any separate object or graphic bar at the top. "
                         "The scientific scene itself must fill the entire canvas naturally from edge to edge, with no visible enclosing box. "
-                        "Compose for a 9:16 portrait video frame, with the main subject centered and enough visual detail."
+                        "Compose for a 3:2 landscape feed-video frame, with the main subject centered and enough visual detail."
                     )
                     before = set(page.locator("img").evaluate_all("(els) => els.map(e => e.currentSrc || e.src).filter(Boolean)"))
                     editor = page.locator("rich-textarea [contenteditable='true']").last
@@ -1740,7 +1472,7 @@ def validate_audio(path: Path):
 
 
 def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict], srt_path: Path | None = None) -> dict:
-    """Ask Gemini Vision for a fresh, per-Reel edit decision list and validate it for FFmpeg."""
+    """Ask Gemini Vision for a fresh, per-video edit decision list and validate it for FFmpeg."""
     import subprocess, io, re
     from PIL import Image, ImageDraw, ImageFont
 
@@ -1828,7 +1560,7 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
         "ai_generated_assets":sum(bool(x.get("ai_generated")) for x in inventory),
         "article_screenshot_assets":sum(bool(x.get("article_screenshot")) for x in inventory)}
     print("GEMINI_EDIT_ASSET_COUNTS:",json.dumps(asset_summary,ensure_ascii=False),flush=True)
-    # Visual contact sheet is sent to Gemini only; it is never inserted into the published Reel.
+    # Visual contact sheet is sent to Gemini only; it is never inserted into the published video.
     columns=4; cell_w,cell_h=300,430
     rows=max(1,(len(tile_items)+columns-1)//columns)
     sheet=Image.new("RGB",(columns*cell_w,rows*cell_h),(24,28,36))
@@ -1850,14 +1582,14 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
         "visual contrast and match-cut driven editorial storytelling",
         "measured opening evidence sequence followed by varied rhythmic scene changes",
         "dynamic public-affairs explainer with occasional longer visual holds",
-        "character-led political editorial with purposeful reaction and context shots"])
+        "constitutional educational storytelling with authentic documents, institutions, maps and explanatory context shots"])
     nonce=f"{datetime.now(timezone.utc).isoformat()}-{random.SystemRandom().getrandbits(64):016x}"
     prompt=(
-      "You are the lead professional video editor and visual director for this one Hindi political satire Reel. "
+      "You are the lead professional video editor and visual director for this one Hindi Constitution education video. "
       "Create a NEW editing plan for THIS run; do not reuse a generic or previous plan. The editing style brief for this run is: "+style+". "
       "You are given the exact narration transcript, Chatterbox audio metadata, an asset inventory with descriptions and a contact sheet labelled with asset IDs. "
       "Inspect the actual contact sheet, match every selected asset to the spoken meaning, and decide which image/video belongs at each exact narration beat. "
-      "Build a complete, chronologically ordered edit decision list for a 9:16, 1080x1920, 30 fps Reel. "
+      "Build a complete, chronologically ordered edit decision list for a 3:2, 1620x1080, 30 fps feed video. "
       "Use only asset_id values present in the inventory. Prefer relevant original downloaded photographs and public footage; use FLUX/AI images only where real media does not cover the beat. "
       "Include original article-page screenshots where useful, but keep each article page as a large readable shot, not a tiny collage. "
       "Do not invent a photo's identity, event, date or context. Do not put any text on the published video: no titles, subtitles, captions, labels, lower-thirds, logos or watermarks. "
@@ -1965,18 +1697,18 @@ def _camera_motion_filter(motion: str, duration: float) -> str:
     frames = max(1, int(max(1.0, float(duration)) * 30))
     motion = str(motion or "slow_zoom_in").strip().lower()
     if motion == "slow_zoom_out":
-        return "zoompan=z='if(eq(on,1),1.08,max(1.0,zoom-0.0008))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        return "zoompan=z='if(eq(on,1),1.08,max(1.0,zoom-0.0008))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
     if motion == "pan_left_to_right":
-        return f"zoompan=z='1.06':x='(iw-iw/zoom)*min(on/{frames},1)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.06':x='(iw-iw/zoom)*min(on/{frames},1)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
     if motion == "pan_right_to_left":
-        return f"zoompan=z='1.06':x='(iw-iw/zoom)*(1-min(on/{frames},1))':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.06':x='(iw-iw/zoom)*(1-min(on/{frames},1))':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
     if motion == "tilt_up":
-        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-min(on/{frames},1))':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-min(on/{frames},1))':d=1:s=1620x1080:fps=30"
     if motion == "tilt_down":
-        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*min(on/{frames},1)':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.06':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*min(on/{frames},1)':d=1:s=1620x1080:fps=30"
     if motion == "subtle_parallax":
-        return f"zoompan=z='1.045':x='iw/2-(iw/zoom/2)+(iw-iw/zoom)*0.08*sin(on/{frames}*PI)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
-    return "zoompan=z='min(zoom+0.0008,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        return f"zoompan=z='1.045':x='iw/2-(iw/zoom/2)+(iw-iw/zoom)*0.08*sin(on/{frames}*PI)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
+    return "zoompan=z='min(zoom+0.0008,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
 
 
 def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict | None = None):
@@ -2034,7 +1766,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
                     fallback_dir.mkdir(parents=True, exist_ok=True)
                     card = fallback_dir / f"scene_{scene_no:03d}_shot_{shot_index:02d}_blank.png"
                     if not card.exists():
-                        Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
+                        Image.new("RGB", (1620, 1080), (12, 18, 28)).save(card)
                     print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
                     units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
     if not editing_plan:
@@ -2072,19 +1804,19 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
     filters=[]; labels=[]
     for i,(_,is_image,duration,shot) in enumerate(sequence):
         if shot.get("article_source_collage"):
-            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            filters.append(f"[{i}:v]scale=1620:1080:force_original_aspect_ratio=decrease,pad=1620:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         else:
             motion = _camera_motion_filter(shot.get("motion", "slow_zoom_in"), duration) if is_image else ""
             motion_stage = f",{motion}" if motion else ""
             fit_mode=shot.get("fit_mode","contain")
-            foreground_scale=("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
-                if fit_mode=="cover" else "scale=1080:1920:force_original_aspect_ratio=decrease")
-            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]{foreground_scale}[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+            foreground_scale=("scale=1620:1080:force_original_aspect_ratio=increase,crop=1620:1080"
+                if fit_mode=="cover" else "scale=1620:1080:force_original_aspect_ratio=decrease")
+            filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1620:1080:force_original_aspect_ratio=increase,crop=1620:1080,boxblur=24:12[bg{i}];[fgraw{i}]{foreground_scale}[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
             if is_image:
                 print("FFMPEG_CAMERA_MOTION_APPLIED:", i, shot.get("motion", "slow_zoom_in"), flush=True)
         labels.append(f"[v{i}]")
     current=labels[0]; offset=sequence[0][2]
-    # Shuffle a broad transition palette for each Reel; avoid a repetitive fixed cycle.
+    # Shuffle a broad transition palette for each video; avoid a repetitive fixed cycle.
     transitions=["fade","smoothleft","smoothright","dissolve","wipeleft","wiperight","wipeup","wipedown",
                  "slideleft","slideright","slideup","slidedown","circleopen","circleclose","radial",
                  "pixelize","diagtl","diagtr","diagbl","diagbr","zoomin","fadeblack","fadewhite"]
@@ -2114,7 +1846,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
     subprocess.run(command,check=True)
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target)],text=True))
     video=next(x for x in probe["streams"] if x["codec_type"]=="video")
-    if (video.get("width"),video.get("height"))!=(1080,1920): raise RuntimeError("Rendered Reel is not 1080x1920.")
+    if (video.get("width"),video.get("height"))!=(1620,1080): raise RuntimeError("Rendered video is not 1620x1080 (3:2).")
     print("SHOT_LEVEL_RENDER_COMPLETE: shots=",len(sequence),"audio_seconds=",round(audio_duration,2),flush=True)
     return target
 

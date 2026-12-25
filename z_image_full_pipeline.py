@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a research-grounded Hindi political-satire storyboard and motion-ready FLUX.2 Klein shot prompts."""
+"""Build a research-grounded Hindi Constitution education storyboard and motion-ready FLUX.2 Klein shot prompts."""
 import json, os, re
 from pathlib import Path
 import z_image_base_pipeline as base
@@ -63,7 +63,7 @@ def _enforce_educational_style(value: str) -> str:
         prompt = re.sub(pattern, replacement, prompt, flags=re.IGNORECASE)
     prompt = _clean(prompt)
     suffix = (
-        "Mandatory visual treatment: research-grounded 3D editorial illustration / political explainer; "
+        "Mandatory visual treatment: research-grounded 3D editorial illustration / constitutional explainer; "
         "use a symbolic editorial metaphor or isometric explanatory composition, with a 3D cutaway cross-section "
         "only when it clarifies the documented issue; otherwise use a clear 3D editorial scene. "
         "Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, "
@@ -85,7 +85,7 @@ def build():
         print("PRODUCTION_INPUT_SKIPPED: completed checkpoint already exists", flush=True)
         return cached_path
 
-    history = base.load_published_history()
+    history = []  # Constitution progress is tracked separately; never read legacy political-topic history.
     research, script = base.discover_unique_script(history)
     plan = base.make_visual_plan(script, research)
     scenes = plan.get("scenes") or []
@@ -119,7 +119,7 @@ def build():
     result = base.load_checkpoint("flux_prompts_initial")
     if not isinstance(result, dict):
         prompt = (
-            "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi political-satire Reel. "
+            "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi Constitution education video. "
             "The supplied Hindi narration is the source of truth. Translate each shot's intended meaning "
             "into one complete image-model-ready prompt in precise English. Keep wording efficient but NEVER make it too short. "
             "IMPORTANT PER-SHOT LENGTH: write 60-90 meaningful English words for EVERY image_prompt; absolute minimum "
@@ -130,11 +130,11 @@ def build():
             "(4) foreground, midground and background composition with visibly separated depth planes, "
             "(5) a deliberate camera angle (eye-level, low-angle, high-angle, overhead or three-quarter), "
             "(6) simple even explanatory lighting, (7) matte surfaces and restrained palette, "
-            "and (8) vertical 9:16 framing with safe crop margins. "
+            "and (8) landscape 3:2 framing with safe crop margins. "
             "Use compact technical English, but include enough concrete visual detail for FLUX.2 Klein to render "
-            "the intended shot without guessing. Compose every still as a motion-ready plate for later FFmpeg animation: keep the main subject away from frame edges, preserve clear foreground/midground/background separation, avoid tiny details, and leave enough surrounding scene for a 5-8% crop/zoom. Return camera_angle, depth_design, and camera_motion for each prompt. camera_motion must be one of slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax. Use clean 3D editorial illustration style, symbolic political visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections where relevant, matte surfaces, clean background, "
+            "the intended shot without guessing. Compose every still as a motion-ready plate for later FFmpeg animation: keep the main subject away from frame edges, preserve clear foreground/midground/background separation, avoid tiny details, and leave enough surrounding scene for a 5-8% crop/zoom. Return camera_angle, depth_design, and camera_motion for each prompt. camera_motion must be one of slow_zoom_in, slow_zoom_out, pan_left_to_right, pan_right_to_left, tilt_up, tilt_down, or subtle_parallax. Use clean 3D editorial illustration style, symbolic constitutional concepts, institutions, rights and civic-life visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections where relevant, matte surfaces, clean background, "
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
-            "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; no typography, captions, subtitles or other text overlays are added at any stage; authentic source-page screenshots may retain their naturally visible webpage text. "
+            "scenes otherwise. Full-bleed landscape 3:2. Absolutely NO text of any kind: no letters, numbers, labels, captions; no typography, captions, subtitles or other text overlays are added at any stage; authentic source-page screenshots may retain their naturally visible webpage text. "
             "titles, legends, logos, watermarks, borders or UI. No captions, subtitles, titles or other text overlays at any later video-rendering stage. No cinematic or photorealistic-photo styling, "
             "dramatic rim lighting, film grain or lens flare. Do not invent scientific details. Ensure every prompt matches its matching narration beat. Silently correct weak prompts before returning. Return every "
             "scene_no and shot_id exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; "
@@ -156,7 +156,7 @@ def build():
     review = base.load_checkpoint("flux_prompt_review")
     if not isinstance(review, dict):
         review_prompt = (
-            "You are an independent QA reviewer for FLUX political-satire visuals. Review every prompt against "
+            "You are an independent QA reviewer for FLUX Constitution education visuals. Review every prompt against "
             "its exact shot job and research. Check narration match, factual and contextual plausibility, one clear subject/action, "
             "camera angle, foreground/midground/background separation, motion-safe crop margins, a valid camera_motion value, "
             "educational 3D style, matte surfaces, clean background, no cinematic/photo styling, "
@@ -253,7 +253,7 @@ def build():
             build._recent_camera_motions = recent
             shot["motion"] = requested_motion
 
-    plan["visual_style"] = "Research-grounded 3D editorial illustration and political explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
+    plan["visual_style"] = "Research-grounded 3D editorial illustration and constitutional explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
     plan["continuity_guide"] = _clean(result.get("continuity_guide")) or "Keep recurring subjects and locations visually consistent."
     plan["prompt_model"] = prompt_model
     script["visual_plan"] = plan

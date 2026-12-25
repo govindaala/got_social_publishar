@@ -148,7 +148,7 @@ class FluxPromptFramingTests(unittest.TestCase):
             "one blue liquid droplet suspended above the vial. Laboratory bench foreground, "
             "researcher midground, softly blurred instruments background. Cool window light, "
             "realistic glass reflections, restrained blue-grey palette, documentary realism, "
-            "vertical 9:16 composition."
+            "landscape 3:2 composition."
         )
         self.assertGreaterEqual(len(prompt), 300)
         self.assertGreaterEqual(len(prompt.split()), 40)

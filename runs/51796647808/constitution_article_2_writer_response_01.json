@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "qa_item": "संविधान (छियालीसवां संशोधन) अधिनियम, 1975 के माध्यम से सिक्किम को भारत का 22वां पूर्ण राज्य बना दिया गया",
+      "action": "corrected",
+      "old_text": "संविधान (छियालीसवां संशोधन) अधिनियम, 1975",
+      "new_text": "संविधान (छत्तीसवां संशोधन) अधिनियम, 1975",
+      "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf",
+      "evidence": "THE CONSTITUTION (THIRTY-SIXTH AMENDMENT) ACT, 1975... An Act further to amend the Constitution of India. Be it enacted by Parliament in the Twenty-sixth Year of the Republic of India as follows:- 1. Short title and commencement.-(1) This Act may be called the Constitution (Thirty-sixth Amendment) Act, 1975.",
+      "explanation": "QA memo correctly identified that Sikkim was made a full-fledged State by the Constitution (Thirty-sixth Amendment) Act, 1975 (छत्तीसवां संशोधन), not the Forty-sixth (छियालीसवां) Amendment. The narration has been corrected to reflect the accurate amendment number."
+    }
+  ],
+  "declaration": "I confirm that all corrections address QA issues using exclusively verified primary research and official legal documents without invention.",
+  "model_used": "gemini-3.5-flash-lite",
+  "previous_content_sha256": "db8d486eae400f6f3376ebba09a880e9a2a5a5c150837cbb50c4dce187ce026f",
+  "returned_content_sha256": "427eea70cd9232d84da5075a3305920f68ee1df6229115b6a288d933494d74ce",
+  "article": "2",
+  "cycle": 1,
+  "created_at": "2026-12-25T14:05:50.909274+00:00"
+}

@@ -104,8 +104,11 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_image_filter_rejects_logos_ads_unlabelled_and_off_topic_previews(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
-        namespace = {}
-        exec(compile(source[:source.index("def _download_media(")], "image_filter_prefix", "exec"), namespace)
+        tree = ast.parse(source)
+        wanted = [node for node in tree.body if isinstance(node, ast.FunctionDef)
+                  and node.name in {"_terms", "_image_candidate_rejection"}]
+        namespace = {"re": __import__("re")}
+        exec(compile(ast.Module(body=wanted, type_ignores=[]), "image_filter_functions", "exec"), namespace)
         reject = namespace["_image_candidate_rejection"]
         self.assertEqual(reject("https://site.test/assets/logo-main.png", "", "", "constitution"),
                          "decorative_or_advertising_asset")

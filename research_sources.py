@@ -43,6 +43,8 @@ def _classify_source(url: str, title: str) -> str:
         return "judicial_primary_candidate"
     if any(x in host for x in ("legislative.gov.in", "indiacode.nic.in", "egazette.nic.in", "egazette.gov.in", "sansad.in", "loksabha.nic.in", "rajyasabha.nic.in")):
         return "government_primary_candidate"
+    if host == "wikipedia.org" or host.endswith(".wikipedia.org"):
+        return "encyclopedia_secondary_candidate"
     if any(x in host for x in ("livelaw.in", "barandbench.com", "lawbeat.in", "verdictum.in")):
         return "legal_news_secondary"
     if any(x in host for x in (".edu", "ac.in")) or any(x in label for x in ("journal", "research paper", "law review")):

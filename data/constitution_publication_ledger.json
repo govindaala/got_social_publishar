@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "publications": [],
+  "skipped_articles": [
+    {
+      "article_number": "1",
+      "status": "skipped_for_quality_test",
+      "reason": "User-directed skip: do not claim a Facebook/Instagram publication; proceed to Article 2 for production-quality evaluation.",
+      "recorded_at": "2026-12-25T10:20:00Z"
+    }
+  ]
+}

@@ -156,7 +156,7 @@ class SourceEvidenceTests(unittest.TestCase):
         bad = Mock()
         bad.content = b"<html>Moved to homepage</html>"
         bad.headers = {"content-type": "text/html"}
-        bad.url = "https://indiacode.gov.in"
+        bad.url = "https://example.test"
         bad.raise_for_status.return_value = None
         good = Mock()
         good.content = pdf_bytes

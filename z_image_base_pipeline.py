@@ -1745,7 +1745,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
             shot=dict(clip)
             shot["motion"]=clip.get("motion","static")
             shot["transition_in"]=clip.get("transition_in","fade")
-            shot["article_source_page_sequence"]=bool(source.get("is_article_screenshot_collage") or asset.get("article_screenshot"))
+            shot["article_source_collage"]=bool(source.get("is_article_screenshot_collage") or asset.get("article_screenshot"))
             units.append((asset_path,asset.get("media_type")=="image",float(clip.get("render_duration_seconds") or clip["duration_seconds"]),shot))
         print("FFMPEG_APPLYING_GEMINI_EDITING_PLAN:",len(units),"ordered clips",flush=True)
     else:

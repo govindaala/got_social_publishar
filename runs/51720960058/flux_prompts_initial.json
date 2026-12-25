@@ -1,0 +1,169 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration, symbolic constitutional concepts, institutions, rights and civic-life visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, and clear 3D illustrative scenes. Full-bleed landscape 3:2, no text overlays.",
+    "continuity_guide": "Consistent use of a restrained matte palette featuring navy blue, gold, slate grey, and off-white, precise 3D editorial rendering with clearly separated foreground, midground, and background depth planes, and professional institutional aesthetics across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "Clean 3D editorial isometric illustration set against a soft navy blue studio backdrop. In the midground, the grand majestic Indian Parliament building rendered with matte stone surfaces and precise architectural details. In the foreground, floating in mid-air, a polished golden emblem of the Ashoka Lion Capital casting a soft shadow. In the background, minimalist concentric geometric circles. Three-quarter camera angle, eye-level viewpoint, landscape 3:2 framing. Simple even studio lighting with restrained matte color palette of navy, gold, and ivory. Motion-ready composition with safe margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground floating golden emblem, midground grand Parliament building, background minimalist concentric geometric circles",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "High-resolution clean editorial shot of an authentic historical legal document page resting flat on a dark wooden desk. In the foreground, the sharp crisp edge of aged parchment paper with official typography. In the midground, the formal header section and printed legal title lines rendered with authentic dark ink. In the background, a soft warm desk surface with gentle vignette blur. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Even soft overhead diffused lighting, matte paper texture with restrained sepia and charcoal palette. Motion-ready plate with generous safe margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground sharp parchment edge, midground formal header section and printed legal lines, background soft warm desk surface",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "Clean 3D editorial infographic illustration featuring a stylized matte geographic outline map of India centered in the composition. In the foreground, glowing golden connection nodes representing state borders. In the midground, luminous golden linear vectors converging from all regional boundaries inward into a solid central polished shield. In the background, a clean slate-blue gradient field. Eye-level three-quarter camera angle, landscape 3:2 framing. Even explanatory diffuse lighting with matte surfaces and a restrained palette of teal, gold, and slate blue. Secure composition with ample boundary breathing room.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground glowing golden connection nodes, midground luminous converging linear vectors and central shield, background slate-blue gradient field",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "Authentic legal document screenshot showcasing an official gazette publication page displayed flat. In the foreground, blurred margin edges with a shallow depth of field. In the midground, crisp columns of formal legal text detailing scheduled state territories printed in sharp dark ink on matte off-white paper. In the background, a clean neutral grey desktop plane. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Simple even institutional lighting, restrained monochromatic archival palette. Motion-ready plate preserving clear edge margins for subsequent video editing.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground blurred margin edges, midground crisp columns of formal legal text, background neutral grey desktop plane",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_3",
+        "image_prompt": "Clean 3D isometric educational diagram featuring three distinct stacked horizontal layers rendered in matte illustrative style. In the foreground layer, the top tier representing state territories with distinct regional plateaus. In the midground layer, the central tier depicting union territories with glowing blue markers. In the background layer, the base tier illustrating acquired territories with amber boundary lines. High-angle three-quarter camera viewpoint, landscape 3:2 framing. Even explanatory flat studio lighting with a restrained matte palette of beige, blue, and amber against a clean light grey background.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground top tier state territories, midground central tier union territories, background base tier acquired territories",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "Historical archival black-and-white photograph capturing Dr. B.R. Ambedkar standing at the podium addressing the Constituent Assembly. In the foreground, the dark polished wooden edge of the assembly desk. In the midground, Dr. Ambedkar in formal attire speaking into microphones with documents before him. In the background, rows of attentive assembly members seated in the historic hall. Eye-level camera viewpoint, slight three-quarter angle, landscape 3:2 framing. Even archival interior lighting with high-contrast matte monochrome palette. Motion-ready composition with safe framing margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground polished wooden desk edge, midground Dr. Ambedkar at podium with documents, background rows of assembly members",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "Symbolic editorial 3D illustration featuring a solid monolithic golden ring encircling a detailed matte map outline of India. In the foreground, subtle dust particles floating in soft volumetric space. In the midground, the indestructible golden ring firmly locking the national territory in place with polished metallic matte surfaces. In the background, a deep navy blue gradient field with faint grid lines. Three-quarter camera angle, eye-level viewpoint, landscape 3:2 framing. Simple even studio lighting with a restrained palette of deep blue and gleaming gold. Motion-ready framing with secure crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground floating subtle dust particles, midground solid monolithic golden ring and map outline of India, background deep navy blue gradient field",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "Authentic page scan from the official Constituent Assembly Debates transcript dated 17th September 1949. In the foreground, the aged textured paper fibers of the official book page. In the midground, crisp lead-printed columns detailing Dr. Ambedkar's motion and the quorum objection notes. In the background, a neutral dark wooden surface providing subtle contrast. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Even diffused overhead lighting, matte archival paper texture with a restrained sepia and charcoal ink palette. Motion-ready plate with secure outer margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground aged paper fibers, midground crisp lead-printed transcript columns, background neutral dark wooden surface",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "Authentic page scan from the official Constituent Assembly Debates transcript dated 18th September 1949. In the foreground, the clean edge of the archival publication paper. In the midground, distinct printed lines documenting Shri H.V. Kamath's speech and his proposed amendment regarding the name Bharat. In the background, a flat matte grey reading desk surface. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Even diffused archival lighting, matte paper texture with a restrained monochrome palette. Motion-ready composition with generous boundary crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground clean archival paper edge, midground printed transcript lines of Shri Kamath's speech, background flat matte grey reading desk",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_3",
+        "image_prompt": "Elegant minimalist 3D infographic illustration displaying a parliamentary voting tally graphic. In the foreground, two distinct matte vertical vote bars rendered in contrasting terracotta and teal colors representing the 38 versus 51 count. In the midground, a glowing golden constitutional emblem symbolizing the final adoption of the draft text. In the background, a clean pale grey studio backdrop. Eye-level three-quarter camera angle, landscape 3:2 framing. Simple even explanatory lighting with matte surfaces and a restrained palette of terracotta, teal, and gold. Motion-ready design with safe margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground matte vertical vote bars, midground glowing golden constitutional emblem, background clean pale grey studio backdrop",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "High-resolution authentic document screenshot of the official Gazette of India Extraordinary publication dated 19th October 1956. In the foreground, the sharp paper texture of the historical gazette header. In the midground, official printed text displaying the Seventh Amendment Act title and presidential assent date. In the background, a neutral dark archival display table. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Simple even archival lighting, matte paper surfaces with a restrained monochrome and sepia palette. Motion-ready composition with generous framing margins for video processing.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground sharp paper texture of gazette header, midground official printed amendment text, background neutral dark archival display table",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "Clean isometric 3D educational infographic illustrating structural administrative consolidation. In the foreground, four separate matte blocks representing Part A, B, C, and D categories. In the midground, smooth animated vector arrows guiding the blocks to merge into two streamlined towering pillars representing States and Union Territories. In the background, a clean light grey studio backdrop. High-angle three-quarter camera viewpoint, landscape 3:2 framing. Even explanatory flat studio lighting with matte surfaces and a restrained palette of blue, orange, and grey. Motion-ready layout with safe margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground four separate matte category blocks, midground merging vector arrows and two streamlined pillars, background clean light grey studio backdrop",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "Educational geographic vector map graphic depicting the Jalpaiguri border region and Berubari Union. In the foreground, detailed cartographic river lines and regional boundaries. In the midground, a highlighted shaded zone indicating the historic enclave location with dotted border demarcation. In the background, a soft neutral map grid background. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Simple even explanatory lighting, matte illustrative surfaces with a restrained palette of muted green, blue, and amber. Motion-ready plate preserving clear safety margins for video editing.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground cartographic river lines and regional boundaries, midground highlighted enclave zone, background soft neutral map grid",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "High-resolution authentic document screenshot of the Supreme Court of India official judgment cover page from 1960. In the foreground, the textured edge of the bound law report book page. In the midground, formal judicial typography displaying the case title and bench details printed in dark ink. In the background, a dark wooden lawyer's desk surface. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Simple even archival lighting, matte paper finish with a restrained dark sepia and cream palette. Motion-ready composition with secure crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground textured edge of law report page, midground formal judicial typography and case title, background dark wooden lawyer's desk",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_3",
+        "image_prompt": "Symbolic 3D legal graphic illustrating constitutional jurisprudence. In the foreground, balanced matte scales of justice. In the midground, two diverging paths showing an ordinary law book on one side and a heavy golden constitutional amendment key representing Article 368 on the other side. In the background, a clean slate-grey studio backdrop. Eye-level three-quarter camera angle, landscape 3:2 framing. Simple even explanatory lighting with matte surfaces and a restrained palette of slate grey, blue, and gold. Motion-ready plate with secure framing margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground balanced matte scales of justice, midground diverging paths with ordinary law book and golden constitutional key, background slate-grey studio backdrop",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "Clean vector map diagram illustrating the Great Rann of Kutch marshland region. In the foreground, salt flat textures and shallow water channel graphics. In the midground, a clear dotted boundary demarcation line contrasting disputed territory against established national boundaries. In the background, a soft neutral map canvas. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Simple even explanatory lighting, matte illustrative surfaces with a restrained palette of sand, teal, and charcoal. Motion-ready plate with generous safe boundary margins for later video stabilization.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground salt flat textures and water channels, midground dotted boundary demarcation line, background soft neutral map canvas",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "High-resolution authentic document screenshot displaying an official page of the 1969 Supreme Court judgment. In the foreground, the crisp fiber edge of the law report leaf. In the midground, dense paragraphs of formal legal holdings printed in sharp dark type on matte paper. In the background, a soft neutral grey desktop surface. Overhead camera viewpoint, flat lay angle, landscape 3:2 framing. Simple even archival lighting, matte paper texture with a restrained monochrome palette. Motion-ready plate preserving safe outer crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground crisp fiber edge of law report leaf, midground dense paragraphs of formal legal holdings, background neutral grey desktop",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "Clean 3D educational map illustration highlighting the coastal regions of Goa, Daman, and Diu. In the foreground, detailed coastal terrain models with matte blue water planes. In the midground, glowing transition pathways lifting highlighted regional sectors from an acquired territory layer into the First Schedule Union Territories tier. In the background, a pale grey studio backdrop. High-angle three-quarter camera viewpoint, landscape 3:2 framing. Simple even explanatory lighting with matte surfaces and a restrained palette of teal, gold, and grey. Motion-ready design.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground coastal terrain models and water planes, midground glowing transition pathways lifting regional sectors, background pale grey studio backdrop",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "Symbolic editorial 3D concept art depicting civic equality and constitutional unity. In the foreground, a polished golden Indian emblem shield casting soft shadows. In the midground, a stylized blue globe surrounded by glowing concentric rings representing uniform constitutional rights radiating outward across all regions. In the background, a deep navy blue gradient field. Three-quarter camera angle, eye-level viewpoint, landscape 3:2 framing. Simple even studio lighting with matte surfaces and a restrained palette of navy, gold, and cyan. Motion-ready composition with safe margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground polished golden Indian emblem shield, midground stylized blue globe with glowing concentric rings, background deep navy blue gradient field",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_3",
+        "image_prompt": "Grand architectural 3D rendering combining the Supreme Court of India building and the Parliament complex at twilight. In the foreground, landscaped stone plazas with manicured matte green lawns. In the midground, the majestic monumental institutional complexes rendered with precise architectural stone surfaces. In the background, a soft twilight gradient sky glowing with warm amber illumination. Three-quarter camera angle, eye-level viewpoint, landscape 3:2 framing. Simple even atmospheric lighting with a restrained palette of twilight blue and warm gold. Motion-ready plate.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground landscaped stone plazas and lawns, midground majestic monumental institutional complexes, background twilight gradient sky",
+        "camera_motion": "tilt_up"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

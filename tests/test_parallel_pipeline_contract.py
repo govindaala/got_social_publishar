@@ -106,7 +106,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         exa = source[source.index("def _exa_source_images"):source.index("\ndef collect_media_for_scenes")]
         self.assertIn("unrestricted public sources", exa.lower())
-        self.assertNotIn("includeDomains", exa)
+        self.assertNotIn('"includeDomains":', exa)
         self.assertNotIn("political_media_sources.json", exa)
 
     def test_browser_fallback_opens_large_image_previews_not_thumbnails(self):

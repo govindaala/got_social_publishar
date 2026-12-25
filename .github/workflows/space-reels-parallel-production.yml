@@ -35,7 +35,7 @@ jobs:
       - name: Preflight both isolated Kaggle notebooks and runner before any GPU request
         run: |
           set -euo pipefail
-          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py source_evidence.py scripts/run_kaggle_notebook.py
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py series_publication.py source_evidence.py scripts/run_kaggle_notebook.py scripts/build_constitution_registry.py
           python - <<'PY'
           import ast,json,pathlib
           expected={
@@ -60,7 +60,16 @@ jobs:
           print('NOTEBOOK_AND_RUNNER_PREFLIGHT_PASS: no Kaggle GPU request has been made')
           PY
           python -m unittest discover -s tests -p 'test_*.py' -v
-      - name: Research Article 1 with iterative Exa follow-ups, independent legal QA, and build storyboard
+      - name: Build verified ordered provision registry from official Legislative Department Constitution PDF
+        run: |
+          set -euo pipefail
+          python scripts/build_constitution_registry.py
+          python - <<'PY'
+          import series_publication as p
+          registry=p.load_registry()
+          print('VERIFIED_PROVISION_REGISTRY_READY:',len(registry['sequence']),registry['source']['edition_as_on'])
+          PY
+      - name: Research next Constitution provision from publication-ledger sequence with iterative Exa follow-ups and independent legal QA
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Evidence-first, sequential Constitution of India learning-series research and script stages."""
 from __future__ import annotations
-import base64, json, os, time, re
+import base64, json, os, time, re, hashlib
 from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from pathlib import Path
@@ -101,6 +101,46 @@ def _quote_matches_source(item, quote):
         return False
     return any(normalized_quote in _normalized_quote_text(text)
                for text in _source_text_candidates(item))
+
+
+
+def _content_hash(value):
+    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _validate_episode_draft(draft, research):
+    required = ("topic", "title", "narration", "caption", "learning_objective")
+    if not isinstance(draft, dict) or any(not str(draft.get(k, "")).strip() for k in required):
+        raise ValueError("Correction response missing required episode fields.")
+    valid_urls = {x.get("url") for x in research.get("results", []) if isinstance(x, dict)}
+    draft["source_urls"] = [u for u in draft.get("source_urls", []) if u in valid_urls]
+    if not draft["source_urls"]:
+        raise ValueError("Corrected episode has no traceable source URLs.")
+    passages = draft.get("evidence_passages")
+    if not isinstance(passages, list) or not passages or draft.get("evidence_gaps"):
+        raise ValueError("Corrected episode has missing evidence passages or unresolved evidence gaps.")
+    records = {x.get("url"): x for x in research.get("results", []) if isinstance(x, dict)}
+    for index, item in enumerate(passages, 1):
+        if not isinstance(item, dict):
+            raise ValueError(f"Evidence passage {index} is not structured.")
+        fields = ("claim_text", "source_url", "source_title", "exact_quote", "locator_type", "locator", "screenshot_instruction")
+        missing = [key for key in fields if not str(item.get(key, "")).strip()]
+        if missing:
+            raise ValueError(f"Evidence passage {index} missing: {', '.join(missing)}")
+        if item["source_url"] not in records or item["source_url"] not in draft["source_urls"]:
+            raise ValueError(f"Evidence passage {index} cites a URL outside the verified source register.")
+        if not _quote_matches_source(records[item["source_url"]], item["exact_quote"]):
+            raise ValueError(f"Evidence passage {index} quote is not verbatim in the retrieved source.")
+        if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
+            raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
+    return draft
+
+
+def _save_review_record(article, kind, cycle, record):
+    record = {**record, "article": str(article), "cycle": cycle,
+              "created_at": datetime.now(timezone.utc).isoformat()}
+    base.save_checkpoint(f"constitution_article_{article}_{kind}_{cycle:02d}", record)
 
 
 def _website_followup_queries(websites):
@@ -376,67 +416,78 @@ def build_article_episode(history=None):
           + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)
           + "\\nVERIFIED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
         draft, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_WRITER", task="narration")
-        required = ("topic","title","narration","caption","learning_objective")
-        if any(not str(draft.get(k,"")).strip() for k in required):
-            raise ValueError("Constitution episode missing required field.")
-        valid_urls = {x.get("url") for x in research.get("results", [])}
-        draft["source_urls"] = [u for u in draft.get("source_urls", []) if u in valid_urls]
-        if not draft["source_urls"]:
-            raise ValueError("Constitution episode has no traceable source URLs.")
-        passages = draft.get("evidence_passages")
-        if not isinstance(passages, list) or not passages:
-            raise ValueError("Evidence screenshots missing: every episode needs source passages tied to narrated claims.")
-        if draft.get("evidence_gaps"):
-            raise ValueError("Evidence screenshots blocked by unresolved source passages: " + "; ".join(map(str, draft["evidence_gaps"][:5])))
-        valid_source_records = {x.get("url"): x for x in research.get("results", []) if isinstance(x, dict)}
-        for index, item in enumerate(passages, 1):
-            if not isinstance(item, dict):
-                raise ValueError(f"Evidence passage {index} is not a structured object.")
-            required_evidence = ("claim_text", "source_url", "source_title", "exact_quote", "locator_type", "locator", "screenshot_instruction")
-            missing_evidence = [key for key in required_evidence if not str(item.get(key, "")).strip()]
-            if missing_evidence:
-                raise ValueError(f"Evidence passage {index} missing: {', '.join(missing_evidence)}")
-            if item["source_url"] not in valid_source_records or item["source_url"] not in draft["source_urls"]:
-                raise ValueError(f"Evidence passage {index} cites a URL not retained in the verified episode source register.")
-            source_record = valid_source_records[item["source_url"]]
-            if not _quote_matches_source(source_record, item["exact_quote"]):
-                versions = _source_text_candidates(source_record)
-                print("EVIDENCE_QUOTE_MISMATCH:",
-                      json.dumps({"passage": index, "source_url": item["source_url"],
-                                  "source_title": item.get("source_title"),
-                                  "quote": item["exact_quote"],
-                                  "browser_status": source_record.get("browser_status"),
-                                  "text_lengths": [len(value) for value in versions]},
-                                 ensure_ascii=False), flush=True)
-                raise ValueError(f"Evidence passage {index} quote is not an exact extract from any retrieved version of the cited source.")
-            if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
-                raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
+        draft = _validate_episode_draft(draft, research)
         draft["model_used"] = model
         base.save_checkpoint(f"constitution_article_{article}_episode", draft)
         state["draft_episode"] = draft
         sha = save_state(state, sha)
 
-    qa_prompt = (f"ROLE: Independent constitutional-law fact checker, not the writer. Audit every material claim in this Hindi episode "
-      f"against only the attached research and browser-extracted source text. Check exact Article {article} text, current/historical distinction, amendment scope, commencement, "
-      "case citations, paragraph references, examples and source URL traceability. Reject unsupported or overclaimed violation statements. "
-      "Also audit every evidence_passages item: the claim must match the narration, exact_quote must be verbatim in the cited retrieved source text, source_url must be a retained source, locator must identify the exact page/heading/paragraph, and screenshot_instruction must request the original source passage with enough surrounding context. Reject fabricated quotations, vague locators, logos, ads, search-result screenshots or AI-generated document imagery. "
-      "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, verdict. "
-      "No hidden reasoning; provide concise defects and source references.\nRESEARCH:\n"
-      + json.dumps(research, ensure_ascii=False) + "\nEPISODE:\n" + json.dumps(draft, ensure_ascii=False))
-    qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA", task="qa")
-    if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
-        raise ValueError("Independent constitutional QA schema invalid.")
-    if not qa["approved"]:
-        # Do not reuse a draft rejected by independent QA on the next run.
-        rejected_issues = [str(x) for x in qa.get("issues", [])]
-        state["draft_episode"] = None
-        state["last_rejected_draft_issues"] = rejected_issues[:12]
+    # Formal QA -> Writer response -> QA recheck. Every memo and content version is a separate checkpoint.
+    max_correction_rounds = 3
+    for qa_cycle in range(1, max_correction_rounds + 2):
+        draft = _validate_episode_draft(draft, research)
+        draft_hash = _content_hash(draft)
+        base.save_checkpoint(f"constitution_article_{article}_content_v{qa_cycle:02d}", draft)
+        qa_prompt = (f"ROLE: Independent constitutional-law fact checker, not the writer. Audit every material claim in this Hindi episode "
+          f"against only the attached research and browser-extracted source text. Check exact Article {article} text, current/historical distinction, amendment scope, commencement, "
+          "case citations, paragraph references, examples and source URL traceability. Reject unsupported or overclaimed violation statements. "
+          "Also audit every evidence_passages item: claim must match narration, exact_quote must be verbatim, source_url retained, locator exact, screenshot instruction must request the original source passage. "
+          "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, verdict. "
+          "No hidden reasoning; concise defects and source references.\\nRESEARCH:\\n"
+          + json.dumps(research, ensure_ascii=False) + "\\nEPISODE:\\n" + json.dumps(draft, ensure_ascii=False))
+        qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA", task="qa")
+        if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
+            raise ValueError("Independent constitutional QA schema invalid.")
+        qa["content_sha256"] = draft_hash
+        _save_review_record(article, "qa_note", qa_cycle, qa)
+        evidence_findings = qa.get("evidence_passage_findings")
+        evidence_ok = (isinstance(evidence_findings, list)
+                       and len(evidence_findings) == len(draft.get("evidence_passages", []))
+                       and all(isinstance(x, dict) and x.get("approved") is True for x in evidence_findings))
+        if qa["approved"] and evidence_ok:
+            break
+        if qa_cycle > max_correction_rounds:
+            state["draft_episode"] = None
+            state["last_rejected_draft_issues"] = [str(x) for x in qa.get("issues", [])][:12]
+            sha = save_state(state, sha)
+            raise RuntimeError(f"Article {article} failed after {max_correction_rounds} documented correction rounds. Memos and versions saved separately; manual review required.")
+        findings = {"issues": qa.get("issues", []),
+                    "unsupported_claims": qa.get("unsupported_claims", []),
+                    "corrections_required": qa.get("corrections_required", []),
+                    "evidence_passage_findings": evidence_findings if isinstance(evidence_findings, list) else [],
+                    "verdict": qa.get("verdict", "")}
+        correction_prompt = (f"ROLE: Writer receiving a formal QA return memo for Article {article}. Correct the submitted episode. "
+          "Address EVERY QA issue and every rejected evidence passage individually, using only supplied research. Never invent legal facts, amendment numbers, dates, cases, quotes or locators. "
+          "Preserve valid material. If QA is mistaken, explain why in writer_response and cite exact supplied evidence. "
+          "Return strict JSON with corrected_episode (complete original episode object) and writer_response "
+          "(items array; each item has qa_item, action [corrected|disputed|cannot_correct], old_text, new_text, source_url, evidence, explanation; plus declaration). "
+          "A claim of 'fixed' without exact changed text and source is invalid. writer_response is a separate memo, not narration.\\nQA MEMO:\\n"
+          + json.dumps(findings, ensure_ascii=False) + "\\nPREVIOUS CONTENT HASH: " + draft_hash
+          + "\\nPREVIOUS CONTENT:\\n" + json.dumps(draft, ensure_ascii=False)
+          + "\\nRESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
+        correction, correction_model = base._generate_json(correction_prompt, "CONSTITUTION_ARTICLE_WRITER_CORRECTION", task="narration")
+        corrected = correction.get("corrected_episode") if isinstance(correction, dict) else None
+        response_note = correction.get("writer_response") if isinstance(correction, dict) else None
+        if not isinstance(corrected, dict) or not isinstance(response_note, dict) or not isinstance(response_note.get("items"), list):
+            raise ValueError("Writer must return complete corrected_episode and separate structured writer_response memo.")
+        corrected = _validate_episode_draft(corrected, research)
+        corrected_hash = _content_hash(corrected)
+        response_note.update({"model_used": correction_model, "previous_content_sha256": draft_hash,
+                              "returned_content_sha256": corrected_hash})
+        _save_review_record(article, "writer_response", qa_cycle, response_note)
+        if corrected_hash == draft_hash:
+            raise RuntimeError("Writer returned unchanged content after QA rejection; identical version blocked.")
+        if findings["issues"] and len(response_note["items"]) < len(findings["issues"]):
+            raise RuntimeError("Writer response memo did not address every QA issue; recheck blocked.")
+        draft = corrected
+        draft["model_used"] = correction_model
+        base.save_checkpoint(f"constitution_article_{article}_episode", draft)
+        state["draft_episode"] = draft
         sha = save_state(state, sha)
-        raise RuntimeError(f"Independent constitutional QA rejected Article {article} episode; rejected draft checkpoint cleared for regeneration: " + "; ".join(rejected_issues[:6]))
-    if not isinstance(qa.get("evidence_passage_findings"), list) or len(qa["evidence_passage_findings"]) != len(draft.get("evidence_passages", [])):
-        raise RuntimeError("Independent QA did not individually review every evidence screenshot passage.")
-    if any(not isinstance(x, dict) or x.get("approved") is not True for x in qa["evidence_passage_findings"]):
-        raise RuntimeError("Independent QA rejected one or more source passages for on-screen evidence.")
+        print("CONSTITUTION_QA_CORRECTION_SUBMITTED:", article, "round", qa_cycle,
+              "old_sha256", draft_hash, "new_sha256", corrected_hash, flush=True)
+    else:
+        raise RuntimeError("QA correction loop ended without an approved content version.")
     draft["final_qa"] = {**qa, "model_used": qa_model}
     draft["research_scope"] = f"भारतीय संविधान — अनुच्छेद {article}"
     draft["article_number"] = article

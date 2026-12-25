@@ -4,6 +4,15 @@ import series_publication
 
 
 class ConstitutionPublicationSkipTests(unittest.TestCase):
+    def test_structured_ledger_skip_records_normalize_with_string_progress_markers(self):
+        from constitution_series import _normalized_skip_numbers
+
+        skipped = _normalized_skip_numbers(
+            [{"article_number": "1", "status": "skipped_for_quality_test"}],
+            ["1", "2"],
+        )
+        self.assertEqual(skipped, ["1", "2"])
+
     def test_explicit_quality_skip_advances_without_fake_media_id(self):
         registry = {"sequence": [
             {"id": "1", "status": "present"},

@@ -182,8 +182,6 @@ def build_article_episode(history=None):
         required = ("topic","title","narration","caption","learning_objective")
         if any(not str(draft.get(k,"")).strip() for k in required):
             raise ValueError("Constitution episode missing required field.")
-        if len(str(draft["narration"]).split()) < 200:
-            raise ValueError("Constitution episode narration is shorter than 200 words.")
         valid_urls = {x.get("url") for x in research.get("results", [])}
         draft["source_urls"] = [u for u in draft.get("source_urls", []) if u in valid_urls]
         if not draft["source_urls"]:

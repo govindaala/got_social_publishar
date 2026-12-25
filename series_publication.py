@@ -105,11 +105,63 @@ def latest_published(ledger):
     entries.sort(key=lambda x: (x.get("published_at", ""), int(x.get("run_number") or 0)))
     return entries[-1]
 
-def choose_next_action(latest, progress):
-    """Publication is the resume anchor; completion is accepted only from QA progress."""
+def load_registry(path=None):
+    """Load an official-source-derived registry; never infer the next Article arithmetically."""
+    path = Path(path or os.getenv("CONSTITUTION_REGISTRY_PATH", "data/constitution_provision_registry.json"))
+    if not path.is_file():
+        raise RuntimeError("Constitution provision registry is missing; refusing to guess the sequence.")
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    if registry.get("registry_status") != "verified":
+        raise RuntimeError("Constitution provision registry is not verified; production remains blocked.")
+    sequence = registry.get("sequence")
+    if not isinstance(sequence, list) or len(sequence) < 400:
+        raise RuntimeError("Constitution provision registry is incomplete; expected the full official index.")
+    ids = [str(x.get("id", "")).strip() for x in sequence if isinstance(x, dict)]
+    if len(ids) != len(sequence) or not all(ids) or len(ids) != len(set(ids)):
+        raise RuntimeError("Constitution provision registry has missing or duplicate provision IDs.")
+    if ids[0] != "1" or ids[-1] != "395":
+        raise RuntimeError("Constitution registry has unexpected first/last Article.")
+    positions = {value: index for index, value in enumerate(ids)}
+    ordered_groups = [("21", "21A", "22"), ("243", "243A", "243B"),
+                      ("330", "330A", "331"), ("332", "332A", "333"),
+                      ("334", "334A", "335")]
+    for before, inserted, after in ordered_groups:
+        if not (positions.get(before, -1) < positions.get(inserted, -1) < positions.get(after, -1)):
+            raise RuntimeError("Constitution registry has incorrect inserted-provision order around " + inserted)
+    by_id = {str(x["id"]): x for x in sequence}
+    if "2A" not in by_id or by_id["2A"].get("status") != "omitted":
+        raise RuntimeError("Constitution registry did not retain Article 2A as an omitted historical record.")
+    if not any(x.get("status") == "omitted" for x in sequence):
+        raise RuntimeError("Constitution registry omitted historical provisions.")
+    return registry
+
+
+def choose_next_action(latest, progress, registry):
+    """A confirmed social publication anchors resume; QA completion alone never advances."""
+    sequence = registry.get("sequence") or []
+    # Registry builder emits "present" for provisions printed in the current text.
+    # Some validated fixtures/older registries use "active". Treat both as selectable;
+    # only explicitly omitted historical provisions are skipped.
+    active_ids = [
+        str(x["id"]) for x in sequence
+        if str(x.get("status", "")).lower() in {"present", "active"}
+    ]
     if latest is None:
-        return {"action": "resume_progress", "reason": "No confirmed social publication exists."}
+        if str(progress.get("article_status")) == "complete":
+            return {"action": "await_publication_confirmation",
+                    "article": str(progress.get("current_article", "1")),
+                    "reason": "QA completion is not proof of publication; no confirmed Meta media ID exists."}
+        return {"action": "resume_progress", "article": str(progress.get("current_article", "1"))}
     article = str(latest.get("article_number") or progress.get("current_article") or "1")
-    if latest.get("article_complete") is True and article in set(map(str, progress.get("completed_articles", []))):
-        return {"action": "next_article", "article": str(int(article) + 1), "based_on": latest}
+    if article not in {str(x["id"]) for x in sequence}:
+        raise RuntimeError("Latest published Article is absent from the verified registry; refusing to advance.")
+    qa_completed = article in set(map(str, progress.get("completed_articles", [])))
+    if latest.get("article_complete") is True and qa_completed:
+        try:
+            next_index = active_ids.index(article) + 1
+        except ValueError:
+            raise RuntimeError("Latest published provision is omitted or not active in the current registry.")
+        if next_index >= len(active_ids):
+            return {"action": "series_complete", "article": article, "based_on": latest}
+        return {"action": "next_article", "article": active_ids[next_index], "based_on": latest}
     return {"action": "continue_article", "article": article, "based_on": latest}

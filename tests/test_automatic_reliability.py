@@ -33,7 +33,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertIn('base.save_checkpoint(f"constitution_article_{article}_research"', source)
         self.assertIn('base.load_checkpoint(f"constitution_article_{article}_episode")', source)
         self.assertIn('base.save_checkpoint(f"constitution_article_{article}_episode"', source)
-        self.assertIn('article = str(state.get("current_article", "1"))', source)
+        self.assertIn("_select_provision_from_publication_ledger", source)
         self.assertIn("load_state()", source)
         self.assertIn("save_state(state, sha)", source)
 

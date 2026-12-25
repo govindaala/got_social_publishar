@@ -30,8 +30,12 @@ def _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10):
                 and (final_host == "indiacode.gov.in" or final_host.endswith(".indiacode.gov.in"))
             )
             if expected_pdf and not is_pdf_payload and not official_india_code_html:
-                last_error = (f"expected PDF or official India Code HTML but received unsupported response "
-                              f"(content_type={content_type!r}, final_url={response.url!r})")
+                if "application/pdf" in content_type:
+                    last_error = (f"server declared application/pdf but payload has no PDF signature "
+                                  f"(final_url={response.url!r})")
+                else:
+                    last_error = (f"expected PDF or official India Code HTML but received unsupported response "
+                                  f"(content_type={content_type!r}, final_url={response.url!r})")
                 print("SOURCE_EVIDENCE_FETCH_RETRY:", index, attempt, "of", attempts, last_error, flush=True)
             else:
                 print("SOURCE_EVIDENCE_FETCH_SUCCESS:", index, "attempt", attempt,

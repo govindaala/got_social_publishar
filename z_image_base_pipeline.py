@@ -411,7 +411,7 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
     sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", narration) if x.strip()]
     if not sentences:
         sentences = [narration or str(script.get("title", "Science discovery"))]
-    topic = str(script.get("topic") or script.get("title") or "science research").strip()
+    topic = str(script.get("topic") or script.get("title") or f"Constitution of India Article {script.get('article_number', 1)}").strip()
     title = next((str(x.get("title","")).strip() for x in research.get("results",[]) if isinstance(x,dict) and x.get("title")), topic)
     count = max(5, min(30, (len(sentences)+2)//3))
     scenes=[]
@@ -1050,7 +1050,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
             remaining = max(0, desired_image_count - image_total)
             if remaining:
                 browser_items = _browser_image_search_screenshots(
-                    query, capture_dir / f"{file_prefix_text}browser_search_{query_index:03d}", max_images=min(6, remaining)
+                    query, capture_dir / f"{file_prefix_text}browser_search_{query_index:03d}", max_images=remaining
                 )
                 for item in browser_items:
                     digest = item.get("sha256", "")
@@ -1399,10 +1399,10 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
                     raise RuntimeError("Gemini did not accept the supplied session; check that the exported cookies are current.")
                 completed = 0
                 for scene in missing[:max_images]:
-                    query = str(scene.get("search_query") or script.get("topic") or "science research").strip()
+                    query = str(scene.get("search_query") or script.get("topic") or "Constitution of India legal and civic education").strip()
                     description = str(scene.get("visual_description") or scene.get("narration_excerpt") or query).strip()
                     prompt = (
-                        "Generate one original, highly relevant, photorealistic editorial science image for a Hindi educational vertical video. "
+                        "Generate one original explanatory Constitution-education illustration for a Hindi 3:2 landscape video. "
                         "Visual subject: " + query + ". Scene details: " + description[:700] + ". "
                         "Make the central scientific subject unmistakable, visually rich, realistic and factually plausible. "
                         "Create a true edge-to-edge full-bleed 3:2 landscape image, not a poster, card, slide, screenshot, or framed illustration. "
@@ -1745,7 +1745,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
             shot=dict(clip)
             shot["motion"]=clip.get("motion","static")
             shot["transition_in"]=clip.get("transition_in","fade")
-            shot["article_source_collage"]=bool(source.get("is_article_screenshot_collage") or asset.get("article_screenshot"))
+            shot["article_source_page_sequence"]=bool(source.get("is_article_screenshot_collage") or asset.get("article_screenshot"))
             units.append((asset_path,asset.get("media_type")=="image",float(clip.get("render_duration_seconds") or clip["duration_seconds"]),shot))
         print("FFMPEG_APPLYING_GEMINI_EDITING_PLAN:",len(units),"ordered clips",flush=True)
     else:
@@ -1788,7 +1788,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
         article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
         if article_collage:
             units.insert(0,(ROOT/article_collage["file"],False,4.8,{"article_source_collage":True}))
-            print("ARTICLE_COLLAGE_OPENING_BEAT_ENABLED: gentle motion and smooth transition",flush=True)
+            print("ARTICLE_SOURCE_PAGE_OPENING_BEAT_ENABLED: gentle motion and smooth transition",flush=True)
     if not units:
         units=[(ROOT/x["file"],x.get("media_type")=="image",5.0,{}) for x in media if x.get("media_type") in {"image","video"}]
     if not units: raise RuntimeError("No validated visual assets are available for rendering.")

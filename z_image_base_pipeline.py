@@ -496,109 +496,58 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
     raise RuntimeError("Gemini did not return a valid storyboard after 3 schema-correction prompts; prior checkpoints remain saved.") from last
 
 def load_published_history() -> list[dict]:
-    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
-    if not token:
-        raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
-    response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
-    if response.status_code == 404:
-        history = []
-    else:
-        response.raise_for_status()
-        import base64
-        data = json.loads(base64.b64decode(response.json().get("content", "")).decode("utf-8"))
-        if isinstance(data, dict):
-            history = list(data.get("published", [])) + list(data.get("generated", []))
-        else:
-            history = []
-
-    # Best-effort first-run/backfill: include Page videos already published
-    # outside this workflow so old topics are not accidentally repeated.
-    fb_token = os.getenv("FB_TOKEN", "").strip()
-    page_id = os.getenv("FB_PAGE_ID", "116287034717040").strip()
-    if fb_token and page_id:
-        try:
-            endpoint = f"https://graph.facebook.com/v27.0/{page_id}/videos"
-            params = {"fields": "id,title,description,created_time", "limit": 100, "access_token": fb_token}
-            known_ids = {str(x.get("facebook_video_id")) for x in history if isinstance(x, dict)}
-            imported = 0
-            for page_no in range(5):
-                page_response = requests.get(endpoint, params=params, timeout=30)
-                page_response.raise_for_status()
-                payload = page_response.json()
-                for item in payload.get("data", []):
-                    video_id = str(item.get("id", ""))
-                    if not video_id or video_id in known_ids: continue
-                    title = str(item.get("title") or "").strip()
-                    caption = str(item.get("description") or "").strip()
-                    topic_text = title or caption[:500]
-                    if not topic_text: continue
-                    history.append({"topic": topic_text, "title": title, "published_at": item.get("created_time", ""),
-                                    "facebook_video_id": video_id, "source_urls": [], "history_source": "existing_facebook_page"})
-                    known_ids.add(video_id); imported += 1
-                next_url = (payload.get("paging") or {}).get("next")
-                if not next_url: break
-                endpoint, params = next_url, {}
-            print("EXISTING_FACEBOOK_PAGE_VIDEOS_IMPORTED_TO_DEDUP_CONTEXT:", imported, flush=True)
-        except Exception as exc:
-            print("FACEBOOK_HISTORY_BACKFILL_WARNING: existing Page videos could not be read; using repository history only:", type(exc).__name__, str(exc)[:180], flush=True)
-    print("PUBLISHED_TOPIC_HISTORY_TOTAL:", len(history), flush=True)
+    """Load lesson history from the durable Constitution progress file."""
+    path=ROOT/CONSTITUTION_PROGRESS_FILE
+    if not path.is_file():
+        return []
+    state=json.loads(path.read_text(encoding="utf-8"))
+    history=list(state.get("completed_lessons",[]))+list(state.get("generated_lessons",[]))
+    print("CONSTITUTION_LESSON_HISTORY_TOTAL:",len(history),"current_article=",state.get("current_article",1),flush=True)
     return history
 
-
 def record_topic_selection(script: dict) -> None:
-    """Persist every accepted topic before rendering, even when Facebook publishing is disabled."""
-    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
-    if not token:
-        raise RuntimeError("GITHUB_TOKEN is required to persist generated-topic history.")
+    """Persist a generated lesson in the Constitution progress ledger without advancing the Article."""
     import base64
-    url = f"https://api.github.com/repos/{repo}/contents/data/published_political_topics.json"
-    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    token=(os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
+    repo=os.getenv("GITHUB_REPOSITORY","govindaala/got_social_publishar")
+    branch=os.getenv("GITHUB_HISTORY_BRANCH","constitution-progress").strip()
+    path="data/constitution_progress.json"
+    local=ROOT/path
+    state=json.loads(local.read_text(encoding="utf-8")) if local.is_file() else {
+      "schema_version":1,"series":"constitution_of_india","current_article":1,
+      "completed_lessons":[],"generated_lessons":[],"articles":[],"status":"not_started"}
+    article=int(script.get("article_number") or 0)
+    if article!=int(state.get("current_article") or 1):
+        raise RuntimeError("Sequential Article gate rejected generated lesson.")
+    lesson_id=str(script.get("lesson_id") or "").strip()
+    if not lesson_id: raise RuntimeError("Constitution lesson_id is required.")
+    history=list(state.get("completed_lessons",[]))+list(state.get("generated_lessons",[]))
+    if any(str(x.get("lesson_id",""))==lesson_id for x in history if isinstance(x,dict)):
+        raise RuntimeError("Duplicate Constitution lesson rejected: "+lesson_id)
+    state.setdefault("generated_lessons",[]).append({
+      "article_number":article,"lesson_id":lesson_id,"lesson_title":script.get("lesson_title",""),
+      "coverage_type":script.get("coverage_type",""),"coverage_item":script.get("coverage_item",""),
+      "title":script.get("title",""),"source_urls":script.get("source_urls",[]),
+      "status":"generated_not_yet_completed","selected_at":datetime.now(timezone.utc).isoformat()})
+    state["current_lesson_id"]=lesson_id; state["status"]="in_progress"
+    local.parent.mkdir(parents=True,exist_ok=True)
+    local.write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
+    if not token: raise RuntimeError("GitHub token is required to persist Constitution progress.")
+    url=f"https://api.github.com/repos/{repo}/contents/{path}"
+    headers={"Authorization":f"Bearer {token}","Accept":"application/vnd.github+json"}
     for attempt in range(3):
-        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history")}, timeout=30)
-        if current.status_code == 404:
-            state, sha = {"published": [], "generated": []}, None
-        else:
-            current.raise_for_status()
-            payload = current.json()
-            state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
-            sha = payload.get("sha")
-        generated = state.setdefault("generated", [])
-        title = str(script.get("title", "")).strip()
-        source_urls = list(script.get("source_urls", []) or [])
-        if any(_topic_is_duplicate(title, [entry], source_urls) for entry in generated):
-            raise RuntimeError("Selected topic already exists in generated-topic history; rejecting repeat before rendering: " + title[:180])
-        generated.append({
-            "topic": title or str(script.get("topic", "")),
-            "topic_category": str(script.get("topic", "")),
-            "research_scope_id": script.get("research_scope_id", ""),
-            "research_scope": script.get("research_scope", ""),
-            "research_subscope": script.get("research_subscope", ""),
-            "title": title,
-            "selected_at": datetime.now(timezone.utc).isoformat(),
-            "source_urls": source_urls,
-            "status": "generated_not_yet_published",
-        })
-        state["generated"] = generated[-500:]
-        body = {
-            "message": "Record generated Constitution learning Reel topic before rendering",
-            "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"),
-            "branch": os.getenv("GITHUB_HISTORY_BRANCH", "political-topic-history"),
-        }
-        if sha:
-            body["sha"] = sha
-        saved = requests.put(url, headers=headers, json=body, timeout=30)
-        if saved.status_code in (409, 422) and attempt < 2:
-            print("GENERATED_TOPIC_HISTORY_WRITE_CONFLICT_RETRY:", attempt + 1, flush=True)
-            time.sleep(10)
-            continue
-        saved.raise_for_status()
-        print("GENERATED_TOPIC_HISTORY_SAVED:", title, "source_urls=", len(source_urls), flush=True)
-        return
-    raise RuntimeError("Could not persist generated topic history after 3 attempts.")
-
+        current=requests.get(url,headers=headers,params={"ref":branch},timeout=30)
+        if current.status_code==200: sha=current.json().get("sha")
+        elif current.status_code==404: sha=None
+        else: current.raise_for_status()
+        body={"message":"Record generated Constitution lesson without advancing Article",
+              "content":base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode("ascii"),
+              "branch":branch}
+        if sha: body["sha"]=sha
+        saved=requests.put(url,headers=headers,json=body,timeout=30)
+        if saved.status_code in (409,422) and attempt<2: time.sleep(5); continue
+        saved.raise_for_status(); print("CONSTITUTION_LESSON_PROGRESS_SAVED:",lesson_id,flush=True); return
+    raise RuntimeError("Could not save Constitution lesson progress after 3 attempts.")
 
 def record_published_topic(script: dict, facebook_video_id: str) -> None:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")

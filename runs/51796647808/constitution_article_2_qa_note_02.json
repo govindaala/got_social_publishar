@@ -1,0 +1,29 @@
+{
+  "approved": true,
+  "issues": [],
+  "unsupported_claims": [],
+  "corrections_required": [],
+  "evidence_passage_findings": [
+    {
+      "claim": "Article 2 of the Constitution of India provides: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.'",
+      "exact_quote": "2. Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.",
+      "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+      "locator": "Page 2",
+      "screenshot_instruction": "Capture page 2 of the India Code Constitution PDF showing Article 2 under Part I.",
+      "finding": "Verified exact match with primary government source text."
+    },
+    {
+      "claim": "In R.C. Poudyal v. Union of India (1993), the Supreme Court held that the power of Parliament under Article 2 to admit new States on terms and conditions 'as it thinks fit' is subject to constitutional limitations and the fundamental principles of Indian constitutionalism.",
+      "exact_quote": "The power is limited by the fundamentals of the Indian constitutionalism and those terms and conditions which the Parliament may deem fit to impose, cannot be inconsistent and irreconcilable with the foundational principles of the Constitution and cannot violate or subvert the Constitutional scheme.",
+      "source_url": "https://api.sci.gov.in/jonew/judis/12205.pdf",
+      "locator": "Page 5",
+      "screenshot_instruction": "Capture the relevant paragraph on page 5 of the Supreme Court judgment discussing limitations on parliamentary power under Article 2.",
+      "finding": "Verified exact match with official Supreme Court judgment text."
+    }
+  ],
+  "verdict": "Approved. All material claims regarding Article 2 text, historical context, Constituent Assembly proceedings, amendment scope (35th and 36th Amendment Acts relating to Sikkim), and Supreme Court jurisprudence (R.C. Poudyal v. Union of India, 1993) are strictly supported by the attached official research and primary sources.",
+  "content_sha256": "427eea70cd9232d84da5075a3305920f68ee1df6229115b6a288d933494d74ce",
+  "article": "2",
+  "cycle": 2,
+  "created_at": "2026-12-25T14:06:29.313312+00:00"
+}

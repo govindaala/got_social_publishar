@@ -90,7 +90,7 @@ def _select_provision_from_publication_ledger(state, sha):
     registry = publication.load_registry()
     ledger, _ = publication.load_ledger()
     latest = publication.latest_published(ledger)
-    decision = publication.choose_next_action(latest, state, registry)
+    decision = publication.choose_next_action(latest, state, registry, ledger.get("skipped_articles", []))
     action = decision.get("action")
     print("CONSTITUTION_RESUME_DECISION:", json.dumps(decision, ensure_ascii=False), flush=True)
     if action == "await_publication_confirmation":

@@ -82,7 +82,7 @@ def exa_search(query, cycle):
 
 def _normalized_quote_text(value):
     """Normalize whitespace only; preserve every word, punctuation mark and order."""
-    return re.sub(r"\\s+", " ", str(value or "")).strip()
+    return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
 def _source_text(item):
@@ -239,7 +239,7 @@ def build_article_episode(history=None):
     for review_attempt in range(4):
         cycle = first_cycle + review_attempt
         prompt = (f"ROLE: Independent Indian constitutional-law research auditor. Article {article} only. "
-          "Use exclusively the supplied Exa source records; do not browse or fill gaps from memory. " 
+          "Use exclusively the supplied source records and browser-extracted text; do not fill gaps from memory. " 
           "Identify the relevant Constituent Assembly debate for this provision if one exists. Verify the date and text from official Parliament records; do not assume a debate or invent historical details. " 
           f"Check official current text, historical text, exact amendment history affecting Article {article}, "
           "commencement dates, case law, Constituent Assembly context, and whether each source is primary. "
@@ -269,7 +269,9 @@ def build_article_episode(history=None):
         if review.get("research_complete") is True and not review["gaps"] and not review["contradictions"]:
             break
         attempted_queries = research.setdefault("queries", [])
-        queries = _filter_unseen_queries(review["followup_exa_queries"], attempted_queries)
+        website_queries = _website_followup_queries(review.get("recommended_websites", []))
+        review["website_queries_generated"] = website_queries
+        queries = _filter_unseen_queries(list(review["followup_exa_queries"]) + website_queries, attempted_queries)
         if not queries:
             state["research"] = research
             sha = save_state(state, sha)
@@ -291,7 +293,7 @@ def build_article_episode(history=None):
             state["research"] = research
             sha = save_state(state, sha)
             try:
-                found = exa_search(query, cycle + 1)
+                found = extract_source_texts(exa_search(query, cycle + 1))
                 fresh = _new_source_results(research.get("results", []), found)
                 research["results"] = _source_bundle(research.get("results", []) + fresh)
                 research["query_log"][-1].update({
@@ -373,8 +375,8 @@ def build_article_episode(history=None):
                 raise ValueError(f"Evidence passage {index} missing: {', '.join(missing_evidence)}")
             if item["source_url"] not in valid_source_records or item["source_url"] not in draft["source_urls"]:
                 raise ValueError(f"Evidence passage {index} cites a URL not retained in the verified episode source register.")
-            source_text = str(valid_source_records[item["source_url"]].get("text", ""))
-            if len(item["exact_quote"]) < 35 or item["exact_quote"] not in source_text:
+            source_text = _source_text(valid_source_records[item["source_url"]])
+            if len(_normalized_quote_text(item["exact_quote"])) < 35 or _normalized_quote_text(item["exact_quote"]) not in _normalized_quote_text(source_text):
                 raise ValueError(f"Evidence passage {index} quote is not an exact extract from the supplied source text.")
             if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
                 raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
@@ -384,7 +386,7 @@ def build_article_episode(history=None):
         sha = save_state(state, sha)
 
     qa_prompt = (f"ROLE: Independent constitutional-law fact checker, not the writer. Audit every material claim in this Hindi episode "
-      f"against only the attached research. Check exact Article {article} text, current/historical distinction, amendment scope, commencement, "
+      f"against only the attached research and browser-extracted source text. Check exact Article {article} text, current/historical distinction, amendment scope, commencement, "
       "case citations, paragraph references, examples and source URL traceability. Reject unsupported or overclaimed violation statements. "
       "Also audit every evidence_passages item: the claim must match the narration, exact_quote must be verbatim in the cited retrieved source text, source_url must be a retained source, locator must identify the exact page/heading/paragraph, and screenshot_instruction must request the original source passage with enough surrounding context. Reject fabricated quotations, vague locators, logos, ads, search-result screenshots or AI-generated document imagery. "
       "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, verdict. "

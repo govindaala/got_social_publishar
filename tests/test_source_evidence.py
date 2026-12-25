@@ -38,5 +38,72 @@ class SourceEvidenceTests(unittest.TestCase):
             enforce_evidence_clips(plan, assets)
 
 
+    def test_pdf_passage_is_found_highlighted_and_rendered_with_provenance(self):
+        import io
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock, patch
+        import fitz
+        from PIL import Image
+        from source_evidence import capture_evidence_passages
+
+        doc = fitz.open()
+        page = doc.new_page(width=595, height=842)
+        quote = "India, that is Bharat, shall be a Union of States."
+        page.insert_text((60, 100), "Article 1. " + quote, fontsize=14)
+        pdf_bytes = doc.tobytes()
+        doc.close()
+        response = Mock()
+        response.content = pdf_bytes
+        response.headers = {"content-type": "application/pdf"}
+        response.url = "https://example.test/constitution.pdf"
+        response.raise_for_status.return_value = None
+        passage = {
+            "claim_text": "India that is Bharat shall be a Union of States",
+            "source_url": response.url,
+            "source_title": "Constitution of India",
+            "exact_quote": quote,
+            "locator_type": "pdf_page",
+            "locator": "PDF page 1",
+            "screenshot_instruction": "Highlight the exact Article 1 sentence",
+        }
+        with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=response):
+            assets = capture_evidence_passages([passage], Path(temp))
+            self.assertEqual(len(assets), 1)
+            self.assertTrue(Path(assets[0]["file"]).is_file())
+            self.assertEqual(assets[0]["locator"], "PDF page 1")
+            with Image.open(assets[0]["file"]) as image:
+                self.assertEqual(image.size, (1620, 1080))
+
+    def test_pdf_capture_fails_closed_when_quote_is_not_present(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock, patch
+        import fitz
+        from source_evidence import capture_evidence_passages
+
+        doc = fitz.open()
+        page = doc.new_page()
+        page.insert_text((60, 100), "This page does not contain the requested evidence.")
+        pdf_bytes = doc.tobytes()
+        doc.close()
+        response = Mock()
+        response.content = pdf_bytes
+        response.headers = {"content-type": "application/pdf"}
+        response.url = "https://example.test/constitution.pdf"
+        response.raise_for_status.return_value = None
+        passage = {
+            "claim_text": "An unrelated claim that is not supported",
+            "source_url": response.url,
+            "source_title": "Constitution of India",
+            "exact_quote": "A completely different exact quotation that is absent.",
+            "locator_type": "pdf_page",
+            "locator": "PDF page 1",
+        }
+        with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=response):
+            with self.assertRaises(RuntimeError):
+                capture_evidence_passages([passage], Path(temp))
+
+
 if __name__ == "__main__":
     unittest.main()

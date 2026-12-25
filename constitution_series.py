@@ -234,7 +234,13 @@ def build_article_episode(history=None):
         base.save_checkpoint(f"constitution_article_{article}_research", research)
         state["research"] = research
         sha = save_state(state, sha)
-    # Independent legal gap review drives further Exa searches; Gemini never claims it searched.
+    # Upgrade resumable Exa-only checkpoints with browser-extracted page/PDF text.
+    if any(not x.get("browser_status") for x in research.get("results", []) if isinstance(x, dict)):
+        research["results"] = extract_source_texts(research.get("results", []))
+        base.save_checkpoint(f"constitution_article_{article}_research", research)
+        state["research"] = research
+        sha = save_state(state, sha)
+    # Gemini recommends new sites; browser retrieval independently acquires their Exa-discovered pages.
     first_cycle = max(1, int(research.get("cycle", 1)))
     for review_attempt in range(4):
         cycle = first_cycle + review_attempt
@@ -245,13 +251,14 @@ def build_article_episode(history=None):
           "commencement dates, case law, Constituent Assembly context, and whether each source is primary. "
           "Return strict JSON: verified_claims (array with claim, source_url, exact_support, source_type), "
           "gaps (array), contradictions (array), amendment_findings (array), case_law_findings (array), "
-          "followup_exa_queries (array of precise searches), research_complete (boolean). "
+          "followup_exa_queries (array of precise searches), recommended_websites (array of objects: domain, rationale, gap, suggested_query), research_complete (boolean). "
           "Do not mark complete if any material legal claim lacks primary-source support. "
           "Never invent citations, cases, amendment effects or paragraph numbers. "
           "ANTI-REPETITION RULES: inspect the complete prior query history and source registry below. "
           "Never return an identical, paraphrased, or near-duplicate search. Every follow-up must target a specific unresolved gap "
           "and change at least one meaningful search dimension: exact document title, issuing authority, date, repository/domain, "
           "case citation, quoted phrase, archive/catalog identifier, or alternate official record. "
+          "OPEN WEB DISCOVERY: do not limit research to government domains. Consider LiveLaw, Bar & Bench, other legal journalism portals, law firms, university law reviews, academic journals, research institutes, specialist legal publishers and reputable archives. Recommend additional websites when they may close a named gap; return domain, rationale, gap and a targeted query. Treat news and analysis as secondary leads, not substitutes for Acts, Gazette notifications or original judgments. " 
           "Do not search again for a source URL already present unless you are explicitly retrieving a different document/version; "
           "if so, explain that distinction in the query. Prefer primary-source repositories and return no query rather than repeat a failed search. "
           "For each gap, state what exact evidence is missing and what new source would close it. "

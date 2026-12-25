@@ -1,0 +1,97 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with symbolic political visual metaphors, isometric explanatory compositions, and selective 3D cutaway cross-sections. Features matte tactile surfaces, clean uncluttered backgrounds, soft even explanatory lighting without cinematic dramatic flare or grain, a restrained studio palette of slate gray, navy blue, warm beige, and muted yellow accents, and full-bleed 9:16 vertical framing optimized for motion plates with generous subject margins.",
+    "continuity_guide": "Maintain visual consistency using smooth matte clay and polished plastic 3D textures, a uniform low-saturation color palette ( slate gray backgrounds, deep teal, yellow safety accents, and metallic brass elements), consistent stylized symbolic icons (glowing microchips, megaphones, barricades, scale balances), and clean three-layer depth composition across all plates.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "S01_SH01",
+        "image_prompt": "A medium shot displays a clean vertical stack of floating editorial news cards floating above a stylized desk surface. In the foreground, floating transparent glass cards show abstract geometric news headlines and chart icons. The midground features three neatly aligned rectangular paper articles with minimalist blue and grey graphic headers. The background shows a soft studio backdrop in neutral slate gray. Simple even light illuminates all matte surfaces with zero harsh shadows. Shot in full-bleed vertical 9:16 composition with wide safe margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground features translucent glass layout cards; midground holds clean article paper modules; background consists of a smooth matte slate gray wall.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "S01_SH02",
+        "image_prompt": "An isometric three-quarter view split visual concept. On the left midground, a glowing cyan high-tech international trade pipeline transports stylized aircraft and energy container icons. On the right midground, seven heavy concentric rings of yellow steel barricade walls completely lock down a stylized central historic observatory plaza. The foreground contains clean floor grid lines, while the background is a muted deep navy matte wall. Bright even studio illumination highlights matte metal textures across the vertical 9:16 plate with clear border safety padding for zooming.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground features subtle floor grid lines; midground splits high-tech trade pipes and barricaded observatory plaza; background is a flat navy studio wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "S01_SH03",
+        "image_prompt": "A selective 3D cutaway cross-section of a rural farmland landscape. In the foreground, stylized clay soil strata form a solid base layer. In the midground, small matte clay figures of farm workers stand under a semi-transparent blue dome shield emblem, which shows faint visible stress cracks under tiny golden lightning bolts. The background features simple rolling green terraced hills under a flat soft blue sky. Even diffused lighting highlights smooth clay surfaces. Framed in vertical 9:16 with generous empty border space.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground shows layered soil cross-section; midground contains clay figures under a cracking translucent dome shield; background displays smooth rolling green hills.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S02_SH01",
+        "image_prompt": "A 3D infographic illustration from a three-quarter overhead viewpoint depicting global commerce. In the foreground, stylized glowing silicon microchips and jet engine turbines float along a curved cyan arrow. The midground showcases a smooth matte world map grid with glowing trade routes connecting two main continental landmasses. The background remains a dark matte slate void with soft depth blur. Flat even explanatory lighting illuminates the scene uniformly. Designed in vertical 9:16 framing with wide safe borders around key objects.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground has floating microchip and engine 3D icons; midground displays a flat stylized global trade map; background is a deep slate matte backdrop.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S02_SH02",
+        "image_prompt": "A low-angle 3D editorial illustration showing agricultural trade flow. In the foreground, detailed burlap sacks filled with colorful red turmeric and green cardamom spices rest on a wooden pallet. The midground features these sacks moving smoothly through an open green architectural archway toward a steep upward-trending green arrow graph. The background consists of a soft warm beige wall. Soft balanced lighting covers all matte paper textures evenly. Vertical 9:16 framing with broad margins ensures motion safety for camera tracking.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground shows burlap spice sacks on a pallet; midground holds the green tariff archway and rising growth arrow; background is a clean beige wall.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S03_SH01",
+        "image_prompt": "Symbolic 3D editorial artwork at eye-level viewing a vacant executive office. In the foreground, neat stacks of blank paper exam sheets transform dynamically into small red megaphone shapes. The midground shows a polished mahogany ministerial desk with an empty leather armchair pushed back and a folded white document on top. The background consists of a simple warm wood-paneled office wall. Flat diffuse lighting creates clear depth planes on matte textures. Vertical 9:16 layout leaves generous perimeter clearance.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground features paper exam sheets morphing into megaphones; midground shows the empty ministerial desk and armchair; background is a smooth wooden wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S03_SH02",
+        "image_prompt": "A top-down overhead 3D schematic architectural layout. In the central foreground, a stylized geometric red brick sun-dial monument represents a historic civic plaza. Surrounding the plaza in the midground are seven concentric, unbroken ring walls constructed from bright yellow steel police barricades and silver padlock symbols. The background features a flat slate-grey map grid pattern. Uniform soft overhead light casts minimal shadow. The composition is arranged in vertical 9:16 aspect ratio with wide margins for smooth pan effects.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground displays the central brick monument; midground features seven concentric ring barricade walls; background shows a matte slate grid surface.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S04_SH01",
+        "image_prompt": "A 3D cutaway cross-section shot at eye-level showing structural tension. In the foreground, floating transparent glass question-mark shapes hover gently. The midground highlights a massive stone classical parliamentary pillar cut open to reveal glowing internal stress lines and circular yellow pressure gauge dials straining near red indicators. The background shows a neutral grey studio interior wall. Simple clear studio lighting illuminates all smooth matte surfaces cleanly. Full-bleed vertical 9:16 layout retains ample safe margins around the pillar structure.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground contains floating glass question mark symbols; midground exhibits the cutaway pillar with stress gauges; background is a flat neutral studio wall.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S04_SH02",
+        "image_prompt": "A split visual composition shot at eye-level. On the left side, an authentic news website clipping displaying news article layouts is visible. On the right side in the midground, a heavy grey steel archive cabinet stands firmly locked with a oversized silver padlock, representing unavailable public responses. The background is a clean dual-tone dark blue backdrop. Diffused even lighting ensures clarity across all matte surfaces. Styled in a vertical 9:16 format with generous border padding to support video framing.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground shows translucent document frame edges; midground pairs news site clipping with a locked grey cabinet; background is a plain dark blue backdrop.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S05_SH01",
+        "image_prompt": "A low-angle 3D satirical conceptual illustration of a large brass balance scale. In the foreground, the heavily tipped-down left brass scale pan holds a polished commercial jet aircraft wrapped in a wide blue decorative trade ribbon. The central vertical fulcrum stand dominates the midground. The background is a solid matte pastel teal wall. Soft uniform lighting highlights the smooth metal textures without harsh reflections. Rendered in vertical 9:16 orientation with substantial frame padding around all scale components.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground emphasizes the weighted-down scale pan with jet model; midground shows the vertical brass scale pole; background is a seamless pastel teal wall.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S05_SH02",
+        "image_prompt": "A high-angle 3D conceptual view of the opposing scale pan. In the foreground, the lightweight right scale pan sits high in the air, bearing a massive seven-layered iron cage enclosure. Inside the cage midground, a glowing orange megaphone symbol is trapped behind heavy vertical iron bars. The background displays a muted dark grey architectural wall. Simple flat studio lighting illuminates all surfaces clearly. Framed in a vertical 9:16 ratio with spacious safe margins for dynamic video animation.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground shows elevated scale pan suspended high; midground displays the seven-layered iron cage enclosing a megaphone; background is a muted dark wall.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash"
+}

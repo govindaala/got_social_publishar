@@ -357,6 +357,7 @@ def build_article_episode(history=None):
           f"about Article {article} of the Constitution of India. Explain the exact current text, each phrase/clause, "
           "historical background, verified amendment history, relevant court interpretation and citizen-facing examples. "
           "Do not state a violation unless a court has made that finding; label allegations, pending cases and policy debates separately. "
+          "AMENDMENT-NUMBER SAFETY: copy each amendment number, year and official Act title exactly from a supplied primary-source record. Never convert amendment numbers to Hindi ordinals from memory or substitute one number for another. If the source says Thirty-sixth Amendment Act, 1975, use छत्तीसवाँ (36वाँ), never छियालीसवाँ (46वाँ). If the exact title is not supported by supplied evidence, omit it and flag an evidence gap. "
           "Every legal claim must map to a URL in the supplied research. Do not fabricate any text, case, date, quote or example. "
           f"There is no word-count or duration cap: use the space needed to teach clearly without padding. One episode must have one learning objective; if Article {article} needs more episodes, explicitly list remaining learning objectives "
           f"and keep article_status=in_progress. Do not claim Article {article} is complete unless every required dimension is covered. "
@@ -370,6 +371,7 @@ def build_article_episode(history=None):
           "and never omit important detail merely to make the episode shorter. If the Article needs multiple episodes, split by distinct learning objectives " +
           "and clearly state what remains for later episodes. Avoid padding and repetition; completeness and clarity determine length. "
           "source_urls must be copied only from supplied records."
+          + "\\nPRIOR INDEPENDENT QA REJECTIONS (must correct; do not repeat): " + json.dumps(state.get("last_rejected_draft_issues", []), ensure_ascii=False)
           + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)
           + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)
           + "\\nVERIFIED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
@@ -425,7 +427,13 @@ def build_article_episode(history=None):
     if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
         raise ValueError("Independent constitutional QA schema invalid.")
     if not qa["approved"]:
-        raise RuntimeError(f"Independent constitutional QA rejected Article {article} episode: " + "; ".join(map(str, qa["issues"][:6])))
+        # Do not reuse a draft rejected by independent QA on the next run.
+        rejected_issues = [str(x) for x in qa.get("issues", [])]
+        state["draft_episode"] = None
+        state["last_rejected_draft_issues"] = rejected_issues[:12]
+        sha = save_state(state, sha)
+        base.delete_checkpoint(f"constitution_article_{article}_episode")
+        raise RuntimeError(f"Independent constitutional QA rejected Article {article} episode; rejected draft checkpoint cleared for regeneration: " + "; ".join(rejected_issues[:6]))
     if not isinstance(qa.get("evidence_passage_findings"), list) or len(qa["evidence_passage_findings"]) != len(draft.get("evidence_passages", [])):
         raise RuntimeError("Independent QA did not individually review every evidence screenshot passage.")
     if any(not isinstance(x, dict) or x.get("approved") is not True for x in qa["evidence_passage_findings"]):

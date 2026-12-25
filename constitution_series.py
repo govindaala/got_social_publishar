@@ -264,9 +264,20 @@ def _select_provision_from_publication_ledger(state, sha):
     action = decision.get("action")
     print("CONSTITUTION_RESUME_DECISION:", json.dumps(decision, ensure_ascii=False), flush=True)
     if action == "await_publication_confirmation":
-        raise RuntimeError("Article " + str(decision.get("article")) +
-            " is QA-complete but has no confirmed Facebook/Instagram media ID in the publication ledger. " +
-            "Refusing to start the next Article until the existing publication is reconciled.")
+        bypass = os.getenv("CONSTITUTION_BYPASS_PUBLICATION_CONFIRMATION", "").strip().lower() in {"1", "true", "yes", "on"}
+        if not bypass:
+            raise RuntimeError("Article " + str(decision.get("article")) +
+                " is QA-complete but has no confirmed Facebook/Instagram media ID in the publication ledger. " +
+                "Refusing to start the next Article until the existing publication is reconciled.")
+        # One-run operator override: resume this same Article for an intentional publication retry.
+        # This does NOT create a publication-ledger entry or claim that Meta accepted a post.
+        selected_article = str(decision.get("article") or state.get("current_article") or "1")
+        state["current_article"] = selected_article
+        state["article_status"] = "in_progress"
+        sha = save_state(state, sha)
+        print("CONSTITUTION_PUBLICATION_CONFIRMATION_BYPASSED_FOR_THIS_RUN:", selected_article,
+              "ledger_unchanged=true; publication still requires real Meta media ID", flush=True)
+        return state, sha, selected_article
     if action == "series_complete":
         raise RuntimeError("The verified Constitution provision registry is complete; the series has reached its final active provision.")
     selected = str(decision.get("article") or state.get("current_article") or "1")

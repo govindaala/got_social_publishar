@@ -30,12 +30,12 @@ jobs:
       - name: Install research dependencies
         run: |
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-          python -m pip install --disable-pip-version-check google-genai requests pillow playwright
+          python -m pip install --disable-pip-version-check google-genai requests pillow playwright pymupdf
           python -m playwright install --with-deps chromium
       - name: Preflight both isolated Kaggle notebooks and runner before any GPU request
         run: |
           set -euo pipefail
-          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py scripts/run_kaggle_notebook.py
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py source_evidence.py scripts/run_kaggle_notebook.py
           python - <<'PY'
           import ast,json,pathlib
           expected={
@@ -94,6 +94,14 @@ jobs:
           pathlib.Path('parallel_input/production_input.json').write_text(json.dumps(package,ensure_ascii=False,indent=2),encoding='utf-8')
           pathlib.Path('parallel_input/script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           pathlib.Path('parallel_input/research.json').write_text(json.dumps(package.get('research',{}),ensure_ascii=False,indent=2),encoding='utf-8')
+          from source_evidence import capture_evidence_passages
+          passages=script.get('evidence_passages')
+          if not isinstance(passages,list) or not passages:
+              raise SystemExit('No claim-linked source evidence passages; refusing to start GPU jobs.')
+          evidence_dir=pathlib.Path('parallel_input/source_evidence')
+          evidence_assets=capture_evidence_passages(passages,evidence_dir)
+          pathlib.Path('parallel_input/source_evidence.json').write_text(json.dumps(evidence_assets,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('SOURCE_EVIDENCE_PREFLIGHT_COMPLETE:',len(evidence_assets),'passages captured before any Kaggle GPU request',flush=True)
           PY
       - name: Search original source media before FLUX fallback
         id: source_media
@@ -419,6 +427,12 @@ jobs:
               dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(src,dest)
           wav=p.OUT/'narration.wav'; wav.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(wavs[0],wav)
           assets=json.loads((root/'source_media.json').read_text(encoding='utf-8'))
+          evidence_assets=json.loads((root/'source_evidence.json').read_text(encoding='utf-8'))
+          if not evidence_assets or len(evidence_assets)!=len(script.get('evidence_passages',[])):
+              raise SystemExit('Verified source evidence screenshot count does not match narrated evidence passages')
+          for item in evidence_assets:
+              if not pathlib.Path(item['file']).is_file(): raise SystemExit('Source evidence screenshot missing: '+str(item.get('file')))
+          assets.extend(evidence_assets)
           for item in assets:
               if not pathlib.Path(item['file']).is_file(): raise SystemExit('Presearched source media missing: '+str(item.get('file')))
           print('SOURCE_MEDIA_LOADED_BEFORE_FLUX:',len(assets),'assets; no subtitles will be burned in',flush=True)
@@ -428,6 +442,8 @@ jobs:
           # Every Reel gets a fresh Gemini edit decision list using this exact audio,
           # timestamped spoken Hindi, measured audio metadata and the complete visual inventory.
           editing_plan=p.create_gemini_editing_plan(script,wav,assets,srt_path=srts[0])
+          from source_evidence import enforce_evidence_clips
+          editing_plan=enforce_evidence_clips(editing_plan,evidence_assets)
           plan_path=p.OUT/'gemini_editing_plan.json'
           plan_path.write_text(json.dumps(editing_plan,ensure_ascii=False,indent=2),encoding='utf-8')
           print('GEMINI_EDL_SAVED:',plan_path,'clips=',len(editing_plan['clips']),

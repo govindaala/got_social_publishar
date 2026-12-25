@@ -12,12 +12,12 @@ import requests
 
 SOURCE_URL = "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf"
 OUTPUT = Path("data/constitution_provision_registry.json")
-ARTICLE_RE = re.compile(r"^\\s*(\\[\\s*)?(\\d{1,3}(?:Z)?(?:[A-Z]{1,2})?(?:-[A-Z])?)\\s*\\.?\\s*(\\]?)\\s*(.*)$", re.I)
-PART_RE = re.compile(r"^\\s*PART\\s+([IVX]+[A-Z]?)\\b", re.I)
+ARTICLE_RE = re.compile(r"^\s*(\[\s*)?(\d{1,3}(?:Z)?(?:[A-Z]{1,2})?(?:-[A-Z])?)\s*\.?\s*(\]?)\s*(.*)$", re.I)
+PART_RE = re.compile(r"^\s*PART\s+([IVX]+[A-Z]?)\b", re.I)
 
 
 def parse_contents(text: str) -> list[dict]:
-    lines = [re.sub(r"\\s+", " ", x).strip() for x in text.splitlines()]
+    lines = [re.sub(r"\s+", " ", x).strip() for x in text.splitlines()]
     start = next((i for i, line in enumerate(lines) if line.upper() == "CONTENTS"), None)
     if start is None:
         raise ValueError("Official PDF contents heading was not found.")
@@ -39,7 +39,7 @@ def parse_contents(text: str) -> list[dict]:
         if not article_id or not article_id[0].isdigit():
             continue
         # Ignore page numbers and non-article numeric headings by requiring a plausible Article id.
-        if int(re.match(r"\\d+", article_id).group()) > 395:
+        if int(re.match(r"\d+", article_id).group()) > 395:
             continue
         title_parts = [match.group(4).strip()] if match.group(4).strip() else []
         for following in lines[i + 1:i + 4]:
@@ -84,7 +84,7 @@ def build_registry(pdf_bytes: bytes) -> dict:
     digest = hashlib.sha256(pdf_bytes).hexdigest()
     document = fitz.open(stream=pdf_bytes, filetype="pdf")
     # The official contents is in the front matter; inspect enough pages to include all 22 Parts.
-    contents_text = "\\n".join(document[i].get_text("text") for i in range(min(45, len(document))))
+    contents_text = "\n".join(document[i].get_text("text") for i in range(min(45, len(document))))
     sequence = parse_contents(contents_text)
     return {
         "schema_version": 2,
@@ -119,7 +119,7 @@ def main():
         raise RuntimeError("Legislative Department source did not return a PDF.")
     registry = build_registry(response.content)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("CONSTITUTION_REGISTRY_BUILT:", len(registry["sequence"]), "entries",
           "active=", sum(x["status"] == "active" for x in registry["sequence"]),
           "omitted=", sum(x["status"] == "omitted" for x in registry["sequence"]),

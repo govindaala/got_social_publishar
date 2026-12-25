@@ -65,7 +65,11 @@ def extract_source_texts(results):
         page.set_default_navigation_timeout(TIMEOUT_MS)
 
         def guard(route):
-            target = route.request.url
+            request = route.request
+            if request.resource_type in {"image", "media", "font"}:
+                route.abort("blockedbyclient")
+                return
+            target = request.url
             if _public_http_url(target):
                 route.continue_()
             else:

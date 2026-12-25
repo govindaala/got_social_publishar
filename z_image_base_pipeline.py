@@ -1329,20 +1329,18 @@ def _europeana_results(query: str, media_type: str) -> list[dict]:
     return out
 
 def _exa_source_images(query: str, media_type: str) -> list[dict]:
-    """Search all registered science-source domains through Exa, then extract page images."""
+    """Search unrestricted public sources through Exa, then extract relevant page images."""
     if media_type != "image": return []
     key=os.getenv("EXA_AI","").strip()
     if not key: return []
     try:
-        registry_path = ROOT / "data" / "political_media_sources.json"
-        registry=json.loads(registry_path.read_text(encoding="utf-8"))
-        domains=list(dict.fromkeys(x.get("domain","") for x in registry.get("sources",[]) if x.get("domain")))
-        payload=SESSION.post(EXA_SEARCH,json={"query":query,"type":"auto","numResults":12,"includeDomains":domains,"contents":{"text":{"maxCharacters":500}}},headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
+        # No fixed allowlist or includeDomains filter: search all suitable public sources.
+        payload=SESSION.post(EXA_SEARCH,json={"query":query,"type":"auto","numResults":12,"contents":{"text":{"maxCharacters":900}}},headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
         payload.raise_for_status()
         pages=[x.get("url","") for x in payload.json().get("results",[]) if x.get("url","").startswith("http")][:12]
         images=_article_page_images(pages)
-        for item in images: item["source"]="Science source websites via Exa"
-        print("EXA_SOURCE_DOMAIN_SEARCH:",len(domains),"domains; pages=",len(pages),"images=",len(images),flush=True)
+        for item in images: item["source"]="Public source pages discovered through unrestricted Exa search"
+        print("EXA_UNRESTRICTED_SOURCE_SEARCH: pages=",len(pages),"images=",len(images),flush=True)
         return images
     except Exception as exc:
         print("EXA_SOURCE_DOMAIN_SEARCH_FAILED:",type(exc).__name__,str(exc)[:160],flush=True)

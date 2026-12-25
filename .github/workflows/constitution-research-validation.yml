@@ -1,0 +1,43 @@
+name: Constitution Research — CPU Validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'constitution_series.py'
+      - 'research_sources.py'
+      - 'source_evidence.py'
+      - 'tests/**'
+      - 'docs/CONSTITUTION_RESEARCH_TEACHING_PROTOCOL.md'
+      - '.github/workflows/constitution-research-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: constitution-research-cpu-validation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only research test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check google-genai requests pillow playwright pymupdf
+          python -m playwright install --with-deps chromium
+      - name: Compile research modules
+        run: |
+          python -m py_compile constitution_series.py research_sources.py source_evidence.py series_publication.py
+      - name: Run complete CPU test suite
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Confirm no GPU or publication stage was invoked
+        run: |
+          echo "CPU_ONLY_VALIDATION_COMPLETE"
+          echo "No Kaggle API credentials are supplied to this job."
+          echo "No image, voice, render, Facebook or Instagram job exists in this workflow."

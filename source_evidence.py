@@ -75,7 +75,7 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                           for (const segment of segments) {
                             const normalized = segment.normalize('NFC');
                             if (/^\s+$/u.test(normalized) || /^[\u00a0\u202f]+$/u.test(normalized)) {
-                              if (text.length && pendingSpace === null) pendingSpace = {node, off:sourceOffset};
+                              if (text.length && pendingSpace === null) pendingSpace = {node, start:sourceOffset, end:sourceOffset + segment.length};
                             } else {
                               if (pendingSpace !== null) {
                                 text += ' ';
@@ -83,7 +83,7 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                                 pendingSpace = null;
                               }
                               text += normalized;
-                              for (let j = 0; j < normalized.length; j++) map.push({node, off:sourceOffset});
+                              for (let j = 0; j < normalized.length; j++) map.push({node, start:sourceOffset, end:sourceOffset + segment.length});
                             }
                             sourceOffset += segment.length;
                           }
@@ -93,8 +93,8 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                         const start = map[at];
                         const end = map[at + q.length - 1];
                         const range = document.createRange();
-                        range.setStart(start.node, start.off);
-                        range.setEnd(end.node, end.off + 1);
+                        range.setStart(start.node, start.start);
+                        range.setEnd(end.node, end.end);
                         const mark = document.createElement('mark');
                         mark.style.cssText = 'background:#ffe66d;color:#111;padding:1px 2px;border-radius:2px';
                         // extractContents supports ranges crossing nested inline elements.
@@ -240,7 +240,7 @@ def capture_evidence_passages(passages, output_dir):
         assets.append({
             "file": str(path), "media_type": "image", "title": title,
             "description": f"Verified highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}",
-            "url": url, "ai_generated": False, "is_source_evidence": True,
+            "url": url, "final_url": response.url, "ai_generated": False, "is_source_evidence": True,
             "evidence_index": index, "claim_text": item["claim_text"],
             "exact_quote": item["exact_quote"], "locator": locator_label,
             "width": 1620, "height": 1080, "bytes": path.stat().st_size

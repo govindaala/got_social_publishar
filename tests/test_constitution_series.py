@@ -126,7 +126,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
 
     def test_no_unverified_source_urls_can_enter_script(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
-        self.assertIn('valid_urls = {x.get("url") for x in research.get("results", [])}', source)
+        self.assertIn('valid_urls = {x.get("url") for x in research.get("results", []) if isinstance(x, dict)}', source)
         self.assertIn('if not draft["source_urls"]:', source)
 
     def test_political_history_is_not_loaded_by_full_pipeline(self):

@@ -1,0 +1,50 @@
+# Constitution Research & Teaching Protocol
+
+This is the single, reusable operating standard for every provision in the Constitution of India. The engine must treat the provision number as data; never create Article-specific Python branches, prompts, or hard-coded research exceptions.
+
+## 1. Scope and sequencing
+- Process one constitutional provision at a time in the official current constitutional sequence.
+- The provision registry, not arithmetic alone, determines sequence. It must represent inserted provisions (for example, 21A), omitted/repealed provisions, substituted text, Parts and Schedules, and historical numbering.
+- Never infer that the next provision is simply the current number plus one.
+- Do not advance until all required learning objectives, legal/source checks, episode QA, and publication-state rules are satisfied.
+- Preserve Article 1's existing research, QA, episode, and publication history. Use per-provision checkpoint keys.
+
+## 2. Research workflow
+For each provision, independently research:
+1. Official current text and the original text at commencement.
+2. Every clause, sub-clause, explanation, proviso, and relevant definition.
+3. Every amendment that directly changed the provision; separately identify consequential changes to Parts or Schedules. Record Act number, assent date, commencement date, exact old/new wording, and source.
+4. Constituent Assembly debates and drafting history, only where relevant and verifiable.
+5. Supreme Court and relevant High Court decisions: citation, court, date, bench where available, paragraphs, issue, holding, later treatment/overruling.
+6. Related statutes, rules, notifications, and official records needed to explain present operation.
+7. Practical citizen-facing examples and counterexamples.
+
+Use Exa for discovery, not as final legal authority. Search each material issue separately. Search official primary sources first and then use secondary sources to discover leads. Search for contrary authority, later amendments, overruling, stays, and conflicting interpretations. Re-run targeted searches whenever a source is missing, stale, contradictory, secondary-only, or lacks the exact passage/locator. Gemini may synthesize only the retrieved source bundle and must never claim it browsed independently.
+
+## 3. Source priority and evidence
+Preferred primary sources: Legislative Department Constitution editions; Gazette of India and Constitution Amendment Acts; India Code; Supreme Court and High Court official judgment repositories; Parliament and Constituent Assembly official records; official ministry/commission reports and notifications.
+- Retain canonical source URLs, title, issuing authority, publication/decision date, access date, exact quotation, page/paragraph/section locator, and source type.
+- Never fabricate a URL, quote, page, paragraph, case number, date, amendment, or holding.
+- Distinguish a provision's text from Schedule changes and distinguish assent from commencement.
+- A search snippet, AI summary, blog, or news report is a lead, not proof of a legal proposition.
+- Every narrated material legal/factual claim must map to a verified source passage and evidence screenshot. If exact passage or locator cannot be verified, record an evidence gap and block the episode.
+
+## 4. Legal classification and accuracy
+Classify contested public issues as: final judicial finding; interim judicial order; pending proceeding; allegation; or policy/constitutional debate. Never call an allegation a proven constitutional violation. State the court's actual holding narrowly, include relevant limits and later treatment, and distinguish binding ratio from observations where the source permits. If authority is unsettled, say so.
+
+## 5. Teaching method
+- Hindi in Devanagari, natural spoken style, with legal terms defined in plain Hindi.
+- Explain step by step: text → meaning of each clause → purpose/history → amendment effect → court interpretation → real-life application → limits/counterexamples.
+- One episode has one clear learning objective. Split complex provisions into as many episodes as needed; no fixed episode count, word count, sentence count, or runtime.
+- Do not pad, repeat, sensationalize, campaign, or use partisan satire. Do not compress away legally important detail.
+- Maintain a cumulative coverage matrix so later episodes fill missing dimensions instead of repeating completed material.
+
+## 6. Independent QA and completion
+The independent reviewer must verify each material claim against the source bundle, every amendment finding, each case and its later treatment, each evidence passage, and the completeness matrix. It must return actionable defects and precise Exa follow-up searches. QA must fail closed for unsupported claims, missing evidence, unresolved material contradictions, or fabricated locators.
+An Article/provision is complete only when all required dimensions are covered cumulatively, all episodes pass QA, no required learning objectives remain, and the publication ledger/state transition is consistent. A render or upload is not a publication; only a confirmed platform media ID counts as published.
+
+## 7. Persistent state and recovery
+Persist current provision, registry version, status, completed provisions, episode objectives, cumulative coverage, source register, research cycle, QA findings, publication IDs, and stage checkpoints. Resume the failed stage from its checkpoint. Detect concurrent state writes and refuse unsafe overwrites. Never silently reset or discard Article 1 state.
+
+## 8. Model and search prompts
+All prompts must inject the current provision's number, official title, current/original text, known history, and prior coverage from the registry/state. Avoid Article-specific facts or special-case URLs in shared code. Ask Exa follow-up queries in structured form for each gap; cap a single search batch only for operational control, not to declare research complete. The model cannot self-certify completion without source-backed evidence.

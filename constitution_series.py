@@ -27,7 +27,7 @@ def load_state():
     if response.status_code == 404:
         state = {"series": "Bharatiya Samvidhan", "current_article": "1",
                  "article_status": "in_progress", "completed_articles": [],
-                 "episodes": [], "research_cycles": 0, "last_updated": None}
+                 "episodes": [], "article_coverage": [], "research_cycles": 0, "draft_episode": None, "last_updated": None}
         return state, None
     response.raise_for_status()
     item = response.json()
@@ -114,7 +114,7 @@ def build_article_episode(history=None):
           "followup_exa_queries (array of precise searches), research_complete (boolean). "
           "Do not mark complete if any material legal claim lacks primary-source support. "
           "Never invent citations, cases, amendment effects or paragraph numbers.\nSOURCES:\n"
-          + json.dumps(research, ensure_ascii=False))
+          + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)\n          + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)\n          + "\\nVERIFIED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
         review, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_1_REVIEW", task="legal_research")
         for field in ("verified_claims","gaps","contradictions","followup_exa_queries"):
             if not isinstance(review.get(field), list):
@@ -153,6 +153,9 @@ def build_article_episode(history=None):
           "Every legal claim must map to a URL in the supplied research. Do not fabricate any text, case, date, quote or example. "
           "One episode must have one learning objective; if Article 1 needs more episodes, explicitly list remaining learning objectives "
           "and keep article_status=in_progress. Do not claim Article 1 is complete unless every required dimension is covered. "
+          "Use these exact covered_dimensions keys where supported: official_current_text, clause_explanation, historical_background, "
+          "verified_amendment_history, relevant_case_law, citizen_examples, source_traceability. "
+          "Do not claim a dimension is covered if it is only briefly mentioned or unsupported. "
           "Return JSON: topic,title,narration,caption,hashtags,seo_keywords,source_urls,learning_objective,covered_dimensions,"
           "remaining_learning_objectives,article_complete,source_notes. narration must be at least 200 Hindi words. "
           "source_urls must be copied only from supplied records.\nVERIFIED RESEARCH:\n"
@@ -187,7 +190,7 @@ def build_article_episode(history=None):
     draft["research_scope"] = "भारतीय संविधान — अनुच्छेद 1"
     draft["article_number"] = "1"
     draft["article_complete"] = bool(draft.get("article_complete")) and not draft.get("remaining_learning_objectives")
-    state["episodes"].append({"article":"1","title":draft["title"],
+    required_dimensions = {"official_current_text", "clause_explanation", "historical_background",\n                           "verified_amendment_history", "relevant_case_law", "citizen_examples", "source_traceability"}\n    cumulative_coverage = set(state.get("article_coverage", []))\n    cumulative_coverage.update(x for x in (draft.get("covered_dimensions") or []) if isinstance(x, str))\n    state["article_coverage"] = sorted(cumulative_coverage)\n    missing_dimensions = sorted(required_dimensions - cumulative_coverage)\n    draft["remaining_required_dimensions"] = missing_dimensions\n    draft["article_complete"] = not missing_dimensions and not draft.get("remaining_learning_objectives")\n    draft["episode_number"] = len(state.get("episodes", [])) + 1\n    state["episodes"].append({"article":"1","title":draft["title"],
        "learning_objective":draft["learning_objective"],"source_urls":draft["source_urls"],
        "status":"qa_approved","created_at":datetime.now(timezone.utc).isoformat()})
     if draft["article_complete"]:

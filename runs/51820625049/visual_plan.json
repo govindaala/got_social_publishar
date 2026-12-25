@@ -1,0 +1,295 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "नमस्ते दोस्तों! भारतीय संविधान की इस विशेष श्रृंखला में आपका स्वागत है। आज हम चर्चा करेंगे भारतीय संविधान के भाग 1 (Part I) के अत्यंत महत्वपूर्ण अनुच्छेद 2 पर。",
+      "shots": [
+        {
+          "shot_id": "1.1",
+          "script_text": "नमस्ते दोस्तों! भारतीय संविधान की इस विशेष श्रृंखला में आपका स्वागत है। आज हम चर्चा करेंगे भारतीय संविधान के भाग 1 (Part I) के अत्यंत महत्वपूर्ण अनुच्छेद 2 पर।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "An isometric educational 3D diagram showing Part I of the Indian Constitution with Article 2 highlighted, clean legal infographic style.",
+          "search_queries": [
+            "Indian Constitution Part I diagram",
+            "Article 2 Constitution of India visual"
+          ],
+          "preferred_sources": [
+            "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf"
+          ],
+          "fallback_queries": [
+            "Constitution Part 1 infographic",
+            "Indian polity structure art"
+          ],
+          "motion": "subtle zoom in",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Indian Constitution Part I diagram",
+      "alternate_search_queries": [
+        "Article 2 Constitution of India visual"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "आइए सबसे पहले अनुच्छेद 2 के सटीक वर्तमान पाठ को देखें: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.' यानी, 'संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर, जो उसे ठीक लगें, संघ में नए राज्यों का प्रवेश कर सकेगी या उनकी स्थापना कर सकेगी।'",
+      "shots": [
+        {
+          "shot_id": "2.1",
+          "script_text": "आइए सबसे पहले अनुच्छेद 2 के सटीक वर्तमान पाठ को देखें: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.' यानी, 'संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर, जो उसे ठीक लगें, संघ में नए राज्यों का प्रवेश कर सकेगी या उनकी स्थापना कर सकेगी।'",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Clear screenshot of Article 2 from the official Constitution of India PDF (India Code), highlighting the exact English text.",
+          "search_queries": [
+            "Constitution of India Article 2 text page",
+            "India Code Constitution Article 2"
+          ],
+          "preferred_sources": [
+            "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf"
+          ],
+          "fallback_queries": [
+            "official Constitution of India text PDF",
+            "Article 2 text gazette"
+          ],
+          "motion": "static pan",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constitution of India Article 2 text page",
+      "alternate_search_queries": [
+        "India Code Constitution Article 2"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस छोटे लेकिन अत्यंत महत्वपूर्ण अनुच्छेद में दो मुख्य कानूनी शब्दों का प्रयोग हुआ है—पहला 'Admit' (प्रवेश) और दूसरा 'Establish' (स्थापना)। 'प्रवेश' का अर्थ है किसी ऐसे बाहरी या स्वतंत्र क्षेत्र को भारत संघ में शामिल करना जो पहले से अस्तित्व में था, जबकि 'स्थापना' का अर्थ है शून्य या नए सिरे से किसी राज्य का गठन करना।",
+      "shots": [
+        {
+          "shot_id": "3.1",
+          "script_text": "इस छोटे लेकिन अत्यंत महत्वपूर्ण अनुच्छेद में दो मुख्य कानूनी शब्दों का प्रयोग हुआ है—पहला 'Admit' (प्रवेश) और दूसरा 'Establish' (स्थापना)। 'प्रवेश' का अर्थ है किसी ऐसे बाहरी या स्वतंत्र क्षेत्र को भारत संघ में शामिल करना जो पहले से अस्तित्व में था, जबकि 'स्थापना' का अर्थ है शून्य या नए सिरे से किसी राज्य का गठन करना।",
+          "duration_seconds": 9.0,
+          "asset_type": "image",
+          "visual_description": "A clean 3D educational concept illustration comparing 'Admit' (merging an existing territory) and 'Establish' (forming a new state from scratch), minimalist legal graphic.",
+          "search_queries": [
+            "legal concept illustration admission establishment of states",
+            "3D legal infographic admission establishment"
+          ],
+          "preferred_sources": [
+            "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf"
+          ],
+          "fallback_queries": [
+            "constitutional law concept art",
+            "legal diagram new states"
+          ],
+          "motion": "gentle slide",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "legal concept illustration admission establishment of states",
+      "alternate_search_queries": [
+        "3D legal infographic admission establishment"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके साथ ही वाक्यांश 'on such terms and conditions as it thinks fit' संसद को यह व्यापक अधिकार देता है कि वह नए राज्यों के प्रवेश या स्थापना के संबंध में उचित शर्तें तय करे।",
+      "shots": [
+        {
+          "shot_id": "4.1",
+          "script_text": "इसके साथ ही वाक्यांश 'on such terms and conditions as it thinks fit' संसद को यह व्यापक अधिकार देता है कि वह नए राज्यों के प्रवेश या स्थापना के संबंध में उचित शर्तें तय करे।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "An isometric editorial illustration representing parliamentary legislative power and terms setting for new state integration, neutral professional educational style.",
+          "search_queries": [
+            "parliamentary legislative power illustration",
+            "legal terms and conditions concept art"
+          ],
+          "preferred_sources": [
+            "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf"
+          ],
+          "fallback_queries": [
+            "parliament lawmaking legal graphic",
+            "constitutional power infographic"
+          ],
+          "motion": "subtle zoom",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "parliamentary legislative power illustration",
+      "alternate_search_queries": [
+        "legal terms and conditions concept art"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "ऐतिहासिक पृष्ठभूमि की बात करें तो, संविधान सभा में 17 नवंबर 1948 को इस पर विचार हुआ था, जहाँ देश की संप्रभुता और सुदृढ़ता को बनाए रखने के लिए केंद्र को यह शक्ति देने पर सहमति बनी।",
+      "shots": [
+        {
+          "shot_id": "5.1",
+          "script_text": "ऐतिहासिक पृष्ठभूमि की बात करें तो, संविधान सभा में 17 नवंबर 1948 को इस पर विचार हुआ था, जहाँ देश की संप्रभुता और सुदृढ़ता को बनाए रखने के लिए केंद्र को यह शक्ति देने पर सहमति बनी।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "A symbolic historical editorial illustration of the Constituent Assembly hall in 1948 discussing draft articles, sepia-toned educational concept art.",
+          "search_queries": [
+            "Constituent Assembly of India 1948 illustration",
+            "historic constitutional debate concept art"
+          ],
+          "preferred_sources": [
+            "https://sansad.in/uploads/const_Assmbly_Debates_Volume7_18_November1948_4e18e448f9.pdf"
+          ],
+          "fallback_queries": [
+            "Constituent Assembly draft making art",
+            "historical legal debate illustration"
+          ],
+          "motion": "pan left to right",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constituent Assembly of India 1948 illustration",
+      "alternate_search_queries": [
+        "historic constitutional debate concept art"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "संवैधानिक संशोधन इतिहास के तहत, सिक्किम के एकीकरण के संदर्भ में संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 द्वारा अनुच्छेद 2ए जोड़ा गया था, और तत्पश्चात संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 के द्वारा सिक्किम को भारत संघ का पूर्ण राज्य बनाया गया तथा अनुच्छेद 2ए व दसवीं अनुसूची को निरस्त कर दिया गया।",
+      "shots": [
+        {
+          "shot_id": "6.1",
+          "script_text": "संवैधानिक संशोधन इतिहास के तहत, सिक्किम के एकीकरण के संदर्भ में संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 द्वारा अनुच्छेद 2ए जोड़ा गया था,",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Official document screenshot of the Constitution (Thirty-fifth Amendment) Act, 1974 showing Section 2 and insertion of Article 2A.",
+          "search_queries": [
+            "Constitution Thirty fifth Amendment Act 1974 PDF page",
+            "Thirty fifth Amendment Act 1974 Sikkim"
+          ],
+          "preferred_sources": [
+            "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf"
+          ],
+          "fallback_queries": [
+            "Constitution 35th Amendment Act gazette",
+            "Sikkim associate state amendment document"
+          ],
+          "motion": "static zoom",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        },
+        {
+          "shot_id": "6.2",
+          "script_text": "और तत्पश्चात संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 के द्वारा सिक्किम को भारत संघ का पूर्ण राज्य बनाया गया तथा अनुच्छेद 2ए व दसवीं अनुसूची को निरस्त कर दिया गया।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Official document screenshot of the Constitution (Thirty-sixth Amendment) Act, 1975 showing First Schedule amendment making Sikkim a full-fledged State.",
+          "search_queries": [
+            "Constitution Thirty sixth Amendment Act 1975 PDF page",
+            "Constitution 36th Amendment Act Sikkim full state"
+          ],
+          "preferred_sources": [
+            "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf"
+          ],
+          "fallback_queries": [
+            "Constitution 36th Amendment gazette",
+            "Sikkim statehood amendment document"
+          ],
+          "motion": "gentle scroll",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Constitution Thirty fifth Amendment Act 1974 PDF page",
+      "alternate_search_queries": [
+        "Thirty fifth Amendment Act 1974 Sikkim"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "न्यायिक व्याख्या के संबंध में, प्रसिद्ध मामले 'आर.सी. पौड्याल बनाम भारत संघ (1993)' में सर्वोच्च न्यायालय ने स्पष्ट किया कि यद्यपि संसद के पास व्यापक शक्तियाँ हैं, परंतु वे शक्तियाँ संविधान के बुनियादी ढाँचे और मौलिक सिद्धांतों के अधीन हैं।",
+      "shots": [
+        {
+          "shot_id": "7.1",
+          "script_text": "न्यायिक व्याख्या के संबंध में, प्रसिद्ध मामले 'आर.सी. पौड्याल बनाम भारत संघ (1993)' में सर्वोच्च न्यायालय ने स्पष्ट किया कि यद्यपि संसद के पास व्यापक शक्तियाँ हैं, परंतु वे शक्तियाँ संविधान के बुनियादी ढाँचे और मौलिक सिद्धांतों के अधीन हैं।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Authentic Supreme Court of India judgment document page screenshot from R.C. Poudyal v. Union of India (1993) discussing constitutional limitations on Article 2.",
+          "search_queries": [
+            "RC Poudyal v Union of India judgment PDF page",
+            "Supreme Court judgment R C Poudyal 1993"
+          ],
+          "preferred_sources": [
+            "https://api.sci.gov.in/jonew/judis/12205.pdf"
+          ],
+          "fallback_queries": [
+            "Supreme Court law report page Poudyal case",
+            "constitutional bench judgment page screenshot"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "RC Poudyal v Union of India judgment PDF page",
+      "alternate_search_queries": [
+        "Supreme Court judgment R C Poudyal 1993"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "नागरिक-केंद्रित दृष्टिकोण से, इस अनुच्छेद के माध्यम से नए क्षेत्रों के नागरिकों को भारतीय संघ में पूर्ण भागीदारी और समान संवैधानिक अधिकार प्राप्त होते हैं。",
+      "shots": [
+        {
+          "shot_id": "8.1",
+          "script_text": "नागरिक-केंद्रित दृष्टिकोण से, इस अनुच्छेद के माध्यम से नए क्षेत्रों के नागरिकों को भारतीय संघ में पूर्ण भागीदारी और समान संवैधानिक अधिकार प्राप्त होते हैं।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "An inspiring 3D educational editorial illustration depicting citizen integration, constitutional rights, and national unity across diverse regions, clean infographic style.",
+          "search_queries": [
+            "citizen constitutional rights integration illustration",
+            "national unity and constitutional participation art"
+          ],
+          "preferred_sources": [
+            "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf"
+          ],
+          "fallback_queries": [
+            "constitutional democracy citizen participation graphic",
+            "legal equality conceptual art"
+          ],
+          "motion": "subtle pan",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "citizen constitutional rights integration illustration",
+      "alternate_search_queries": [
+        "national unity and constitutional participation art"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Indian Constitution Part I diagram",
+    "Constitution of India Article 2 text page",
+    "legal concept illustration admission establishment of states",
+    "parliamentary legislative power illustration",
+    "Constituent Assembly of India 1948 illustration",
+    "Constitution Thirty fifth Amendment Act 1974 PDF page",
+    "Constitution Thirty sixth Amendment Act 1975 PDF page",
+    "RC Poudyal v Union of India judgment PDF page",
+    "citizen constitutional rights integration illustration"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

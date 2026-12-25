@@ -30,6 +30,10 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("no fixed episode count", protocol)
         self.assertTrue(registry["sequence_policy"]["never_calculate_next_provision_by_integer_increment"])
         self.assertEqual(registry["registry_status"], "not_populated")
+        builder = (ROOT / "scripts/build_constitution_registry.py").read_text(encoding="utf-8")
+        self.assertIn("legislative.gov.in", builder)
+        self.assertIn("parse_contents", builder)
+        self.assertIn("21A", builder)
 
     def test_exa_followups_are_required_for_research_gaps(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")

@@ -1,0 +1,105 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with symbolic political visual metaphors, isometric explanatory compositions, matte surface textures, restrained earthy palette, even diffuse lighting, full-bleed vertical 9:16 aspect ratio, completely text-free visual plates.",
+    "continuity_guide": "Consistent stylized 3D visual language throughout all scenes: smooth matte surfaces, warm neutral background lighting, isolated depth planes (foreground, midground, background), zero text or alphanumeric characters, and dynamic symbolic elements supporting satire narration.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "Vertical 9:16 visual collage in a clean 3D editorial illustration style. Foreground features stylized floating paper document cutouts with abstract visual bars representing headlines, completely free of text or letters. Midground shows neatly stacked beige administrative folders with metallic clips resting on a smooth grey surface. Background consists of a plain studio wall in soft muted tones with subtle lighting. The scene establishes three distinct depth layers, utilizing matte surfaces, neutral color palette, and balanced composition with clean vertical framing.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground floating abstract document cutouts, midground stacked paper folders, background neutral studio wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "3D isometric cutaway illustration of a stainless steel compartmentalized school lunch tray placed centrally on a smooth matte wooden desk. Foreground section holds a small metal cup, while the midground compartment shows a hard-boiled egg dissolving into a soft glowing translucent aura next to a stylized green leaf icon. Background shows a plain neutral studio wall with soft shadow details. Studio lighting illuminates matte surfaces with a warm neutral palette. The vertical 9:16 composition maintains isolated depth planes and is completely text-free.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground desk surface and metal cup, midground compartmentalized tray with egg and leaf icon, background plain studio wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_3",
+        "image_prompt": "Detailed 3D editorial graphic showing a miniature rural cow shelter with a pitched wooden roof structure. In the foreground, floating glossy gold coin stacks gently glide along a soft directional arch from an open tan leather document folder. The midground contains the sculpted shelter model with miniature cattle silhouettes standing peacefully under timber beams. The background is a clean, uniform light turquoise surface illuminated by diffuse soft studio lighting. Styled with matte clay textures, warm metallic accents, clear depth layer separation, and zero readable text inside the 9:16 vertical visual frame.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground floating gold coin stacks, midground miniature cow shelter model, background uniform light turquoise studio backdrop.",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_4",
+        "image_prompt": "3D isometric editorial render depicting a rustic farming shovel and yellow safety helmet placed on a smooth wooden workstation. Foreground shows a polished brass official seal stamp pressing down onto a clean blank paper file. Midground displays the shovel blade and helmet resting beside neatly aligned desk accessories. Background consists of a minimalist beige backdrop with gentle diffuse lighting. Featuring matte clay and metal textures, balanced earthy color palette, spatial depth planes, and entirely free of any text or symbols within the 9:16 vertical composition.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground brass seal stamp and blank paper, midground shovel blade and yellow helmet, background minimalist beige studio wall.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "Symbolic 3D cutaway diagram featuring a massive colonial-era wrought iron gate secured with a heavy antique brass padlock in the foreground layer. Behind the iron bars in the midground, a stylized glass hourglass glows softly with warm internal light, sand trickling downward through its narrow neck. The background shows a dark slate architectural archway under moody, diffuse lighting. Constructed with matte metallic textures, deep blue and copper tones, precise depth separation between foreground gate and glowing background elements, totally text-free and optimized for vertical 9:16 composition.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground wrought iron gate and heavy brass padlock, midground glowing stylized glass hourglass, background dark slate architectural archway.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "Editorial 3D illustration of an elegant retro restaurant dining table set under warm ambient hanging pendant lights. In the immediate foreground, polished silver cutlery and a folded napkin sit on a crisp white tablecloth. The midground features a wooden menu board leaning upright, where key menu slots are completely covered by blank rectangular wooden shields without any readable text or letters. The background fades into a soft-focus warm restaurant wall interior. Featuring matte wood surfaces, subtle warm lighting, separated depth planes, and precise vertical 9:16 framing.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground silver cutlery and napkin on tablecloth, midground wooden menu board with blank shield covers, background soft-focus restaurant wall.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "3D editorial graphic illustration depicting a politician speaking behind an official press conference podium. Foreground features multiple sleek chrome audio microphones mounted on slim stands pointing towards the speaker. Midground portrays a middle-aged Indian male leader in a formal white jacket, gesturing calmly with hands resting on the wooden podium ledge. Background consists of a plain dark blue backdrop banner completely devoid of text, logos, or insignia. Rendered in a clean 3D editorial style with soft even lighting, matte skin textures, defined spatial separation, and clean vertical 9:16 layout.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground chrome audio microphones on stands, midground speaker behind wooden podium, background plain dark blue backdrop banner.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "Clean 3D infographic illustration featuring a balanced wood and metal beam scale hovering over a polished white surface. The foreground left tray of the scale holds a smooth hard-boiled egg. The midground right tray balances neatly with a bowl of golden soybean seeds and white diced cottage cheese cubes. The background is a clean studio gradient backdrop illuminated by diffuse studio lighting. Constructed with matte organic textures, neutral soft lighting, clear depth planes, balanced layout, and absolutely zero text, labels, or numbers in a 9:16 vertical display.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground left scale pan with boiled egg, midground right scale pan with soybeans and cottage cheese, background clean light grey studio backdrop.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "Satirical 3D editorial visual of a large rustic wooden signboard supported by wooden posts in a dry rural landscape. In the foreground, a paint roller with dripping metallic gold paint coats the top half of the blank wooden sign frame. Midground shows the cracked dusty earth and a rusted hand shovel lying unattended nearby. Background presents a flat horizon under a pale warm sky with soft atmospheric haze. Styled with matte earthy textures, high contrast warm lighting, distinct visual depth, text-free presentation, and balanced 9:16 vertical composition.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground gold paint roller and top sign rim, midground wooden signboard frame and dusty ground, background flat horizon under muted sky.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "3D educational graphic composition depicting a soft glowing translucent sphere in the midground encasing a smooth white egg. In the immediate foreground, a stylized matte golden coin icon floats gently alongside the glowing orb. To the left side of the midground, a clean smooth child silhouette stands gazing towards the egg bubble. The background is a minimalist muted teal studio wall with soft backlighting. Designed with matte surfaces, vibrant green and gold accents, well-separated depth planes, and entirely text-free formatting within vertical 9:16 bounds.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground floating golden coin icon, midground egg inside translucent sphere and child silhouette, background minimalist muted teal studio wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "3D editorial split-screen composition layout. On the left foreground, an empty stainless steel tray sits on a worn blue classroom desk under soft cool lighting. On the right midground, an empty polished brass serving bowl rests on a rustic diner counter illuminated by warm yellow light. Background elements merge into a neutral grey divider dividing both halves cleanly. Rendered with matte clay textures, contrasting color temperature palette, distinct foreground and midground depth spatial planes, entirely without any text or labels, in a vertical 9:16 layout.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground empty steel lunch tray on desk, midground empty brass pot on diner counter, background clean split neutral wall backdrop.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "High-concept 3D editorial graphic featuring a massive antique brass balance scale resting on a dark slate floor. The heavily weighted left scale pan in the foreground dips low, loaded with thick paper administrative files bound in shiny gold ribbons. The elevated right scale pan in the midground floats light and empty, carrying only a small ceramic dining plate. The background is a soft dark indigo studio space with subtle focal spotlighting. Built with matte metal textures, golden highlights, strong visual depth layers, completely text-free framing in 9:16 vertical ratio.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground lowered left scale pan with ribbon-bound files, midground elevated right scale pan with empty ceramic plate, background soft dark indigo studio wall.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash"
+}

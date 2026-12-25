@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 import requests
 from google import genai
 from google.genai import types
+from model_watchdog import run_with_heartbeat
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "space_reels_output"
@@ -134,7 +135,7 @@ def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    # No application-level request timeout: let the provider finish its response.
+    # The watchdog reports long waits but never times out or cancels provider work.
     # A fresh client is created for every attempt so failed transports are not reused.
     return genai.Client(api_key=key)
 
@@ -165,14 +166,18 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                 client = None
                 try:
                     client = _gemini_client()
-                    result = client.models.generate_content(
-                        model=model, contents=prompt,
-                        config=types.GenerateContentConfig(
-                            response_mime_type="application/json",
-                            # Evidence review, narrative synthesis, visual planning and QA
-                            # are multi-step tasks; use Gemini 3.5's highest thinking level.
-                            thinking_config=types.ThinkingConfig(thinking_level="high"),
+                    result = run_with_heartbeat(
+                        lambda: client.models.generate_content(
+                            model=model, contents=prompt,
+                            config=types.GenerateContentConfig(
+                                response_mime_type="application/json",
+                                # Evidence review, narrative synthesis, visual planning and QA
+                                # are multi-step tasks; use Gemini 3.5's highest thinking level.
+                                thinking_config=types.ThinkingConfig(thinking_level="high"),
+                            ),
                         ),
+                        label=label,
+                        model=model,
                     )
                     raw = (result.text or "").strip()
                     if not raw:

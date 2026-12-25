@@ -156,7 +156,7 @@ class SourceEvidenceTests(unittest.TestCase):
         bad = Mock()
         bad.content = b"<html>Moved to homepage</html>"
         bad.headers = {"content-type": "text/html"}
-        bad.url = "https://indiacode.gov.in"
+        bad.url = "https://example.test"
         bad.raise_for_status.return_value = None
         good = Mock()
         good.content = pdf_bytes
@@ -177,6 +177,43 @@ class SourceEvidenceTests(unittest.TestCase):
             self.assertEqual(len(assets), 1)
             self.assertEqual(get.call_count, 3)
 
+    def test_official_india_code_html_redirect_is_accepted_for_exact_quote_check(self):
+        from unittest.mock import Mock
+        from source_evidence import _fetch_source_with_retries
+
+        html = Mock()
+        html.content = b"<html><body>Constitution text</body></html>"
+        html.headers = {"content-type": "text/html; charset=utf-8"}
+        html.url = "https://indiacode.gov.in"
+        html.raise_for_status.return_value = None
+        session = Mock()
+        session.get.return_value = html
+
+        result = _fetch_source_with_retries(
+            session, "https://indiacode.gov.in/constitution.pdf", 1
+        )
+        self.assertIs(result, html)
+        self.assertEqual(session.get.call_count, 1)
+
+    def test_unrelated_html_redirect_is_not_accepted_as_official_constitution_source(self):
+        from unittest.mock import Mock, patch
+        from source_evidence import _fetch_source_with_retries
+
+        html = Mock()
+        html.content = b"<html><body>Generic page</body></html>"
+        html.headers = {"content-type": "text/html"}
+        html.url = "https://example.test"
+        html.raise_for_status.return_value = None
+        session = Mock()
+        session.get.return_value = html
+
+        with patch("time.sleep"):
+            with self.assertRaisesRegex(RuntimeError, "after 3 attempts"):
+                _fetch_source_with_retries(
+                    session, "https://indiacode.gov.in/constitution.pdf", 1
+                )
+        self.assertEqual(session.get.call_count, 3)
+
     def test_pdf_fetch_stops_after_three_non_pdf_redirects(self):
         import tempfile
         from pathlib import Path
@@ -186,7 +223,7 @@ class SourceEvidenceTests(unittest.TestCase):
         bad = Mock()
         bad.content = b"<html>Moved to homepage</html>"
         bad.headers = {"content-type": "text/html"}
-        bad.url = "https://indiacode.gov.in"
+        bad.url = "https://example.test"
         bad.raise_for_status.return_value = None
         passage = {
             "claim_text": "A claim",

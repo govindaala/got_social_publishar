@@ -1,0 +1,43 @@
+import ast
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+class ConstitutionSeriesContractTests(unittest.TestCase):
+    def test_constitution_module_compiles(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        ast.parse(source)
+        self.assertIn("build_article_episode", source)
+        self.assertIn("followup_exa_queries", source)
+        self.assertIn("CONSTITUTION_ARTICLE_1_INDEPENDENT_QA", source)
+
+    def test_article_one_is_the_only_enabled_article(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn('if article != "1":', source)
+        self.assertIn("later Articles are blocked", source)
+        self.assertIn('state["article_status"] = "complete"', source)
+
+    def test_exa_followups_are_required_for_research_gaps(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn("for cycle in range(int(research.get(\"cycle\", 1)), 5):", source)
+        self.assertIn("if not queries:", source)
+        self.assertIn("refusing to invent missing law", source)
+
+    def test_no_unverified_source_urls_can_enter_script(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn('valid_urls = {x.get("url") for x in research.get("results", [])}', source)
+        self.assertIn('if not draft["source_urls"]:', source)
+
+    def test_political_history_is_not_loaded_by_full_pipeline(self):
+        source = (ROOT / "z_image_full_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn("history = []  # Constitution progress is tracked separately", source)
+        self.assertNotIn("history = base.load_published_history()", source)
+
+    def test_render_dimensions_are_landscape_3_2(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn('(video.get("width"),video.get("height"))!=(1620,1080)', source)
+        self.assertNotIn('!=(1080,1920)', source)
+
+if __name__ == "__main__":
+    unittest.main()

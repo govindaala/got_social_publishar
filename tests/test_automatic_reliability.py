@@ -27,15 +27,15 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertNotIn("permanently_unavailable", source)
         self.assertNotIn("time.sleep", source)
 
-    def test_research_and_script_stages_load_checkpoints_before_running(self):
-        source = function_source("discover_unique_script")
-        self.assertLess(source.index('load_checkpoint("exa_research")'), source.index("exa_topic("))
-        self.assertLess(source.index('load_checkpoint("reviewed_research")'), source.index("review_research("))
-        self.assertLess(source.index('load_checkpoint("draft_script")'), source.index("make_script("))
-        self.assertLess(source.index('load_checkpoint("approved_script")'), source.index("qa_script("))
-        self.assertIn("save_checkpoint(\"exa_research\"", source)
-        self.assertIn("save_checkpoint(\"approved_script\"", source)
-        self.assertNotIn("for attempt in range(5)", source)
+    def test_constitution_research_and_episode_stages_use_durable_checkpoints(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn('base.load_checkpoint("constitution_article_1_research")', source)
+        self.assertIn('base.save_checkpoint("constitution_article_1_research"', source)
+        self.assertIn('base.load_checkpoint("constitution_article_1_episode")', source)
+        self.assertIn('base.save_checkpoint("constitution_article_1_episode"', source)
+        self.assertIn("load_state()", source)
+        self.assertIn("save_state(state, sha)", source)
+
 
     def test_visual_plan_is_resumed_and_no_local_fallback_is_used(self):
         source = function_source("make_visual_plan")
@@ -47,12 +47,14 @@ class AutomaticReliabilityTests(unittest.TestCase):
         source = PIPELINE.read_text(encoding="utf-8")
         self.assertIn("GITHUB_RUN_ID", source)
         self.assertIn("temporary.replace(local)", source)
-        self.assertIn("political-reel-checkpoints", source)
+        self.assertIn("GITHUB_CHECKPOINT_BRANCH", source)
 
-    def test_topic_history_write_failure_does_not_discard_approved_script(self):
-        source = function_source("discover_unique_script")
-        self.assertIn("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT", source)
-        self.assertIn('save_checkpoint("approved_script"', source)
+    def test_article_progress_is_persisted_only_after_independent_qa(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertLess(source.index('if not qa["approved"]'), source.index("save_state(state, sha)"))
+        self.assertIn('state["episodes"].append', source)
+        self.assertIn('state["article_status"] = "complete"', source)
+
 
     def test_history_branch_is_not_main(self):
         source = PIPELINE.read_text(encoding="utf-8")
@@ -64,7 +66,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         prepare = workflow.split("  image-generation:", 1)[0]
         self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", prepare)
         self.assertNotIn("NVIDIA_API_KEY", prepare)
-        self.assertIn("GITHUB_CHECKPOINT_BRANCH: political-reel-checkpoints", prepare)
+        self.assertIn("GITHUB_CHECKPOINT_BRANCH: constitution-series-checkpoints", prepare)
         self.assertIn("GITHUB_RUN_ID: ${{ github.run_id }}", prepare)
         self.assertNotIn("timeout-minutes: 90", prepare)
 
@@ -74,13 +76,15 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertIn("  voice-generation:\n    needs: [prepare, submit-kaggle]", workflow)
         self.assertIn("  render:\n    needs: [prepare, image-generation, voice-generation]", workflow)
 
-    def test_political_editorial_scope_excludes_opposition(self):
-        source = PIPELINE.read_text(encoding="utf-8")
-        self.assertIn("EXCLUDE Indian opposition parties and opposition leaders", source)
-        self.assertIn("हास्य-व्यंग्य", source)
-        self.assertIn("सत्ता को आईना दिखाना", source)
-        self.assertIn("published_political_topics.json", source)
-        self.assertNotIn("published_science_topics.json", source)
+    def test_legacy_political_topic_flow_is_not_used(self):
+        source = function_source("discover_unique_script")
+        self.assertIn("build_article_episode", source)
+        self.assertNotIn("choose_political_scope", source)
+        constitution = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertNotIn("political satire", constitution.lower())
+        self.assertIn("Article 1", constitution)
+
+
 
 
 if __name__ == "__main__":

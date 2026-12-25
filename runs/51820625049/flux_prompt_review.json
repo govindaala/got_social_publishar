@@ -1,0 +1,10 @@
+{
+  "approved": false,
+  "issues": [
+    {
+      "shot_id": "7.1",
+      "issue": "Prompt contains the forbidden term 'cinematic' ('cinematic motion'), violating the negative constraint against cinematic/photo styling."
+    }
+  ],
+  "model_used": "gemini-3.5-flash-lite"
+}

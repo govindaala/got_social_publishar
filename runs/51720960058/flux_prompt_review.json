@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "issues": [
+    "shot_1_2: Prompt requests photographic document style ('authentic historical legal document page') and text rendering ('official typography', 'printed legal title lines') violating educational 3D style and no-text rules; camera_motion 'pan_left_to_right' mismatches shot job motion of panning top-to-bottom from title to heading.",
+    "shot_2_2: Prompt requests photographic document screenshot ('Authentic legal document screenshot') and explicit text ('crisp columns of formal legal text') violating educational 3D style and no-text rules.",
+    "shot_3_1: Prompt requests historical photographic style ('Historical archival black-and-white photograph') instead of educational 3D visual style.",
+    "shot_4_1: Prompt requests photographic page scan ('Authentic page scan') and explicit text ('crisp lead-printed columns detailing Dr. Ambedkar's motion') violating educational 3D style and no-text rules.",
+    "shot_4_2: Prompt requests photographic page scan ('Authentic page scan') and explicit text ('printed lines documenting Shri H.V. Kamath's speech') violating educational 3D style and no-text rules.",
+    "shot_5_1: Prompt requests photographic document screenshot ('High-resolution authentic document screenshot') and explicit text ('official printed text displaying the Seventh Amendment Act title') violating educational 3D style and no-text rules.",
+    "shot_6_2: Prompt requests photographic document screenshot ('High-resolution authentic document screenshot') and explicit text ('formal judicial typography displaying the case title') violating educational 3D style and no-text rules.",
+    "shot_7_2: Prompt requests photographic document screenshot ('High-resolution authentic document screenshot') and explicit text ('dense paragraphs of formal legal holdings') violating educational 3D style and no-text rules."
+  ],
+  "model_used": "gemini-3.5-flash"
+}

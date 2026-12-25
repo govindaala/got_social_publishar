@@ -688,7 +688,8 @@
     "Constituent Assembly Debates official transcript Volume VII 17 November 1948 pages 432-437 Draft Article 2 eparlib",
     "Constitution Thirty-fifth Amendment Act 1974 official Gazette text legislative.gov.in",
     "site:sansad.in \"Constituent Assembly Debates\" \"17 November 1948\" \"Draft Article 2\"",
-    "site:eparlib.nic.in \"Volume VII\" \"17 November 1948\" \"Draft Article 2\""
+    "site:eparlib.nic.in \"Volume VII\" \"17 November 1948\" \"Draft Article 2\"",
+    "site:sansad.in site:sansad.in \"17 November 1948\" \"Draft Article 2\" Primary official eparlib PDF transcript for Constituent Assembly Debates Volume VII (17 November 1948, pages 432–437) covering Draft Article 2 is unverified."
   ],
   "cycle": 5,
   "legal_review": {
@@ -792,6 +793,12 @@
       "status": "completed",
       "new_source_count": 8,
       "returned_source_count": 10
+    },
+    {
+      "cycle": 6,
+      "query": "site:sansad.in site:sansad.in \"17 November 1948\" \"Draft Article 2\" Primary official eparlib PDF transcript for Constituent Assembly Debates Volume VII (17 November 1948, pages 432–437) covering Draft Article 2 is unverified.",
+      "status": "started",
+      "new_source_count": 0
     }
   ]
 }

@@ -207,6 +207,33 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
 
 
 
+
+def _semantic_claim_findings_safe(findings):
+    """Require structured semantic adjudication; never let unsupported claims pass QA."""
+    if not isinstance(findings, list) or not findings:
+        print("CONSTITUTION_SEMANTIC_QA_INVALID: missing semantic_claim_findings", flush=True)
+        return False
+    allowed = {"SUPPORTED", "NEEDS_REVIEW", "UNSUPPORTED"}
+    invalid = []
+    unsupported = []
+    for index, item in enumerate(findings, 1):
+        if not isinstance(item, dict):
+            invalid.append(index)
+            continue
+        status = str(item.get("status") or "").strip().upper()
+        if status not in allowed:
+            invalid.append(index)
+        elif status == "UNSUPPORTED":
+            unsupported.append(index)
+    print("CONSTITUTION_SEMANTIC_QA_SUMMARY:",
+          "total=", len(findings), "unsupported=", unsupported,
+          "invalid=", invalid,
+          "needs_review=", sum(1 for x in findings if isinstance(x, dict)
+                               and str(x.get("status") or "").strip().upper() == "NEEDS_REVIEW"),
+          flush=True)
+    return not invalid and not unsupported
+
+
 def _evidence_findings_approved(findings, expected_count):
     """Accept a usable subset: two approved passages are enough when more were supplied."""
     if not isinstance(findings, list):
@@ -576,6 +603,12 @@ def build_article_episode(history=None):
         qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA", task="qa")
         if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
             raise ValueError("Independent constitutional QA schema invalid.")
+        semantic_ok = _semantic_claim_findings_safe(qa.get("semantic_claim_findings"))
+        if not semantic_ok:
+            qa["approved"] = False
+            qa.setdefault("issues", []).append(
+                "Semantic claim audit missing/invalid or identifies an unsupported material claim; correct or qualify it."
+            )
         qa["content_sha256"] = draft_hash
         _save_review_record(article, "qa_note", qa_cycle, qa)
         evidence_findings = qa.get("evidence_passage_findings")

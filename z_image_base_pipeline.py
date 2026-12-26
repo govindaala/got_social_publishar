@@ -1779,79 +1779,84 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
       "\nALLOWED_TRANSITIONS:"+json.dumps(allowed_transitions)
     )
     routes=_model_routes("editing_plan")
-    cycle=0
-    while True:
-        cycle+=1
-        for provider,model in routes:
-            for attempt in range(1,4):
-                client=None
-                try:
-                    client=_gemini_client()
-                    result=client.models.generate_content(model=model,
+    for route_index,(provider,model) in enumerate(routes):
+        for attempt in range(1,4):
+            client=None
+            try:
+                client=_gemini_client()
+                result=run_with_heartbeat(
+                    lambda: client.models.generate_content(
+                        model=model,
                         contents=[prompt,types.Part.from_bytes(data=sheet_bytes,mime_type="image/jpeg")],
                         config=types.GenerateContentConfig(response_mime_type="application/json",
-                            thinking_config=types.ThinkingConfig(thinking_level="high")))
-                    plan=json.loads((result.text or "").strip())
-                    if not isinstance(plan,dict) or not isinstance(plan.get("clips"),list) or not plan["clips"]:
-                        raise ValueError("Gemini editing plan must contain a non-empty clips list.")
-                    asset_ids={x["asset_id"] for x in inventory}
-                    cursor=0.0; clips=[]; previous_transition=None
-                    for order,clip in enumerate(plan["clips"],1):
-                        if not isinstance(clip,dict) or clip.get("asset_id") not in asset_ids:
-                            raise ValueError("Gemini selected an unknown asset_id.")
-                        duration=float(clip.get("duration_seconds") or 0)
-                        start=float(clip.get("narration_start_seconds",cursor))
-                        end=float(clip.get("narration_end_seconds",start+duration))
-                        if duration<1.0 or end<=start or abs((end-start)-duration)>0.75:
-                            raise ValueError("Gemini clip timing is invalid.")
-                        if abs(start-cursor)>0.35:
-                            raise ValueError(f"Gemini timeline gap/overlap at clip {order}: expected {cursor:.2f}, got {start:.2f}.")
-                        motion=str(clip.get("motion") or "static")
-                        transition=str(clip.get("transition_in") or "fade")
-                        if motion not in allowed_motions or transition not in allowed_transitions:
-                            raise ValueError("Gemini selected an unsupported FFmpeg motion or transition.")
-                        if transition==previous_transition:
-                            raise ValueError("Gemini repeated the same transition in consecutive clips.")
-                        previous_transition=transition
-                        transition_seconds=max(0.2,min(0.8,float(clip.get("transition_seconds") or 0.4)))
-                        # Add the incoming overlap to each clip after the first. This makes
-                        # xfade's overlap subtraction preserve the full narration duration.
-                        render_duration=duration+(transition_seconds if order>1 else 0.0)
-                        clean=dict(clip); clean.update({"order":order,"duration_seconds":duration,
-                            "render_duration_seconds":render_duration,
-                            "narration_start_seconds":cursor,"narration_end_seconds":cursor+duration,
-                            "motion":motion,"transition_in":transition,
-                            "transition_seconds":transition_seconds,
-                            "fit_mode":"contain" if clip.get("fit_mode")=="contain" else "cover",
-                            "source_start_seconds":max(0.0,float(clip.get("source_start_seconds") or 0.0))})
-                        clips.append(clean); cursor+=duration
-                    if cursor<audio_duration-0.75:
-                        raise ValueError(f"Gemini timeline is short by {audio_duration-cursor:.2f} seconds.")
-                    if cursor>audio_duration+max(5.0,len(clips)*0.8):
-                        raise ValueError("Gemini timeline is substantially longer than the narration.")
-                    if abs(cursor-audio_duration)>max(1.5,len(clips)*0.25):
-                        raise ValueError(f"Gemini timeline duration {cursor:.2f}s does not match audio {audio_duration:.2f}s.")
-                    plan.update({"plan_version":"1.0","run_nonce":nonce,"model_used":model,
-                        "creative_direction":str(plan.get("creative_direction") or style),
-                        "total_audio_seconds":audio_duration,"clips":clips,
-                        "asset_inventory":inventory,"audio_metadata":audio_meta,
-                        "transcript_source":"Chatterbox narration.srt" if srt_path and Path(srt_path).is_file() else "approved script",
-                        "timestamped_speech_cues":timed_cues})
-                    print("GEMINI_EDITING_PLAN_ACCEPTED:",model,"clips=",len(clips),
-                        "audio_seconds=",round(audio_duration,2),"style=",plan["creative_direction"],flush=True)
-                    for clip in clips:
-                        print("GEMINI_EDIT_CLIP:",clip["order"],clip["asset_id"],
-                            f"{clip['narration_start_seconds']:.2f}-{clip['narration_end_seconds']:.2f}",
-                            clip["motion"],clip["transition_in"],clip.get("spoken_words","")[:90],flush=True)
-                    return plan
-                except Exception as exc:
-                    print("GEMINI_EDITING_PLAN_RETRY:",model,"cycle",cycle,"attempt",attempt,
-                        type(exc).__name__,str(exc)[:220],flush=True)
-                finally:
-                    if client is not None:
-                        try: client.close()
-                        except Exception: pass
-        print("GEMINI_EDITING_PLAN_RESTARTING_MODEL_CYCLE:",cycle,flush=True)
+                            thinking_config=types.ThinkingConfig(thinking_level="high"))),
+                    label="EDITING_PLAN", model=model)
+                plan=json.loads((result.text or "").strip())
+                if not isinstance(plan,dict) or not isinstance(plan.get("clips"),list) or not plan["clips"]:
+                    raise ValueError("Gemini editing plan must contain a non-empty clips list.")
+                asset_ids={x["asset_id"] for x in inventory}
+                cursor=0.0; clips=[]; previous_transition=None
+                for order,clip in enumerate(plan["clips"],1):
+                    if not isinstance(clip,dict) or clip.get("asset_id") not in asset_ids:
+                        raise ValueError("Gemini selected an unknown asset_id.")
+                    duration=float(clip.get("duration_seconds") or 0)
+                    start=float(clip.get("narration_start_seconds",cursor))
+                    end=float(clip.get("narration_end_seconds",start+duration))
+                    if duration<1.0 or end<=start or abs((end-start)-duration)>0.75:
+                        raise ValueError("Gemini clip timing is invalid.")
+                    if abs(start-cursor)>0.35:
+                        raise ValueError(f"Gemini timeline gap/overlap at clip {order}: expected {cursor:.2f}, got {start:.2f}.")
+                    motion=str(clip.get("motion") or "static")
+                    transition=str(clip.get("transition_in") or "fade")
+                    if motion not in allowed_motions or transition not in allowed_transitions:
+                        raise ValueError("Gemini selected an unsupported FFmpeg motion or transition.")
+                    if transition==previous_transition:
+                        raise ValueError("Gemini repeated the same transition in consecutive clips.")
+                    previous_transition=transition
+                    transition_seconds=max(0.2,min(0.8,float(clip.get("transition_seconds") or 0.4)))
+                    # Add the incoming overlap to each clip after the first. This makes
+                    # xfade's overlap subtraction preserve the full narration duration.
+                    render_duration=duration+(transition_seconds if order>1 else 0.0)
+                    clean=dict(clip); clean.update({"order":order,"duration_seconds":duration,
+                        "render_duration_seconds":render_duration,
+                        "narration_start_seconds":cursor,"narration_end_seconds":cursor+duration,
+                        "motion":motion,"transition_in":transition,
+                        "transition_seconds":transition_seconds,
+                        "fit_mode":"contain" if clip.get("fit_mode")=="contain" else "cover",
+                        "source_start_seconds":max(0.0,float(clip.get("source_start_seconds") or 0.0))})
+                    clips.append(clean); cursor+=duration
+                if cursor<audio_duration-0.75:
+                    raise ValueError(f"Gemini timeline is short by {audio_duration-cursor:.2f} seconds.")
+                if cursor>audio_duration+max(5.0,len(clips)*0.8):
+                    raise ValueError("Gemini timeline is substantially longer than the narration.")
+                if abs(cursor-audio_duration)>max(1.5,len(clips)*0.25):
+                    raise ValueError(f"Gemini timeline duration {cursor:.2f}s does not match audio {audio_duration:.2f}s.")
+                plan.update({"plan_version":"1.0","run_nonce":nonce,"model_used":model,
+                    "creative_direction":str(plan.get("creative_direction") or style),
+                    "total_audio_seconds":audio_duration,"clips":clips,
+                    "asset_inventory":inventory,"audio_metadata":audio_meta,
+                    "transcript_source":"Chatterbox narration.srt" if srt_path and Path(srt_path).is_file() else "approved script",
+                    "timestamped_speech_cues":timed_cues})
+                print("GEMINI_EDITING_PLAN_ACCEPTED:",model,"clips=",len(clips),
+                    "audio_seconds=",round(audio_duration,2),"style=",plan["creative_direction"],flush=True)
+                for clip in clips:
+                    print("GEMINI_EDIT_CLIP:",clip["order"],clip["asset_id"],
+                        f"{clip['narration_start_seconds']:.2f}-{clip['narration_end_seconds']:.2f}",
+                        clip["motion"],clip["transition_in"],clip.get("spoken_words","")[:90],flush=True)
+                return plan
+            except Exception as exc:
+                print("GEMINI_EDITING_PLAN_RETRY:",model,"attempt",attempt,"of 3",
+                    type(exc).__name__,str(exc)[:220],flush=True)
+                if attempt < 3 or route_index < len(routes) - 1:
+                    print("GEMINI_EDITING_PLAN_RETRY_WAIT: 10 seconds",flush=True)
+                    time.sleep(10)
+            finally:
+                if client is not None:
+                    try: client.close()
+                    except Exception: pass
+
+        print("GEMINI_EDITING_PLAN_SWITCHING_MODEL:",model,"after 3 attempts",flush=True)
+    raise RuntimeError("All configured Gemini routes failed to produce a valid editing plan; checkpoints and generated media remain available for resume.")
 
 
 def _camera_motion_filter(motion: str, duration: float) -> str:

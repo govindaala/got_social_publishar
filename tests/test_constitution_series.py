@@ -266,5 +266,43 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         validated = _validate_episode_draft(draft, research, strict_quotes=True)
         self.assertFalse(validated["evidence_passages"][0]["quote_verification"]["matched"])
 
+    def test_evidence_url_may_be_a_deeper_page_on_a_registered_website(self):
+        from constitution_series import _validate_episode_draft
+        draft = {
+            "topic": "Historical fact", "title": "Test", "narration": "A historical event happened.",
+            "caption": "Test", "learning_objective": "Understand the event",
+            "source_urls": ["https://example.org/"],
+            "evidence_passages": [{
+                "claim_type": "historical_event", "claim_text": "A historical event happened.",
+                "source_url": "https://example.org/archive/constituent-assembly/debate-17-november-1948",
+                "source_title": "Constituent Assembly Debates", "exact_quote": "A sufficiently long quotation not in indexed text.",
+                "locator_type": "html_heading_or_paragraph", "locator": "Debate proceedings",
+                "screenshot_instruction": "Capture the exact passage."
+            }]
+        }
+        research = {"results": [{"url": "https://example.org/", "text": "Homepage only."}]}
+        validated = _validate_episode_draft(draft, research, strict_quotes=True)
+        self.assertEqual(validated["evidence_passages"][0]["source_url"],
+                         "https://example.org/archive/constituent-assembly/debate-17-november-1948")
+
+    def test_evidence_url_on_an_unregistered_website_is_still_rejected(self):
+        from constitution_series import _validate_episode_draft
+        draft = {
+            "topic": "Historical fact", "title": "Test", "narration": "A historical event happened.",
+            "caption": "Test", "learning_objective": "Understand the event",
+            "source_urls": ["https://example.org/"],
+            "evidence_passages": [{
+                "claim_type": "historical_event", "claim_text": "A historical event happened.",
+                "source_url": "https://unrelated.example.net/archive", "source_title": "Other site",
+                "exact_quote": "A sufficiently long quotation from a completely different site.",
+                "locator_type": "html_heading_or_paragraph", "locator": "Section",
+                "screenshot_instruction": "Capture the exact passage."
+            }]
+        }
+        research = {"results": [{"url": "https://example.org/", "text": "Homepage only."}]}
+        with self.assertRaisesRegex(ValueError, "outside every registered source website"):
+            _validate_episode_draft(draft, research, strict_quotes=True)
+
+
 if __name__ == "__main__":
     unittest.main()

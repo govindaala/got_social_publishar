@@ -354,6 +354,15 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         draft.pop("evidence_passages")
         self.assertEqual(_validate_episode_draft(draft, research)["evidence_passages"], [])
 
+
+    def test_page_preflight_and_publish_retries_are_idempotent(self):
+        workflow = (ROOT / ".github/workflows/space-reels-parallel-production.yml").read_text(encoding="utf-8")
+        self.assertIn("Validate selected Facebook Page before research and any Kaggle GPU request", workflow)
+        self.assertIn("FACEBOOK_EXISTING_PUBLICATION_REUSED", workflow)
+        self.assertIn("INSTAGRAM_EXISTING_PUBLICATION_REUSED", workflow)
+        self.assertIn("INSTAGRAM_SKIPPED_PAGE_NOT_LINKED", workflow)
+        self.assertIn("FB_PAGE_ID: ${{ inputs.facebook_page_id }}", workflow)
+
     def test_writer_prompt_supports_storytelling_and_unlimited_parts(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn("thoughtful, engaging Hindi teacher", source)

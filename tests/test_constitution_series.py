@@ -340,5 +340,35 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
             _validate_episode_draft(draft, research, strict_quotes=True)
 
 
+
+    def test_episode_draft_may_have_no_screenshot_passages_when_sources_are_researched(self):
+        from constitution_series import _validate_episode_draft
+        draft = {
+            "topic": "Historical context", "title": "Test episode",
+            "narration": "A coherent explanation.", "caption": "Test",
+            "learning_objective": "Understand the subject",
+            "source_urls": ["https://example.org/"], "evidence_passages": []
+        }
+        research = {"results": [{"url": "https://example.org/", "text": "Retrieved and checked source text."}]}
+        self.assertEqual(_validate_episode_draft(draft, research)["evidence_passages"], [])
+        draft.pop("evidence_passages")
+        self.assertEqual(_validate_episode_draft(draft, research)["evidence_passages"], [])
+
+
+    def test_page_preflight_and_publish_retries_are_idempotent(self):
+        workflow = (ROOT / ".github/workflows/space-reels-parallel-production.yml").read_text(encoding="utf-8")
+        self.assertIn("Validate selected Facebook Page before research and any Kaggle GPU request", workflow)
+        self.assertIn("FACEBOOK_EXISTING_PUBLICATION_REUSED", workflow)
+        self.assertIn("INSTAGRAM_EXISTING_PUBLICATION_REUSED", workflow)
+        self.assertIn("INSTAGRAM_SKIPPED_PAGE_NOT_LINKED", workflow)
+        self.assertIn("FB_PAGE_ID: ${{ inputs.facebook_page_id }}", workflow)
+
+    def test_writer_prompt_supports_storytelling_and_unlimited_parts(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn("thoughtful, engaging Hindi teacher", source)
+        self.assertIn("never force the whole Article into one video", source)
+        self.assertIn("There is no maximum Part count", source)
+        self.assertIn("screenshots are illustrative supporting visuals", source)
+
 if __name__ == "__main__":
     unittest.main()

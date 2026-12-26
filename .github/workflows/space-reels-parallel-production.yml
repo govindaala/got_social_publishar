@@ -3,10 +3,20 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the finished Constitution education video to the configured Facebook Page
+        description: Publish the finished Constitution education video to the selected Facebook Page
         required: true
         type: boolean
         default: false
+      facebook_page_id:
+        description: Facebook Page ID to publish to (defaults to the current production Page)
+        required: true
+        type: string
+        default: '116287034717040'
+      publish_instagram:
+        description: Also publish to @sciencewala479 when it is linked to the selected Facebook Page
+        required: true
+        type: boolean
+        default: true
       bypass_publication_confirmation:
         description: One-run override to resume the same QA-complete Article when its Meta media ID is missing; does not mark it published
         required: true
@@ -83,6 +93,31 @@ jobs:
           registry=p.load_registry()
           print('VERIFIED_PROVISION_REGISTRY_READY:',len(registry['sequence']),registry['source']['edition_as_on'])
           PY
+      - name: Validate selected Facebook Page before research and any Kaggle GPU request
+        if: ${{ inputs.publish == true }}
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,requests
+          token=os.environ.get("FB_TOKEN","").strip()
+          page=os.environ.get("FB_PAGE_ID","").strip()
+          if not token: raise SystemExit("FB_TOKEN missing; refusing to spend GPU quota for an unpublishable run.")
+          response=requests.get("https://graph.facebook.com/v27.0/me/accounts",
+              params={"fields":"id,name,access_token,tasks","limit":100,"access_token":token},
+              timeout=(20,60))
+          if not response.ok: raise SystemExit("Meta Page preflight failed: "+response.text[:1200])
+          matches=[x for x in response.json().get("data",[]) if str(x.get("id"))==page]
+          if len(matches)!=1: raise SystemExit(f"Selected Facebook Page {page} is not uniquely accessible; refusing to start research/GPU jobs.")
+          target=matches[0]
+          if not str(target.get("access_token","")).strip(): raise SystemExit("Meta did not return a Page Access Token.")
+          tasks=target.get("tasks") or []
+          if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
+              raise SystemExit("Selected Page lacks CREATE_CONTENT/MANAGE permission: "+str(tasks))
+          print("FACEBOOK_PAGE_PREFLIGHT_PASS:",target.get("name"),page,"GPU jobs may proceed.",flush=True)
+          PY
       - name: Research next Constitution provision from publication-ledger sequence with iterative Exa follow-ups and independent legal QA
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
@@ -92,6 +127,8 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_PROGRESS_BRANCH: constitution-series-progress
           GITHUB_HISTORY_BRANCH: constitution-series-progress
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
+          GOT_SERIES_PAGE_ISOLATION: 'true'
           GITHUB_CHECKPOINT_BRANCH: constitution-series-checkpoints
           GITHUB_RUN_ID: ${{ github.run_id }}
           CHATTERBOX_ENABLED: 'false'
@@ -119,16 +156,26 @@ jobs:
           pathlib.Path('parallel_input/script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           pathlib.Path('parallel_input/research.json').write_text(json.dumps(package.get('research',{}),ensure_ascii=False,indent=2),encoding='utf-8')
           from source_evidence import capture_evidence_passages
-          passages=script.get('evidence_passages')
-          if not isinstance(passages,list) or not passages:
-              raise SystemExit('No claim-linked source evidence passages; refusing to start GPU jobs.')
+          passages=script.get('evidence_passages') or []
+          if not isinstance(passages,list):
+              raise SystemExit('evidence_passages must be a list when supplied.')
           evidence_dir=pathlib.Path('parallel_input/source_evidence')
-          evidence_assets=capture_evidence_passages(passages,evidence_dir)
+          evidence_assets=[]
+          if passages:
+              try:
+                  evidence_assets=capture_evidence_passages(passages,evidence_dir)
+              except Exception as exc:
+                  # Fact QA already evaluated the claims against retrieved source text.
+                  # Screenshot retrieval is a visual enhancement, not the truth gate.
+                  print('SOURCE_EVIDENCE_CAPTURE_WARNING_CONTINUING:',type(exc).__name__,str(exc)[:400],flush=True)
+                  evidence_assets=[]
+          else:
+              print('SOURCE_EVIDENCE_NOT_REQUESTED: factual QA remains mandatory; no screenshot is required.',flush=True)
           # Artifact download extracts this folder under parallel-input/ in the render job.
           for item in evidence_assets:
               item['file']=str(item['file']).replace('parallel_input/','parallel-input/',1)
           pathlib.Path('parallel_input/source_evidence.json').write_text(json.dumps(evidence_assets,ensure_ascii=False,indent=2),encoding='utf-8')
-          print('SOURCE_EVIDENCE_PREFLIGHT_COMPLETE:',len(evidence_assets),'usable passages captured; partial evidence accepted before any Kaggle GPU request',flush=True)
+          print('SOURCE_EVIDENCE_PREFLIGHT_COMPLETE:',len(evidence_assets),'captured; screenshots are optional and do not gate GPU jobs',flush=True)
           PY
       - name: Search original source media before FLUX fallback
         id: source_media
@@ -507,7 +554,7 @@ jobs:
       - name: Publish completed Constitution feed video to configured Facebook Page
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '116287034717040'
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_HISTORY_BRANCH: constitution-series-progress
@@ -541,19 +588,38 @@ jobs:
               raise RuntimeError('Page token lacks publishing task: '+str(tasks))
           caption=(str(script.get('caption','')).strip()+'\\n\\n'+' '.join(script.get('hashtags',[]))).strip()
           if not caption: raise RuntimeError('Script caption/hashtags are empty')
-          with video.open('rb') as source:
-              done=post(f'{base}/{page}/videos',data={'description':caption,'access_token':page_token},files={'source':('constitution-article-video.mp4',source,'video/mp4')})
-          vid=done.get('id')
-          if not vid: raise RuntimeError('Facebook feed-video upload returned no video ID')
-          print('FACEBOOK_PAGE_FEED_VIDEO_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+          part_number=int(script.get('part_number') or 1)
+          raw_title=str(script.get('title','')).strip()
+          if not raw_title: raise RuntimeError('Script title is empty')
+          video_title=f"{raw_title} — Part {part_number}"
           from series_publication import record_publication
-          record_publication("facebook", vid, script)
+          # Idempotency guard: if Meta accepted an earlier attempt but the workflow
+          # lost the response/ledger write, reuse that Page video instead of uploading twice.
+          existing=get(f'{base}/{page}/videos',params={
+              'fields':'id,title,description,created_time','limit':100,'access_token':page_token})
+          prior=[item for item in existing.get('data',[])
+                 if str(item.get('title') or '').strip()==video_title
+                 and str(item.get('description') or '').strip()==caption]
+          if prior:
+              vid=prior[0].get('id')
+              if not vid: raise RuntimeError('Matching existing Facebook video has no media ID')
+              print('FACEBOOK_EXISTING_PUBLICATION_REUSED:',vid,'episode=',script.get('episode_id'),flush=True)
+              record_publication("facebook", vid, script)
+          else:
+              with video.open('rb') as source:
+                  done=post(f'{base}/{page}/videos',data={
+                      'title':video_title,'description':caption,'access_token':page_token},
+                      files={'source':('constitution-article-video.mp4',source,'video/mp4')})
+              vid=done.get('id')
+              if not vid: raise RuntimeError('Facebook feed-video upload returned no video ID')
+              print('FACEBOOK_PAGE_FEED_VIDEO_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+              record_publication("facebook", vid, script)
           PY
 
 
   publish-instagram-sciencewala:
     needs: publish-facebook-page
-    if: ${{ inputs.publish == true && needs.publish-facebook-page.result == 'success' }}
+    if: ${{ inputs.publish == true && inputs.publish_instagram == true && needs.publish-facebook-page.result == 'success' }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -571,7 +637,7 @@ jobs:
           SUPABASE_API_KEY: ${{ secrets.SUPABASE_API_KEY }}
           SUPABASE_BUCKET: 'political-reels-temp'
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '116287034717040'
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
           IG_USER_ID: '17841440365887391'
           IG_USERNAME: 'sciencewala479'
           GH_HISTORY_TOKEN: ${{ github.token }}
@@ -629,8 +695,24 @@ jobs:
               if str(obj.get("id",""))==ig_id and str(obj.get("username","")).lower()==expected_username:
                   linked=obj; break
           if linked is None:
-              raise RuntimeError("Configured Facebook Page is not linked to the expected Instagram account @"+expected_username)
+              print("INSTAGRAM_SKIPPED_PAGE_NOT_LINKED: selected Page",page_id,
+                    "is not linked to @"+expected_username+"; Facebook publication remains successful.",flush=True)
+              raise SystemExit(0)
           print("INSTAGRAM_TARGET_CONFIRMED:",linked.get("username"),linked.get("id"),"Page",page_id,flush=True)
+          # Recover a previously successful Instagram publish if its ledger write was interrupted.
+          existing_media=graph_get("/"+ig_id+"/media",page_token,
+              fields="id,caption,timestamp,media_type",limit=100).get("data",[])
+          prior_media=[item for item in existing_media
+              if str(item.get("caption") or "").strip()==caption
+              and str(item.get("media_type") or "").upper() in {"VIDEO","REELS"}]
+          if prior_media:
+              media_id=prior_media[0].get("id")
+              if not media_id: raise RuntimeError("Matching existing Instagram media has no ID")
+              from series_publication import record_publication
+              record_publication("instagram",media_id,script)
+              print("INSTAGRAM_EXISTING_PUBLICATION_REUSED:",media_id,
+                    "episode=",script.get("episode_id"),flush=True)
+              raise SystemExit(0)
           # Ensure a private bucket exists. Existing bucket settings are not changed.
           create=session.post(base+"/storage/v1/bucket",headers={**storage_headers,"Content-Type":"application/json"},
               json={"id":bucket,"name":bucket,"public":False,"file_size_limit":524288000,"allowed_mime_types":["video/mp4"]},timeout=(20,60))
@@ -742,7 +824,7 @@ jobs:
         env:
           ARTICLE1_FACEBOOK_MEDIA_ID: ${{ inputs.article1_facebook_media_id }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '116287034717040'
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_HISTORY_BRANCH: constitution-series-progress

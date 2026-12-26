@@ -26,27 +26,93 @@ def _checkpoint_local_path(name: str) -> Path:
     safe = re.sub(r"[^a-zA-Z0-9_-]", "_", str(name))
     return OUT / "checkpoints" / f"{safe}.json"
 
+def _checkpoint_name(name: str) -> str:
+    """Namespace durable checkpoints by Facebook Page for independent series runs."""
+    if os.getenv("GOT_SERIES_PAGE_ISOLATION", "").strip().lower() not in {"1", "true", "yes", "on"}:
+        return name
+    page = str(os.getenv("FB_PAGE_ID", "")).strip()
+    default_page = "116287034717040"
+    if not page or page == default_page:
+        return name  # Preserve existing production checkpoints for the current Page.
+    import re
+    safe = re.sub(r"[^A-Za-z0-9_-]+", "_", page).strip("_")
+    if not safe:
+        raise ValueError("Facebook Page ID cannot be converted into a safe checkpoint namespace.")
+    return f"page_{safe}_{name}"
+
+
+_CHECKPOINT_TREE_CACHE = {}
+
+def _latest_checkpoint_paths(paths, filename):
+    """Return matching run-scoped checkpoint paths newest-first."""
+    import re
+    pattern = re.compile(r"^runs/(\d+)/" + re.escape(filename) + r"$")
+    matches = []
+    for path in paths or []:
+        match = pattern.match(str(path))
+        if match:
+            matches.append((int(match.group(1)), str(path)))
+    return [path for _, path in sorted(matches, reverse=True)]
+
+
+def _checkpoint_paths_from_branch(repository, token, filename):
+    """Find prior-run checkpoints on the durable branch, cached for this run."""
+    api = f"https://api.github.com/repos/{repository}"
+    cache_key = (repository, CHECKPOINT_BRANCH)
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28"}
+    if cache_key not in _CHECKPOINT_TREE_CACHE:
+        ref = requests.get(f"{api}/git/ref/heads/{CHECKPOINT_BRANCH}", headers=headers, timeout=30)
+        if ref.status_code == 404:
+            _CHECKPOINT_TREE_CACHE[cache_key] = []
+        else:
+            ref.raise_for_status()
+            tree_sha = ref.json().get("object", {}).get("sha")
+            if not tree_sha:
+                raise RuntimeError("Checkpoint branch ref did not return a tree commit SHA.")
+            tree = requests.get(f"{api}/git/trees/{tree_sha}", headers=headers,
+                                params={"recursive": "1"}, timeout=45)
+            tree.raise_for_status()
+            payload = tree.json()
+            if payload.get("truncated"):
+                raise RuntimeError("Checkpoint branch tree is truncated; refusing incomplete checkpoint discovery.")
+            _CHECKPOINT_TREE_CACHE[cache_key] = [
+                item.get("path", "") for item in payload.get("tree", [])
+                if item.get("type") == "blob"
+            ]
+    return _latest_checkpoint_paths(_CHECKPOINT_TREE_CACHE[cache_key], filename)
+
+
 def load_checkpoint(name: str):
-    """Load this workflow run's stage output, preferring the durable GitHub checkpoint."""
+    """Load current-run or latest prior-run checkpoint from the durable branch."""
+    name = _checkpoint_name(name)
     local = _checkpoint_local_path(name)
     token = (os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
     repository = os.getenv("GITHUB_REPOSITORY", "").strip()
-    if token and repository and CHECKPOINT_RUN_ID:
-        path = f"runs/{CHECKPOINT_RUN_ID}/{local.name}"
-        url = f"https://api.github.com/repos/{repository}/contents/{path}"
+    if token and repository:
+        headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                   "X-GitHub-Api-Version": "2022-11-28"}
+        paths = []
+        if CHECKPOINT_RUN_ID:
+            paths.append(f"runs/{CHECKPOINT_RUN_ID}/{local.name}")
         try:
-            response = requests.get(url, headers={"Authorization": f"Bearer {token}",
-                "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
-                params={"ref": CHECKPOINT_BRANCH}, timeout=30)
-            if response.status_code == 200:
+            paths.extend(path for path in _checkpoint_paths_from_branch(repository, token, local.name)
+                         if path not in paths)
+            for path in paths:
+                url = f"https://api.github.com/repos/{repository}/contents/{path}"
+                response = requests.get(url, headers=headers,
+                    params={"ref": CHECKPOINT_BRANCH}, timeout=30)
+                if response.status_code == 404:
+                    continue
+                response.raise_for_status()
                 import base64
                 value = json.loads(base64.b64decode(response.json()["content"]).decode("utf-8"))
                 local.parent.mkdir(parents=True, exist_ok=True)
                 local.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
-                print("CHECKPOINT_RESTORED_FROM_GITHUB:", name, "run", CHECKPOINT_RUN_ID, flush=True)
+                run_match = re.match(r"runs/(\d+)/", path)
+                restored_run = run_match.group(1) if run_match else "unknown"
+                print("CHECKPOINT_RESTORED_FROM_GITHUB:", name, "run", restored_run, flush=True)
                 return value
-            if response.status_code not in (404, 409):
-                response.raise_for_status()
         except Exception as exc:
             print("CHECKPOINT_REMOTE_READ_WARNING:", name, type(exc).__name__, str(exc)[:180], flush=True)
     if local.is_file():
@@ -58,9 +124,11 @@ def load_checkpoint(name: str):
             print("CHECKPOINT_LOCAL_READ_WARNING:", name, type(exc).__name__, str(exc)[:180], flush=True)
     return None
 
+
 def save_checkpoint(name: str, value) -> None:
     """Atomically save a stage and mirror it to a run-scoped GitHub branch."""
     import base64
+    name = _checkpoint_name(name)
     local = _checkpoint_local_path(name)
     local.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(value, ensure_ascii=False, indent=2)
@@ -135,9 +203,13 @@ def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    # The watchdog reports long waits but never times out or cancels provider work.
-    # A fresh client is created for every attempt so failed transports are not reused.
-    return genai.Client(api_key=key)
+    # Bound one accepted-but-slow request to two minutes. Disable hidden SDK retries
+    # so the explicit three-attempt/10-second policy below remains deterministic.
+    http_options = types.HttpOptions(
+        timeout=120000,
+        retry_options=types.HttpRetryOptions(attempts=1),
+    )
+    return genai.Client(api_key=key, http_options=http_options)
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
@@ -148,63 +220,63 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
     ]
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
-    """Retry Lite three times, Flash three times, then repeat the same cycle until success.
+    """Try each configured model three times, then fail visibly instead of looping forever.
 
-    No model is permanently blacklisted. A provider-side 4xx/5xx response does not
-    cause a completed upstream stage to run again; callers checkpoint each stage.
+    Callers checkpoint each stage, so a later workflow run resumes this stage without
+    restarting completed research, FLUX, Chatterbox or rendering work.
     """
     if not os.getenv("GEMINI_API_KEY", "").strip():
         raise RuntimeError("GEMINI_API_KEY is missing; both configured routes use Gemini.")
     routes = _model_routes(task)
-    cycle = 0
-    while True:
-        cycle += 1
-        print(f"MODEL_{label}_CYCLE_START:", cycle, "task", task, "models",
-              ",".join(model for _, model in routes), flush=True)
-        for provider, model in routes:
-            for attempt in range(1, 4):
-                client = None
-                try:
-                    client = _gemini_client()
-                    result = run_with_heartbeat(
-                        lambda: client.models.generate_content(
-                            model=model, contents=prompt,
-                            config=types.GenerateContentConfig(
-                                response_mime_type="application/json",
-                                # Evidence review, narrative synthesis, visual planning and QA
-                                # are multi-step tasks; use Gemini 3.5's highest thinking level.
-                                thinking_config=types.ThinkingConfig(thinking_level="high"),
-                            ),
+    print(f"MODEL_{label}_CYCLE_START:", 1, "task", task, "models",
+          ",".join(model for _, model in routes), flush=True)
+    for route_index, (provider, model) in enumerate(routes):
+        for attempt in range(1, 4):
+            client = None
+            try:
+                client = _gemini_client()
+                result = run_with_heartbeat(
+                    lambda: client.models.generate_content(
+                        model=model, contents=prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            thinking_config=types.ThinkingConfig(thinking_level="high"),
                         ),
-                        label=label,
-                        model=model,
-                    )
-                    raw = (result.text or "").strip()
-                    if not raw:
-                        raise ValueError("Model returned an empty response.")
-                    parsed = json.loads(raw)
-                    if not isinstance(parsed, dict):
-                        raise ValueError("Model response JSON must be an object.")
-                    print(f"MODEL_{label}_SUCCESS:", provider, model, "cycle", cycle,
-                          "attempt", attempt, "task", task, flush=True)
-                    return parsed, model
-                except Exception as exc:
-                    response = getattr(exc, "response", None)
-                    status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
-                              or getattr(exc, "status_code", None) or getattr(exc, "status", None))
-                    print(f"MODEL_{label}_FAILED:", model, "cycle", cycle, "attempt", attempt,
-                          "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
-                    if attempt < 3:
-                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", model, "next_attempt", attempt + 1, flush=True)
-                finally:
-                    if client is not None:
-                        close = getattr(client, "close", None)
-                        if callable(close):
-                            try: close()
-                            except Exception as close_exc:
-                                print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
-                                      str(close_exc)[:160], flush=True)
-            print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
+                    ),
+                    label=label,
+                    model=model,
+                )
+                raw = (result.text or "").strip()
+                if not raw:
+                    raise ValueError("Model returned an empty response.")
+                parsed = json.loads(raw)
+                if not isinstance(parsed, dict):
+                    raise ValueError("Model response JSON must be an object.")
+                print(f"MODEL_{label}_SUCCESS:", provider, model, "attempt", attempt,
+                      "task", task, flush=True)
+                return parsed, model
+            except Exception as exc:
+                response = getattr(exc, "response", None)
+                status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
+                          or getattr(exc, "status_code", None) or getattr(exc, "status", None))
+                print(f"MODEL_{label}_FAILED:", model, "attempt", attempt,
+                      "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
+                if attempt < 3 or route_index < len(routes) - 1:
+                    print(f"MODEL_{label}_RETRY_WAIT: 10 seconds before next attempt/route", flush=True)
+                    time.sleep(10)
+            finally:
+                if client is not None:
+                    close = getattr(client, "close", None)
+                    if callable(close):
+                        try: close()
+                        except Exception as close_exc:
+                            print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
+                                  str(close_exc)[:160], flush=True)
+        print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
+    raise RuntimeError(
+        f"All configured model routes failed for {label}/{task}; three attempts per model were exhausted. "
+        "Completed checkpoints are preserved."
+    )
 
 def review_research(research: dict):
     """Retired legacy political workflow; Constitution series uses constitution_series.py."""
@@ -1707,79 +1779,84 @@ def create_gemini_editing_plan(script: dict, audio_path: Path, media: list[dict]
       "\nALLOWED_TRANSITIONS:"+json.dumps(allowed_transitions)
     )
     routes=_model_routes("editing_plan")
-    cycle=0
-    while True:
-        cycle+=1
-        for provider,model in routes:
-            for attempt in range(1,4):
-                client=None
-                try:
-                    client=_gemini_client()
-                    result=client.models.generate_content(model=model,
+    for route_index,(provider,model) in enumerate(routes):
+        for attempt in range(1,4):
+            client=None
+            try:
+                client=_gemini_client()
+                result=run_with_heartbeat(
+                    lambda: client.models.generate_content(
+                        model=model,
                         contents=[prompt,types.Part.from_bytes(data=sheet_bytes,mime_type="image/jpeg")],
                         config=types.GenerateContentConfig(response_mime_type="application/json",
-                            thinking_config=types.ThinkingConfig(thinking_level="high")))
-                    plan=json.loads((result.text or "").strip())
-                    if not isinstance(plan,dict) or not isinstance(plan.get("clips"),list) or not plan["clips"]:
-                        raise ValueError("Gemini editing plan must contain a non-empty clips list.")
-                    asset_ids={x["asset_id"] for x in inventory}
-                    cursor=0.0; clips=[]; previous_transition=None
-                    for order,clip in enumerate(plan["clips"],1):
-                        if not isinstance(clip,dict) or clip.get("asset_id") not in asset_ids:
-                            raise ValueError("Gemini selected an unknown asset_id.")
-                        duration=float(clip.get("duration_seconds") or 0)
-                        start=float(clip.get("narration_start_seconds",cursor))
-                        end=float(clip.get("narration_end_seconds",start+duration))
-                        if duration<1.0 or end<=start or abs((end-start)-duration)>0.75:
-                            raise ValueError("Gemini clip timing is invalid.")
-                        if abs(start-cursor)>0.35:
-                            raise ValueError(f"Gemini timeline gap/overlap at clip {order}: expected {cursor:.2f}, got {start:.2f}.")
-                        motion=str(clip.get("motion") or "static")
-                        transition=str(clip.get("transition_in") or "fade")
-                        if motion not in allowed_motions or transition not in allowed_transitions:
-                            raise ValueError("Gemini selected an unsupported FFmpeg motion or transition.")
-                        if transition==previous_transition:
-                            raise ValueError("Gemini repeated the same transition in consecutive clips.")
-                        previous_transition=transition
-                        transition_seconds=max(0.2,min(0.8,float(clip.get("transition_seconds") or 0.4)))
-                        # Add the incoming overlap to each clip after the first. This makes
-                        # xfade's overlap subtraction preserve the full narration duration.
-                        render_duration=duration+(transition_seconds if order>1 else 0.0)
-                        clean=dict(clip); clean.update({"order":order,"duration_seconds":duration,
-                            "render_duration_seconds":render_duration,
-                            "narration_start_seconds":cursor,"narration_end_seconds":cursor+duration,
-                            "motion":motion,"transition_in":transition,
-                            "transition_seconds":transition_seconds,
-                            "fit_mode":"contain" if clip.get("fit_mode")=="contain" else "cover",
-                            "source_start_seconds":max(0.0,float(clip.get("source_start_seconds") or 0.0))})
-                        clips.append(clean); cursor+=duration
-                    if cursor<audio_duration-0.75:
-                        raise ValueError(f"Gemini timeline is short by {audio_duration-cursor:.2f} seconds.")
-                    if cursor>audio_duration+max(5.0,len(clips)*0.8):
-                        raise ValueError("Gemini timeline is substantially longer than the narration.")
-                    if abs(cursor-audio_duration)>max(1.5,len(clips)*0.25):
-                        raise ValueError(f"Gemini timeline duration {cursor:.2f}s does not match audio {audio_duration:.2f}s.")
-                    plan.update({"plan_version":"1.0","run_nonce":nonce,"model_used":model,
-                        "creative_direction":str(plan.get("creative_direction") or style),
-                        "total_audio_seconds":audio_duration,"clips":clips,
-                        "asset_inventory":inventory,"audio_metadata":audio_meta,
-                        "transcript_source":"Chatterbox narration.srt" if srt_path and Path(srt_path).is_file() else "approved script",
-                        "timestamped_speech_cues":timed_cues})
-                    print("GEMINI_EDITING_PLAN_ACCEPTED:",model,"clips=",len(clips),
-                        "audio_seconds=",round(audio_duration,2),"style=",plan["creative_direction"],flush=True)
-                    for clip in clips:
-                        print("GEMINI_EDIT_CLIP:",clip["order"],clip["asset_id"],
-                            f"{clip['narration_start_seconds']:.2f}-{clip['narration_end_seconds']:.2f}",
-                            clip["motion"],clip["transition_in"],clip.get("spoken_words","")[:90],flush=True)
-                    return plan
-                except Exception as exc:
-                    print("GEMINI_EDITING_PLAN_RETRY:",model,"cycle",cycle,"attempt",attempt,
-                        type(exc).__name__,str(exc)[:220],flush=True)
-                finally:
-                    if client is not None:
-                        try: client.close()
-                        except Exception: pass
-        print("GEMINI_EDITING_PLAN_RESTARTING_MODEL_CYCLE:",cycle,flush=True)
+                            thinking_config=types.ThinkingConfig(thinking_level="high"))),
+                    label="EDITING_PLAN", model=model)
+                plan=json.loads((result.text or "").strip())
+                if not isinstance(plan,dict) or not isinstance(plan.get("clips"),list) or not plan["clips"]:
+                    raise ValueError("Gemini editing plan must contain a non-empty clips list.")
+                asset_ids={x["asset_id"] for x in inventory}
+                cursor=0.0; clips=[]; previous_transition=None
+                for order,clip in enumerate(plan["clips"],1):
+                    if not isinstance(clip,dict) or clip.get("asset_id") not in asset_ids:
+                        raise ValueError("Gemini selected an unknown asset_id.")
+                    duration=float(clip.get("duration_seconds") or 0)
+                    start=float(clip.get("narration_start_seconds",cursor))
+                    end=float(clip.get("narration_end_seconds",start+duration))
+                    if duration<1.0 or end<=start or abs((end-start)-duration)>0.75:
+                        raise ValueError("Gemini clip timing is invalid.")
+                    if abs(start-cursor)>0.35:
+                        raise ValueError(f"Gemini timeline gap/overlap at clip {order}: expected {cursor:.2f}, got {start:.2f}.")
+                    motion=str(clip.get("motion") or "static")
+                    transition=str(clip.get("transition_in") or "fade")
+                    if motion not in allowed_motions or transition not in allowed_transitions:
+                        raise ValueError("Gemini selected an unsupported FFmpeg motion or transition.")
+                    if transition==previous_transition:
+                        raise ValueError("Gemini repeated the same transition in consecutive clips.")
+                    previous_transition=transition
+                    transition_seconds=max(0.2,min(0.8,float(clip.get("transition_seconds") or 0.4)))
+                    # Add the incoming overlap to each clip after the first. This makes
+                    # xfade's overlap subtraction preserve the full narration duration.
+                    render_duration=duration+(transition_seconds if order>1 else 0.0)
+                    clean=dict(clip); clean.update({"order":order,"duration_seconds":duration,
+                        "render_duration_seconds":render_duration,
+                        "narration_start_seconds":cursor,"narration_end_seconds":cursor+duration,
+                        "motion":motion,"transition_in":transition,
+                        "transition_seconds":transition_seconds,
+                        "fit_mode":"contain" if clip.get("fit_mode")=="contain" else "cover",
+                        "source_start_seconds":max(0.0,float(clip.get("source_start_seconds") or 0.0))})
+                    clips.append(clean); cursor+=duration
+                if cursor<audio_duration-0.75:
+                    raise ValueError(f"Gemini timeline is short by {audio_duration-cursor:.2f} seconds.")
+                if cursor>audio_duration+max(5.0,len(clips)*0.8):
+                    raise ValueError("Gemini timeline is substantially longer than the narration.")
+                if abs(cursor-audio_duration)>max(1.5,len(clips)*0.25):
+                    raise ValueError(f"Gemini timeline duration {cursor:.2f}s does not match audio {audio_duration:.2f}s.")
+                plan.update({"plan_version":"1.0","run_nonce":nonce,"model_used":model,
+                    "creative_direction":str(plan.get("creative_direction") or style),
+                    "total_audio_seconds":audio_duration,"clips":clips,
+                    "asset_inventory":inventory,"audio_metadata":audio_meta,
+                    "transcript_source":"Chatterbox narration.srt" if srt_path and Path(srt_path).is_file() else "approved script",
+                    "timestamped_speech_cues":timed_cues})
+                print("GEMINI_EDITING_PLAN_ACCEPTED:",model,"clips=",len(clips),
+                    "audio_seconds=",round(audio_duration,2),"style=",plan["creative_direction"],flush=True)
+                for clip in clips:
+                    print("GEMINI_EDIT_CLIP:",clip["order"],clip["asset_id"],
+                        f"{clip['narration_start_seconds']:.2f}-{clip['narration_end_seconds']:.2f}",
+                        clip["motion"],clip["transition_in"],clip.get("spoken_words","")[:90],flush=True)
+                return plan
+            except Exception as exc:
+                print("GEMINI_EDITING_PLAN_RETRY:",model,"attempt",attempt,"of 3",
+                    type(exc).__name__,str(exc)[:220],flush=True)
+                if attempt < 3 or route_index < len(routes) - 1:
+                    print("GEMINI_EDITING_PLAN_RETRY_WAIT: 10 seconds",flush=True)
+                    time.sleep(10)
+            finally:
+                if client is not None:
+                    try: client.close()
+                    except Exception: pass
+
+        print("GEMINI_EDITING_PLAN_SWITCHING_MODEL:",model,"after 3 attempts",flush=True)
+    raise RuntimeError("All configured Gemini routes failed to produce a valid editing plan; checkpoints and generated media remain available for resume.")
 
 
 def _camera_motion_filter(motion: str, duration: float) -> str:

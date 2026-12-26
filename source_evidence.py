@@ -113,17 +113,11 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
 
 
 def validate_evidence_asset_subset(passages, assets):
-    """Require the same minimum verified subset used by evidence capture (not one screenshot per claim)."""
+    """Validate supplied visual evidence without making screenshots a factual/publication gate."""
     passage_count = len(passages or [])
-    required = min(2, passage_count)
     captured = len(assets or [])
-    if captured < required:
-        raise RuntimeError(
-            f"Insufficient source evidence screenshots: captured {captured} of "
-            f"{passage_count}; minimum required is {required}."
-        )
-    print("SOURCE_EVIDENCE_RENDER_SUBSET_ACCEPTED:", captured, "of", passage_count,
-          "minimum=", required, flush=True)
+    print("SOURCE_EVIDENCE_RENDER_OPTIONAL:", captured, "captured of",
+          passage_count, "proposed passages; screenshots are not a publication gate.", flush=True)
     return assets
 
 
@@ -400,7 +394,8 @@ def capture_evidence_passages(passages, output_dir):
                 if match_mode == "claim_aligned_candidate"
                 else f"Exact highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}"
             ),
-            "url": final_url, "requested_url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
+            "url": final_url, "requested_url": url, "final_url": final_url, "ai_generated": False,
+            "is_source_evidence": match_mode == "exact_quote",
             "evidence_index": index, "claim_text": item["claim_text"],
             "exact_quote": item["exact_quote"], "locator": locator_label,
             "evidence_match_mode": match_mode,
@@ -410,16 +405,8 @@ def capture_evidence_passages(passages, output_dir):
         })
         capture_status = "SOURCE_EVIDENCE_CAPTURE_VERIFIED" if match_mode == "exact_quote" else "SOURCE_EVIDENCE_CANDIDATE_CAPTURED"
         print(capture_status + ":", index, locator_label, "bytes", path.stat().st_size, flush=True)
-    required_successes = min(2, len(passages or []))
-    if len(assets) < required_successes:
-        raise RuntimeError(
-            f"Insufficient source evidence screenshots: captured {len(assets)} of "
-            f"{len(passages or [])}; minimum required is {required_successes}. "
-            "Individual quote/extraction misses are warnings; at least two usable source passages "
-            "(or all passages when fewer than two were supplied) are needed."
-        )
-    print("SOURCE_EVIDENCE_SUBSET_ACCEPTED:", len(assets), "of", len(passages or []),
-          "minimum=", required_successes, flush=True)
+    print("SOURCE_EVIDENCE_CAPTURE_SUMMARY:", len(assets), "captured of",
+          len(passages or []), "proposed passages; missing captures remain warnings.", flush=True)
     return assets
 
 
@@ -433,6 +420,10 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
     used = set()
     assignments = []
     for asset in evidence_assets:
+        if asset.get("evidence_match_mode", "exact_quote") != "exact_quote":
+            print("SOURCE_EVIDENCE_CANDIDATE_NOT_FORCED_AS_PROOF:",
+                  asset.get("evidence_index"), "mode=", asset.get("evidence_match_mode"), flush=True)
+            continue
         claim = tokens(asset.get("claim_text", ""))
         if not claim:
             print("SOURCE_EVIDENCE_CLIP_SKIPPED:", asset.get("evidence_index"), "reason=empty_claim_tokens", flush=True)
@@ -466,13 +457,8 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
         assignments.append({"evidence_index": asset.get("evidence_index"),
                             "clip_order": clip.get("order"), "overlap_score": round(score, 3),
                             "claim_text": asset.get("claim_text")})
-    required_assignments = min(2, len(evidence_assets))
-    if len(assignments) < required_assignments:
-        raise RuntimeError(
-            f"Only {len(assignments)} source evidence clips could be aligned; "
-            f"minimum required is {required_assignments}."
-        )
     editing_plan["source_evidence_assignments"] = assignments
-    print("SOURCE_EVIDENCE_CLIPS_ACCEPTED:", len(assignments), "of", len(evidence_assets),
-          "minimum=", required_assignments, json.dumps(assignments, ensure_ascii=False), flush=True)
+    print("SOURCE_EVIDENCE_CLIPS_OPTIONAL:", len(assignments), "verified passages assigned of",
+          len(evidence_assets), "captured assets; unmatched passages do not block rendering.",
+          json.dumps(assignments, ensure_ascii=False), flush=True)
     return editing_plan

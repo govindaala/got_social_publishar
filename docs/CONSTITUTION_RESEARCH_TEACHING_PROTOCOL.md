@@ -45,11 +45,12 @@ Use Exa for discovery, not as final legal authority. Search each material issue 
 
 ## 3. Source priority and evidence
 Preferred primary sources: Legislative Department Constitution editions; Gazette of India and Constitution Amendment Acts; India Code; Supreme Court and High Court official judgment repositories; Parliament and Constituent Assembly official records; official ministry/commission reports and notifications.
-- Retain canonical source URLs, title, issuing authority, publication/decision date, access date, exact quotation, page/paragraph/section locator, and source type.
+- Retain canonical source URLs, title, issuing authority, publication/decision date, access date, source type, and useful claim-to-source relationships. Exact quotations and page/paragraph locators are stored when available; they are not required for every explanatory sentence.
+- Evidence screenshots are optional illustrative inserts, not the truth test for an episode. A missing screenshot or failed page capture is a retrieval/visual limitation, not proof that the narration is false and not a reason by itself to stop rendering.
 - Never fabricate a URL, quote, page, paragraph, case number, date, amendment, or holding.
 - Distinguish a provision's text from Schedule changes and distinguish assent from commencement.
 - A search snippet, AI summary, blog, or news report is a lead, not proof of a legal proposition.
-- Every narrated material legal/factual claim must map to a verified source passage and evidence screenshot. If exact passage or locator cannot be verified, record an evidence gap and block the episode.
+- Every material legal/factual claim must be checked against an appropriate source record. Operative law and court holdings require primary authority; contextual historical claims may use appropriately corroborated secondary sources. Keep source traceability in the research record. Show selected original documents when they add value, but do not require a screenshot for every claim.
 
 ## 4. Legal classification and accuracy
 Classify contested public issues as: final judicial finding; interim judicial order; pending proceeding; allegation; or policy/constitutional debate. Never call an allegation a proven constitutional violation. State the court's actual holding narrowly, include relevant limits and later treatment, and distinguish binding ratio from observations where the source permits. If authority is unsettled, say so.
@@ -57,13 +58,14 @@ Classify contested public issues as: final judicial finding; interim judicial or
 ## 5. Teaching method
 - Hindi in Devanagari, natural spoken style, with legal terms defined in plain Hindi.
 - Explain step by step: text → meaning of each clause → purpose/history → amendment effect → court interpretation → real-life application → limits/counterexamples.
-- One episode has one clear learning objective. Split complex provisions into as many episodes as needed; no fixed episode count, word count, sentence count, or runtime.
+- One episode/Part has one clear learning objective. Split complex provisions into as many Parts as needed; no fixed episode count, no fixed Part count, word count, sentence count, or runtime. Continue an Article until its cumulative learning objectives and required coverage are complete.
+- Narration should sound like an engaging, thoughtful Hindi teacher and a well-written non-fiction/history book: coherent sequence, useful context, verified anecdotes, people and decisions where relevant, clear explanations and natural transitions. Curiosity is welcome; humour is optional. Never invent an anecdote to make a story more entertaining.
 - Do not pad, repeat, sensationalize, campaign, or use partisan satire. Do not compress away legally important detail.
 - Maintain a cumulative coverage matrix so later episodes fill missing dimensions instead of repeating completed material.
 
 ## 6. Independent QA and completion
-The independent reviewer must verify each material claim against the source bundle, every amendment finding, each case and its later treatment, each evidence passage, and the completeness matrix. It must return actionable defects and precise Exa follow-up searches. QA must fail closed for unsupported claims, missing evidence, unresolved material contradictions, or fabricated locators.
-An Article/provision is complete only when all required dimensions are covered cumulatively, all episodes pass QA, no required learning objectives remain, and the publication ledger/state transition is consistent. A render or upload is not a publication; only a confirmed platform media ID counts as published.
+The independent reviewer must verify each material claim against the source bundle, every amendment finding, each case and its later treatment, each evidence passage, and the completeness matrix. It must return actionable defects and precise Exa follow-up searches. QA must fail closed for unsupported claims, missing source support for material legal/factual claims, unresolved material contradictions, or fabricated locators. Missing screenshots alone are not a QA failure.
+An Article/provision is complete only when all required dimensions are covered cumulatively, all planned learning objectives/Parts are complete, each Part passes factual QA, and the publication ledger/state transition is consistent. A QA-approved Part that has not been published must be resumed, not silently skipped. A render or upload is not a publication; only a confirmed platform media ID counts as published.
 
 ## 7. Persistent state and recovery
 Persist current provision, registry version, status, completed provisions, episode objectives, cumulative coverage, source register, research cycle, QA findings, publication IDs, and stage checkpoints. Resume the failed stage from its checkpoint. Detect concurrent state writes and refuse unsafe overwrites. Never silently reset or discard Article 1 state.

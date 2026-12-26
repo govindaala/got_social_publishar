@@ -137,18 +137,24 @@ def load_registry(path=None):
 
 
 def choose_next_action(latest, progress, registry, skipped_articles=None):
-    """Confirmed publications anchor resume; explicit quality-test skips are distinct."""
+    """Resume the furthest QA-approved provision/part without confusing QA with publication."""
     sequence = registry.get("sequence") or []
     skipped = set(map(str, skipped_articles or []))
+    active_ids = [
+        str(x["id"]) for x in sequence
+        if str(x.get("status", "")).lower() in {"present", "active"}
+    ]
     current = str(progress.get("current_article", "1"))
-    # A skip is never a publication. It advances only when QA completion is already recorded.
+    episodes = progress.get("episodes", []) if isinstance(progress.get("episodes"), list) else []
+    approved_articles = {
+        str(item.get("article")) for item in episodes
+        if isinstance(item, dict) and item.get("status") in {"qa_approved", "published"}
+    }
+
+    # A user-directed quality-test skip is never represented as a publication.
     if latest is None and current in skipped:
         if current not in set(map(str, progress.get("completed_articles", []))):
             raise RuntimeError("A provision can only be skipped after its QA-complete checkpoint exists.")
-        active_ids = [
-            str(x["id"]) for x in sequence
-            if str(x.get("status", "")).lower() in {"present", "active"}
-        ]
         try:
             next_index = active_ids.index(current) + 1
         except ValueError:
@@ -158,29 +164,43 @@ def choose_next_action(latest, progress, registry, skipped_articles=None):
                     "reason": "Explicit quality-test skip at final provision."}
         return {"action": "next_article", "article": active_ids[next_index],
                 "reason": "Explicit quality-test skip; no social publication is claimed."}
-    # Registry builder emits "present" for provisions printed in the current text.
-    # Some validated fixtures/older registries use "active". Treat both as selectable;
-    # only explicitly omitted historical provisions are skipped.
-    active_ids = [
-        str(x["id"]) for x in sequence
-        if str(x.get("status", "")).lower() in {"present", "active"}
-    ]
+
     if latest is None:
-        if str(progress.get("article_status")) == "complete":
-            return {"action": "await_publication_confirmation",
-                    "article": str(progress.get("current_article", "1")),
-                    "reason": "QA completion is not proof of publication; no confirmed Meta media ID exists."}
-        return {"action": "resume_progress", "article": str(progress.get("current_article", "1"))}
-    article = str(latest.get("article_number") or progress.get("current_article") or "1")
-    if article not in {str(x["id"]) for x in sequence}:
+        if current in approved_articles or str(progress.get("article_status")) in {"complete", "qa_complete", "awaiting_publication"}:
+            return {"action": "await_publication_confirmation", "article": current,
+                    "reason": "QA-complete work exists but no confirmed Meta media ID exists."}
+        return {"action": "resume_progress", "article": current}
+
+    published_article = str(latest.get("article_number") or current)
+    if published_article not in {str(x["id"]) for x in sequence}:
         raise RuntimeError("Latest published Article is absent from the verified registry; refusing to advance.")
-    qa_completed = article in set(map(str, progress.get("completed_articles", [])))
-    if latest.get("article_complete") is True and qa_completed:
-        try:
-            next_index = active_ids.index(article) + 1
-        except ValueError:
-            raise RuntimeError("Latest published provision is omitted or not active in the current registry.")
-        if next_index >= len(active_ids):
-            return {"action": "series_complete", "article": article, "based_on": latest}
-        return {"action": "next_article", "article": active_ids[next_index], "based_on": latest}
-    return {"action": "continue_article", "article": article, "based_on": latest}
+
+    # A later QA-approved Article in progress is the real resume target. This handles
+    # the prior failure where Article 3 was QA-complete while the ledger ended at Article 2.
+    try:
+        published_index = active_ids.index(published_article)
+        current_index = active_ids.index(current)
+    except ValueError:
+        raise RuntimeError("Published/current provision is omitted or not active in the current registry.")
+    if current_index > published_index and current in approved_articles:
+        return {"action": "resume_progress", "article": current,
+                "reason": "A later Article already has a QA-approved saved episode; resume it instead of rebuilding it."}
+
+    # A published part with article_complete=false means more Parts are required for this same Article.
+    if latest.get("article_complete") is not True:
+        return {"action": "continue_article", "article": published_article, "based_on": latest,
+                "reason": "The published Part explicitly leaves learning objectives or required coverage unfinished."}
+
+    if published_article in skipped:
+        pass
+    try:
+        next_index = active_ids.index(published_article) + 1
+    except ValueError:
+        raise RuntimeError("Latest published provision is omitted or not active in the current registry.")
+    if next_index >= len(active_ids):
+        return {"action": "series_complete", "article": published_article, "based_on": latest}
+    next_article = active_ids[next_index]
+    if current == next_article and current in approved_articles:
+        return {"action": "resume_progress", "article": current,
+                "reason": "Next Article already has a QA-approved saved episode; resume publication."}
+    return {"action": "next_article", "article": next_article, "based_on": latest}

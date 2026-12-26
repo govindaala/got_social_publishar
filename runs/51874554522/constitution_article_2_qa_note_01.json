@@ -1,0 +1,43 @@
+{
+  "approved": true,
+  "issues": [],
+  "unsupported_claims": [],
+  "corrections_required": [],
+  "evidence_passage_findings": [
+    {
+      "index": 0,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Directly supported by Article 2 text in India Code and official primary Constitution text."
+    },
+    {
+      "index": 1,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Supported by official Constituent Assembly Debates records for 17 November 1948."
+    },
+    {
+      "index": 2,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Supported by Section 2 of the Constitution (Thirty-fifth Amendment) Act, 1974."
+    },
+    {
+      "index": 3,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Supported by Section 2 of the Constitution (Thirty-sixth Amendment) Act, 1975 (minor quote extraction formatting difference is non-blocking)."
+    },
+    {
+      "index": 4,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Supported by Supreme Court judgment in R.C. Poudyal v. Union of India (1993)."
+    }
+  ],
+  "verdict": "The episode is fully verified and accurate against primary legal texts, constitutional amendment acts, constituent assembly debates, and Supreme Court precedent.",
+  "content_sha256": "e948e929fc2a58b1c2bb4f8c643ed304336ac8b1fc093eb10526cabb2f5c018d",
+  "article": "2",
+  "cycle": 1,
+  "created_at": "2026-12-26T01:04:32.253385+00:00"
+}

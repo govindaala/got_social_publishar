@@ -515,8 +515,8 @@ def build_article_episode(history=None):
           "Every legal claim must map to a URL in the supplied research. Do not fabricate any text, case, date, quote or example. " +
           "SEMANTIC PARAPHRASE RULE: narration is allowed to use natural Hindi synonyms, idioms, changed sentence order, active/passive voice and explanatory wording. " +
           "The source evidence quote is a separate verbatim excerpt from the source; it does NOT have to repeat the narration wording. " +
-          "Example: \\"गोडसे ने गांधी की हत्या की\\" and \\"गोडसे ने गांधी का वध किया\\" express the same event and must be treated as semantically equivalent when the cited source supports it. " +
-          "But \\"गांधी ने गोडसे की हत्या की\\" reverses the actor and target and must be flagged. " +
+          "Example: \"गोडसे ने गांधी की हत्या की\" and \"गोडसे ने गांधी का वध किया\" express the same event and must be treated as semantically equivalent when the cited source supports it. " +
+          "But \"गांधी ने गोडसे की हत्या की\" reverses the actor and target and must be flagged. " +
           "For every material claim, preserve who did what to whom, event/action, object, date/time, quantities, legal provision, negation, cause/effect and degree of certainty. " +
           "Never require a narration word or phrase to appear verbatim in the source. Judge meaning against the source context, not lexical overlap. "
           f"There is no word-count or duration cap: use the space needed to teach clearly without padding. One episode must have one learning objective; if Article {article} needs more episodes, explicitly list remaining learning objectives "
@@ -561,8 +561,8 @@ def build_article_episode(history=None):
           "case citations, paragraph references, examples and source URL traceability. Reject unsupported or overclaimed violation statements. "
           "Also audit every evidence_passages item: claim must match narration, claim_type must correctly distinguish operative_law, court_holding, historical_event, current_fact and analysis_or_opinion; exact_quote is a separate verbatim source excerpt used for provenance/screenshot only and does NOT need to share the narration wording. " +
           "SEMANTIC VALIDATION IS MANDATORY: compare each narration claim with the meaning and context of its cited source, never by exact-word or phrase matching. Accept valid Hindi synonyms, idioms, paraphrases, active/passive voice and sentence restructuring. " +
-          "For example, \\"गोडसे ने गांधी की हत्या की\\" and \\"गोडसे ने गांधी का वध किया\\" mean the same event; accept both if the source supports that event. " +
-          "Reject or flag \\"गांधी ने गोडसे की हत्या की\\" because actor and target are reversed. " +
+          "For example, \"गोडसे ने गांधी की हत्या की\" and \"गोडसे ने गांधी का वध किया\" mean the same event; accept both if the source supports that event. " +
+          "Reject or flag \"गांधी ने गोडसे की हत्या की\" because actor and target are reversed. " +
           "For every claim explicitly compare actor, action, target/object, date, number, legal section, negation, causation and certainty. A changed actor/target, reversed direction, missing negation, inflated certainty, unsupported cause, wrong date/number or altered legal effect is MATERIAL and must be rejected or sent for correction. " +
           "Return a semantic_claim_findings array with one item per material claim: claim_text, source_url, status (SUPPORTED / NEEDS_REVIEW / UNSUPPORTED), meaning_match, actor_match, action_match, target_match, date_number_match, negation_causation_match, concise_reason. " +
           "SUPPORTED means same underlying fact despite different wording. NEEDS_REVIEW means ambiguous/incomplete source context; request qualification or another source, not exact-word rewriting. UNSUPPORTED means the source does not support the material meaning or a core fact is reversed/invented. " +

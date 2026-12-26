@@ -588,13 +588,31 @@ jobs:
               raise RuntimeError('Page token lacks publishing task: '+str(tasks))
           caption=(str(script.get('caption','')).strip()+'\\n\\n'+' '.join(script.get('hashtags',[]))).strip()
           if not caption: raise RuntimeError('Script caption/hashtags are empty')
-          with video.open('rb') as source:
-              done=post(f'{base}/{page}/videos',data={'description':caption,'access_token':page_token},files={'source':('constitution-article-video.mp4',source,'video/mp4')})
-          vid=done.get('id')
-          if not vid: raise RuntimeError('Facebook feed-video upload returned no video ID')
-          print('FACEBOOK_PAGE_FEED_VIDEO_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+          part_number=int(script.get('part_number') or 1)
+          video_title=f"{str(script.get('title','')).strip()} — Part {part_number}"
+          if not video_title.strip(' —'): raise RuntimeError('Script title is empty')
           from series_publication import record_publication
-          record_publication("facebook", vid, script)
+          # Idempotency guard: if Meta accepted an earlier attempt but the workflow
+          # lost the response/ledger write, reuse that Page video instead of uploading twice.
+          existing=get(f'{base}/{page}/videos',params={
+              'fields':'id,title,description,created_time','limit':100,'access_token':page_token})
+          prior=[item for item in existing.get('data',[])
+                 if str(item.get('title') or '').strip()==video_title
+                 and str(item.get('description') or '').strip()==caption]
+          if prior:
+              vid=prior[0].get('id')
+              if not vid: raise RuntimeError('Matching existing Facebook video has no media ID')
+              print('FACEBOOK_EXISTING_PUBLICATION_REUSED:',vid,'episode=',script.get('episode_id'),flush=True)
+              record_publication("facebook", vid, script)
+          else:
+              with video.open('rb') as source:
+                  done=post(f'{base}/{page}/videos',data={
+                      'title':video_title,'description':caption,'access_token':page_token},
+                      files={'source':('constitution-article-video.mp4',source,'video/mp4')})
+              vid=done.get('id')
+              if not vid: raise RuntimeError('Facebook feed-video upload returned no video ID')
+              print('FACEBOOK_PAGE_FEED_VIDEO_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+              record_publication("facebook", vid, script)
           PY
 
 
@@ -680,6 +698,20 @@ jobs:
                     "is not linked to @"+expected_username+"; Facebook publication remains successful.",flush=True)
               raise SystemExit(0)
           print("INSTAGRAM_TARGET_CONFIRMED:",linked.get("username"),linked.get("id"),"Page",page_id,flush=True)
+          # Recover a previously successful Instagram publish if its ledger write was interrupted.
+          existing_media=graph_get("/"+ig_id+"/media",page_token,
+              fields="id,caption,timestamp,media_type",limit=100).get("data",[])
+          prior_media=[item for item in existing_media
+              if str(item.get("caption") or "").strip()==caption
+              and str(item.get("media_type") or "").upper() in {"VIDEO","REELS"}]
+          if prior_media:
+              media_id=prior_media[0].get("id")
+              if not media_id: raise RuntimeError("Matching existing Instagram media has no ID")
+              from series_publication import record_publication
+              record_publication("instagram",media_id,script)
+              print("INSTAGRAM_EXISTING_PUBLICATION_REUSED:",media_id,
+                    "episode=",script.get("episode_id"),flush=True)
+              raise SystemExit(0)
           # Ensure a private bucket exists. Existing bucket settings are not changed.
           create=session.post(base+"/storage/v1/bucket",headers={**storage_headers,"Content-Type":"application/json"},
               json={"id":bucket,"name":bucket,"public":False,"file_size_limit":524288000,"allowed_mime_types":["video/mp4"]},timeout=(20,60))

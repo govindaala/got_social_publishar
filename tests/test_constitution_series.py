@@ -370,5 +370,35 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("There is no maximum Part count", source)
         self.assertIn("screenshots are illustrative supporting visuals", source)
 
+
+    def test_jina_reader_is_primary_html_reader_with_safe_fallbacks(self):
+        source = (ROOT / "research_sources.py").read_text(encoding="utf-8")
+        for marker in (
+            "https://r.jina.ai/", "X-Return-Format", "jina_markdown_extracted",
+            "playwright_fallback", "_public_http_url(url)", "JINA_MIN_INTERVAL_SECONDS",
+        ):
+            self.assertIn(marker, source)
+        self.assertIn("pdf_extracted", source)
+        self.assertIn("pdf_page_count", source)
+
+    def test_chatterbox_chunker_merges_short_sentences_without_splitting(self):
+        notebook = json.loads((ROOT / "notebooks/chatterbox_hindi_voice_only.ipynb").read_text(encoding="utf-8"))
+        code = "\\n".join("".join(cell.get("source", [])) for cell in notebook["cells"])
+        tree = ast.parse(code)
+        function = next(node for node in tree.body
+                        if isinstance(node, ast.FunctionDef) and node.name == "split_text_for_chatterbox")
+        namespace = {"re": __import__("re")}
+        exec(compile(ast.Module(body=[function], type_ignores=[]), "<chatterbox-splitter>", "exec"), namespace)
+        split = namespace["split_text_for_chatterbox"]
+        text = "हाँ। यह एक छोटा वाक्य है। अब संविधान की प्रस्तावना के ऐतिहासिक संदर्भ को विस्तार से समझते हैं।"
+        chunks = split(text)
+        self.assertEqual(" ".join(chunks), text)
+        self.assertEqual(len(chunks), 1)
+        long_sentence = "यह " + ("बहुत महत्वपूर्ण शब्द " * 45) + "है।"
+        self.assertEqual(split(long_sentence), [long_sentence])
+        self.assertIn("chunks=split_text_for_chatterbox(tts_text)", code)
+        self.assertNotIn("max_chars=120", code)
+        self.assertNotIn("candidate) > max_chars", code)
+
 if __name__ == "__main__":
     unittest.main()

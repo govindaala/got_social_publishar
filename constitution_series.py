@@ -229,30 +229,47 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
 
 
 
-def _semantic_claim_findings_safe(findings):
-    """Require structured semantic adjudication; never let unsupported claims pass QA."""
+def _semantic_claim_findings_safe(findings, research=None):
+    """A material claim passes only when its cited excerpt is present in retrieved source text."""
     if not isinstance(findings, list) or not findings:
         print("CONSTITUTION_SEMANTIC_QA_INVALID: missing semantic_claim_findings", flush=True)
         return False
-    allowed = {"SUPPORTED", "NEEDS_REVIEW", "UNSUPPORTED"}
-    invalid = []
-    unsupported = []
+    records = {
+        str(item.get("url") or "").strip(): item
+        for item in (research or {}).get("results", [])
+        if isinstance(item, dict) and item.get("url")
+    }
+    invalid, unsupported, ungrounded = [], [], []
     for index, item in enumerate(findings, 1):
         if not isinstance(item, dict):
             invalid.append(index)
             continue
         status = str(item.get("status") or "").strip().upper()
-        if status not in allowed:
+        if status not in {"SUPPORTED", "NEEDS_REVIEW", "UNSUPPORTED"}:
             invalid.append(index)
-        elif status == "UNSUPPORTED":
+            continue
+        if status == "UNSUPPORTED":
             unsupported.append(index)
+        if status != "SUPPORTED":
+            continue
+        source_url = str(item.get("source_url") or "").strip()
+        excerpt = str(item.get("source_excerpt") or "").strip()
+        source = records.get(source_url)
+        if not source or len(_normalized_quote_text(excerpt)) < 35:
+            ungrounded.append(index)
+            continue
+        if not _quote_match_diagnostics(source, excerpt)["matched"]:
+            ungrounded.append(index)
     print("CONSTITUTION_SEMANTIC_QA_SUMMARY:",
           "total=", len(findings), "unsupported=", unsupported,
-          "invalid=", invalid,
+          "invalid=", invalid, "ungrounded=", ungrounded,
           "needs_review=", sum(1 for x in findings if isinstance(x, dict)
                                and str(x.get("status") or "").strip().upper() == "NEEDS_REVIEW"),
           flush=True)
-    return not invalid and not unsupported
+    return not invalid and not unsupported and not ungrounded and all(
+        isinstance(item, dict) and str(item.get("status") or "").strip().upper() == "SUPPORTED"
+        for item in findings
+    )
 
 
 def _evidence_findings_approved(findings, expected_count):
@@ -712,9 +729,9 @@ def build_article_episode(history=None):
           "For example, \"गोडसे ने गांधी की हत्या की\" and \"गोडसे ने गांधी का वध किया\" mean the same event; accept both if the source supports that event. " +
           "Reject or flag \"गांधी ने गोडसे की हत्या की\" because actor and target are reversed. " +
           "For every claim explicitly compare actor, action, target/object, date, number, legal section, negation, causation and certainty. A changed actor/target, reversed direction, missing negation, inflated certainty, unsupported cause, wrong date/number or altered legal effect is MATERIAL and must be rejected or sent for correction. " +
-          "Return a semantic_claim_findings array with one item per material claim: claim_text, source_url, status (SUPPORTED / NEEDS_REVIEW / UNSUPPORTED), meaning_match, actor_match, action_match, target_match, date_number_match, negation_causation_match, concise_reason. " +
-          "SUPPORTED means same underlying fact despite different wording. NEEDS_REVIEW means ambiguous/incomplete source context; request qualification or another source, not exact-word rewriting. UNSUPPORTED means the source does not support the material meaning or a core fact is reversed/invented. " +
-          "A paraphrase or synonym mismatch alone must NEVER cause rejection. " +
+          "Return a semantic_claim_findings array with one item per material claim: claim_text, source_url, status (SUPPORTED / NEEDS_REVIEW / UNSUPPORTED), source_url (exact URL from supplied research), source_excerpt (one contiguous verbatim excerpt of at least 35 characters from that URL's supplied browser_text or text), source_locator, meaning_match, actor_match, action_match, target_match, date_number_match, negation_causation_match, concise_reason. " +
+          "SUPPORTED means same underlying fact despite different wording AND the cited source_excerpt is verifiably present in the supplied source text. NEEDS_REVIEW means ambiguous/incomplete source context or no retrievable supporting passage; it is NOT approval. UNSUPPORTED means the source does not support the material meaning or a core fact is reversed/invented. " +
+          "A paraphrase or synonym mismatch alone must NEVER cause rejection. Never mark a claim SUPPORTED without an exact source_url and a contiguous verbatim source_excerpt that appears in the supplied text for that URL. Do not invent or reconstruct excerpts. " +
           "NEVER conflate a historical event (such as a Constituent Assembly debate/adoption) with a court case or judicial holding. Historical events should be checked against original Assembly Debates / official parliamentary archives; if genuinely unavailable, require two independent reputable historical/news/academic secondary sources. Court holdings require the actual judgment. Operative law requires primary legal text. Current facts need appropriate reliable sources. Analysis/opinion must be labelled. Wikipedia counts as at most one secondary source and its specific inline references must be independently checked. A broken/unrelated URL or failed screenshot is a retrieval failure, not proof that the claim is false; request alternate sources or qualify/remove the claim rather than automatically rejecting the whole article. "
           "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, verdict. "
           "Each evidence_passage_findings item MUST include index (zero-based), approved (boolean), status (VERIFIED or REJECTED), and concise notes. "
@@ -724,7 +741,7 @@ def build_article_episode(history=None):
         qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA", task="qa")
         if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
             raise ValueError("Independent constitutional QA schema invalid.")
-        semantic_ok = _semantic_claim_findings_safe(qa.get("semantic_claim_findings"))
+        semantic_ok = _semantic_claim_findings_safe(qa.get("semantic_claim_findings"), research)
         if not semantic_ok:
             qa["approved"] = False
             qa.setdefault("issues", []).append(
@@ -754,7 +771,7 @@ def build_article_episode(history=None):
                     "evidence_passage_findings": evidence_findings if isinstance(evidence_findings, list) else [],
                     "verdict": qa.get("verdict", "")}
         correction_prompt = (f"ROLE: Writer receiving a formal QA return memo for Article {article}. Correct the submitted episode. "
-          "Address EVERY material QA issue individually, using only supplied research. Preserve valid paraphrases and natural Hindi; do not change wording merely to imitate a source phrase. For NEEDS_REVIEW, clarify/qualify the claim or add a genuinely supporting source. For UNSUPPORTED, correct or remove the unsupported meaning. Never invent legal facts, amendment numbers, dates, cases, quotes or locators. "
+          "Address EVERY material QA issue individually, using only supplied research. Preserve valid paraphrases and natural Hindi; do not change wording merely to imitate a source phrase. For NEEDS_REVIEW or UNSUPPORTED claims, first look for a genuinely supporting passage in the supplied research. If no supporting passage exists in the supplied research, do NOT rely on model memory and do NOT invent a citation: remove the claim, or rewrite it as a clearly limited statement that the supplied evidence actually supports. If the claim is essential and cannot safely be removed, return cannot_correct and explain the missing source. Never invent legal facts, amendment numbers, dates, cases, quotes or locators. "
           "Preserve valid material. If QA is mistaken, explain why in writer_response and cite exact supplied evidence. "
           "Return strict JSON with corrected_episode (complete original episode object) and writer_response "
           "(items array; each item has qa_item, action [corrected|disputed|cannot_correct], old_text, new_text, source_url, evidence, explanation; plus declaration). "

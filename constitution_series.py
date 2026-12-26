@@ -455,6 +455,51 @@ def build_article_episode(history=None):
         print("CONSTITUTION_PUBLISHED_PART_CONFIRMED_CONTINUE_NEXT_PART:", article,
               "part=", final_checkpoint.get("part_number", 1),
               "pending_part_preserved=", not pending_is_published_part, flush=True)
+    # Migrate legacy QA-approved checkpoints created before final episode checkpoints existed.
+    legacy_draft = base.load_checkpoint(f"constitution_article_{article}_episode")
+    approved_entry = next((item for item in reversed(state.get("episodes", []))
+                           if isinstance(item, dict) and str(item.get("article")) == article
+                           and item.get("status") == "qa_approved"), None)
+    if isinstance(legacy_draft, dict) and approved_entry:
+        legacy_hash = _content_hash(legacy_draft)
+        legacy_qa = None
+        for qa_cycle in range(5, 0, -1):
+            candidate_qa = base.load_checkpoint(
+                f"constitution_article_{article}_qa_note_{qa_cycle:02d}"
+            )
+            if (isinstance(candidate_qa, dict) and candidate_qa.get("approved") is True
+                    and candidate_qa.get("content_sha256") == legacy_hash):
+                legacy_qa = candidate_qa
+                break
+        saved_research = base.load_checkpoint(f"constitution_article_{article}_research")
+        if legacy_qa and isinstance(saved_research, dict):
+            migrated = dict(legacy_draft)
+            migrated["final_qa"] = legacy_qa
+            migrated["research_scope"] = f"भारतीय संविधान — अनुच्छेद {article}"
+            migrated["article_number"] = article
+            required_dimensions = {"official_current_text", "clause_explanation", "historical_background",
+                                   "verified_amendment_history", "relevant_case_law", "citizen_examples",
+                                   "source_traceability"}
+            coverage = set(state.get("article_coverage_by_provision", {}).get(article, []))
+            missing_dimensions = sorted(required_dimensions - coverage)
+            migrated["remaining_required_dimensions"] = missing_dimensions
+            migrated["article_complete"] = not missing_dimensions and not migrated.get("remaining_learning_objectives")
+            part_number = int(approved_entry.get("part_number") or 1)
+            migrated["part_number"] = part_number
+            migrated["episode_id"] = f"article-{article}-part-{part_number}"
+            episode_position = next((i + 1 for i, item in enumerate(state.get("episodes", []))
+                                     if item is approved_entry), len(state.get("episodes", [])))
+            migrated["episode_number"] = int(approved_entry.get("episode_number") or episode_position)
+            migrated["content_sha256"] = legacy_hash
+            approved_entry.update({"part_number": part_number, "episode_id": migrated["episode_id"],
+                                   "episode_number": migrated["episode_number"], "content_sha256": legacy_hash})
+            base.save_checkpoint(f"constitution_article_{article}_episode_final", migrated)
+            save_state(state, sha)
+            print("CONSTITUTION_LEGACY_QA_APPROVED_EPISODE_MIGRATED:",
+                  article, "part=", part_number, "qa_cycle=", legacy_qa.get("cycle"),
+                  "research_checkpoint_reused=true", flush=True)
+            return saved_research, migrated
+
     research = base.load_checkpoint(f"constitution_article_{article}_research")
     if not isinstance(research, dict) or str(research.get("article", "")) != article:
         saved_research = state.get("research")

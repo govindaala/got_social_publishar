@@ -1,0 +1,141 @@
+{
+  "approved": true,
+  "issues": [],
+  "unsupported_claims": [],
+  "corrections_required": [],
+  "evidence_passage_findings": [
+    {
+      "index": 0,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Article 3 operative text is fully supported by the official Constitution of India PDF from the Legislative Department."
+    },
+    {
+      "index": 1,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Constitution (Fifth Amendment) Act, 1955 text and its effect on the proviso to Article 3 are fully verified by the official Gazette/Legislative document."
+    },
+    {
+      "index": 2,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Constitution (Eighteenth Amendment) Act, 1966 insertion of Explanations I and II is exact and verified."
+    },
+    {
+      "index": 3,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Babulal Parate v. State of Bombay (1960) Supreme Court holding regarding parliamentary modifications and reference requirements is verified from the Supreme Court judgment record."
+    },
+    {
+      "index": 4,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Constituent Assembly Debates for November 17-18, 1948 regarding Draft Article 3 are verified from official Parliamentary records."
+    }
+  ],
+  "semantic_claim_findings": [
+    {
+      "claim_text": "अनुच्छेद 3 संसद को विधि द्वारा नए राज्यों के निर्माण, क्षेत्रफल घटाने-बढ़ाने, सीमाओं और नामों में परिवर्तन करने की शक्ति देता है।",
+      "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Directly supported by the substantive text of Article 3 of the Constitution of India."
+    },
+    {
+      "claim_text": "विधेयक के लिए राष्ट्रपति की सिफारिश आवश्यक है तथा प्रभावित राज्य के विधान-मंडल के विचारार्थ समय-सीमा के भीतर भेजा जाता है, किंतु संसद राज्य के विचारों से बाध्य नहीं है।",
+      "source_url": "https://api.sci.gov.in/judgment/judis/325.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Fully supported by the proviso to Article 3 and the judicial interpretation in Babulal Parate v. State of Bombay."
+    },
+    {
+      "claim_text": "वर्ष 1966 के 18वें संविधान संशोधन द्वारा स्पष्टीकरण I और II जोड़े गए, जिससे केंद्रशासित प्रदेशों की स्थिति और राज्यों/केंद्रशासित प्रदेशों के भागों को मिलाने की शक्ति स्पष्ट हुई।",
+      "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/75c9ecd6164365d5816e0de381d33194.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Verified against the text of the Constitution (Eighteenth Amendment) Act, 1966."
+    },
+    {
+      "claim_text": "संविधान सभा में 17 और 18 नवंबर 1948 को ड्राफ्ट अनुच्छेद 3 पर गहन चर्चा हुई थी।",
+      "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume7_18_November1948_4e18e448f9.pdf?updated_at=2022-09-15T06%3A41%3A42.136Z",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Accurately corroborated by Volume VII of the Constituent Assembly Debates."
+    },
+    {
+      "claim_text": "संविधान (पाँचवाँ संशोधन) अधिनियम, 1955 (24 दिसंबर 1955) द्वारा परंतुक में समय-सीमा तय करने की व्यवस्था की गई।",
+      "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/b465c9d672c55778e7701f795e2ce1fb.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Verified against the Constitution (Fifth Amendment) Act, 1955 primary text."
+    },
+    {
+      "claim_text": "संविधान (सातवाँ संशोधन) अधिनियम, 1956 द्वारा राज्यों के पुराने वर्गीकरण को हटाकर परंतुक से अनावश्यक शब्द हटाए गए।",
+      "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Supported by the constitutional amendment history and official comparative texts."
+    },
+    {
+      "claim_text": "बाबूलाल पराटे बनाम बंबई राज्य (1960) के मामले में सर्वोच्च न्यायालय ने स्पष्ट किया कि संसद द्वारा बाद में किए जाने वाले संशोधनों के लिए हर बार नया संदर्भ भेजना आवश्यक नहीं है।",
+      "source_url": "https://api.sci.gov.in/judgment/judis/325.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Directly supported by the headnote and text of the Supreme Court judgment in Babulal Parate v. State of Bombay."
+    },
+    {
+      "claim_text": "वर्ष 2000 में छत्तीसगढ़, उत्तराखंड, झारखंड और 2014 में तेलंगाना का गठन इसी अनुच्छेद के अंतर्गत हुआ।",
+      "source_url": "https://www.therepublicarchive.com/constitution/articles/3",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Well-established constitutional and legislative facts supported by official records."
+    }
+  ],
+  "verdict": "The episode is fully accurate, rigorous, and completely supported by official primary legal texts, constitutional amendment Acts, Supreme Court jurisprudence, and Constituent Assembly debates.",
+  "content_sha256": "55423a6f3e60e30d53feb0cf1ff2117c03c89c55936e99754c4820ec7a003637",
+  "article": "3",
+  "cycle": 1,
+  "created_at": "2026-12-26T06:27:55.853831+00:00"
+}

@@ -1,7 +1,10 @@
 import os
+import pathlib
 import unittest
 from unittest.mock import MagicMock, patch
 import z_image_base_pipeline as pipeline
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 class ModelRetryPolicyTests(unittest.TestCase):

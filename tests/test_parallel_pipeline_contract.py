@@ -77,7 +77,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertEqual(normalize("35वाँ संशोधन"), "पैंतीसवाँ संशोधन")
         self.assertEqual(normalize("अनुच्छेद 2A"), "अनुच्छेद दो ए")
         self.assertEqual(normalize("धारा 1–5"), "धारा एक से पाँच")
-        self.assertEqual(normalize("17/11/1949"), "सत्रह ग्यारह उन्नीस सौ उनचास")
+        self.assertEqual(normalize("17/11/1949"), "सत्रह नवंबर उन्नीस सौ उनचास")
         self.assertEqual(normalize("वर्ष २०२६"), "वर्ष दो हज़ार छब्बीस")
 
     def test_chatterbox_uses_normalized_tts_copy_without_mutating_article_text(self):

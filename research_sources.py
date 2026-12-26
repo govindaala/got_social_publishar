@@ -149,7 +149,7 @@ def extract_source_texts(results):
                     if "application/pdf" in content_type or final_url.lower().split("?")[0].endswith(".pdf"):
                         doc = fitz.open(stream=response.content, filetype="pdf")
                         text = "\n".join(page_obj.get_text("text", sort=True) for page_obj in doc)
-                        item["browser_text"] = re.sub(r"\x00", "", text)[:MAX_TEXT]
+                        item["browser_text"] = re.sub(r"\x00", "", text)
                         item["browser_status"] = "pdf_extracted" if item["browser_text"].strip() else "pdf_empty"
                         item["browser_page_count"] = len(doc)
                         doc.close()

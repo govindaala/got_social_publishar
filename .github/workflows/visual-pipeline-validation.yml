@@ -54,7 +54,7 @@ jobs:
           cells=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
           code='\n'.join(''.join(c.get('source',[])) for c in cells)
           ast.parse(code, filename=str(path))
-          required=['max_chars=120', "WhisperModel('medium'", 'speech_quality_passed', 'speech_match_score>=0.70']
+          required=['sentence_boundary_only', 'short_sentence_merging', "WhisperModel('medium'", 'speech_quality_passed', 'speech_match_score>=0.70']
           missing=[item for item in required if item not in code]
           if missing: raise SystemExit('Chatterbox safeguards missing: '+', '.join(missing))
           if 'minimum 200 words' in code or 'duration<45' in code:

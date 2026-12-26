@@ -558,7 +558,7 @@ def build_article_episode(history=None):
           "Write as long as needed for complete, clear understanding; explain every legal term in plain Hindi, use step-by-step examples and context, " +
           "and never omit important detail merely to make the episode shorter. If the Article needs multiple episodes, split by distinct learning objectives " +
           "and clearly state what remains for later episodes. Avoid padding and repetition; completeness and clarity determine length. "
-          "source_urls must be copied only from supplied records."
+          "source_urls must be copied only from supplied records. Every evidence_passages[].source_url MUST be copied verbatim from one of the supplied research results URLs; never invent, reconstruct, or substitute a different page URL or domain. Every URL used by an evidence passage MUST also appear in source_urls. If the exact supporting page is not present in the supplied research results, do not cite it: request a targeted research follow-up or use another supplied source that actually supports the claim. Do not cite a plausible page merely because its website exists."
           + "\\nPRIOR INDEPENDENT QA REJECTIONS (must correct; do not repeat): " + json.dumps(state.get("last_rejected_draft_issues", []), ensure_ascii=False)
           + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)
           + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)

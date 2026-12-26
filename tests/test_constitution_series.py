@@ -84,6 +84,19 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ):
             self.assertIn(marker, source)
 
+    def test_two_of_five_approved_evidence_passages_are_sufficient(self):
+        from constitution_series import _evidence_findings_approved
+
+        findings = [
+            {"index": 0, "approved": True, "status": "VERIFIED"},
+            {"index": 1, "approved": False, "status": "REJECTED"},
+            {"index": 2, "approved": True, "status": "VERIFIED"},
+            {"index": 3, "approved": False, "status": "REJECTED"},
+            {"index": 4, "approved": False, "status": "REJECTED"},
+        ]
+        self.assertTrue(_evidence_findings_approved(findings, 5))
+        self.assertFalse(_evidence_findings_approved(findings[:1], 5))
+
     def test_quote_matching_normalizes_whitespace_only(self):
         from constitution_series import _normalized_quote_text
         quote = "Article 2\nThe Parliament may by law admit"

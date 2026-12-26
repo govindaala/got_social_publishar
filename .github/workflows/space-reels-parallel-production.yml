@@ -589,8 +589,9 @@ jobs:
           caption=(str(script.get('caption','')).strip()+'\\n\\n'+' '.join(script.get('hashtags',[]))).strip()
           if not caption: raise RuntimeError('Script caption/hashtags are empty')
           part_number=int(script.get('part_number') or 1)
-          video_title=f"{str(script.get('title','')).strip()} — Part {part_number}"
-          if not video_title.strip(' —'): raise RuntimeError('Script title is empty')
+          raw_title=str(script.get('title','')).strip()
+          if not raw_title: raise RuntimeError('Script title is empty')
+          video_title=f"{raw_title} — Part {part_number}"
           from series_publication import record_publication
           # Idempotency guard: if Meta accepted an earlier attempt but the workflow
           # lost the response/ledger write, reuse that Page video instead of uploading twice.

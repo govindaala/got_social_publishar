@@ -5,38 +5,41 @@ import z_image_base_pipeline as pipeline
 
 
 class ModelRetryPolicyTests(unittest.TestCase):
-    def test_cycles_flash_three_times_then_lite_three_times_then_flash(self):
+    def test_exhausts_three_attempts_per_configured_model_without_infinite_cycles(self):
+        failed = MagicMock()
+        failed.models.generate_content.side_effect = RuntimeError("provider overloaded")
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
+             patch.object(pipeline, "_gemini_client", side_effect=[failed] * 6), \
+             patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()), \
+             patch.object(pipeline.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, "All configured model routes failed"):
+                pipeline._generate_json("test", "UNIT", "storyboard")
+        models = [call.kwargs["model"] for call in failed.models.generate_content.call_args_list]
+        self.assertEqual(models, ["gemini-3.5-flash"] * 3 + ["gemini-3.5-flash-lite"] * 3)
+        self.assertEqual(sleep.call_count, 5)
+
+    def test_switches_to_second_model_after_three_failures_on_first(self):
         failed = MagicMock()
         failed.models.generate_content.side_effect = RuntimeError("provider overloaded")
         succeeded = MagicMock()
         succeeded.models.generate_content.return_value.text = '{"ok": true}'
-        clients = [failed, failed, failed, failed, failed, failed, succeeded]
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
-             patch.object(pipeline, "_gemini_client", side_effect=clients):
-            value, model = pipeline._generate_json("test", "UNIT", "storyboard")
+             patch.object(pipeline, "_gemini_client", side_effect=[failed, failed, failed, succeeded]), \
+             patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()), \
+             patch.object(pipeline.time, "sleep"):
+            value, model = pipeline._generate_json("test", "FALLBACK", "storyboard")
         self.assertEqual(value, {"ok": True})
-        self.assertEqual(model, "gemini-3.5-flash")
-        self.assertEqual(failed.models.generate_content.call_count, 6)
+        self.assertEqual(model, "gemini-3.5-flash-lite")
+        self.assertEqual(failed.models.generate_content.call_count, 3)
         self.assertEqual(succeeded.models.generate_content.call_count, 1)
 
-    def test_permanent_http_error_does_not_blacklist_model(self):
-        client = MagicMock()
-        error = RuntimeError("unauthorized")
-        error.code = 401
-        success = MagicMock()
-        success.models.generate_content.return_value.text = '{"ok": true}'
-        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
-             patch.object(pipeline, "_gemini_client", side_effect=[client, client, client, client, client, client, success]):
-            client.models.generate_content.side_effect = error
-            value, model = pipeline._generate_json("test", "AUTH", "storyboard")
-        self.assertEqual(value, {"ok": True})
-        self.assertEqual(model, "gemini-3.5-flash")
-
-    def test_gemini_client_has_no_explicit_request_timeout(self):
+    def test_client_has_two_minute_timeout_and_no_hidden_sdk_retries(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
              patch.object(pipeline.genai, "Client") as client:
             pipeline._gemini_client()
-        self.assertEqual(client.call_args.kwargs, {"api_key": "test-key"})
+        options = client.call_args.kwargs["http_options"]
+        self.assertEqual(options.timeout, 120000)
+        self.assertEqual(options.retry_options.attempts, 1)
 
 
 class GeminiOnlyRoutingTests(unittest.TestCase):

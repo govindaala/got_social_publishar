@@ -58,13 +58,13 @@ Classify contested public issues as: final judicial finding; interim judicial or
 ## 5. Teaching method
 - Hindi in Devanagari, natural spoken style, with legal terms defined in plain Hindi.
 - Explain step by step: text → meaning of each clause → purpose/history → amendment effect → court interpretation → real-life application → limits/counterexamples.
-- One episode/Part has one clear learning objective. Split complex provisions into as many Parts as needed; no fixed Part count, word count, sentence count, or runtime. Continue an Article until its cumulative learning objectives and required coverage are complete.
+- One episode/Part has one clear learning objective. Split complex provisions into as many Parts as needed; no fixed episode count, no fixed Part count, word count, sentence count, or runtime. Continue an Article until its cumulative learning objectives and required coverage are complete.
 - Narration should sound like an engaging, thoughtful Hindi teacher and a well-written non-fiction/history book: coherent sequence, useful context, verified anecdotes, people and decisions where relevant, clear explanations and natural transitions. Curiosity is welcome; humour is optional. Never invent an anecdote to make a story more entertaining.
 - Do not pad, repeat, sensationalize, campaign, or use partisan satire. Do not compress away legally important detail.
 - Maintain a cumulative coverage matrix so later episodes fill missing dimensions instead of repeating completed material.
 
 ## 6. Independent QA and completion
-The independent reviewer must verify each material claim against the source bundle, every amendment finding, each case and its later treatment, each evidence passage, and the completeness matrix. It must return actionable defects and precise Exa follow-up searches. QA must fail closed for unsupported claims, missing evidence, unresolved material contradictions, or fabricated locators.
+The independent reviewer must verify each material claim against the source bundle, every amendment finding, each case and its later treatment, each evidence passage, and the completeness matrix. It must return actionable defects and precise Exa follow-up searches. QA must fail closed for unsupported claims, missing source support for material legal/factual claims, unresolved material contradictions, or fabricated locators. Missing screenshots alone are not a QA failure.
 An Article/provision is complete only when all required dimensions are covered cumulatively, all planned learning objectives/Parts are complete, each Part passes factual QA, and the publication ledger/state transition is consistent. A QA-approved Part that has not been published must be resumed, not silently skipped. A render or upload is not a publication; only a confirmed platform media ID counts as published.
 
 ## 7. Persistent state and recovery

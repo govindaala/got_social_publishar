@@ -152,24 +152,27 @@ def rank_pdf_page_candidates(page_texts, claim_text, exact_quote):
         quote_hits = quote_terms & page_terms
         claim_coverage = len(claim_hits) / max(1, len(claim_terms))
         quote_coverage = len(quote_hits) / max(1, len(quote_terms))
-        # Claim language is weighted more heavily than the writer's proposed quotation.
-        score = (0.70 * claim_coverage) + (0.30 * quote_coverage)
+        # Hindi narration and English primary sources may use different languages.
+        # Use the stronger of claim/quote coverage while retaining both diagnostics.
+        score = (0.70 * max(claim_coverage, quote_coverage)
+                 + 0.30 * min(claim_coverage, quote_coverage))
         matched = claim_hits | quote_hits
         ranked.append({
             "page_index": page_index, "score": round(score, 4),
             "claim_coverage": round(claim_coverage, 4),
             "quote_coverage": round(quote_coverage, 4),
             "matched_terms": sorted(matched),
-            "claim_terms_matched": len(claim_hits)
+            "claim_terms_matched": len(claim_hits),
+            "total_matched_terms": len(matched)
         })
     ranked.sort(key=lambda x: (-x["score"], -x["claim_coverage"], x["page_index"]))
     # Require multiple claim-specific terms and meaningful page overlap. A topic-only
     # coincidence must not be presented as a supporting source passage.
-    minimum_claim_hits = 1 if len(claim_terms) <= 2 else 2
+    minimum_matched_terms = 1 if len(claim_terms | quote_terms) <= 2 else 3
     return [x for x in ranked
-            if x["claim_terms_matched"] >= minimum_claim_hits
-            and x["claim_coverage"] >= 0.30
-            and x["score"] >= 0.28]
+            if x["total_matched_terms"] >= minimum_matched_terms
+            and max(x["claim_coverage"], x["quote_coverage"]) >= 0.60
+            and x["score"] >= 0.45]
 
 def capture_evidence_passages(passages, output_dir):
     """Capture usable source evidence; tolerate individual quote/source misses and require a small verified subset."""
@@ -392,7 +395,11 @@ def capture_evidence_passages(passages, output_dir):
         canvas.save(path, format="PNG", optimize=True)
         assets.append({
             "file": str(path), "media_type": "image", "title": title,
-            "description": f"Verified highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}",
+            "description": (
+                f"Claim-aligned source-page candidate; semantic QA required for claim: {_norm(item['claim_text'])[:260]}"
+                if match_mode == "claim_aligned_candidate"
+                else f"Exact highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}"
+            ),
             "url": final_url, "requested_url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
             "evidence_index": index, "claim_text": item["claim_text"],
             "exact_quote": item["exact_quote"], "locator": locator_label,

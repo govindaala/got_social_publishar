@@ -134,6 +134,26 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("source_evidence.json", workflow)
         self.assertIn("validate_evidence_asset_subset", workflow)
 
+    def test_flux_prompts_are_generated_only_after_media_search_for_uncovered_shots(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        storyboard = workflow.index("p.build(phase='storyboard')")
+        media_search = workflow.index("p.collect_media_for_scenes(script,research)")
+        deferred_prompts = workflow.index("prompt_builder.build(phase='flux',target_keys=missing_keys)")
+        self.assertLess(storyboard, media_search)
+        self.assertLess(media_search, deferred_prompts)
+        self.assertIn("if needed:", workflow[deferred_prompts-500:deferred_prompts+200])
+        self.assertIn("FLUX_PROMPT_GENERATION_SKIPPED: source media covers every planned shot", workflow)
+        self.assertIn("STORYBOARD_PREFLIGHT_PASS: no FLUX prompts generated before source-media search", workflow)
+
+        source = (ROOT / "z_image_full_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn('def build(phase="full", target_keys=None):', source)
+        self.assertIn("FLUX_PROMPT_SCOPE_ONLY_UNCOVERED_SHOTS", source)
+        self.assertIn('if (no, str(shot.get("shot_id") or "")) not in lookup:', source)
+        self.assertIn('if not shot.get("image_prompt"):', source)
+        self.assertIn("FLUX_PROMPTS_READY_FOR_UNCOVERED_SHOTS", source)
+        self.assertIn("FLUX_PROMPT_INDEPENDENT_REVIEW", source)
+        self.assertIn("FLUX_PROMPT_REVISION", source)
+
     def test_image_filter_rejects_logos_ads_unlabelled_and_off_topic_previews(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         tree = ast.parse(source)

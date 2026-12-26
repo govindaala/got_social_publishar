@@ -103,14 +103,14 @@ jobs:
           python - <<'PY'
           import json,pathlib
           import z_image_full_pipeline as p
-          package=json.loads(p.build().read_text(encoding='utf-8'))
+          package=json.loads(p.build(phase='storyboard').read_text(encoding='utf-8'))
           jobs=package.get('jobs',[])
           if not jobs: raise SystemExit('No storyboard shots')
           if len({(x['scene_no'],x['shot_id']) for x in jobs})!=len(jobs): raise SystemExit('Duplicate scene/shot IDs')
-          if any(len(x.get('image_prompt',''))<300 for x in jobs): raise SystemExit('FLUX prompt is too short for reliable rendering')
           if any(len(str(x.get('script_text','')).strip())<20 for x in jobs): raise SystemExit('A storyboard shot is not linked to a meaningful narration segment')
           if any(len(str(x.get('visual_description','')).strip())<20 for x in jobs): raise SystemExit('A storyboard shot is missing its visual intent')
-          if any(not str(x.get('image_prompt','')).strip() for x in jobs): raise SystemExit('A storyboard shot has no FLUX prompt')
+          if any(str(x.get('image_prompt','')).strip() for x in jobs): raise SystemExit('Storyboard phase must not generate FLUX prompts before source-media search')
+          print('STORYBOARD_PREFLIGHT_PASS: no FLUX prompts generated before source-media search',flush=True)
           script=package['script']
           script['visual_plan']=package['visual_plan']
           if not str(script.get('narration','')).strip(): raise SystemExit('Narration is empty')
@@ -139,6 +139,7 @@ jobs:
           python - <<'PY'
           import json,pathlib,shutil,os
           import z_image_base_pipeline as p
+          import z_image_full_pipeline as prompt_builder
           root=pathlib.Path('parallel_input')
           package=json.loads((root/'production_input.json').read_text(encoding='utf-8'))
           script=package['script']; research=package.get('research',{})
@@ -183,9 +184,22 @@ jobs:
                         'best_source_match=',round(best_score,3),'threshold=0.30',
                         'visual_purpose=',shot.get('visual_purpose','unspecified'),flush=True)
           (root/'source_media.json').write_text(json.dumps(copied,ensure_ascii=False,indent=2),encoding='utf-8')
-          fallback=dict(package); fallback['jobs']=missing
-          (root/'flux_production_input.json').write_text(json.dumps(fallback,ensure_ascii=False,indent=2),encoding='utf-8')
           needed=bool(missing)
+          if needed:
+              missing_keys=[(int(job['scene_no']),str(job['shot_id'])) for job in missing]
+              flux_path=prompt_builder.build(phase='flux',target_keys=missing_keys)
+              fallback=json.loads(pathlib.Path(flux_path).read_text(encoding='utf-8'))
+              expected=set(missing_keys)
+              actual={(int(job['scene_no']),str(job['shot_id'])) for job in fallback.get('jobs',[])}
+              if actual!=expected:
+                  raise SystemExit('FLUX prompt output IDs do not exactly match uncovered shots')
+              if any(len(str(job.get('image_prompt','')))<300 for job in fallback.get('jobs',[])):
+                  raise SystemExit('A missing-shot FLUX prompt failed the existing 300-character readiness gate')
+              print('FLUX_PROMPTS_CREATED_AFTER_MEDIA_SEARCH:',len(fallback['jobs']),flush=True)
+          else:
+              fallback=dict(package); fallback['jobs']=[]
+              print('FLUX_PROMPT_GENERATION_SKIPPED: source media covers every planned shot',flush=True)
+          (root/'flux_production_input.json').write_text(json.dumps(fallback,ensure_ascii=False,indent=2),encoding='utf-8')
           with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as output:
               output.write('flux_needed='+('true' if needed else 'false')+'\n')
           print('SOURCE_MEDIA_SEMANTIC_COVERAGE: downloaded_assets=',len(copied),'planned_shots=',len(jobs),

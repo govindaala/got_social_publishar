@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Evidence-first, sequential Constitution of India learning-series research and script stages."""
 from __future__ import annotations
-import base64, json, os, time, re, hashlib
+import base64, json, os, time, re, hashlib, unicodedata
 from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from pathlib import Path
@@ -81,27 +81,67 @@ def exa_search(query, cycle):
     raise RuntimeError("Exa failed after three attempts for query: " + query[:180]) from last
 
 def _normalized_quote_text(value):
-    """Normalize whitespace only; preserve every word, punctuation mark and order."""
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+    """Normalize extraction artifacts without changing words, punctuation or order."""
+    text = unicodedata.normalize("NFC", str(value or ""))
+    text = text.replace("\u00a0", " ").replace("\u00ad", "")
+    text = re.sub(r"[\u200b-\u200f\ufeff]", "", text)
+    # PDF extractors sometimes break a hyphenated word across printed lines.
+    text = re.sub(r"(?<=[A-Za-z])[-‐]\s*\n\s*(?=[A-Za-z])", "", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _source_text_candidates(item):
-    """Return every independently retrieved text version; browser extraction may be partial."""
+    """Return each independently retrieved text version; browser extraction may be partial."""
     candidates = []
     for key in ("browser_text", "text"):
         value = str(item.get(key) or "")
-        if value and value not in candidates:
-            candidates.append(value)
+        if value and all(value != existing[1] for existing in candidates):
+            candidates.append((key, value))
     return candidates
 
 
-def _quote_matches_source(item, quote):
+def _quote_match_diagnostics(item, quote):
     normalized_quote = _normalized_quote_text(quote)
+    candidates = _source_text_candidates(item)
     if len(normalized_quote) < 35:
-        return False
-    return any(normalized_quote in _normalized_quote_text(text)
-               for text in _source_text_candidates(item))
+        return {"matched": False, "reason": "quote_too_short", "source_versions": []}
+    versions = []
+    best_ratio = 0.0
+    matched_field = None
+    for key, source in candidates:
+        normalized_source = _normalized_quote_text(source)
+        matched = normalized_quote in normalized_source
+        longest = SequenceMatcher(None, normalized_quote, normalized_source, autojunk=False).find_longest_match() if normalized_source else None
+        ratio = (longest.size / len(normalized_quote)) if longest and normalized_quote else 0.0
+        best_ratio = max(best_ratio, ratio)
+        versions.append({"field": key, "characters": len(source), "matched": matched})
+        if matched:
+            matched_field = key
+    return {"matched": matched_field is not None, "matched_field": matched_field,
+            "best_similarity": round(best_ratio, 3), "source_versions": versions,
+            "reason": "exact_after_extraction_normalization" if matched_field else "not_found_in_retrieved_text"}
 
+
+def _quote_matches_source(item, quote):
+    return _quote_match_diagnostics(item, quote)["matched"]
+
+
+def _log_draft_evidence_diagnostics(draft, research, stage):
+    records = {x.get("url"): x for x in research.get("results", []) if isinstance(x, dict)}
+    passages = draft.get("evidence_passages", []) if isinstance(draft, dict) else []
+    for index, passage in enumerate(passages if isinstance(passages, list) else [], 1):
+        if not isinstance(passage, dict):
+            continue
+        url = passage.get("source_url", "")
+        record = records.get(url, {})
+        diagnostic = _quote_match_diagnostics(record, passage.get("exact_quote", ""))
+        print("CONSTITUTION_QUOTE_DIAGNOSTIC:", json.dumps({
+            "stage": stage, "passage_index": index, "source_title": passage.get("source_title", ""),
+            "source_url": url, "exact_quote": passage.get("exact_quote", ""),
+            "locator_type": passage.get("locator_type", ""), "locator": passage.get("locator", ""),
+            "retrieval_status": record.get("browser_status", "unknown"),
+            "diagnostic": diagnostic
+        }, ensure_ascii=False), flush=True)
 
 
 def _content_hash(value):
@@ -130,8 +170,17 @@ def _validate_episode_draft(draft, research):
             raise ValueError(f"Evidence passage {index} missing: {', '.join(missing)}")
         if item["source_url"] not in records or item["source_url"] not in draft["source_urls"]:
             raise ValueError(f"Evidence passage {index} cites a URL outside the verified source register.")
-        if not _quote_matches_source(records[item["source_url"]], item["exact_quote"]):
-            raise ValueError(f"Evidence passage {index} quote is not verbatim in the retrieved source.")
+        quote_diagnostic = _quote_match_diagnostics(records[item["source_url"]], item["exact_quote"])
+        if not quote_diagnostic["matched"]:
+            print("CONSTITUTION_QUOTE_VALIDATION_FAILED:", json.dumps({
+                "passage_index": index, "source_title": item["source_title"],
+                "source_url": item["source_url"], "exact_quote": item["exact_quote"],
+                "diagnostic": quote_diagnostic
+            }, ensure_ascii=False), flush=True)
+            raise ValueError(
+                f"Evidence passage {index} quote not found in retrieved text for "
+                f"{item['source_title']} ({item['source_url']}); diagnostic={quote_diagnostic}"
+            )
         if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
             raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
     return draft
@@ -449,6 +498,12 @@ def build_article_episode(history=None):
           + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)
           + "\\nVERIFIED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
         draft, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_WRITER", task="narration")
+        # Preserve the raw response before validation so failures remain diagnosable.
+        base.save_checkpoint(f"constitution_article_{article}_writer_raw", {
+            "article": article, "model_used": model, "draft": draft,
+            "research_source_count": len(research.get("results", []))
+        })
+        _log_draft_evidence_diagnostics(draft, research, "initial_writer")
         draft = _validate_episode_draft(draft, research)
         draft["model_used"] = model
         base.save_checkpoint(f"constitution_article_{article}_episode", draft)
@@ -504,6 +559,11 @@ def build_article_episode(history=None):
         correction, correction_model = base._generate_json(correction_prompt, "CONSTITUTION_ARTICLE_WRITER_CORRECTION", task="narration")
         corrected = correction.get("corrected_episode") if isinstance(correction, dict) else None
         response_note = correction.get("writer_response") if isinstance(correction, dict) else None
+        base.save_checkpoint(f"constitution_article_{article}_writer_correction_raw_{qa_cycle:02d}", {
+            "article": article, "model_used": correction_model,
+            "correction": correction, "research_source_count": len(research.get("results", []))
+        })
+        _log_draft_evidence_diagnostics(corrected, research, f"correction_{qa_cycle:02d}")
         if not isinstance(corrected, dict) or not isinstance(response_note, dict) or not isinstance(response_note.get("items"), list):
             raise ValueError("Writer must return complete corrected_episode and separate structured writer_response memo.")
         corrected = _validate_episode_draft(corrected, research)

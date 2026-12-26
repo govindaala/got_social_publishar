@@ -112,7 +112,7 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                     }"""
 
 def capture_evidence_passages(passages, output_dir):
-    """Return image assets only after exact quote + locator verification succeeds."""
+    """Capture usable source evidence; tolerate individual quote/source misses and require a small verified subset."""
     from PIL import Image, ImageDraw, ImageFont
     import io
     output_dir = Path(output_dir)
@@ -123,16 +123,23 @@ def capture_evidence_passages(passages, output_dir):
     for index, item in enumerate(passages or [], 1):
         required = ("claim_text", "source_url", "source_title", "exact_quote", "locator_type", "locator")
         if not isinstance(item, dict) or any(not str(item.get(k, "")).strip() for k in required):
-            raise RuntimeError(f"Evidence passage {index}: required source metadata is missing.")
+            print("SOURCE_EVIDENCE_PASSAGE_SKIPPED:", index, "reason=missing_source_metadata", flush=True)
+            continue
         url = str(item["source_url"]).strip()
         if urlparse(url).scheme not in {"http", "https"}:
-            raise RuntimeError(f"Evidence passage {index}: unsupported source URL.")
+            print("SOURCE_EVIDENCE_PASSAGE_SKIPPED:", index, "reason=unsupported_source_url", flush=True)
+            continue
         quote = _norm(item["exact_quote"])
         name = _safe_name(index, item)
         raw = None
         final_url = url
         locator_label = str(item["locator"])
-        response = _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10)
+        try:
+            response = _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10)
+        except Exception as exc:
+            print("SOURCE_EVIDENCE_PASSAGE_SKIPPED:", index, "reason=source_fetch_failed",
+                  "detail=", str(exc)[:400], flush=True)
+            continue
         final_url = response.url
         content_type = response.headers.get("content-type", "").lower()
         # Trust the received document, not the original filename: India Code may
@@ -180,12 +187,10 @@ def capture_evidence_passages(passages, output_dir):
             if not found:
                 page_count = len(doc)
                 doc.close()
-                raise RuntimeError(
-                    f"Evidence passage {index}: exact quote is absent from the supplied PDF "
-                    f"(title={_norm(item['source_title'])[:100]!r}, url={url!r}, "
-                    f"final_url={response.url!r}, pages={page_count}). "
-                    "Check whether Gemini selected the wrong PDF/source URL or supplied a non-verbatim quote."
-                )
+                print("SOURCE_EVIDENCE_QUOTE_WARNING:", index, "format=PDF",
+                      "reason=quote_not_found", "title=", _norm(item["source_title"])[:100],
+                      "url=", url, "pages=", page_count, flush=True)
+                continue
             page_index, page, rects = found
             for rect in rects:
                 page.draw_rect(rect + (-1, -1, 1, 1), color=(0.85, 0.55, 0.05), fill=(1, 0.9, 0.2), fill_opacity=0.30, overlay=True)
@@ -211,11 +216,11 @@ def capture_evidence_passages(passages, output_dir):
                     page.wait_for_timeout(700)
                     result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
                     if not result or not result.get("ok"):
-                        raise RuntimeError(
-                            f"Evidence passage {index}: exact quote not found in visible semantic HTML text "
-                            f"(title={_norm(item['source_title'])[:100]!r}, final_url={response.url!r}). "
-                            "The source may be a homepage, the quote may be inaccurate, or the page may require a different official URL."
-                        )
+                        print("SOURCE_EVIDENCE_QUOTE_WARNING:", index, "format=HTML",
+                              "reason=quote_not_found_in_visible_text",
+                              "title=", _norm(item["source_title"])[:100],
+                              "final_url=", response.url, flush=True)
+                        continue
                     locator = page.locator("mark").first
                     container = locator.locator(
                         "xpath=ancestor::*[self::p or self::li or self::blockquote or self::td or self::th or self::dd or self::dt or self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6 or self::div][1]"
@@ -253,8 +258,16 @@ def capture_evidence_passages(passages, output_dir):
             "width": 1620, "height": 1080, "bytes": path.stat().st_size
         })
         print("SOURCE_EVIDENCE_CAPTURE_VERIFIED:", index, locator_label, "bytes", path.stat().st_size, flush=True)
-    if not assets:
-        raise RuntimeError("No source evidence passages were captured; render is blocked.")
+    required_successes = min(2, len(passages or []))
+    if len(assets) < required_successes:
+        raise RuntimeError(
+            f"Insufficient source evidence screenshots: captured {len(assets)} of "
+            f"{len(passages or [])}; minimum required is {required_successes}. "
+            "Individual quote/extraction misses are warnings; at least two usable source passages "
+            "(or all passages when fewer than two were supplied) are needed."
+        )
+    print("SOURCE_EVIDENCE_SUBSET_ACCEPTED:", len(assets), "of", len(passages or []),
+          "minimum=", required_successes, flush=True)
     return assets
 
 

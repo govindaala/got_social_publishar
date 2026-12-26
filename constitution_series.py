@@ -111,7 +111,8 @@ def _quote_match_diagnostics(item, quote):
     for key, source in candidates:
         normalized_source = _normalized_quote_text(source)
         matched = normalized_quote in normalized_source
-        ratio = SequenceMatcher(None, normalized_quote, normalized_source).ratio() if normalized_source else 0.0
+        longest = SequenceMatcher(None, normalized_quote, normalized_source, autojunk=False).find_longest_match() if normalized_source else None
+        ratio = (longest.size / len(normalized_quote)) if longest and normalized_quote else 0.0
         best_ratio = max(best_ratio, ratio)
         versions.append({"field": key, "characters": len(source), "matched": matched})
         if matched:

@@ -83,11 +83,11 @@ def exa_search(query, cycle):
 def _normalized_quote_text(value):
     """Normalize extraction artifacts without changing words, punctuation or order."""
     text = unicodedata.normalize("NFC", str(value or ""))
-    text = text.replace("\\u00a0", " ").replace("\\u00ad", "")
-    text = re.sub("[\\u200b-\\u200f\\ufeff]", "", text)
+    text = text.replace("\u00a0", " ").replace("\u00ad", "")
+    text = re.sub(r"[\u200b-\u200f\ufeff]", "", text)
     # PDF extractors sometimes break a hyphenated word across printed lines.
-    text = re.sub(r"(?<=[A-Za-z])[-‐]\\s*\\n\\s*(?=[A-Za-z])", "", text)
-    return re.sub(r"\\s+", " ", text).strip()
+    text = re.sub(r"(?<=[A-Za-z])[-‐]\s*\n\s*(?=[A-Za-z])", "", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _source_text_candidates(item):

@@ -383,7 +383,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
 
     def test_chatterbox_chunker_merges_short_sentences_without_splitting(self):
         notebook = json.loads((ROOT / "notebooks/chatterbox_hindi_voice_only.ipynb").read_text(encoding="utf-8"))
-        code = "\\n".join("".join(cell.get("source", [])) for cell in notebook["cells"])
+        code = "".join(next(cell.get("source", []) for cell in notebook["cells"] if cell.get("cell_type") == "code" and "split_text_for_chatterbox" in "".join(cell.get("source", []))))
         tree = ast.parse(code)
         function = next(node for node in tree.body
                         if isinstance(node, ast.FunctionDef) and node.name == "split_text_for_chatterbox")

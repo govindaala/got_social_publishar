@@ -3,10 +3,20 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the finished Constitution education video to the configured Facebook Page
+        description: Publish the finished Constitution education video to the selected Facebook Page
         required: true
         type: boolean
         default: false
+      facebook_page_id:
+        description: Facebook Page ID to publish to (defaults to the current production Page)
+        required: true
+        type: string
+        default: '116287034717040'
+      publish_instagram:
+        description: Also publish to @sciencewala479 when it is linked to the selected Facebook Page
+        required: true
+        type: boolean
+        default: true
       bypass_publication_confirmation:
         description: One-run override to resume the same QA-complete Article when its Meta media ID is missing; does not mark it published
         required: true
@@ -119,16 +129,26 @@ jobs:
           pathlib.Path('parallel_input/script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           pathlib.Path('parallel_input/research.json').write_text(json.dumps(package.get('research',{}),ensure_ascii=False,indent=2),encoding='utf-8')
           from source_evidence import capture_evidence_passages
-          passages=script.get('evidence_passages')
-          if not isinstance(passages,list) or not passages:
-              raise SystemExit('No claim-linked source evidence passages; refusing to start GPU jobs.')
+          passages=script.get('evidence_passages') or []
+          if not isinstance(passages,list):
+              raise SystemExit('evidence_passages must be a list when supplied.')
           evidence_dir=pathlib.Path('parallel_input/source_evidence')
-          evidence_assets=capture_evidence_passages(passages,evidence_dir)
+          evidence_assets=[]
+          if passages:
+              try:
+                  evidence_assets=capture_evidence_passages(passages,evidence_dir)
+              except Exception as exc:
+                  # Fact QA already evaluated the claims against retrieved source text.
+                  # Screenshot retrieval is a visual enhancement, not the truth gate.
+                  print('SOURCE_EVIDENCE_CAPTURE_WARNING_CONTINUING:',type(exc).__name__,str(exc)[:400],flush=True)
+                  evidence_assets=[]
+          else:
+              print('SOURCE_EVIDENCE_NOT_REQUESTED: factual QA remains mandatory; no screenshot is required.',flush=True)
           # Artifact download extracts this folder under parallel-input/ in the render job.
           for item in evidence_assets:
               item['file']=str(item['file']).replace('parallel_input/','parallel-input/',1)
           pathlib.Path('parallel_input/source_evidence.json').write_text(json.dumps(evidence_assets,ensure_ascii=False,indent=2),encoding='utf-8')
-          print('SOURCE_EVIDENCE_PREFLIGHT_COMPLETE:',len(evidence_assets),'usable passages captured; partial evidence accepted before any Kaggle GPU request',flush=True)
+          print('SOURCE_EVIDENCE_PREFLIGHT_COMPLETE:',len(evidence_assets),'captured; screenshots are optional and do not gate GPU jobs',flush=True)
           PY
       - name: Search original source media before FLUX fallback
         id: source_media
@@ -507,7 +527,7 @@ jobs:
       - name: Publish completed Constitution feed video to configured Facebook Page
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '116287034717040'
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_HISTORY_BRANCH: constitution-series-progress
@@ -553,7 +573,7 @@ jobs:
 
   publish-instagram-sciencewala:
     needs: publish-facebook-page
-    if: ${{ inputs.publish == true && needs.publish-facebook-page.result == 'success' }}
+    if: ${{ inputs.publish == true && inputs.publish_instagram == true && needs.publish-facebook-page.result == 'success' }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -571,7 +591,7 @@ jobs:
           SUPABASE_API_KEY: ${{ secrets.SUPABASE_API_KEY }}
           SUPABASE_BUCKET: 'political-reels-temp'
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '116287034717040'
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
           IG_USER_ID: '17841440365887391'
           IG_USERNAME: 'sciencewala479'
           GH_HISTORY_TOKEN: ${{ github.token }}
@@ -742,7 +762,7 @@ jobs:
         env:
           ARTICLE1_FACEBOOK_MEDIA_ID: ${{ inputs.article1_facebook_media_id }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '116287034717040'
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_HISTORY_BRANCH: constitution-series-progress

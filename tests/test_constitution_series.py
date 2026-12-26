@@ -95,9 +95,9 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
     def test_quote_normalization_handles_unicode_and_pdf_line_wrap_artifacts(self):
         from constitution_series import _normalized_quote_text, _quote_matches_source
         quote = "The Parliament may by law admit into the Union, or establish, new States"
-        source = "The Parliament may by law admit into the Union, or establish, new\\u00a0States"
+        source = "The Parliament may by law admit into the Union, or establish, new\u00a0States"
         self.assertTrue(_quote_matches_source({"text": source}, quote))
-        wrapped = "The Parliament may by law admit into the Union, or establish, new\\nStates"
+        wrapped = "The Parliament may by law admit into the Union, or establish, new\nStates"
         self.assertEqual(_normalized_quote_text(wrapped), _normalized_quote_text(quote))
 
     def test_quote_diagnostics_identify_source_field_and_failure(self):

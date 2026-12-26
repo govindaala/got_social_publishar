@@ -1,0 +1,105 @@
+{
+  "approved": true,
+  "issues": [],
+  "unsupported_claims": [],
+  "corrections_required": [],
+  "evidence_passage_findings": [
+    {
+      "index": 0,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Exact text of Article 2 is verified against official India Code and Legislative Department primary texts."
+    },
+    {
+      "index": 1,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Draft Article 2 deliberation and adoption on 17 November 1948 is fully verified against official Constituent Assembly Debates records (Volume VII)."
+    },
+    {
+      "index": 2,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Insertion of Article 2A and the Tenth Schedule by the Constitution (Thirty-fifth Amendment) Act, 1974 is verified against official legislative texts."
+    },
+    {
+      "index": 3,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Admission of Sikkim as the 22nd State and omission of Article 2A/Tenth Schedule by the Constitution (Thirty-sixth Amendment) Act, 1975 is verified against official records."
+    },
+    {
+      "index": 4,
+      "approved": true,
+      "status": "VERIFIED",
+      "concise_notes": "Supreme Court holding in R.C. Poudyal v. Union of India (1993) regarding constitutional limitations on Article 2 power is verified against the official judgment."
+    }
+  ],
+  "semantic_claim_findings": [
+    {
+      "claim_text": "अनुच्छेद 2 का शीर्षक 'नए राज्यों का प्रवेश या स्थापना' है और संसद विधि द्वारा ऐसे निबंधनों और शर्तों पर जो उसे ठीक लगें, नए राज्यों का प्रवेश या स्थापना कर सकेगी।",
+      "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Matches verbatim primary legal text of Article 2 of the Constitution of India."
+    },
+    {
+      "claim_text": "संविधान सभा ने 17 नवंबर 1948 को वॉल्यूम VII के तहत 'ड्राफ्ट अनुच्छेद 2' पर विचार किया और इसे स्वीकार किया।",
+      "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume7_18_November1948_4e18e448f9.pdf?updated_at=2022-09-15T06%3A41%3A42.136Z",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Verified against official Constituent Assembly Debates Volume VII (17 November 1948)."
+    },
+    {
+      "claim_text": "संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 (w.e.f. 1 मार्च 1975) द्वारा अनुच्छेद 2A और दसवीं अनुसूची जोड़ी गई, जिससे सिक्किम भारत का सहबद्ध राज्य बना।",
+      "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Directly supported by Section 2 and Section 5 of the Constitution (Thirty-fifth Amendment) Act, 1974."
+    },
+    {
+      "claim_text": "संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 (w.e.f. 26 अप्रैल 1975) के माध्यम से सिक्किम को भारतीय संघ का 22वाँ पूर्ण राज्य बनाया गया, अनुच्छेद 2A व दसवीं अनुसूची को निरस्त किया गया तथा अनुच्छेद 371F जोड़ा गया।",
+      "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Verified against the text of the Constitution (Thirty-sixth Amendment) Act, 1975."
+    },
+    {
+      "claim_text": "आर.सी. पौड्याल बनाम भारत संघ (1993) के मामले में सुप्रीम कोर्ट ने स्पष्ट किया कि अनुच्छेद 2 के तहत संसद की शक्ति असीमित नहीं है और यह संविधान के बुनियादी सिद्धांतों के अधीन है।",
+      "source_url": "https://api.sci.gov.in/jonew/judis/12205.pdf",
+      "status": "SUPPORTED",
+      "meaning_match": true,
+      "actor_match": true,
+      "action_match": true,
+      "target_match": true,
+      "date_number_match": true,
+      "negation_causation_match": true,
+      "concise_reason": "Fully supported by the constitutional bench ruling in R.C. Poudyal v. Union of India (1993 SCR (1) 891)."
+    }
+  ],
+  "verdict": "The Hindi episode and article on Article 2 of the Constitution of India are exceptionally accurate, well-structured, and fully supported by primary governmental texts, Constituent Assembly debates, constitutional amendment acts, and Supreme Court jurisprudence. All factual, legal, and historical assertions are verified without error.",
+  "content_sha256": "831e872471264f7f940427cae92c2c99e2c973d4a99c4f367565a593793c6d22",
+  "article": "2",
+  "cycle": 1,
+  "created_at": "2026-12-26T01:56:04.240006+00:00"
+}

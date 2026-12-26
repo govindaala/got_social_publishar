@@ -128,7 +128,7 @@ jobs:
           for item in evidence_assets:
               item['file']=str(item['file']).replace('parallel_input/','parallel-input/',1)
           pathlib.Path('parallel_input/source_evidence.json').write_text(json.dumps(evidence_assets,ensure_ascii=False,indent=2),encoding='utf-8')
-          print('SOURCE_EVIDENCE_PREFLIGHT_COMPLETE:',len(evidence_assets),'passages captured before any Kaggle GPU request',flush=True)
+          print('SOURCE_EVIDENCE_PREFLIGHT_COMPLETE:',len(evidence_assets),'usable passages captured; partial evidence accepted before any Kaggle GPU request',flush=True)
           PY
       - name: Search original source media before FLUX fallback
         id: source_media

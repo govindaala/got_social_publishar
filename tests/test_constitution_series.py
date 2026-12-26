@@ -223,5 +223,35 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn('CONSTITUTION_BYPASS_PUBLICATION_CONFIRMATION: ${{ inputs.bypass_publication_confirmation }}', workflow)
         self.assertIn('default: false', workflow[workflow.index('bypass_publication_confirmation:'):workflow.index('reconcile_article1:')])
 
+
+    def test_historical_events_are_separated_from_law_and_court_holdings(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        for marker in (
+            "CRITICAL DOMAIN SEPARATION", "historical_event", "court_holding",
+            "operative_law", "original Constituent Assembly Debates",
+            "two independent reputable historical/news/academic",
+            "Do not demand a court judgment for a historical event",
+        ):
+            self.assertIn(marker, source)
+
+    def test_unmatched_quote_is_sent_to_independent_qa_before_hard_gate(self):
+        from constitution_series import _validate_episode_draft
+        draft = {
+            "topic": "Historical fact", "title": "Test", "narration": "A historical event happened.",
+            "caption": "Test", "learning_objective": "Understand the event",
+            "source_urls": ["https://example.org/history"],
+            "evidence_passages": [{
+                "claim_type": "historical_event", "claim_text": "A historical event happened.",
+                "source_url": "https://example.org/history", "source_title": "Archive",
+                "exact_quote": "This sentence is not present in the extracted source text, but is long enough.",
+                "locator_type": "html_heading_or_paragraph", "locator": "Section 1",
+                "screenshot_instruction": "Capture the cited paragraph."
+            }]
+        }
+        research = {"results": [{"url": "https://example.org/history", "text": "Different historical source text."}]}
+        self.assertEqual(_validate_episode_draft(draft, research, strict_quotes=False)["topic"], "Historical fact")
+        with self.assertRaises(ValueError):
+            _validate_episode_draft(draft, research, strict_quotes=True)
+
 if __name__ == "__main__":
     unittest.main()

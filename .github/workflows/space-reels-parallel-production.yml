@@ -93,6 +93,31 @@ jobs:
           registry=p.load_registry()
           print('VERIFIED_PROVISION_REGISTRY_READY:',len(registry['sequence']),registry['source']['edition_as_on'])
           PY
+      - name: Validate selected Facebook Page before research and any Kaggle GPU request
+        if: ${{ inputs.publish == true }}
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,requests
+          token=os.environ.get("FB_TOKEN","").strip()
+          page=os.environ.get("FB_PAGE_ID","").strip()
+          if not token: raise SystemExit("FB_TOKEN missing; refusing to spend GPU quota for an unpublishable run.")
+          response=requests.get("https://graph.facebook.com/v27.0/me/accounts",
+              params={"fields":"id,name,access_token,tasks","limit":100,"access_token":token},
+              timeout=(20,60))
+          if not response.ok: raise SystemExit("Meta Page preflight failed: "+response.text[:1200])
+          matches=[x for x in response.json().get("data",[]) if str(x.get("id"))==page]
+          if len(matches)!=1: raise SystemExit(f"Selected Facebook Page {page} is not uniquely accessible; refusing to start research/GPU jobs.")
+          target=matches[0]
+          if not str(target.get("access_token","")).strip(): raise SystemExit("Meta did not return a Page Access Token.")
+          tasks=target.get("tasks") or []
+          if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
+              raise SystemExit("Selected Page lacks CREATE_CONTENT/MANAGE permission: "+str(tasks))
+          print("FACEBOOK_PAGE_PREFLIGHT_PASS:",target.get("name"),page,"GPU jobs may proceed.",flush=True)
+          PY
       - name: Research next Constitution provision from publication-ledger sequence with iterative Exa follow-ups and independent legal QA
         env:
           EXA_AI: ${{ secrets.EXA_AI }}

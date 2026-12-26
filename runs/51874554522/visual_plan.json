@@ -1,0 +1,496 @@
+{
+  "topic": "भारतीय संविधान का अनुच्छेद 2",
+  "title": "भारत का संविधान: अनुच्छेद 2 की संपूर्ण व्याख्या",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "नमस्ते साथियों! भारतीय संविधान की इस शिक्षण श्रृंखला में आपका स्वागत है। आज हम चर्चा करेंगे भारतीय संविधान के भाग 1 के अंतर्गत आने वाले अत्यंत महत्वपूर्ण अनुच्छेद 2 पर, जो भारत संघ में नए राज्यों के प्रवेश या उनकी स्थापना की शक्ति संसद को प्रदान करता है।",
+      "shots": [
+        {
+          "shot_id": "s1_sh1",
+          "script_text": "नमस्ते साथियों! भारतीय संविधान की इस शिक्षण श्रृंखला में आपका स्वागत है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Clean isometric 3D educational composition showing a symbolic Indian Constitution book open with a rising sun and law scales.",
+          "search_queries": [
+            "indian constitution book icon",
+            "legal education 3d illustration"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "constitution education graphic",
+            "legal studies symbol"
+          ],
+          "motion": "Subtle zoom in",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        },
+        {
+          "shot_id": "s1_sh2",
+          "script_text": "आज हम चर्चा करेंगे भारतीय संविधान के भाग 1 के अंतर्गत आने वाले अत्यंत महत्वपूर्ण अनुच्छेद 2 पर, जो भारत संघ में नए राज्यों के प्रवेश या उनकी स्थापना की शक्ति संसद को प्रदान करता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D editorial illustration of Parliament building silhouette with connecting boundary lines and state expansion map concept.",
+          "search_queries": [
+            "parliament building 3d model",
+            "state boundary expansion concept"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "indian parliament graphic",
+            "federal territory map art"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "indian constitution book icon",
+      "alternate_search_queries": [
+        "legal education 3d illustration"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "आइए सबसे पहले अनुच्छेद 2 के सटीक वर्तमान पाठ (Official Current Text) को समझें। मूल संविधान का अंग्रेजी पाठ कहता है: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.' यानी, 'संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर जो वह ठीक समझे, नए राज्यों का संघ में प्रवेश या उनकी स्थापना कर सकेगी।'",
+      "shots": [
+        {
+          "shot_id": "s2_sh1",
+          "script_text": "आइए सबसे पहले अनुच्छेद 2 के सटीक वर्तमान पाठ (Official Current Text) को समझें।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Official article page screenshot showing Article 2 in the official Constitution PDF from India Code.",
+          "search_queries": [
+            "constitution of india article 2 page",
+            "india code constitution pdf page 2"
+          ],
+          "preferred_sources": [
+            "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf"
+          ],
+          "fallback_queries": [
+            "article 2 bare act screenshot",
+            "constitution article text document"
+          ],
+          "motion": "Static zoom on document clause",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        },
+        {
+          "shot_id": "s2_sh2",
+          "script_text": "मूल संविधान का अंग्रेजी पाठ कहता है: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.' यानी, 'संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर जो वह ठीक समझे, नए राज्यों का संघ में प्रवेश या उनकी स्थापना कर सकेगी।'",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Clean infographic-style composition highlighting legislative authority of Parliament with geometric flowchart symbols.",
+          "search_queries": [
+            "parliament legislative power infographic",
+            "legal authority flowchart graphic"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "lawmaking power diagram",
+            "constitutional authority vector"
+          ],
+          "motion": "Subtle pan up",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "constitution of india article 2 page",
+      "alternate_search_queries": [
+        "india code constitution pdf page 2"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस अनुच्छेद के मुख्य शब्दों और प्रावधानों (Clause Explanation) की गहराई में उतरें तो इसमें दो मुख्य कानूनी प्रक्रियाएँ स्पष्ट होती हैं: पहला है 'admit' यानी 'प्रवेश'। प्रवेश का अर्थ है ऐसे क्षेत्र या राज्य जो पहले से ही किसी अन्य संप्रभुता या भू-भाग के अधीन अस्तित्व में थे, उन्हें भारत संघ में शामिल करना। इसका सबसे ऐतिहासिक उदाहरण सिक्किम का भारत संघ में मिलाया जाना है। दूसरा शब्द है 'establish' यानी 'स्थापना'। स्थापना का अर्थ है ऐसे नए राज्यों का निर्माण करना जो पहले भारत संघ के मानचित्र पर स्वतंत्र राज्य के रूप में मौजूद नहीं थे, बल्कि जिन्हें नए सिरे से स्थापित किया गया है। इसके साथ ही अनुच्छेद में 'on such terms and conditions as it thinks fit' (ऐसे निबंधनों और शर्तों पर जो वह ठीक समझे) वाक्यांश संसद को यह अधिकार देता है कि वह नए राज्य के प्रवेश या स्थापना के समय आवश्यक शर्तें और नियम निर्धारित कर सकती है।",
+      "shots": [
+        {
+          "shot_id": "s3_sh1",
+          "script_text": "इस अनुच्छेद के मुख्य शब्दों और प्रावधानों (Clause Explanation) की गहराई में उतरें तो इसमें दो मुख्य कानूनी प्रक्रियाएँ स्पष्ट होती हैं: पहला है 'admit' यानी 'प्रवेश'। प्रवेश का अर्थ है ऐसे क्षेत्र या राज्य जो पहले से ही किसी अन्य संप्रभुता या भू-भाग के अधीन अस्तित्व में थे, उन्हें भारत संघ में शामिल करना। इसका सबसे ऐतिहासिक उदाहरण सिक्किम का भारत संघ में मिलाया जाना है।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D educational diagram comparing external territory integration with internal territorial adjustment.",
+          "search_queries": [
+            "territory integration diagram 3d",
+            "state admission concept art"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "geographical integration graphic",
+            "territorial expansion model"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        },
+        {
+          "shot_id": "s3_sh2",
+          "script_text": "दूसरा शब्द है 'establish' यानी 'स्थापना'। स्थापना का अर्थ है ऐसे नए राज्यों का निर्माण करना जो पहले भारत संघ के मानचित्र पर स्वतंत्र राज्य के रूप में मौजूद नहीं थे, बल्कि जिन्हें नए सिरे से स्थापित किया गया है।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Isometric educational diagram illustrating the creation of new sovereign states within a federal framework.",
+          "search_queries": [
+            "new state creation diagram",
+            "federal state establishment graphic"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "state formation infographic",
+            "constitutional map division art"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        },
+        {
+          "shot_id": "s3_sh3",
+          "script_text": "इसके साथ ही अनुच्छेद में 'on such terms and conditions as it thinks fit' (ऐसे निबंधनों और शर्तों पर जो वह ठीक समझे) वाक्यांश संसद को यह अधिकार देता है कि वह नए राज्य के प्रवेश या स्थापना के समय आवश्यक शर्तें और नियम निर्धारित कर सकती है।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration of scales of justice balancing legal conditions and parliamentary terms.",
+          "search_queries": [
+            "legal conditions balance scales",
+            "parliamentary terms vector art"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "constitutional terms graphic",
+            "legal framework balance"
+          ],
+          "motion": "Subtle zoom out",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "territory integration diagram 3d",
+      "alternate_search_queries": [
+        "state admission concept art"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "अब बात करते हैं इसकी ऐतिहासिक पृष्ठभूमि (Historical Background) की। संविधान सभा में इस प्रावधान पर 17 नवंबर 1948 को विस्तृत चर्चा हुई थी। प्रारूप समिति के अध्यक्ष डॉ. बी.आर. अंबेडकर के मार्गदर्शन में इस बात पर विशेष बल दिया गया कि एक विशाल और विविधतापूर्ण राष्ट्र की अखंडता और सुचारू प्रशासनिक नियंत्रण के लिए केंद्र के पास यह संप्रभु शक्ति होना अनिवार्य है कि वह नए क्षेत्रों को संघ में जोड़ सके। चर्चा के दौरान कुछ सदस्यों द्वारा संशोधनों के प्रस्ताव रखे गए, किंतु अंततः संविधान सभा ने 17 नवंबर 1948 को इस प्रारूप अनुच्छेद को बिना किसी संशोधन के पूर्ण सहमति से पारित कर दिया।",
+      "shots": [
+        {
+          "shot_id": "s4_sh1",
+          "script_text": "अब बात करते हैं इसकी ऐतिहासिक पृष्ठभूमि (Historical Background) की। संविधान सभा में इस प्रावधान पर 17 नवंबर 1948 को विस्तृत चर्चा हुई थी।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Official document screenshot of Constituent Assembly Debates Volume VII dated November 17, 1948 regarding Article 2.",
+          "search_queries": [
+            "constituent assembly debates volume 7 page",
+            "assembly debate november 17 1948 screenshot"
+          ],
+          "preferred_sources": [
+            "https://ruralindiaonline.org/library/resource/article-2-in-the-constituent-assembly-of-india-debates-proceedings-volume-vii---november-17-1948"
+          ],
+          "fallback_queries": [
+            "constituent assembly debates record document",
+            "historical assembly proceedings page"
+          ],
+          "motion": "Static focus on text passage",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        },
+        {
+          "shot_id": "s4_sh2",
+          "script_text": "प्रारूप समिति के अध्यक्ष डॉ. बी.आर. अंबेडकर के मार्गदर्शन में इस बात पर विशेष बल दिया गया कि एक विशाल और विविधतापूर्ण राष्ट्र की अखंडता और सुचारू प्रशासनिक नियंत्रण के लिए केंद्र के पास यह संप्रभु शक्ति होना अनिवार्य है कि वह नए क्षेत्रों को संघ में जोड़ सके। चर्चा के दौरान कुछ सदस्यों द्वारा संशोधनों के प्रस्ताव रखे गए, किंतु अंततः संविधान सभा ने 17 नवंबर 1948 को इस प्रारूप अनुच्छेद को बिना किसी संशोधन के पूर्ण सहमति से पारित कर दिया।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Symbolic editorial illustration representing drafting committee discussions and national unity under constitutional guidance.",
+          "search_queries": [
+            "constitutional assembly drafting session art",
+            "national unity legal symbol vector"
+          ],
+          "preferred_sources": [
+            "Constituent Assembly Debates Volume VII"
+          ],
+          "fallback_queries": [
+            "historic assembly discussion art",
+            "constitutional debate vector"
+          ],
+          "motion": "Subtle pan right",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "constituent assembly debates volume 7 page",
+      "alternate_search_queries": [
+        "assembly debate november 17 1948 screenshot"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस अनुच्छेद के संदर्भ में सत्यापित संशोधन इतिहास (Verified Amendment History) अत्यंत रोचक और ऐतिहासिक है। वर्ष 1974 में, संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 के माध्यम से संविधान में नया अनुच्छेद 2क (Article 2A) और दसवीं अनुसूची जोड़ी गई, जिसके तहत सिक्किम को भारत के 'सहबद्ध राज्य' (Associate State) के रूप में शामिल किया गया। इसके तुरंत बाद, सिक्किम की जनता की पूर्ण लोकतांत्रिक इच्छा और वहाँ की विधानसभा के प्रस्ताव के आधार पर, संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 पारित किया गया। इस संशोधन के द्वारा अनुच्छेद 2क और दसवीं अनुसूची को निरस्त कर दिया गया, सिक्किम को भारत संघ का 22वाँ पूर्ण राज्य बनाया गया, और साथ ही सिक्किम के विशेष प्रशासनिक व सांस्कृतिक हितों की रक्षा के लिए अनुच्छेद 371च (Article 371F) को संविधान में अंतर्स्थापित किया गया।",
+      "shots": [
+        {
+          "shot_id": "s5_sh1",
+          "script_text": "इस अनुच्छेद के संदर्भ में सत्यापित संशोधन इतिहास (Verified Amendment History) अत्यंत रोचक और ऐतिहासिक है। वर्ष 1974 में, संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 के माध्यम से संविधान में नया अनुच्छेद 2क (Article 2A) और दसवीं अनुसूची जोड़ी गई, जिसके तहत सिक्किम को भारत के 'सहबद्ध राज्य' (Associate State) के रूप में शामिल किया गया।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Official Gazette document screenshot of the Constitution (Thirty-fifth Amendment) Act, 1974 showing insertion of Article 2A.",
+          "search_queries": [
+            "constitution thirty fifth amendment act 1974 pdf",
+            "sikkim associate state amendment gazette"
+          ],
+          "preferred_sources": [
+            "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf"
+          ],
+          "fallback_queries": [
+            "thirty fifth amendment act document",
+            "sikkim association gazette page"
+          ],
+          "motion": "Static close up on gazette text",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        },
+        {
+          "shot_id": "s5_sh2",
+          "script_text": "इसके तुरंत बाद, सिक्किम की जनता की पूर्ण लोकतांत्रिक इच्छा और वहाँ की विधानसभा के प्रस्ताव के आधार पर, संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 पारित किया गया।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Official Gazette document screenshot of the Constitution (Thirty-sixth Amendment) Act, 1975 amending the First Schedule for Sikkim.",
+          "search_queries": [
+            "constitution thirty sixth amendment act 1975 pdf",
+            "sikkim full state gazette page"
+          ],
+          "preferred_sources": [
+            "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf"
+          ],
+          "fallback_queries": [
+            "thirty sixth amendment act document",
+            "sikkim statehood gazette text"
+          ],
+          "motion": "Subtle pan down",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        },
+        {
+          "shot_id": "s5_sh3",
+          "script_text": "इस संशोधन के द्वारा अनुच्छेद 2क और दसवीं अनुसूची को निरस्त कर दिया गया, सिक्किम को भारत संघ का 22वाँ पूर्ण राज्य बनाया गया, और साथ ही सिक्किम के विशेष प्रशासनिक व सांस्कृतिक हितों की रक्षा के लिए अनुच्छेद 371च (Article 371F) को संविधान में अंतर्स्थापित किया गया।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D educational map diagram showing Sikkim as the 22nd full state integrated into the Indian Union with special provisions.",
+          "search_queries": [
+            "sikkim 22nd state map 3d graphic",
+            "article 371f special provisions map art"
+          ],
+          "preferred_sources": [
+            "Constitution (Thirty-sixth Amendment) Act, 1975"
+          ],
+          "fallback_queries": [
+            "sikkim integration map vector",
+            "statehood map graphic"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "constitution thirty fifth amendment act 1974 pdf",
+      "alternate_search_queries": [
+        "sikkim associate state amendment gazette"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "न्यायिक व्याख्या (Relevant Case Law) की बात करें तो वर्ष 1993 के चर्चित मामले 'आर.सी. पौड्याल बनाम भारत संघ' (R.C. Poudyal v. Union of India, 1993 AIR 1804) में सर्वोच्च न्यायालय की संविधान पीठ ने अत्यंत महत्वपूर्ण निर्णय दिया। सुप्रीम कोर्ट ने स्पष्ट किया कि यद्यपि अनुच्छेद 2 के अंतर्गत संसद को नए राज्यों के प्रवेश या स्थापना और शर्तें तय करने की शक्ति बहुत व्यापक दी गई है, किंतु इसका यह अर्थ बिल्कुल नहीं है कि संसद की यह शक्ति असीमित या अनियंत्रित है। न्यायालय ने निर्धारित किया कि संसद द्वारा लगाए गए कोई भी निर्बंधन और शर्तें संविधान के मूलभूत सिद्धांतों, लोकतांत्रिक गणराज्य के स्वरूप और संविधान के बुनियादी ढाँचे (Basic Structure) के विपरीत नहीं हो सकतीं।",
+      "shots": [
+        {
+          "shot_id": "s6_sh1",
+          "script_text": "न्यायिक व्याख्या (Relevant Case Law) की बात करें तो वर्ष 1993 के चर्चित मामले 'आर.सी. पौड्याल बनाम भारत संघ' (R.C. Poudyal v. Union of India, 1993 AIR 1804) में सर्वोच्च न्यायालय की संविधान पीठ ने अत्यंत महत्वपूर्ण निर्णय दिया।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Official Supreme Court judgment document page screenshot from R.C. Poudyal v. Union of India (1993).",
+          "search_queries": [
+            "rc poudyal v union of india 1993 judgment pdf",
+            "supreme court judgment page screenshot"
+          ],
+          "preferred_sources": [
+            "https://api.sci.gov.in/jonew/judis/12205.pdf"
+          ],
+          "fallback_queries": [
+            "supreme court case law pdf page",
+            "constitutional bench judgment document"
+          ],
+          "motion": "Static focus on judgment text",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        },
+        {
+          "shot_id": "s6_sh2",
+          "script_text": "सुप्रीम कोर्ट ने स्पष्ट किया कि यद्यपि अनुच्छेद 2 के अंतर्गत संसद को नए राज्यों के प्रवेश या स्थापना और शर्तें तय करने की शक्ति बहुत व्यापक दी गई है, किंतु इसका यह अर्थ बिल्कुल नहीं है कि संसद की यह शक्ति असीमित या अनियंत्रित है। न्यायालय ने निर्धारित किया कि संसद द्वारा लगाए गए कोई भी निर्बंधन और शर्तें संविधान के मूलभूत सिद्धांतों, लोकतांत्रिक गणराज्य के स्वरूप और संविधान के बुनियादी ढाँचे (Basic Structure) के विपरीत नहीं हो सकतीं।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D editorial illustration representing the basic structure doctrine and constitutional limitations on parliamentary power.",
+          "search_queries": [
+            "basic structure doctrine balance graphic",
+            "constitutional limitations 3d illustration"
+          ],
+          "preferred_sources": [
+            "R.C. Poudyal v. Union of India (1993)"
+          ],
+          "fallback_queries": [
+            "constitutional bounds concept art",
+            "judicial review balance symbol"
+          ],
+          "motion": "Subtle zoom in",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "rc poudyal v union of india 1993 judgment pdf",
+      "alternate_search_queries": [
+        "supreme court judgment page screenshot"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "नागरिक-केंद्रित उदाहरणों (Citizen Examples) के माध्यम से समझें तो जब भी कोई बाहरी क्षेत्र या नया भू-भाग अनुच्छेद 2 के तहत भारत संघ में प्रवेश करता है, तो वहाँ के निवासियों को भारतीय संविधान के दायरे में समानता, स्वतंत्रता और लोकतांत्रिक अधिकारों का लाभ मिलता है, जैसा कि सिक्किम के नागरिकों को पूर्ण राज्य का दर्जा मिलने के बाद प्राप्त हुआ। वे भारत के अन्य नागरिकों की तरह लोकसभा और राज्यसभा में अपने जनप्रतिनिधि चुनकर भेजते हैं और देश की लोकतांत्रिक प्रक्रिया का अभिन्न हिस्सा बनते हैं।",
+      "shots": [
+        {
+          "shot_id": "s7_sh1",
+          "script_text": "नागरिक-केंद्रित उदाहरणों (Citizen Examples) के माध्यम से समझें तो जब भी कोई बाहरी क्षेत्र या नया भू-भाग अनुच्छेद 2 के तहत भारत संघ में प्रवेश करता है, तो वहाँ के निवासियों को भारतीय संविधान के दायरे में समानता, स्वतंत्रता और लोकतांत्रिक अधिकारों का लाभ मिलता है, जैसा कि सिक्किम के नागरिकों को पूर्ण राज्य का दर्जा मिलने के बाद प्राप्त हुआ।",
+          "duration_seconds": 8.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D graphic illustration showing citizen rights, equality, and freedom under the Indian Constitution.",
+          "search_queries": [
+            "citizen rights constitutional equality graphic",
+            "democratic rights symbol 3d art"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "fundamental rights symbol vector",
+            "citizen empowerment illustration"
+          ],
+          "motion": "Subtle pan right",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        },
+        {
+          "shot_id": "s7_sh2",
+          "script_text": "वे भारत के अन्य नागरिकों की तरह लोकसभा और राज्यसभा में अपने जनप्रतिनिधि चुनकर भेजते हैं और देश की लोकतांत्रिक प्रक्रिया का अभिन्न हिस्सा बनते हैं।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Isometric 3D illustration of parliamentary representation with Lok Sabha and Rajya Sabha symbols.",
+          "search_queries": [
+            "parliamentary representation isometric graphic",
+            "lok sabha rajya sabha vector"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "indian parliament representation art",
+            "democratic voting symbol 3d"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "citizen rights constitutional equality graphic",
+      "alternate_search_queries": [
+        "democratic rights symbol 3d art"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इस प्रकार, अनुच्छेद 2 भारत की संप्रभुता, भौगोलिक विस्तार और लोकतांत्रिक सहभागिता का एक मजबूत संवैधानिक स्तंभ है। हमारे सभी कानूनी दावे आधिकारिक राजपत्र, भारत कोड, संविधान सभा की बहसों और सर्वोच्च न्यायालय के निर्णयों पर पूरी तरह आधारित हैं। धन्यवाद!",
+      "shots": [
+        {
+          "shot_id": "s8_sh1",
+          "script_text": "इस प्रकार, अनुच्छेद 2 भारत की संप्रभुता, भौगोलिक विस्तार और लोकतांत्रिक सहभागिता का एक मजबूत संवैधानिक स्तंभ है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Clean 3D conceptual pillar illustration representing sovereignty, territorial expansion, and constitutional strength.",
+          "search_queries": [
+            "constitutional pillar sovereignty 3d art",
+            "geographical expansion legal symbol"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF"
+          ],
+          "fallback_queries": [
+            "constitutional strength graphic",
+            "federal sovereignty art"
+          ],
+          "motion": "Subtle zoom in",
+          "overlay_text": "",
+          "visual_purpose": "explanatory_visual"
+        },
+        {
+          "shot_id": "s8_sh2",
+          "script_text": "हमारे सभी कानूनी दावे आधिकारिक राजपत्र, भारत कोड, संविधान सभा की बहसों और सर्वोच्च न्यायालय के निर्णयों पर पूरी तरह आधारित हैं। धन्यवाद!",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Clean minimalist 3D graphic showing official legal documents, gazettes, and Supreme Court judgments stacked neatly.",
+          "search_queries": [
+            "official legal documents stack 3d",
+            "gazette judgments compilation graphic"
+          ],
+          "preferred_sources": [
+            "India Code Official Constitution PDF",
+            "Supreme Court of India Official Judgments"
+          ],
+          "fallback_queries": [
+            "legal research compilation art",
+            "statutory records graphic"
+          ],
+          "motion": "Slow fade out",
+          "overlay_text": "",
+          "visual_purpose": "source_evidence_context"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "constitutional pillar sovereignty 3d art",
+      "alternate_search_queries": [
+        "geographical expansion legal symbol"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "indian constitution book icon",
+    "parliament building 3d model",
+    "constitution of india article 2 page",
+    "parliament legislative power infographic",
+    "territory integration diagram 3d",
+    "new state creation diagram",
+    "legal conditions balance scales",
+    "constituent assembly debates volume 7 page",
+    "constitutional assembly drafting session art",
+    "constitution thirty fifth amendment act 1974 pdf",
+    "constitution thirty sixth amendment act 1975 pdf",
+    "sikkim 22nd state map 3d graphic",
+    "rc poudyal v union of india 1993 judgment pdf",
+    "basic structure doctrine balance graphic",
+    "citizen rights constitutional equality graphic",
+    "parliamentary representation isometric graphic",
+    "constitutional pillar sovereignty 3d art",
+    "official legal documents stack 3d"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}

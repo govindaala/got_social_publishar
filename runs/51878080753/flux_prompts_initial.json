@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style, symbolic constitutional concepts, institutions, rights and civic-life visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections where relevant, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed landscape 3:2. Absolutely NO text of any kind: no letters, numbers, labels, captions; no typography, captions, subtitles or other text overlays. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain consistent color grading with a restrained matte palette of soft blues, warm greys, and parchment tones across all scenes. Lighting remains even, soft, and shadowless to support educational clarity. All 3D models share clean geometric forms, matte surfaces, and clear depth separation between foreground, midground, and background planes.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "A clean minimal 3D isometric educational illustration representing Part I of the Indian Constitution, featuring symbolic elements of legal governance and structural pillars. The composition is set against a neutral matte background with a restrained palette of soft blues and warm greys. The foreground showcases smooth geometric architectural blocks, the midground presents an elevated legislative podium with a central symbol, and the background features a subtle gradient wall. Viewed from a three-quarter overhead angle under soft, even explanatory lighting with full-bleed landscape 3:2 framing.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground geometric blocks, midground elevated legislative podium, background subtle gradient wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "An authentic article-page document plate representing the official Constitution PDF showing Article 2 under Part I. The flat lay composition presents crisp, legible legal typography on a textured off-white parchment paper surface. The foreground features a blurred desk edge with soft shadows, the midground highlights the centered legal text section with clear dark ink lines, and the background consists of a uniform matte wooden surface. Viewed from an overhead perspective under flat, even documentary illumination with landscape 3:2 framing and wide safe crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground blurred desk edge, midground parchment document plate, background matte wooden surface",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "A professional 3D illustrative educational infographic depicting the supreme legislative authority of Parliament over state legislatures regarding territorial boundaries. The clean editorial composition features stylized parliamentary dome structures dominating the upper tier and smaller state legislative nodes below, connected by glowing jurisdictional pathways. Foreground contains matte geometric connectors, midground displays the central parliamentary authority block, and background features a soft neutral grid plane. Viewed from an eye-level three-quarter angle with even, diffused studio lighting and a restrained matte color palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground matte geometric connectors, midground central parliamentary authority block, background soft neutral grid plane",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "An isometric 3D educational split diagram contrasting the admission of existing external territories versus the establishment of brand new states. The clean visual composition utilizes distinct matte color-coding on a split platform. Foreground features contrasting territorial boundary markers, midground displays the split architectural models representing external integration and internal creation, and background presents a clean neutral backdrop. Viewed from a high-angle overhead perspective under even, shadowless explanatory lighting with restrained matte surfaces. Landscape 3:2 framing with balanced safe crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground territorial boundary markers, midground split architectural models, background clean neutral backdrop",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "A symbolic editorial 3D illustration of a legal balance scale representing the terms and conditions set by Parliament for new states. The minimalist composition features a perfectly balanced matte metallic scale resting on a polished podium. Foreground contains small decorative legal weights, midground highlights the balanced scale pans holding symbolic constitutional documents, and background consists of a restrained solid-colored vertical wall. Viewed from an eye-level angle under soft, even explanatory lighting with a professional neutral palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground decorative legal weights, midground balanced metallic scale on podium, background solid-colored vertical wall",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh1",
+        "image_prompt": "An authentic historical document screenshot plate displaying the Constituent Assembly Debates Volume VII table entry for Article 2 and November seventeen 1948. The flat compositional layout presents crisp typewritten archival text on weathered sepia-toned paper. Foreground features a soft out-of-focus archival table border, midground displays the primary text excerpt with legible historical script, and background consists of a dark wooden archival desk surface. Viewed from an overhead viewpoint under uniform, diffused documentary illumination with landscape 3:2 framing and wide safe crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground out-of-focus archival table border, midground historical text excerpt document plate, background dark wooden archival desk surface",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh1",
+        "image_prompt": "An authentic legislative document screenshot plate showcasing the Constitution Thirty-fifth Amendment Act 1974 showing Section 2 insertion of Article 2A. The editorial layout displays clear, legible statutory text printed on archival legal gazette paper. Foreground features a subtle shadowed page fold, midground highlights the highlighted statutory insertion clause with dark ink typography, and background presents a matte grey desktop surface. Viewed from an overhead perspective under even, shadowless document lighting with landscape 3:2 framing and safe crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground shadowed page fold, midground statutory insertion clause document plate, background matte grey desktop surface",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_sh1",
+        "image_prompt": "An authentic official document screenshot plate displaying the Constitution Thirty-sixth Amendment Act 1975 showing Section 5 omission of Article 2A and the Tenth Schedule. The clean layout features sharp black typography on official government gazette paper. Foreground exhibits a blurred paper margin, midground centers the statutory omission clause with clear legible text, and background consists of a neutral matte wooden board. Viewed from an overhead angle under flat, even documentary illumination with landscape 3:2 framing and generous safe crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground blurred paper margin, midground statutory omission clause document plate, background neutral matte wooden board",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_sh1",
+        "image_prompt": "An authentic legal judgment document screenshot plate showcasing the Supreme Court ruling in the case of R.C. Poudyal versus Union of India 1993 on page 896. The formal layout presents clear judicial text excerpts on cream-colored law report paper. Foreground features a soft wooden desk edge, midground displays the highlighted court judgment paragraph discussing limitations on parliamentary power, and background consists of a uniform matte surface. Viewed from an overhead perspective under even explanatory lighting with landscape 3:2 framing and safe crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground soft wooden desk edge, midground judicial judgment document plate, background uniform matte surface",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_sh1",
+        "image_prompt": "A clean 3D educational concept art illustration portraying equal constitutional rights and democratic participation for citizens across the Union. The minimalist editorial composition features stylized civic figures surrounding a central glowing constitutional emblem. Foreground displays smooth geometric pathways, midground showcases diverse stylized citizen figurines engaging in democratic governance, and background features an expansive matte horizon under soft ambient light. Viewed from a three-quarter high-angle perspective with even, balanced lighting and a restrained professional color palette. Landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground smooth geometric pathways, midground diverse citizen figurines and central constitutional emblem, background expansive matte horizon",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

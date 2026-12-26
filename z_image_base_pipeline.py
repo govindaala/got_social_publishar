@@ -26,8 +26,24 @@ def _checkpoint_local_path(name: str) -> Path:
     safe = re.sub(r"[^a-zA-Z0-9_-]", "_", str(name))
     return OUT / "checkpoints" / f"{safe}.json"
 
+def _checkpoint_name(name: str) -> str:
+    """Namespace durable checkpoints by Facebook Page for independent series runs."""
+    if os.getenv("GOT_SERIES_PAGE_ISOLATION", "").strip().lower() not in {"1", "true", "yes", "on"}:
+        return name
+    page = str(os.getenv("FB_PAGE_ID", "")).strip()
+    default_page = "116287034717040"
+    if not page or page == default_page:
+        return name  # Preserve existing production checkpoints for the current Page.
+    import re
+    safe = re.sub(r"[^A-Za-z0-9_-]+", "_", page).strip("_")
+    if not safe:
+        raise ValueError("Facebook Page ID cannot be converted into a safe checkpoint namespace.")
+    return f"page_{safe}_{name}"
+
+
 def load_checkpoint(name: str):
     """Load this workflow run's stage output, preferring the durable GitHub checkpoint."""
+    name = _checkpoint_name(name)
     local = _checkpoint_local_path(name)
     token = (os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
     repository = os.getenv("GITHUB_REPOSITORY", "").strip()
@@ -61,6 +77,7 @@ def load_checkpoint(name: str):
 def save_checkpoint(name: str, value) -> None:
     """Atomically save a stage and mirror it to a run-scoped GitHub branch."""
     import base64
+    name = _checkpoint_name(name)
     local = _checkpoint_local_path(name)
     local.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(value, ensure_ascii=False, indent=2)

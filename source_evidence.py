@@ -147,10 +147,10 @@ def capture_evidence_passages(passages, output_dir):
         has_pdf_signature = response.content[:5] == b"%PDF-"
         claims_pdf = "application/pdf" in content_type
         if claims_pdf and not has_pdf_signature:
-            raise RuntimeError(
-                f"Evidence passage {index}: server declared application/pdf but payload has no PDF signature "
-                f"(title={_norm(item['source_title'])[:100]!r}, final_url={response.url!r})."
-            )
+            print("SOURCE_EVIDENCE_PASSAGE_SKIPPED:", index,
+                  "reason=invalid_pdf_payload", "title=", _norm(item["source_title"])[:100],
+                  "final_url=", response.url, flush=True)
+            continue
         is_pdf = has_pdf_signature
         if is_pdf:
             try:

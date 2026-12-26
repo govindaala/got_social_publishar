@@ -167,7 +167,7 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
         fields = ("claim_text", "source_url", "source_title", "exact_quote", "locator_type", "locator", "screenshot_instruction")
         missing = [key for key in fields if not str(item.get(key, "")).strip()]
         if missing:
-            raise ValueError(f\"Evidence passage {index} missing: {', '.join(missing)}\")
+            raise ValueError(f"Evidence passage {index} missing: {', '.join(missing)}")
         if item["source_url"] not in records or item["source_url"] not in draft["source_urls"]:
             raise ValueError(f"Evidence passage {index} cites a URL outside the verified source register.")
         claim_types = {"operative_law", "court_holding", "historical_event", "current_fact", "analysis_or_opinion"}

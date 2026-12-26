@@ -1,0 +1,137 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with matte surfaces, restrained color palette of warm earth tones, soft grey, slate blue, and off-white parchment, isometric explanatory compositions, clear depth separation, and simple even explanatory lighting, completely free of text overlays, watermarks, or photorealistic camera styling.",
+    "continuity_guide": "Maintain a consistent 3D editorial design language across all scenes, ensuring consistent matte material finishes, neutral studio backgrounds, balanced landscape 3:2 framing with wide safe crop margins, and structured visual metaphors for constitutional concepts, legal articles, and historical documents.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, showing an open parchment-bound constitution book on a polished wooden desk, centered with a glowing 3D sculptural marker resting on a highlighted page. Foreground features scattered brass drafting instruments; midground presents the large open book with matte textured pages under soft diffuse lighting; background features a minimalist neutral grey architectural study. Camera angle is three-quarter view, ensuring generous empty margins around the central book for animation. Restrained palette with muted earth tones.",
+        "camera_angle": "three-quarter",
+        "depth_design": "layered foreground with brass instruments, prominent midground open book, distinct soft background wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, displaying an isometric geographical map of India with expanding topographical borders rendered in matte clay surfaces. Foreground contains stylized geological contour lines; midground highlights expanding territorial boundaries with soft glowing volumetric pulses; background features a clean pale ivory backdrop. Camera angle is high-angle perspective, positioning the central map with wide safe margins. Simple even explanatory lighting with restrained palette of warm ochre and slate blue tones.",
+        "camera_angle": "high-angle",
+        "depth_design": "foreground contour base, midground expanding map structure, background solid neutral plane",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "Clean editorial screenshot plate in landscape 3:2 framing with safe crop margins, showing an authentic official government text page displayed centrally on a neutral parchment background. Foreground features clean document borders; midground presents legible legal text lines with authentic formatting and official numbering; background is a solid matte off-white parchment texture. Camera angle is eye-level straight-on view, keeping the document centered with wide safe margins. Simple even lighting with restrained monochromatic legal palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground parchment edge, midground flat text document plane, background neutral paper wall",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, depicting a balanced classical legal scale made of matte brass and dark wood. Foreground features scattered legislative tokens; midground showcases the perfectly balanced scales resting on a sturdy pedestal surrounded by abstract parliamentary icons; background features a soft neutral studio backdrop. Camera angle is eye-level view, framing the scale centrally with ample surrounding space. Simple even explanatory lighting with restrained palette of warm metallic and charcoal tones.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground legislative tokens, midground balanced scale structure, background smooth neutral backdrop",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, illustrating a comparative diagram with two distinct diverging pathways flowing from a central constitutional core. Foreground displays abstract architectural foundation blocks; midground presents two parallel glowing pathways branching outward into separate geometric zones; background is a clean matte grey studio wall. Camera angle is three-quarter view, positioning the pathways centrally with safe crop margins. Simple even explanatory lighting with restrained palette of cool blue and warm grey tones.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground foundation blocks, midground diverging pathways, background uniform matte wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, featuring an isometric architectural puzzle-piece diagram that shows an external territorial block sliding smoothly into an existing federal union structure. Foreground has small geometric alignment markers; midground highlights the interlocking matte plastic puzzle modules under precise isometric projection; background is a clean pale cream studio plane. Camera angle is overhead isometric view, keeping the puzzle centered with ample margins. Simple even explanatory lighting with restrained palette.",
+        "camera_angle": "overhead",
+        "depth_design": "foreground alignment guides, midground interlocking 3D puzzle modules, background flat neutral surface",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_3",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, displaying a polished wooden legislative gavel resting firmly upon a stack of heavy matte legal volumes. Foreground features a small brass plaque; midground highlights the detailed wood-grained gavel and thick textured book bindings; background consists of a soft neutral grey gradient wall. Camera angle is low-angle perspective, elevating the legislative symbols with wide safe margins. Simple even explanatory lighting with restrained palette of rich mahogany and slate grey.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground small plaque, midground gavel and heavy books, background smooth gradient wall",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "Clean editorial screenshot plate in landscape 3:2 framing with safe crop margins, showing an authentic archival historical document page with antique typography displayed centrally on a weathered parchment background. Foreground features a faint paper texture edge; midground presents historical text columns with authentic colonial-era formatting and official numbering; background is a solid matte aged paper tone. Camera angle is eye-level straight-on view, keeping the document centered with wide safe margins. Simple even lighting with restrained sepia palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground paper grain, midground archival text page, background aged paper plane",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, depicting a historic constituent assembly hall interior styled with matte wooden desks, inkwells, and parchment manuscripts. Foreground features an antique wooden writing desk with quill pens; midground displays rows of stylized parliamentary seating under arched architectural columns; background presents a soft neutral academic wall. Camera angle is three-quarter view, framing the assembly hall with generous safe crop margins. Simple even explanatory lighting with restrained earthy palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground writing desk with quills, midground assembly hall seating rows, background architectural wall",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "Clean editorial screenshot plate in landscape 3:2 framing with safe crop margins, presenting an authentic legislative amendment gazette document page centered on a clean neutral background. Foreground features crisp paper margins; midground displays official statutory text detailing constitutional amendments with clear typographic layout; background is a solid matte off-white document plane. Camera angle is eye-level straight-on view, keeping the gazette page centered with wide safe margins. Simple even lighting with restrained monochrome palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground clean margin, midground official gazette text layout, background neutral document plane",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, showing an isometric 3D graphic structure illustrating the insertion of a specialized legislative clause block into a towering constitutional framework. Foreground features small connecting nodes; midground presents the modular matte colored blocks slotting precisely into a central column representing the Tenth Schedule; background is a pale neutral studio backdrop. Camera angle is three-quarter isometric view, centering the framework with safe crop margins. Simple even explanatory lighting with restrained palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground connection nodes, midground modular 3D legislative blocks, background pale studio backdrop",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_3",
+        "image_prompt": "Clean editorial screenshot plate in landscape 3:2 framing with safe crop margins, displaying an authentic constitutional amendment act gazette page featuring official legislative text and enactment clauses. Foreground features sharp paper borders; midground presents the structured legal paragraphs and statutory amendments establishing state status; background is a clean matte neutral parchment sheet. Camera angle is eye-level straight-on view, positioning the document centrally with generous safe crop margins. Simple even lighting with restrained monochrome legal palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground paper border, midground official gazette paragraphs, background neutral parchment sheet",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "Clean editorial screenshot plate in landscape 3:2 framing with safe crop margins, showcasing an authentic supreme court judgment document page with official judicial typography and citation headings. Foreground features clean document borders; midground presents structured legal judgment text lines and judicial reasoning paragraphs; background is a solid matte off-white legal paper background. Camera angle is eye-level straight-on view, keeping the judgment text centered with ample safe crop margins. Simple even lighting with restrained monochrome legal palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground document border, midground judicial text layout, background matte paper surface",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, depicting classical brass scales of justice overlaid with a translucent geometric basic structure doctrine schema rendered in matte lines. Foreground features a small legal gavel; midground showcases the balanced scales intersecting with a glowing architectural grid symbolizing constitutional fundamentals; background consists of a soft neutral grey studio wall. Camera angle is three-quarter view, centering the scales with generous safe crop margins. Simple even lighting with restrained palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground small gavel, midground balanced scales with geometric schema, background neutral studio wall",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, featuring a symbolic 3D infographic where multiple diverse regional icons converge upward into a single radiant national flag emblem. Foreground has small abstract civic tokens; midground presents smooth matte sculptural pathways uniting diverse shapes into a central unifying symbol; background is a clean pale cream studio backdrop. Camera angle is high-angle perspective, centering the convergence graphic with wide safe crop margins. Simple even explanatory lighting with restrained palette.",
+        "camera_angle": "high-angle",
+        "depth_design": "foreground abstract tokens, midground converging regional icons and central emblem, background pale cream backdrop",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "Clean 3D editorial illustration in landscape 3:2 framing with safe crop margins, showing a robust architectural pillar structure composed of matte stone blocks representing democratic strength and national integrity. Foreground features a polished stone base platform; midground presents towering fluted pillars supporting a clean horizontal entablature under soft diffuse studio lighting; background consists of a minimalist neutral grey architectural wall. Camera angle is low-angle perspective, emphasizing the grand pillars with generous safe crop margins. Simple even lighting with restrained palette of warm grey and sandstone.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground stone base platform, midground towering architectural pillars, background minimalist grey wall",
+        "camera_motion": "pan_left_to_right"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

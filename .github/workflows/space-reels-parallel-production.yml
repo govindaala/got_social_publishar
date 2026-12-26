@@ -102,6 +102,8 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_PROGRESS_BRANCH: constitution-series-progress
           GITHUB_HISTORY_BRANCH: constitution-series-progress
+          FB_PAGE_ID: ${{ inputs.facebook_page_id }}
+          GOT_SERIES_PAGE_ISOLATION: 'true'
           GITHUB_CHECKPOINT_BRANCH: constitution-series-checkpoints
           GITHUB_RUN_ID: ${{ github.run_id }}
           CHATTERBOX_ENABLED: 'false'

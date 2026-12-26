@@ -113,7 +113,7 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
 
 
 def validate_evidence_asset_subset(passages, assets):
-    """Require the same minimum verified subset used by evidence capture (not one screenshot per claim)."""
+    """Validate supplied visual evidence without making screenshots a factual/publication gate."""
     passage_count = len(passages or [])
     captured = len(assets or [])
     print("SOURCE_EVIDENCE_RENDER_OPTIONAL:", captured, "captured of",

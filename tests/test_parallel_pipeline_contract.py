@@ -232,7 +232,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
         )
         self.assertTrue(ranked)
         self.assertEqual(ranked[0]["page_index"], 1)
-        self.assertGreaterEqual(ranked[0]["claim_coverage"], 0.30)
+        self.assertGreaterEqual(ranked[0]["quote_coverage"], 0.60)
 
     def test_source_evidence_pdf_fallback_rejects_topic_only_matches(self):
         from source_evidence import rank_pdf_page_candidates

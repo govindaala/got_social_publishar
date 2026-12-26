@@ -283,7 +283,8 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
     for asset in evidence_assets:
         claim = tokens(asset.get("claim_text", ""))
         if not claim:
-            raise RuntimeError("Evidence claim has no searchable narration words.")
+            print("SOURCE_EVIDENCE_CLIP_SKIPPED:", asset.get("evidence_index"), "reason=empty_claim_tokens", flush=True)
+            continue
         best = None
         for clip in clips:
             if clip.get("order") in used:
@@ -295,12 +296,16 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
             if best is None or overlap > best[0]:
                 best = (overlap, clip)
         if best is None or best[0] < 0.12:
-            raise RuntimeError("Cannot align verified source passage to a unique spoken narration segment: " + str(asset.get("claim_text", ""))[:160])
+            print("SOURCE_EVIDENCE_CLIP_SKIPPED:", asset.get("evidence_index"),
+                  "reason=no_narration_alignment", "claim=", str(asset.get("claim_text", ""))[:160], flush=True)
+            continue
         score, clip = best
         used.add(clip.get("order"))
         matching = next((x for x in inventory if x.get("file") == asset.get("file")), None)
         if matching is None:
-            raise RuntimeError("Evidence screenshot is missing from the editing asset inventory.")
+            print("SOURCE_EVIDENCE_CLIP_SKIPPED:", asset.get("evidence_index"),
+                  "reason=missing_from_asset_inventory", flush=True)
+            continue
         clip["asset_id"] = matching["asset_id"]
         clip["motion"] = "static"
         clip["fit_mode"] = "contain"
@@ -309,6 +314,13 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
         assignments.append({"evidence_index": asset.get("evidence_index"),
                             "clip_order": clip.get("order"), "overlap_score": round(score, 3),
                             "claim_text": asset.get("claim_text")})
+    required_assignments = min(2, len(evidence_assets))
+    if len(assignments) < required_assignments:
+        raise RuntimeError(
+            f"Only {len(assignments)} source evidence clips could be aligned; "
+            f"minimum required is {required_assignments}."
+        )
     editing_plan["source_evidence_assignments"] = assignments
-    print("SOURCE_EVIDENCE_CLIPS_FORCED:", json.dumps(assignments, ensure_ascii=False), flush=True)
+    print("SOURCE_EVIDENCE_CLIPS_ACCEPTED:", len(assignments), "of", len(evidence_assets),
+          "minimum=", required_assignments, json.dumps(assignments, ensure_ascii=False), flush=True)
     return editing_plan

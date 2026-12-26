@@ -215,12 +215,57 @@ def capture_evidence_passages(passages, output_dir):
                     final_url = page.url
                     page.wait_for_timeout(700)
                     result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
+                    # A source URL may be a site's homepage or landing page. Search a
+                    # bounded set of same-host internal pages before declaring a miss.
                     if not result or not result.get("ok"):
-                        print("SOURCE_EVIDENCE_QUOTE_WARNING:", index, "format=HTML",
-                              "reason=quote_not_found_in_visible_text",
-                              "title=", _norm(item["source_title"])[:100],
-                              "final_url=", response.url, flush=True)
-                        continue
+                        from urllib.parse import urljoin, urldefrag
+                        start_url = page.url
+                        start_host = (urlparse(start_url).hostname or "").lower()
+                        links = page.evaluate("""() => [...document.querySelectorAll('a[href]')].map(a => ({
+                            href: a.href, text: (a.innerText || a.getAttribute('aria-label') || '').trim()
+                        }))""")
+                        quote_terms = {x.casefold() for x in re.findall(r"[^\\W_]+", quote) if len(x) > 3}
+                        ranked = []
+                        seen = {start_url}
+                        for link in links:
+                            href = urldefrag(urljoin(start_url, link.get("href", "")))[0]
+                            parsed = urlparse(href)
+                            host = (parsed.hostname or "").lower()
+                            if parsed.scheme not in {"http", "https"} or host != start_host:
+                                continue
+                            if href in seen or any(x in parsed.path.lower() for x in ("/login", "/search", "/privacy", "/terms")):
+                                continue
+                            seen.add(href)
+                            label = (link.get("text", "") + " " + parsed.path).casefold()
+                            score = sum(1 for term in quote_terms if term in label)
+                            if parsed.path.lower().endswith(".pdf"):
+                                score += 2
+                            if any(term in label for term in ("constitution", "article", "document", "debate", "download", "act", "view")):
+                                score += 2
+                            ranked.append((score, href))
+                        ranked.sort(key=lambda pair: (-pair[0], pair[1]))
+                        print("SOURCE_EVIDENCE_SAME_SITE_CRAWL:", index, "host=", start_host,
+                              "candidate_count=", min(8, len(ranked)), flush=True)
+                        for score, candidate_url in ranked[:8]:
+                            try:
+                                page.goto(candidate_url, wait_until="domcontentloaded", timeout=45000)
+                                page.wait_for_timeout(350)
+                                candidate_result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
+                                if candidate_result and candidate_result.get("ok"):
+                                    result = candidate_result
+                                    final_url = page.url
+                                    print("SOURCE_EVIDENCE_QUOTE_FOUND_ON_SAME_SITE:", index,
+                                          "url=", final_url, "link_score=", score, flush=True)
+                                    break
+                            except Exception as crawl_error:
+                                print("SOURCE_EVIDENCE_SAME_SITE_PAGE_SKIPPED:", index,
+                                      "url=", candidate_url, "reason=", str(crawl_error)[:180], flush=True)
+                        if not result or not result.get("ok"):
+                            print("SOURCE_EVIDENCE_QUOTE_WARNING:", index, "format=HTML",
+                                  "reason=quote_not_found_after_same_site_crawl",
+                                  "title=", _norm(item["source_title"])[:100],
+                                  "start_url=", start_url, "checked_same_site_pages=", min(8, len(ranked)), flush=True)
+                            continue
                     locator = page.locator("mark").first
                     container = locator.locator(
                         "xpath=ancestor::*[self::p or self::li or self::blockquote or self::td or self::th or self::dd or self::dt or self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6 or self::div][1]"
@@ -244,7 +289,7 @@ def capture_evidence_passages(passages, output_dir):
         title = _norm(item["source_title"])[:110]
         draw.text((42, 28), title, fill=(20, 28, 40), font=font)
         draw.text((42, 70), locator_label[:150], fill=(75, 85, 100), font=small)
-        draw.text((42, 98), urlparse(url).netloc[:150], fill=(95, 105, 120), font=small)
+        draw.text((42, 98), urlparse(final_url).netloc[:150], fill=(95, 105, 120), font=small)
         passage_image.thumbnail((1536, 900), Image.Resampling.LANCZOS)
         canvas.paste(passage_image, ((1620-passage_image.width)//2, 145))
         path = output_dir / f"evidence_{index:03d}_{name}.png"
@@ -252,7 +297,7 @@ def capture_evidence_passages(passages, output_dir):
         assets.append({
             "file": str(path), "media_type": "image", "title": title,
             "description": f"Verified highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}",
-            "url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
+            "url": final_url, "requested_url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
             "evidence_index": index, "claim_text": item["claim_text"],
             "exact_quote": item["exact_quote"], "locator": locator_label,
             "width": 1620, "height": 1080, "bytes": path.stat().st_size

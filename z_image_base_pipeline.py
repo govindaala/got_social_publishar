@@ -152,9 +152,13 @@ def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    # The watchdog reports long waits but never times out or cancels provider work.
-    # A fresh client is created for every attempt so failed transports are not reused.
-    return genai.Client(api_key=key)
+    # Bound one accepted-but-slow request to two minutes. Disable hidden SDK retries
+    # so the explicit three-attempt/10-second policy below remains deterministic.
+    http_options = types.HttpOptions(
+        timeout=120000,
+        retry_options=types.HttpRetryOptions(attempts=1),
+    )
+    return genai.Client(api_key=key, http_options=http_options)
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:

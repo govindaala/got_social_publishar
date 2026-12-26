@@ -423,10 +423,20 @@ def build_article_episode(history=None):
                   "episode_id=", final_checkpoint.get("episode_id"), flush=True)
             return saved_research, final_checkpoint
         # The last approved Part is already published; continue the same Article with its next Part.
-        base.save_checkpoint(f"constitution_article_{article}_episode", None)
-        state["draft_episode"] = None
+        pending_draft = base.load_checkpoint(f"constitution_article_{article}_episode")
+        pending_is_published_part = (
+            not isinstance(pending_draft, dict)
+            or (
+                str(pending_draft.get("title") or "") == str(final_checkpoint.get("title") or "")
+                and str(pending_draft.get("narration") or "") == str(final_checkpoint.get("narration") or "")
+            )
+        )
+        if pending_is_published_part:
+            base.save_checkpoint(f"constitution_article_{article}_episode", None)
+            state["draft_episode"] = None
         print("CONSTITUTION_PUBLISHED_PART_CONFIRMED_CONTINUE_NEXT_PART:", article,
-              "part=", final_checkpoint.get("part_number", 1), flush=True)
+              "part=", final_checkpoint.get("part_number", 1),
+              "pending_part_preserved=", not pending_is_published_part, flush=True)
     research = base.load_checkpoint(f"constitution_article_{article}_research")
     if not isinstance(research, dict) or str(research.get("article", "")) != article:
         saved_research = state.get("research")

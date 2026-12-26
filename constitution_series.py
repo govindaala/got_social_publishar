@@ -176,8 +176,11 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
     if not draft["source_urls"]:
         raise ValueError("Corrected episode has no traceable source URLs.")
     passages = draft.get("evidence_passages")
+    if passages is None:
+        passages = []
+        draft["evidence_passages"] = passages
     if not isinstance(passages, list) or draft.get("evidence_gaps"):
-        raise ValueError("Corrected episode evidence_passages must be a list; unresolved material evidence gaps are not allowed.")
+        raise ValueError("Corrected episode evidence_passages must be a list; unresolved material source gaps are not allowed.")
     records = {x.get("url"): x for x in research.get("results", []) if isinstance(x, dict)}
     from urllib.parse import urlparse
     def _source_host(value):

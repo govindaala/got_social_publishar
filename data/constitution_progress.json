@@ -1,7 +1,7 @@
 {
   "series": "Bharatiya Samvidhan",
   "current_article": "2",
-  "article_status": "in_progress",
+  "article_status": "complete",
   "completed_articles": [
     "1",
     "2"
@@ -93,6 +93,22 @@
       ],
       "status": "qa_approved",
       "created_at": "2026-12-25T17:19:41.052088+00:00"
+    },
+    {
+      "article": "2",
+      "title": "भारत का संविधान: अनुच्छेद 2 की संपूर्ण व्याख्या (नए राज्यों का प्रवेश और स्थापना)",
+      "learning_objective": "भारतीय संविधान के अनुच्छेद 2 के सटीक वर्तमान पाठ, 'प्रवेश' और 'स्थापना' के कानूनी अंतर, 17 नवंबर 1948 की संविधान सभा की पृष्ठभूमि, संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 व संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 द्वारा सिक्किम के एकीकरण, आर.सी. पौड्याल (1993) मामले में सर्वोच्च न्यायालय की व्याख्या तथा नागरिक-केंद्रित प्रभावों को सरल हिंदी में पूर्णतः समझना।",
+      "source_urls": [
+        "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
+        "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+        "https://api.sci.gov.in/jonew/judis/12205.pdf",
+        "https://indiankanoon.org/doc/1456610/",
+        "https://ruralindiaonline.org/library/resource/article-2-in-the-constituent-assembly-of-india-debates-proceedings-volume-vii---november-17-1948",
+        "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf",
+        "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf"
+      ],
+      "status": "qa_approved",
+      "created_at": "2026-12-26T01:04:33.892212+00:00"
     }
   ],
   "article_coverage": [
@@ -105,189 +121,8 @@
     "verified_amendment_history"
   ],
   "research_cycles": 5,
-  "draft_episode": {
-    "topic": "भारतीय संविधान का अनुच्छेद 2",
-    "title": "भारत का संविधान: अनुच्छेद 2 की संपूर्ण व्याख्या (नए राज्यों का प्रवेश और स्थापना)",
-    "narration": "नमस्ते साथियों! भारतीय संविधान की इस शिक्षण श्रृंखला में आपका स्वागत है। आज हम चर्चा करेंगे भारतीय संविधान के भाग 1 के अंतर्गत आने वाले अत्यंत महत्वपूर्ण अनुच्छेद 2 पर, जो भारत संघ में नए राज्यों के प्रवेश या उनकी स्थापना की शक्ति संसद को प्रदान करता है। \n\nआइए सबसे पहले अनुच्छेद 2 के सटीक वर्तमान पाठ (Official Current Text) को समझें। मूल संविधान का अंग्रेजी पाठ कहता है: 'Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.' यानी, 'संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर जो वह ठीक समझे, नए राज्यों का संघ में प्रवेश या उनकी स्थापना कर सकेगी।' \n\nइस अनुच्छेद के मुख्य शब्दों और प्रावधानों (Clause Explanation) की गहराई में उतरें तो इसमें दो मुख्य कानूनी प्रक्रियाएँ स्पष्ट होती हैं: पहला है 'admit' यानी 'प्रवेश'। प्रवेश का अर्थ है ऐसे क्षेत्र या राज्य जो पहले से ही किसी अन्य संप्रभुता या भू-भाग के अधीन अस्तित्व में थे, उन्हें भारत संघ में शामिल करना। इसका सबसे ऐतिहासिक उदाहरण सिक्किम का भारत संघ में मिलाया जाना है। दूसरा शब्द है 'establish' यानी 'स्थापना'। स्थापना का अर्थ है ऐसे नए राज्यों का निर्माण करना जो पहले भारत संघ के मानचित्र पर स्वतंत्र राज्य के रूप में मौजूद नहीं थे, बल्कि जिन्हें नए सिरे से स्थापित किया गया है। इसके साथ ही अनुच्छेद में 'on such terms and conditions as it thinks fit' (ऐसे निबंधनों और शर्तों पर जो वह ठीक समझे) वाक्यांश संसद को यह अधिकार देता है कि वह नए राज्य के प्रवेश या स्थापना के समय आवश्यक शर्तें और नियम निर्धारित कर सकती है। \n\nअब बात करते हैं इसकी ऐतिहासिक पृष्ठभूमि (Historical Background) की। संविधान सभा में इस प्रावधान पर 17 नवंबर 1948 को विस्तृत चर्चा हुई थी। प्रारूप समिति के अध्यक्ष डॉ. बी.आर. अंबेडकर के मार्गदर्शन में इस बात पर विशेष बल दिया गया कि एक विशाल और विविधतापूर्ण राष्ट्र की अखंडता और सुचारू प्रशासनिक नियंत्रण के लिए केंद्र के पास यह संप्रभु शक्ति होना अनिवार्य है कि वह नए क्षेत्रों को संघ में जोड़ सके। चर्चा के दौरान कुछ सदस्यों द्वारा संशोधनों के प्रस्ताव रखे गए, किंतु अंततः संविधान सभा ने 17 नवंबर 1948 को इस प्रारूप अनुच्छेद को बिना किसी संशोधन के पूर्ण सहमति से पारित कर दिया।\n\nइस अनुच्छेद के संदर्भ में सत्यापित संशोधन इतिहास (Verified Amendment History) अत्यंत रोचक और ऐतिहासिक है। वर्ष 1974 में, संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 के माध्यम से संविधान में नया अनुच्छेद 2क (Article 2A) और दसवीं अनुसूची जोड़ी गई, जिसके तहत सिक्किम को भारत के 'सहबद्ध राज्य' (Associate State) के रूप में शामिल किया गया। इसके तुरंत बाद, सिक्किम की जनता की पूर्ण लोकतांत्रिक इच्छा और वहाँ की विधानसभा के प्रस्ताव के आधार पर, संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 पारित किया गया। इस संशोधन के द्वारा अनुच्छेद 2क और दसवीं अनुसूची को निरस्त कर दिया गया, सिक्किम को भारत संघ का 22वाँ पूर्ण राज्य बनाया गया, और साथ ही सिक्किम के विशेष प्रशासनिक व सांस्कृतिक हितों की रक्षा के लिए अनुच्छेद 371च (Article 371F) को संविधान में अंतर्स्थापित किया गया।\n\nन्यायिक व्याख्या (Relevant Case Law) की बात करें तो वर्ष 1993 के चर्चित मामले 'आर.सी. पौड्याल बनाम भारत संघ' (R.C. Poudyal v. Union of India, 1993 AIR 1804) में सर्वोच्च न्यायालय की संविधान पीठ ने अत्यंत महत्वपूर्ण निर्णय दिया। सुप्रीम कोर्ट ने स्पष्ट किया कि यद्यपि अनुच्छेद 2 के अंतर्गत संसद को नए राज्यों के प्रवेश या स्थापना और शर्तें तय करने की शक्ति बहुत व्यापक दी गई है, किंतु इसका यह अर्थ बिल्कुल नहीं है कि संसद की यह शक्ति असीमित या अनियंत्रित है। न्यायालय ने निर्धारित किया कि संसद द्वारा लगाए गए कोई भी निर्बंधन और शर्तें संविधान के मूलभूत सिद्धांतों, लोकतांत्रिक गणराज्य के स्वरूप और संविधान के बुनियादी ढाँचे (Basic Structure) के विपरीत नहीं हो सकतीं। \n\nनागरिक-केंद्रित उदाहरणों (Citizen Examples) के माध्यम से समझें तो जब भी कोई बाहरी क्षेत्र या नया भू-भाग अनुच्छेद 2 के तहत भारत संघ में प्रवेश करता है, तो वहाँ के निवासियों को भारतीय संविधान के दायरे में समानता, स्वतंत्रता और लोकतांत्रिक अधिकारों का लाभ मिलता है, जैसा कि सिक्किम के नागरिकों को पूर्ण राज्य का दर्जा मिलने के बाद प्राप्त हुआ। वे भारत के अन्य नागरिकों की तरह लोकसभा और राज्यसभा में अपने जनप्रतिनिधि चुनकर भेजते हैं और देश की लोकतांत्रिक प्रक्रिया का अभिन्न हिस्सा बनते हैं।\n\nइस प्रकार, अनुच्छेद 2 भारत की संप्रभुता, भौगोलिक विस्तार और लोकतांत्रिक सहभागिता का एक मजबूत संवैधानिक स्तंभ है। हमारे सभी कानूनी दावे आधिकारिक राजपत्र, भारत कोड, संविधान सभा की बहसों और सर्वोच्च न्यायालय के निर्णयों पर पूरी तरह आधारित हैं। धन्यवाद!",
-    "caption": "भारतीय संविधान के अनुच्छेद 2 की पूरी जानकारी: नए राज्यों का प्रवेश, स्थापना, ऐतिहासिक पृष्ठभूमि, सिक्किम का एकीकरण और सुप्रीम कोर्ट का फैसला सरल हिंदी में।",
-    "hashtags": [
-      "#IndianConstitution",
-      "#Article2",
-      "#ConstitutionalLaw",
-      "#IndianParliament",
-      "#SikkimIntegration",
-      "#SupremeCourt",
-      "#Samvidhan",
-      "#LegalEducation"
-    ],
-    "seo_keywords": [
-      "Article 2 of Constitution of India",
-      "Admission or establishment of new States",
-      "Article 2 in Hindi",
-      "Sikkim merger 36th amendment",
-      "RC Poudyal v Union of India 1993",
-      "Constituent Assembly Debates November 17 1948",
-      "भारतीय संविधान अनुच्छेद 2",
-      "नए राज्यों का प्रवेश"
-    ],
-    "source_urls": [
-      "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf",
-      "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
-      "https://api.sci.gov.in/jonew/judis/12205.pdf",
-      "https://indiankanoon.org/doc/1456610/",
-      "https://ruralindiaonline.org/library/resource/article-2-in-the-constituent-assembly-of-india-debates-proceedings-volume-vii---november-17-1948",
-      "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf",
-      "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf"
-    ],
-    "learning_objective": "भारतीय संविधान के अनुच्छेद 2 के सटीक वर्तमान पाठ, 'प्रवेश' और 'स्थापना' के कानूनी अंतर, 17 नवंबर 1948 की संविधान सभा की पृष्ठभूमि, संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 व संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 द्वारा सिक्किम के एकीकरण, आर.सी. पौड्याल (1993) मामले में सर्वोच्च न्यायालय की व्याख्या तथा नागरिक-केंद्रित प्रभावों को सरल हिंदी में पूर्णतः समझना।",
-    "covered_dimensions": [
-      "official_current_text",
-      "clause_explanation",
-      "historical_background",
-      "verified_amendment_history",
-      "relevant_case_law",
-      "citizen_examples",
-      "source_traceability"
-    ],
-    "remaining_learning_objectives": [],
-    "article_complete": true,
-    "source_notes": "सभी वैधानिक तथ्य भारत सरकार के विधायी विभाग के आधिकारिक दस्तावेजों, भारत कोड, संविधान सभा की आधिकारिक बहसों (वॉल्यूम VII, 17 नवंबर 1948) और सर्वोच्च न्यायालय के निर्णयों से सत्यापित हैं।",
-    "evidence_passages": [
-      {
-        "claim_type": "operative_law",
-        "claim_text": "भारतीय संविधान का अनुच्छेद 2 प्रावधान करता है कि संसद, विधि द्वारा, संघ में ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे, नए राज्यों का प्रवेश या उनकी स्थापना कर सकेगी।",
-        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
-        "source_title": "India Code - Constitution of India",
-        "exact_quote": "2. Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.",
-        "locator_type": "pdf_page",
-        "locator": "2",
-        "screenshot_instruction": "Capture page 2 of the India Code Constitution PDF showing Article 2.",
-        "quote_verification": {
-          "matched": true,
-          "matched_field": "text",
-          "best_similarity": 1.0,
-          "source_versions": [
-            {
-              "field": "text",
-              "characters": 3500,
-              "matched": true
-            }
-          ],
-          "reason": "exact_after_extraction_normalization"
-        }
-      },
-      {
-        "claim_type": "historical_event",
-        "claim_text": "संविधान सभा ने 17 नवंबर 1948 को प्रारूप अनुच्छेद 2 पर विचार किया और इसे बिना किसी संशोधन के पारित किया।",
-        "source_url": "https://ruralindiaonline.org/library/resource/article-2-in-the-constituent-assembly-of-india-debates-proceedings-volume-vii---november-17-1948",
-        "source_title": "Article 2 in the Constituent Assembly of India Debates (Proceedings); Volume VII – November 17, 1948 - PARI",
-        "exact_quote": "The Assembly debated Article 2 on November 17, 1948. The Article states that Parliament can establish a new state (but not a new union territory) by passing a law.",
-        "locator_type": "html_heading_or_paragraph",
-        "locator": "Focus section",
-        "screenshot_instruction": "Capture the Focus section of the PARI resource page discussing Article 2 debate on November 17, 1948.",
-        "quote_verification": {
-          "matched": true,
-          "matched_field": "text",
-          "best_similarity": 1.0,
-          "source_versions": [
-            {
-              "field": "text",
-              "characters": 2904,
-              "matched": true
-            }
-          ],
-          "reason": "exact_after_extraction_normalization"
-        }
-      },
-      {
-        "claim_type": "operative_law",
-        "claim_text": "संविधान (पैंतीसवाँ संशोधन) अधिनियम, 1974 के द्वारा सिक्किम को संघ के साथ सहबद्ध किया गया तथा अनुच्छेद 2क जोड़ा गया।",
-        "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/c7c27cef78844056fc4033c78c1131ea.pdf",
-        "source_title": "The Constitution (Thirty-fifth Amendment) Act, 1974",
-        "exact_quote": "2A. Sikkim to be associated with the Union.-Sikkim, which comprises the territories specified in the Tenth Schedule, shall be associated with the Union on the terms and conditions set out in that Schedule.",
-        "locator_type": "pdf_page",
-        "locator": "2",
-        "screenshot_instruction": "Capture page 2 of the Constitution (Thirty-fifth Amendment) Act, 1974 showing Section 2 and Article 2A insertion.",
-        "quote_verification": {
-          "matched": true,
-          "matched_field": "browser_text",
-          "best_similarity": 1.0,
-          "source_versions": [
-            {
-              "field": "browser_text",
-              "characters": 17405,
-              "matched": true
-            },
-            {
-              "field": "text",
-              "characters": 3500,
-              "matched": false
-            }
-          ],
-          "reason": "exact_after_extraction_normalization"
-        }
-      },
-      {
-        "claim_type": "operative_law",
-        "claim_text": "संविधान (छत्तीसवाँ संशोधन) अधिनियम, 1975 के द्वारा सिक्किम को भारत संघ का एक पूर्ण राज्य बनाया गया तथा प्रथम अनुसूची में संशोधन किया गया।",
-        "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/2a875dab390ddae1419f7f050ccd6ed0.pdf",
-        "source_title": "The Constitution (Thirty-sixth Amendment) Act, 1975",
-        "exact_quote": "2. Amendment of First Schedule.-In the First Schedule to the Constitution, under the heading \"I. THE STATES\", after entry 21, the following entry shall be inserted namely:-\"22. Sikkim The territories which immediately before the commencement of the Constitution (Thirty-sixth Amendment) Act, 1975, were comprised in Sikkim.\"",
-        "locator_type": "pdf_page",
-        "locator": "2",
-        "screenshot_instruction": "Capture page 2 of the Constitution (Thirty-sixth Amendment) Act, 1975 showing the First Schedule amendment.",
-        "quote_verification": {
-          "matched": false,
-          "matched_field": null,
-          "best_similarity": 0.531,
-          "source_versions": [
-            {
-              "field": "browser_text",
-              "characters": 16591,
-              "matched": false
-            },
-            {
-              "field": "text",
-              "characters": 3500,
-              "matched": false
-            }
-          ],
-          "reason": "not_found_in_retrieved_text"
-        }
-      },
-      {
-        "claim_type": "court_holding",
-        "claim_text": "आर.सी. पौड्याल बनाम भारत संघ (1993) मामले में सर्वोच्च न्यायालय ने यह निर्धारित किया कि अनुच्छेद 2 के तहत संसद की शक्ति व्यापक है, किंतु यह संविधान के मूलभूत सिद्धांतों के विपरीत नहीं हो सकती।",
-        "source_url": "https://api.sci.gov.in/jonew/judis/12205.pdf",
-        "source_title": "R.C. Poudyal and Anr. v. Union of India and Ors. (1993)",
-        "exact_quote": "The power is limited by the fundamentals of the Indian constitutionalism and those terms and conditions which the Parliament may deem fit to impose, cannot be inconsistent and irreconcilable with the foundational principles of the Constitution and cannot violate or subvert the Constitutional scheme.",
-        "locator_type": "pdf_page",
-        "locator": "897",
-        "screenshot_instruction": "Capture page 897 of the Supreme Court judgment in R.C. Poudyal v. Union of India showing the constitutional limitations on Parliament's power under Article 2.",
-        "quote_verification": {
-          "matched": true,
-          "matched_field": "browser_text",
-          "best_similarity": 1.0,
-          "source_versions": [
-            {
-              "field": "browser_text",
-              "characters": 18000,
-              "matched": true
-            },
-            {
-              "field": "text",
-              "characters": 3500,
-              "matched": false
-            }
-          ],
-          "reason": "exact_after_extraction_normalization"
-        }
-      }
-    ],
-    "evidence_gaps": [],
-    "model_used": "gemini-3.5-flash-lite"
-  },
-  "last_updated": "2026-12-26T01:03:39.558615+00:00",
+  "draft_episode": null,
+  "last_updated": "2026-12-26T01:04:33.892248+00:00",
   "skipped_articles": [
     "1"
   ],

@@ -651,7 +651,9 @@ jobs:
               if str(obj.get("id",""))==ig_id and str(obj.get("username","")).lower()==expected_username:
                   linked=obj; break
           if linked is None:
-              raise RuntimeError("Configured Facebook Page is not linked to the expected Instagram account @"+expected_username)
+              print("INSTAGRAM_SKIPPED_PAGE_NOT_LINKED: selected Page",page_id,
+                    "is not linked to @"+expected_username+"; Facebook publication remains successful.",flush=True)
+              raise SystemExit(0)
           print("INSTAGRAM_TARGET_CONFIRMED:",linked.get("username"),linked.get("id"),"Page",page_id,flush=True)
           # Ensure a private bucket exists. Existing bucket settings are not changed.
           create=session.post(base+"/storage/v1/bucket",headers={**storage_headers,"Content-Type":"application/json"},

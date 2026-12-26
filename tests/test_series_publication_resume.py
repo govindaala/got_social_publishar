@@ -68,5 +68,27 @@ class SeriesResumeAndMultipartTests(unittest.TestCase):
         self.assertEqual(result["article"], "3")
 
 
+
+    def test_each_facebook_page_gets_its_own_progress_and_publication_ledger(self):
+        from constitution_series import state_file_for_page
+        from series_publication import ledger_path_for_page
+        default_page = "116287034717040"
+        self.assertEqual(state_file_for_page(default_page), "data/constitution_progress.json")
+        self.assertEqual(ledger_path_for_page(default_page), "data/constitution_publication_ledger.json")
+        self.assertEqual(state_file_for_page("123456789"), "data/pages/123456789/constitution_progress.json")
+        self.assertEqual(ledger_path_for_page("123456789"),
+                         "data/pages/123456789/constitution_publication_ledger.json")
+
+    def test_page_checkpoint_namespaces_do_not_change_existing_production_page(self):
+        import os
+        from unittest.mock import patch
+        from z_image_base_pipeline import _checkpoint_name
+        with patch.dict(os.environ, {"GOT_SERIES_PAGE_ISOLATION": "true", "FB_PAGE_ID": "116287034717040"}):
+            self.assertEqual(_checkpoint_name("constitution_article_3_research"),
+                             "constitution_article_3_research")
+        with patch.dict(os.environ, {"GOT_SERIES_PAGE_ISOLATION": "true", "FB_PAGE_ID": "123456789"}):
+            self.assertEqual(_checkpoint_name("constitution_article_3_research"),
+                             "page_123456789_constitution_article_3_research")
+
 if __name__ == "__main__":
     unittest.main()

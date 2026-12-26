@@ -6,10 +6,16 @@ on:
       - "source_evidence.py"
       - "research_sources.py"
       - "constitution_series.py"
+      - "series_publication.py"
+      - "z_image_base_pipeline.py"
+      - "model_watchdog.py"
+      - ".github/workflows/space-reels-parallel-production.yml"
       - "tests/test_source_evidence.py"
       - "tests/test_research_sources.py"
       - "tests/test_constitution_series.py"
       - "tests/test_parallel_pipeline_contract.py"
+      - "tests/test_series_publication_resume.py"
+      - "tests/test_model_retry_policy.py"
       - "notebooks/chatterbox_hindi_voice_only.ipynb"
       - ".github/workflows/source-evidence-tests.yml"
   workflow_dispatch:
@@ -31,7 +37,7 @@ jobs:
           python -m pip install --disable-pip-version-check requests pillow playwright pymupdf google-genai
           python -m playwright install --with-deps chromium
       - name: Compile evidence and Constitution research modules
-        run: python -m py_compile source_evidence.py research_sources.py constitution_series.py
+        run: python -m py_compile source_evidence.py research_sources.py constitution_series.py series_publication.py z_image_base_pipeline.py model_watchdog.py
 
       - name: Validate Chatterbox notebook Python and Hindi number normalization on CPU
         run: |
@@ -52,3 +58,5 @@ jobs:
           python -m unittest discover -s tests -p "test_source_evidence.py" -v
           python -m unittest discover -s tests -p "test_research_sources.py" -v
           python -m unittest discover -s tests -p "test_constitution_series.py" -v
+          python -m unittest discover -s tests -p "test_series_publication_resume.py" -v
+          python -m unittest discover -s tests -p "test_model_retry_policy.py" -v

@@ -158,8 +158,8 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
     if not draft["source_urls"]:
         raise ValueError("Corrected episode has no traceable source URLs.")
     passages = draft.get("evidence_passages")
-    if not isinstance(passages, list) or not passages or draft.get("evidence_gaps"):
-        raise ValueError("Corrected episode has missing evidence passages or unresolved evidence gaps.")
+    if not isinstance(passages, list) or draft.get("evidence_gaps"):
+        raise ValueError("Corrected episode evidence_passages must be a list; unresolved material evidence gaps are not allowed.")
     records = {x.get("url"): x for x in research.get("results", []) if isinstance(x, dict)}
     from urllib.parse import urlparse
     def _source_host(value):
@@ -388,14 +388,28 @@ def _select_provision_from_publication_ledger(state, sha):
         state.pop("research", None)
         sha = save_state(state, sha)
         print("CONSTITUTION_NEXT_PROVISION_SELECTED_FROM_REGISTRY:", selected, flush=True)
+    elif action == "resume_progress" and state.get("article_status") == "complete":
+        # "complete" here was the old QA-only flag, not proof of Meta publication.
+        state["article_status"] = "qa_complete"
+        sha = save_state(state, sha)
+        print("CONSTITUTION_QA_COMPLETE_NOT_PUBLISHED_RESUME:", selected, flush=True)
     return state, sha, selected
 
 
 def build_article_episode(history=None):
     state, sha = load_state()
     state, sha, article = _select_provision_from_publication_ledger(state, sha)
-    if state.get("article_status") == "complete":
-        raise RuntimeError(f"Article {article} is already complete; the sequential registry must select the next provision before processing.")
+    # A QA-approved final checkpoint is reusable: do not rerun research/writing/QA
+    # just because publication failed or a new workflow run was started.
+    final_checkpoint = base.load_checkpoint(f"constitution_article_{article}_episode_final")
+    if isinstance(final_checkpoint, dict) and isinstance(final_checkpoint.get("final_qa"), dict) and final_checkpoint["final_qa"].get("approved") is True:
+        saved_research = base.load_checkpoint(f"constitution_article_{article}_research")
+        if not isinstance(saved_research, dict):
+            saved_research = state.get("research") if isinstance(state.get("research"), dict) else {}
+        print("CONSTITUTION_APPROVED_EPISODE_RESUMED:", article,
+              "part=", final_checkpoint.get("part_number", 1),
+              "episode_id=", final_checkpoint.get("episode_id"), flush=True)
+        return saved_research, final_checkpoint
     research = base.load_checkpoint(f"constitution_article_{article}_research")
     if not isinstance(research, dict) or str(research.get("article", "")) != article:
         saved_research = state.get("research")
@@ -528,6 +542,8 @@ def build_article_episode(history=None):
     if not isinstance(draft, dict):
         prompt = (f"ROLE: Hindi constitutional educator and scriptwriter. Create one accessible spoken-Hindi episode "
           f"about Article {article} of the Constitution of India. Explain the exact current text, each phrase/clause, "
+          "TEACHING STYLE: write like a thoughtful, engaging Hindi teacher and a well-written history/non-fiction book. Build a coherent narrative with context, people, decisions, interesting verified anecdotes and cause/effect. Curiosity and memorable stories are welcome; humour is not required. Do not turn the narration into a research memo, evidence checklist, legal brief or list of citations. Explain naturally and keep listeners oriented. "
+          "MULTI-PART RULE: never force the whole Article into one video. Use prior approved Parts and the cumulative coverage map to identify what is already taught. Create only the next coherent learning objective; if meaningful material remains, return it in remaining_learning_objectives and set article_complete=false. There is no maximum Part count. Never repeat a completed Part merely to fill runtime. "
           "historical background, verified amendment history, relevant court interpretation and citizen-facing examples. "
           "CRITICAL DOMAIN SEPARATION: never confuse a historical FACT/EVENT with a court CASE, court JUDGMENT, legal RULE or legal OPINION. "
           "A Constituent Assembly event (what was debated, moved, adopted, amended or voted on) is a historical_event, not a court matter. "
@@ -553,7 +569,7 @@ def build_article_episode(history=None):
           "Do not claim a dimension is covered if it is only briefly mentioned or unsupported. "
           "Return JSON: topic,title,narration,caption,hashtags,seo_keywords,source_urls,learning_objective,covered_dimensions,"
           "remaining_learning_objectives,article_complete,source_notes,evidence_passages. There is NO fixed word limit, minimum length, maximum length, sentence limit or forced runtime. " +
-          "EVIDENCE SCREENSHOTS ARE REQUIRED: for each material factual/legal point narrated, provide evidence_passages linking the exact narration point to the source(s) that support it. Every item MUST classify claim_type as exactly one of operative_law, court_holding, historical_event, current_fact, analysis_or_opinion. "
+          "EVIDENCE POLICY: research sources and factual/legal verification are required, but screenshots are illustrative supporting visuals, not a mandatory proof clip for every narrated point. evidence_passages may be an empty array. Supply concise, high-value passages only for important legal text, disputed claims, key dates or especially useful historical records. Never invent a quote or locator. "
           "For operative_law use the relevant Constitution/Act/Gazette primary text. For court_holding use the actual judgment, not a news summary. For historical_event (including Constituent Assembly proceedings, dates, debate outcomes and votes), prioritize original Constituent Assembly Debates and official parliamentary archives; if genuinely unavailable, use at least TWO independent reputable historical/news/academic sources. Do not demand a court judgment for a historical event. For current_fact use an appropriate reliable source; for analysis_or_opinion label it clearly and do not present it as fact. Wikipedia may be one of two secondary sources only if its specific inline reference links are independently retrieved and verified. Never use Wikipedia alone to prove a claim. Each item must contain claim_type, claim_text (the exact narration sentence or a concise verbatim claim), source_url (copied from supplied research), source_title, exact_quote (one SINGLE CONTIGUOUS, VERBATIM excerpt copied character-for-character from one supplied source text field; it must appear as one uninterrupted substring after whitespace normalization. Do not combine separate sentences or distant passages, do not paraphrase, do not add ellipses (... or …), and do not stitch together text from browser_text and text. Keep the quote short enough to verify but include the complete exact wording), locator_type (pdf_page, html_heading_or_paragraph, or book_page), locator (exact PDF page number / heading and paragraph / printed page number when known), and screenshot_instruction (what visible passage must be captured). Use the original source page, not a search result, website logo, ad, social preview or generated illustration. Use the closest relevant source passage and locator available. Quote matching is a diagnostic aid: minor extraction, punctuation, spacing, paraphrase or transcription differences must not block an otherwise supported article. Mark uncertain wording in source_notes; keep production moving when the source supports the underlying point. Return evidence_gaps as an array too. " +
           "Write as long as needed for complete, clear understanding; explain every legal term in plain Hindi, use step-by-step examples and context, " +
           "and never omit important detail merely to make the episode shorter. If the Article needs multiple episodes, split by distinct learning objectives " +
@@ -612,8 +628,10 @@ def build_article_episode(history=None):
         qa["content_sha256"] = draft_hash
         _save_review_record(article, "qa_note", qa_cycle, qa)
         evidence_findings = qa.get("evidence_passage_findings")
-        evidence_ok = _evidence_findings_approved(
-            evidence_findings, len(draft.get("evidence_passages", []))
+        evidence_passages = draft.get("evidence_passages", [])
+        evidence_ok = (
+            True if not evidence_passages
+            else _evidence_findings_approved(evidence_findings, len(evidence_passages))
         )
         if qa["approved"] and evidence_ok:
             # Enforce exact-text matching only after independent QA approves the evidence domain.
@@ -683,17 +701,48 @@ def build_article_episode(history=None):
     missing_dimensions = sorted(required_dimensions - cumulative_coverage)
     draft["remaining_required_dimensions"] = missing_dimensions
     draft["article_complete"] = not missing_dimensions and not draft.get("remaining_learning_objectives")
-    draft["episode_number"] = len(state.get("episodes", [])) + 1
-    state["episodes"].append({"article":article,"title":draft["title"],
-       "learning_objective":draft["learning_objective"],"source_urls":draft["source_urls"],
-       "status":"qa_approved","created_at":datetime.now(timezone.utc).isoformat()})
+    # Stable per-Article Part identity makes reruns idempotent and allows unlimited Parts.
+    existing_entries = [x for x in state.get("episodes", [])
+                        if isinstance(x, dict) and str(x.get("article")) == article]
+    draft_hash = _content_hash({
+        "title": draft.get("title"), "learning_objective": draft.get("learning_objective"),
+        "narration": draft.get("narration"), "covered_dimensions": draft.get("covered_dimensions"),
+        "remaining_learning_objectives": draft.get("remaining_learning_objectives"),
+    })
+    matching_entry = next((x for x in reversed(existing_entries)
+                           if x.get("content_sha256") == draft_hash), None)
+    if matching_entry is None:
+        # Migrate the already QA-approved legacy Article 3 checkpoint/entry instead of
+        # falsely treating its recovery as a new Part.
+        matching_entry = next((x for x in reversed(existing_entries)
+                               if not x.get("part_number") and x.get("title") == draft.get("title")
+                               and x.get("learning_objective") == draft.get("learning_objective")), None)
+    if matching_entry:
+        part_number = int(matching_entry.get("part_number") or 1)
+        matching_entry.update({"content_sha256": draft_hash, "part_number": part_number,
+                               "status": "qa_approved"})
+    else:
+        part_number = max([int(x.get("part_number") or 0) for x in existing_entries] or [0]) + 1
+        state.setdefault("episodes", []).append({
+            "article": article, "part_number": part_number,
+            "episode_id": f"article-{article}-part-{part_number}",
+            "title": draft["title"], "learning_objective": draft["learning_objective"],
+            "source_urls": draft["source_urls"], "content_sha256": draft_hash,
+            "status": "qa_approved", "created_at": datetime.now(timezone.utc).isoformat()
+        })
+    draft["part_number"] = part_number
+    draft["episode_id"] = f"article-{article}-part-{part_number}"
+    draft["episode_number"] = max([int(x.get("episode_number") or 0) for x in state.get("episodes", [])] or [0]) + 1
+    draft["content_sha256"] = draft_hash
     if draft["article_complete"]:
         state["article_status"] = "complete"
         state["completed_articles"] = list(dict.fromkeys(state.get("completed_articles", []) + [article]))
     else:
         state["article_status"] = "in_progress"
+        state["completed_articles"] = [x for x in state.get("completed_articles", []) if str(x) != article]
     state["research_cycles"] = research.get("cycle", 1)
     state["draft_episode"] = None
+    base.save_checkpoint(f"constitution_article_{article}_episode_final", draft)
     save_state(state, sha)
     print(f"CONSTITUTION_ARTICLE_{article}_EPISODE_QA_APPROVED; ARTICLE_STATUS:", state["article_status"], flush=True)
     return research, draft

@@ -41,28 +41,78 @@ def _checkpoint_name(name: str) -> str:
     return f"page_{safe}_{name}"
 
 
+_CHECKPOINT_TREE_CACHE = {}
+
+def _latest_checkpoint_paths(paths, filename):
+    """Return matching run-scoped checkpoint paths newest-first."""
+    import re
+    pattern = re.compile(r"^runs/(\d+)/" + re.escape(filename) + r"$")
+    matches = []
+    for path in paths or []:
+        match = pattern.match(str(path))
+        if match:
+            matches.append((int(match.group(1)), str(path)))
+    return [path for _, path in sorted(matches, reverse=True)]
+
+
+def _checkpoint_paths_from_branch(repository, token, filename):
+    """Find prior-run checkpoints on the durable branch, cached for this run."""
+    api = f"https://api.github.com/repos/{repository}"
+    cache_key = (repository, CHECKPOINT_BRANCH)
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28"}
+    if cache_key not in _CHECKPOINT_TREE_CACHE:
+        ref = requests.get(f"{api}/git/ref/heads/{CHECKPOINT_BRANCH}", headers=headers, timeout=30)
+        if ref.status_code == 404:
+            _CHECKPOINT_TREE_CACHE[cache_key] = []
+        else:
+            ref.raise_for_status()
+            tree_sha = ref.json().get("object", {}).get("sha")
+            if not tree_sha:
+                raise RuntimeError("Checkpoint branch ref did not return a tree commit SHA.")
+            tree = requests.get(f"{api}/git/trees/{tree_sha}", headers=headers,
+                                params={"recursive": "1"}, timeout=45)
+            tree.raise_for_status()
+            payload = tree.json()
+            if payload.get("truncated"):
+                raise RuntimeError("Checkpoint branch tree is truncated; refusing incomplete checkpoint discovery.")
+            _CHECKPOINT_TREE_CACHE[cache_key] = [
+                item.get("path", "") for item in payload.get("tree", [])
+                if item.get("type") == "blob"
+            ]
+    return _latest_checkpoint_paths(_CHECKPOINT_TREE_CACHE[cache_key], filename)
+
+
 def load_checkpoint(name: str):
-    """Load this workflow run's stage output, preferring the durable GitHub checkpoint."""
+    """Load current-run or latest prior-run checkpoint from the durable branch."""
     name = _checkpoint_name(name)
     local = _checkpoint_local_path(name)
     token = (os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
     repository = os.getenv("GITHUB_REPOSITORY", "").strip()
-    if token and repository and CHECKPOINT_RUN_ID:
-        path = f"runs/{CHECKPOINT_RUN_ID}/{local.name}"
-        url = f"https://api.github.com/repos/{repository}/contents/{path}"
+    if token and repository:
+        headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                   "X-GitHub-Api-Version": "2022-11-28"}
+        paths = []
+        if CHECKPOINT_RUN_ID:
+            paths.append(f"runs/{CHECKPOINT_RUN_ID}/{local.name}")
         try:
-            response = requests.get(url, headers={"Authorization": f"Bearer {token}",
-                "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
-                params={"ref": CHECKPOINT_BRANCH}, timeout=30)
-            if response.status_code == 200:
+            paths.extend(path for path in _checkpoint_paths_from_branch(repository, token, local.name)
+                         if path not in paths)
+            for path in paths:
+                url = f"https://api.github.com/repos/{repository}/contents/{path}"
+                response = requests.get(url, headers=headers,
+                    params={"ref": CHECKPOINT_BRANCH}, timeout=30)
+                if response.status_code == 404:
+                    continue
+                response.raise_for_status()
                 import base64
                 value = json.loads(base64.b64decode(response.json()["content"]).decode("utf-8"))
                 local.parent.mkdir(parents=True, exist_ok=True)
                 local.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
-                print("CHECKPOINT_RESTORED_FROM_GITHUB:", name, "run", CHECKPOINT_RUN_ID, flush=True)
+                run_match = re.match(r"runs/(\d+)/", path)
+                restored_run = run_match.group(1) if run_match else "unknown"
+                print("CHECKPOINT_RESTORED_FROM_GITHUB:", name, "run", restored_run, flush=True)
                 return value
-            if response.status_code not in (404, 409):
-                response.raise_for_status()
         except Exception as exc:
             print("CHECKPOINT_REMOTE_READ_WARNING:", name, type(exc).__name__, str(exc)[:180], flush=True)
     if local.is_file():
@@ -73,6 +123,7 @@ def load_checkpoint(name: str):
         except Exception as exc:
             print("CHECKPOINT_LOCAL_READ_WARNING:", name, type(exc).__name__, str(exc)[:180], flush=True)
     return None
+
 
 def save_checkpoint(name: str, value) -> None:
     """Atomically save a stage and mirror it to a run-scoped GitHub branch."""

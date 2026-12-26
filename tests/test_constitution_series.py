@@ -247,6 +247,27 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ):
             self.assertIn(marker, source)
 
+    def test_semantic_claim_review_accepts_paraphrase_but_checks_roles(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        for marker in (
+            "SEMANTIC PARAPHRASE RULE",
+            "SEMANTIC VALIDATION IS MANDATORY",
+            "never by exact-word or phrase matching",
+            "गोडसे ने गांधी की हत्या की",
+            "गोडसे ने गांधी का वध किया",
+            "गांधी ने गोडसे की हत्या की",
+            "actor_match", "target_match", "negation_causation_match",
+            "SUPPORTED / NEEDS_REVIEW / UNSUPPORTED",
+            "A paraphrase or synonym mismatch alone must NEVER cause rejection",
+        ):
+            self.assertIn(marker, source)
+
+    def test_exact_source_excerpt_is_separate_from_narration_wording(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn("source evidence quote is a separate verbatim excerpt", source)
+        self.assertIn("does NOT have to repeat the narration wording", source)
+        self.assertIn("do not change wording merely to imitate a source phrase", source)
+
     def test_unmatched_quote_is_sent_to_independent_qa_before_hard_gate(self):
         from constitution_series import _validate_episode_draft
         draft = {

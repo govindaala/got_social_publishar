@@ -92,6 +92,24 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertNotIn(_normalized_quote_text("The Parliament shall by law admit"),
                          _normalized_quote_text(source))
 
+    def test_quote_normalization_handles_unicode_and_pdf_line_wrap_artifacts(self):
+        from constitution_series import _normalized_quote_text, _quote_matches_source
+        quote = "The Parliament may by law admit into the Union, or establish, new States"
+        source = "The Parliament may by law admit into the Union, or establish, new\\u00a0States"
+        self.assertTrue(_quote_matches_source({"text": source}, quote))
+        wrapped = "The Parliament may by law admit into the Union, or establish, new\\nStates"
+        self.assertEqual(_normalized_quote_text(wrapped), _normalized_quote_text(quote))
+
+    def test_quote_diagnostics_identify_source_field_and_failure(self):
+        from constitution_series import _quote_match_diagnostics
+        quote = "The Parliament may by law admit into the Union, or establish, new States"
+        result = _quote_match_diagnostics({"browser_text": "partial", "text": quote}, quote)
+        self.assertTrue(result["matched"])
+        self.assertEqual(result["matched_field"], "text")
+        failed = _quote_match_diagnostics({"text": "unrelated source text"}, quote)
+        self.assertFalse(failed["matched"])
+        self.assertEqual(failed["reason"], "not_found_in_retrieved_text")
+
     def test_quote_verification_accepts_exact_match_in_either_source_version(self):
         from constitution_series import _quote_matches_source
         quote = "The Parliament may by law admit into the Union, or establish, new States"

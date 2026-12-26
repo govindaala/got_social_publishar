@@ -53,7 +53,7 @@ def _jina_reader_text(url: str) -> str:
             text = re.sub(r"\x00", "", response.text or "").strip()
             if not text:
                 raise RuntimeError("Jina Reader returned an empty page.")
-            return text[:MAX_TEXT]
+            return text
         except Exception as exc:
             last_error = exc
             if attempt < 3:

@@ -60,7 +60,15 @@ class ParallelPipelineContractTests(unittest.TestCase):
         source = "".join(next(c for c in data["cells"] if c.get("cell_type") == "code")["source"])
         tree = ast.parse(source)
         names = {"hindi_number_to_words", "hindi_year_to_words", "normalize_hindi_tts_numbers"}
-        nodes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
+        nodes = [
+            node for node in tree.body
+            if (isinstance(node, ast.FunctionDef) and node.name in names)
+            or (
+                isinstance(node, ast.Assign)
+                and any(isinstance(target, ast.Name) and target.id == "_HINDI_SMALL_NUMBERS"
+                        for target in node.targets)
+            )
+        ]
         namespace = {"re": __import__("re")}
         exec(compile(ast.Module(body=nodes, type_ignores=[]), "hindi_tts_normalizer", "exec"), namespace)
         normalize = namespace["normalize_hindi_tts_numbers"]

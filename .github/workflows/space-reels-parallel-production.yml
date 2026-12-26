@@ -79,7 +79,7 @@ jobs:
               if name.endswith('chatterbox_hindi_voice_only.ipynb'):
                   if 'Flux2KleinPipeline' in code: raise SystemExit('Voice notebook must not load FLUX')
                   if "onnx==1.18.0" not in code: raise SystemExit('Chatterbox ONNX pin missing')
-                  for marker in ['faster-whisper-medium','speech_quality_passed','speech_match_score>=0.70','max_chars=120']:
+                  for marker in ['faster-whisper-medium','speech_quality_passed','speech_match_score>=0.70','soft_target_chars=240','short_sentence_merging','sentence_boundary_only']:
                       if marker not in code: raise SystemExit('Chatterbox speech-quality protection missing: '+marker)
           print('NOTEBOOK_AND_RUNNER_PREFLIGHT_PASS: no Kaggle GPU request has been made')
           PY

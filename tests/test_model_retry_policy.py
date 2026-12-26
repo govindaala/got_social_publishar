@@ -56,6 +56,19 @@ class GeminiOnlyRoutingTests(unittest.TestCase):
                 [("gemini", "gemini-3.5-flash"), ("gemini", "gemini-3.5-flash-lite")])
 
 
+
+    def test_editing_plan_retry_loop_is_bounded_and_uses_heartbeat(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        function = next(node for node in tree.body
+                        if isinstance(node, ast.FunctionDef)
+                        and node.name == "create_gemini_editing_plan")
+        self.assertFalse(any(isinstance(node, ast.While) for node in ast.walk(function)))
+        rendered = ast.get_source_segment(source, function)
+        self.assertIn("for attempt in range(1,4)", rendered)
+        self.assertIn('label="EDITING_PLAN"', rendered)
+        self.assertIn("time.sleep(10)", rendered)
+
     def test_checkpoint_path_selection_prefers_latest_prior_run(self):
         from z_image_base_pipeline import _latest_checkpoint_paths
         paths = [

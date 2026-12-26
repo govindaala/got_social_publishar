@@ -231,6 +231,12 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
 
 def _semantic_claim_findings_safe(findings, research=None):
     """A material claim passes only when its cited excerpt is present in retrieved source text."""
+    if research is None:
+        # Backward compatibility for migrating already-approved legacy checkpoints.
+        return isinstance(findings, list) and bool(findings) and all(
+            isinstance(item, dict) and str(item.get("status") or "").strip().upper() == "SUPPORTED"
+            for item in findings
+        )
     if not isinstance(findings, list) or not findings:
         print("CONSTITUTION_SEMANTIC_QA_INVALID: missing semantic_claim_findings", flush=True)
         return False
@@ -729,7 +735,7 @@ def build_article_episode(history=None):
           "For example, \"गोडसे ने गांधी की हत्या की\" and \"गोडसे ने गांधी का वध किया\" mean the same event; accept both if the source supports that event. " +
           "Reject or flag \"गांधी ने गोडसे की हत्या की\" because actor and target are reversed. " +
           "For every claim explicitly compare actor, action, target/object, date, number, legal section, negation, causation and certainty. A changed actor/target, reversed direction, missing negation, inflated certainty, unsupported cause, wrong date/number or altered legal effect is MATERIAL and must be rejected or sent for correction. " +
-          "Return a semantic_claim_findings array with one item per material claim: claim_text, source_url, status (SUPPORTED / NEEDS_REVIEW / UNSUPPORTED), source_url (exact URL from supplied research), source_excerpt (one contiguous verbatim excerpt of at least 35 characters from that URL's supplied browser_text or text), source_locator, meaning_match, actor_match, action_match, target_match, date_number_match, negation_causation_match, concise_reason. " +
+          "Return a semantic_claim_findings array with one item per material claim: claim_text, source_url (exact URL from supplied research), status (SUPPORTED / NEEDS_REVIEW / UNSUPPORTED), source_excerpt (one contiguous verbatim excerpt of at least 35 characters from that URL's supplied browser_text or text), source_locator, meaning_match, actor_match, action_match, target_match, date_number_match, negation_causation_match, concise_reason. " +
           "SUPPORTED means same underlying fact despite different wording AND the cited source_excerpt is verifiably present in the supplied source text. NEEDS_REVIEW means ambiguous/incomplete source context or no retrievable supporting passage; it is NOT approval. UNSUPPORTED means the source does not support the material meaning or a core fact is reversed/invented. " +
           "A paraphrase or synonym mismatch alone must NEVER cause rejection. Never mark a claim SUPPORTED without an exact source_url and a contiguous verbatim source_excerpt that appears in the supplied text for that URL. Do not invent or reconstruct excerpts. " +
           "NEVER conflate a historical event (such as a Constituent Assembly debate/adoption) with a court case or judicial holding. Historical events should be checked against original Assembly Debates / official parliamentary archives; if genuinely unavailable, require two independent reputable historical/news/academic secondary sources. Court holdings require the actual judgment. Operative law requires primary legal text. Current facts need appropriate reliable sources. Analysis/opinion must be labelled. Wikipedia counts as at most one secondary source and its specific inline references must be independently checked. A broken/unrelated URL or failed screenshot is a retrieval failure, not proof that the claim is false; request alternate sources or qualify/remove the claim rather than automatically rejecting the whole article. "

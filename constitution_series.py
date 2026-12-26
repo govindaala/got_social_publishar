@@ -708,7 +708,7 @@ def build_article_episode(history=None):
           f"against only the attached research and browser-extracted source text. Check exact Article {article} text, current/historical distinction, amendment scope, commencement, "
           "case citations, paragraph references, examples and source URL traceability. Reject unsupported or overclaimed violation statements. "
           "Also audit every evidence_passages item: claim must match narration, claim_type must correctly distinguish operative_law, court_holding, historical_event, current_fact and analysis_or_opinion; exact_quote is a separate verbatim source excerpt used for provenance/screenshot only and does NOT need to share the narration wording. " +
-          "SEMANTIC VALIDATION IS MANDATORY: compare each narration claim with the meaning and context of its cited source, never by exact-word or phrase matching. Accept valid Hindi synonyms, idioms, paraphrases, active/passive voice and sentence restructuring. " +
+          "SEMANTIC VALIDATION IS MANDATORY: compare every narration claim with the meaning and context of its source, never by exact-word, exact-line, phrase-overlap or verbatim-sentence matching. Do not demand that the narration sentence appears word-for-word in a PDF, judgment, speech transcript, article or webpage. Accept sources expressing the same fact, event, idea or substance in different words, including translations, synonyms, idioms, paraphrases, simplified spoken language, reordered sentences and active/passive voice. Gandhi-Godse example: \"गोडसे ने गांधी की हत्या की\" and \"गोडसे ने गांधी का वध किया\" communicate the same event; accept either when the source establishes that event, even if the exact narration line is absent. Reject material meaning changes such as reversing actor/target, changing dates/numbers/legal effect, omitting material negation, inventing causation or overstating certainty. Exact wording is required only when narration explicitly presents words as a direct quotation; otherwise assess meaning and attribution. " +
           "For example, \"गोडसे ने गांधी की हत्या की\" and \"गोडसे ने गांधी का वध किया\" mean the same event; accept both if the source supports that event. " +
           "Reject or flag \"गांधी ने गोडसे की हत्या की\" because actor and target are reversed. " +
           "For every claim explicitly compare actor, action, target/object, date, number, legal section, negation, causation and certainty. A changed actor/target, reversed direction, missing negation, inflated certainty, unsupported cause, wrong date/number or altered legal effect is MATERIAL and must be rejected or sent for correction. " +
@@ -716,7 +716,8 @@ def build_article_episode(history=None):
           "SUPPORTED means same underlying fact despite different wording. NEEDS_REVIEW means ambiguous/incomplete source context; request qualification or another source, not exact-word rewriting. UNSUPPORTED means the source does not support the material meaning or a core fact is reversed/invented. " +
           "A paraphrase or synonym mismatch alone must NEVER cause rejection. " +
           "NEVER conflate a historical event (such as a Constituent Assembly debate/adoption) with a court case or judicial holding. Historical events should be checked against original Assembly Debates / official parliamentary archives; if genuinely unavailable, require two independent reputable historical/news/academic secondary sources. Court holdings require the actual judgment. Operative law requires primary legal text. Current facts need appropriate reliable sources. Analysis/opinion must be labelled. Wikipedia counts as at most one secondary source and its specific inline references must be independently checked. A broken/unrelated URL or failed screenshot is a retrieval failure, not proof that the claim is false; request alternate sources or qualify/remove the claim rather than automatically rejecting the whole article. "
-          "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, verdict. "
+          "When supplied sources do not adequately support a claim, do not immediately reject it. Return followup_exa_queries, an array of targeted internet searches for the underlying event, statement, speech, debate, court case/judgment, official record, archive or reputable reporting. Search using relevant people/entities, event, date/context, subject and alternate wording/translations; do not search only for the narration exact sentence. A semantically equivalent source is relevant even when it uses different wording. Do not treat search-result titles/snippets as proof: assess retrieved page text and context. Never fabricate sources. " +
+          "Return JSON: approved boolean, issues array, unsupported_claims array, corrections_required array, evidence_passage_findings array, followup_exa_queries array, verdict. "
           "Each evidence_passage_findings item MUST include index (zero-based), approved (boolean), status (VERIFIED or REJECTED), and concise notes. "
           "Set approved=true when the material claims are reasonably supported by relevant sources and the article is coherent. Do not reject for minor wording, punctuation, extraction, quote-formatting or locator-format differences; flag those as warnings. Reject only material unsupported claims, source-domain confusion that changes meaning, or fabricated citations. "
           "No hidden reasoning; concise defects and source references.\\nRESEARCH:\\n"
@@ -738,6 +739,70 @@ def build_article_episode(history=None):
             True if not evidence_passages
             else _evidence_findings_approved(evidence_findings, len(evidence_passages))
         )
+
+        # The final reviewer can request its own targeted Exa searches when the
+        # supplied bundle is insufficient. Recheck against retrieved source text.
+        if not qa["approved"] or not evidence_ok:
+            requested = qa.get("followup_exa_queries", [])
+            if isinstance(requested, list):
+                attempted = research.setdefault("qa_followup_queries", [])
+                candidates = [q.strip() for q in requested if isinstance(q, str) and q.strip()]
+                new_queries = _filter_unseen_queries(
+                    candidates, list(research.get("queries", [])) + attempted
+                )
+                if new_queries:
+                    fresh_total = 0
+                    for followup_query in new_queries:
+                        attempted.append(followup_query)
+                        try:
+                            found = extract_source_texts(exa_search(
+                                followup_query, int(research.get("cycle", 1)) + qa_cycle
+                            ))
+                            fresh = _new_source_results(research.get("results", []), found)
+                            if fresh:
+                                research["results"] = _source_bundle(research.get("results", []) + fresh)
+                                fresh_total += len(fresh)
+                            print("CONSTITUTION_FINAL_QA_EXA_FOLLOWUP:",
+                                  "article=", article, "qa_cycle=", qa_cycle,
+                                  "new_sources=", len(fresh), "query=", followup_query[:180],
+                                  flush=True)
+                        except Exception as exc:
+                            print("CONSTITUTION_FINAL_QA_EXA_FOLLOWUP_FAILED:",
+                                  "article=", article, "qa_cycle=", qa_cycle,
+                                  "query=", followup_query[:160],
+                                  "error=", type(exc).__name__, str(exc)[:220], flush=True)
+                    if fresh_total:
+                        base.save_checkpoint(f"constitution_article_{article}_research", research)
+                        state["research"] = research
+                        sha = save_state(state, sha)
+                        followup_prompt = (
+                            qa_prompt
+                            + "\\nFOLLOW-UP EXA RESEARCH: Reassess the same claims using the expanded source bundle. "
+                            "Accept semantically equivalent wording; do not require exact narration lines. "
+                            "Check actual retrieved source text and context, not just titles/snippets. "
+                            "If now supported, approve. Otherwise state the remaining gap and return only new targeted queries.\\n"
+                            + "EXPANDED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False)
+                        )
+                        qa, qa_model = base._generate_json(
+                            followup_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA_EXA_RECHECK", task="qa"
+                        )
+                        if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
+                            raise ValueError("Independent constitutional QA Exa recheck schema invalid.")
+                        semantic_ok = _semantic_claim_findings_safe(qa.get("semantic_claim_findings"))
+                        if not semantic_ok:
+                            qa["approved"] = False
+                            qa.setdefault("issues", []).append(
+                                "Semantic claim audit missing/invalid or identifies an unsupported material claim; correct or qualify it."
+                            )
+                        evidence_findings = qa.get("evidence_passage_findings")
+                        evidence_ok = (
+                            True if not evidence_passages
+                            else _evidence_findings_approved(evidence_findings, len(evidence_passages))
+                        )
+                        qa["exa_followup_source_count"] = fresh_total
+                        qa["content_sha256"] = draft_hash
+                        _save_review_record(article, "qa_note_exa_recheck", qa_cycle, qa)
+
         if qa["approved"] and evidence_ok:
             # Enforce exact-text matching only after independent QA approves the evidence domain.
             draft = _validate_episode_draft(draft, research, strict_quotes=True)

@@ -823,7 +823,7 @@ def build_article_episode(history=None):
                                "status": "qa_approved"})
     else:
         part_number = max([int(x.get("part_number") or 0) for x in existing_entries] or [0]) + 1
-        state.setdefault("episodes", []).append({
+        state["episodes"].append({
             "article": article, "part_number": part_number,
             "episode_id": f"article-{article}-part-{part_number}",
             "title": draft["title"], "learning_objective": draft["learning_objective"],

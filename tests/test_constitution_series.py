@@ -252,7 +252,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         for marker in (
             "SEMANTIC PARAPHRASE RULE",
             "SEMANTIC VALIDATION IS MANDATORY",
-            "never by exact-word or phrase matching",
+            "never by exact-word, exact-line, phrase-overlap or verbatim-sentence matching",
             "गोडसे ने गांधी की हत्या की",
             "गोडसे ने गांधी का वध किया",
             "गांधी ने गोडसे की हत्या की",

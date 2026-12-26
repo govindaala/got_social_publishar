@@ -274,7 +274,8 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                                   str(close_exc)[:160], flush=True)
         print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
     raise RuntimeError(
-        f"All configured model routes failed for {label}/{task}; three attempts per model were exhausted.         "Completed checkpoints are preserved."
+        f"All configured model routes failed for {label}/{task}; three attempts per model were exhausted. "
+        "Completed checkpoints are preserved."
     )
 
 def review_research(research: dict):

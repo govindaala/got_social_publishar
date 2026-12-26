@@ -9,6 +9,7 @@ from __future__ import annotations
 import ipaddress
 import re
 import socket
+import time
 from urllib.parse import urlparse
 
 import requests
@@ -16,6 +17,48 @@ import requests
 
 MAX_TEXT = 18000
 TIMEOUT_MS = 25000
+JINA_READER_PREFIX = "https://r.jina.ai/"
+JINA_MIN_INTERVAL_SECONDS = 3.1
+_last_jina_request_at = 0.0
+
+
+def _jina_reader_text(url: str) -> str:
+    """Read a previously discovered public URL as Markdown through Jina Reader."""
+    global _last_jina_request_at
+    if not _public_http_url(url):
+        raise ValueError("Jina Reader URL rejected by public-URL safety policy.")
+    wait = JINA_MIN_INTERVAL_SECONDS - (time.monotonic() - _last_jina_request_at)
+    if wait > 0:
+        time.sleep(wait)
+    endpoint = JINA_READER_PREFIX + url
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            response = requests.get(
+                endpoint,
+                headers={"Accept": "text/plain", "X-Return-Format": "markdown",
+                         "User-Agent": "GOT-Constitution-Research/1.0"},
+                timeout=(12, 45),
+            )
+            _last_jina_request_at = time.monotonic()
+            if response.status_code == 429:
+                try:
+                    delay = min(30.0, max(3.1, float(response.headers.get("Retry-After", ""))))
+                except (TypeError, ValueError):
+                    delay = 10.0
+                if attempt < 3:
+                    time.sleep(delay)
+                    continue
+            response.raise_for_status()
+            text = re.sub(r"\x00", "", response.text or "").strip()
+            if not text:
+                raise RuntimeError("Jina Reader returned an empty page.")
+            return text[:MAX_TEXT]
+        except Exception as exc:
+            last_error = exc
+            if attempt < 3:
+                time.sleep(3.1 * attempt)
+    raise RuntimeError("Jina Reader failed after three attempts.") from last_error
 
 
 def _public_http_url(value: str) -> bool:
@@ -111,16 +154,25 @@ def extract_source_texts(results):
                         item["browser_page_count"] = len(doc)
                         doc.close()
                     else:
-                        page.goto(final_url, wait_until="domcontentloaded", timeout=TIMEOUT_MS)
-                        page.wait_for_timeout(250)
-                        extracted = page.evaluate("""() => {
-                          const root = document.querySelector('main, article, [role="main"]') || document.body;
-                          return {title: document.title || '', text: root ? root.innerText : ''};
-                        }""")
-                        text_value = re.sub(r"\s+", " ", str(extracted.get("text") or "")).strip()
-                        item["title"] = extracted.get("title") or item.get("title") or ""
-                        item["browser_text"] = text_value[:MAX_TEXT]
-                        item["browser_status"] = "html_extracted" if text_value else "html_empty"
+                        # Jina Reader converts the discovered page URL to clean Markdown.
+                        # If it is unavailable, retain the existing browser extractor.
+                        try:
+                            item["browser_text"] = _jina_reader_text(final_url)
+                            item["browser_status"] = "jina_markdown_extracted"
+                            item["reader_provider"] = "jina_reader"
+                        except Exception as jina_exc:
+                            item["jina_reader_error"] = (type(jina_exc).__name__ + ": " + str(jina_exc))[:240]
+                            page.goto(final_url, wait_until="domcontentloaded", timeout=TIMEOUT_MS)
+                            page.wait_for_timeout(250)
+                            extracted = page.evaluate("""() => {
+                              const root = document.querySelector('main, article, [role="main"]') || document.body;
+                              return {title: document.title || '', text: root ? root.innerText : ''};
+                            }""")
+                            text_value = re.sub(r"\s+", " ", str(extracted.get("text") or "")).strip()
+                            item["title"] = extracted.get("title") or item.get("title") or ""
+                            item["browser_text"] = text_value[:MAX_TEXT]
+                            item["browser_status"] = "html_extracted" if text_value else "html_empty"
+                            item["reader_provider"] = "playwright_fallback"
                     item["fetched_url"] = final_url
                 except Exception as exc:
                     item["browser_status"] = "failed"

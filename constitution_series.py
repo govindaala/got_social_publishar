@@ -467,8 +467,18 @@ def build_article_episode(history=None):
             candidate_qa = base.load_checkpoint(
                 f"constitution_article_{article}_qa_note_{qa_cycle:02d}"
             )
-            if (isinstance(candidate_qa, dict) and candidate_qa.get("approved") is True
-                    and candidate_qa.get("content_sha256") == legacy_hash):
+            evidence_findings = candidate_qa.get("evidence_passage_findings", []) if isinstance(candidate_qa, dict) else []
+            semantic_findings = candidate_qa.get("semantic_claim_findings", []) if isinstance(candidate_qa, dict) else []
+            legacy_matches_approved_entry = (
+                isinstance(candidate_qa, dict)
+                and candidate_qa.get("approved") is True
+                and str(approved_entry.get("title") or "") == str(legacy_draft.get("title") or "")
+                and str(approved_entry.get("learning_objective") or "") == str(legacy_draft.get("learning_objective") or "")
+                and len(evidence_findings) == len(legacy_draft.get("evidence_passages", []))
+                and all(isinstance(item, dict) and item.get("approved") is True for item in evidence_findings)
+                and _semantic_claim_findings_safe(semantic_findings)
+            )
+            if legacy_matches_approved_entry:
                 legacy_qa = candidate_qa
                 break
         saved_research = base.load_checkpoint(f"constitution_article_{article}_research")

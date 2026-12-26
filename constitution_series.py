@@ -406,11 +406,13 @@ def _select_provision_from_publication_ledger(state, sha):
         state.pop("research", None)
         sha = save_state(state, sha)
         print("CONSTITUTION_NEXT_PROVISION_SELECTED_FROM_REGISTRY:", selected, flush=True)
-    elif action == "resume_progress" and state.get("article_status") == "complete":
-        # "complete" here was the old QA-only flag, not proof of Meta publication.
-        state["article_status"] = "qa_complete"
+    elif state.get("article_status") == "complete" and action in {"resume_progress", "next_article", "continue_article"}:
+        # Legacy "complete" meant QA-complete, not Meta-published. Reclassify it
+        # according to the controller's explicit next action before any new work.
+        state["article_status"] = "qa_complete" if action == "resume_progress" else "in_progress"
         sha = save_state(state, sha)
-        print("CONSTITUTION_QA_COMPLETE_NOT_PUBLISHED_RESUME:", selected, flush=True)
+        print("CONSTITUTION_STALE_COMPLETE_STATUS_RECONCILED:",
+              selected, "action=", action, "new_status=", state["article_status"], flush=True)
     return state, sha, selected
 
 

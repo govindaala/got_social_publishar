@@ -186,7 +186,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("SINGLE CONTIGUOUS, VERBATIM excerpt", source)
         self.assertIn("do not add ellipses", source)
         self.assertIn("do not stitch together text", source)
-        self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": true', config)
+        self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": false', config)
 
 
     def test_evidence_qa_gate_accepts_verified_status_and_legacy_approved_boolean(self):

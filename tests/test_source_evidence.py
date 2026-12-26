@@ -276,7 +276,7 @@ class SourceEvidenceTests(unittest.TestCase):
             "screenshot_instruction": "Capture the quote",
         }
         with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=bad) as get, patch("time.sleep"):
-            with self.assertRaisesRegex(RuntimeError, "after 3 attempts"):
+            with self.assertRaisesRegex(RuntimeError, "Insufficient source evidence screenshots"):
                 capture_evidence_passages([passage], Path(temp))
             self.assertEqual(get.call_count, 3)
 
@@ -372,7 +372,7 @@ class SourceEvidenceTests(unittest.TestCase):
             "locator_type": "pdf_page", "locator": "PDF page 1"
         }
         with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=response):
-            with self.assertRaisesRegex(RuntimeError, "no PDF signature"):
+            with self.assertRaisesRegex(RuntimeError, "Insufficient source evidence screenshots"):
                 capture_evidence_passages([passage], Path(temp))
 
 

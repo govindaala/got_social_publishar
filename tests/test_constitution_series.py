@@ -250,8 +250,8 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         }
         research = {"results": [{"url": "https://example.org/history", "text": "Different historical source text."}]}
         self.assertEqual(_validate_episode_draft(draft, research, strict_quotes=False)["topic"], "Historical fact")
-        with self.assertRaises(ValueError):
-            _validate_episode_draft(draft, research, strict_quotes=True)
+        validated = _validate_episode_draft(draft, research, strict_quotes=True)
+        self.assertFalse(validated["evidence_passages"][0]["quote_verification"]["matched"])
 
 if __name__ == "__main__":
     unittest.main()

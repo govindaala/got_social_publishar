@@ -266,7 +266,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         from constitution_series import _semantic_claim_findings_safe
 
         self.assertFalse(_semantic_claim_findings_safe(None))
-        self.assertTrue(_semantic_claim_findings_safe([
+        self.assertFalse(_semantic_claim_findings_safe([
             {"claim_text": "वध किया", "status": "SUPPORTED"},
             {"claim_text": "एक अस्पष्ट विवरण", "status": "NEEDS_REVIEW"},
         ]))

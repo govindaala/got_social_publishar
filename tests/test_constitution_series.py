@@ -380,6 +380,9 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
             self.assertIn(marker, source)
         self.assertIn("pdf_extracted", source)
         self.assertIn("pdf_page_count", source)
+        self.assertIn("return text", source)
+        self.assertNotIn("return text[:MAX_TEXT]", source)
+        self.assertNotIn('re.sub(r"\\x00", "", text)[:MAX_TEXT]', source)
 
     def test_chatterbox_chunker_merges_short_sentences_without_splitting(self):
         notebook = json.loads((ROOT / "notebooks/chatterbox_hindi_voice_only.ipynb").read_text(encoding="utf-8"))

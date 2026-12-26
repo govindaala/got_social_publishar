@@ -262,13 +262,24 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ):
             self.assertIn(marker, source)
 
+    def test_chatterbox_chunking_never_splits_inside_a_sentence(self):
+        import json
+        notebook = json.loads((ROOT / "notebooks/chatterbox_hindi_voice_only.ipynb").read_text(encoding="utf-8"))
+        source = "\\n".join("".join(cell.get("source", [])) for cell in notebook.get("cells", []))
+        self.assertIn("def split_text_for_chatterbox(value):", source)
+        self.assertIn("return sentences", source)
+        self.assertIn("chunks=split_text_for_chatterbox(tts_text)", source)
+        self.assertNotIn("max_chars=120", source)
+        self.assertNotIn("candidate) > max_chars", source)
+        self.assertIn("'split_policy':'sentence_boundary_only'", source)
+
     def test_final_qa_reviews_chatterbox_hindi_tts_readiness(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         for marker in (
             "CHATTERBOX HINDI TTS READINESS REVIEW",
             "ResembleAI/Chatterbox-Multilingual-hi",
             "exaggeration=0.35", "cfg_weight=0.5", "temperature=0.65",
-            "chunks of at most 120 characters",
+            "complete-sentence chunks with no character-count splitting",
             "large numbers >=10000", "arbitrary slash-separated labels",
             "tts_readiness", "NEEDS_TEXT_FIX", "NEEDS_AUDIO_TEST",
             "100 ms of silence after every chunk",

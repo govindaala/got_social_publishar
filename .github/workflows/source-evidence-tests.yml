@@ -9,6 +9,8 @@ on:
       - "tests/test_source_evidence.py"
       - "tests/test_research_sources.py"
       - "tests/test_constitution_series.py"
+      - "tests/test_parallel_pipeline_contract.py"
+      - "notebooks/chatterbox_hindi_voice_only.ipynb"
       - ".github/workflows/source-evidence-tests.yml"
   workflow_dispatch:
 
@@ -30,6 +32,21 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Compile evidence and Constitution research modules
         run: python -m py_compile source_evidence.py research_sources.py constitution_series.py
+
+      - name: Validate Chatterbox notebook Python and Hindi number normalization on CPU
+        run: |
+          python - <<'PY'
+          import ast, json, pathlib
+          path = pathlib.Path("notebooks/chatterbox_hindi_voice_only.ipynb")
+          notebook = json.loads(path.read_text(encoding="utf-8"))
+          cells = [cell for cell in notebook.get("cells", []) if cell.get("cell_type") == "code"]
+          if not cells:
+              raise SystemExit("Chatterbox notebook has no code cells")
+          for index, cell in enumerate(cells, 1):
+              ast.parse("".join(cell.get("source", [])), filename=f"{path}:cell-{index}")
+          print("CHATTERBOX_NOTEBOOK_SYNTAX_PASS")
+          PY
+          python -m unittest discover -s tests -p "test_parallel_pipeline_contract.py" -v
       - name: Run source evidence and research-source regression tests
         run: |
           python -m unittest discover -s tests -p "test_source_evidence.py" -v

@@ -54,6 +54,39 @@ class ParallelPipelineContractTests(unittest.TestCase):
             self.assertIn(output, code)
         self.assertNotIn("Flux2KleinPipeline", code)
 
+
+    def test_chatterbox_number_normalizer_speaks_dates_years_ordinals_ranges_and_labels(self):
+        data = json.loads((ROOT / "notebooks/chatterbox_hindi_voice_only.ipynb").read_text(encoding="utf-8"))
+        source = "".join(next(c for c in data["cells"] if c.get("cell_type") == "code")["source"])
+        tree = ast.parse(source)
+        names = {"hindi_number_to_words", "hindi_year_to_words", "normalize_hindi_tts_numbers"}
+        nodes = [
+            node for node in tree.body
+            if (isinstance(node, ast.FunctionDef) and node.name in names)
+            or (
+                isinstance(node, ast.Assign)
+                and any(isinstance(target, ast.Name) and target.id == "_HINDI_SMALL_NUMBERS"
+                        for target in node.targets)
+            )
+        ]
+        namespace = {"re": __import__("re")}
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), "hindi_tts_normalizer", "exec"), namespace)
+        normalize = namespace["normalize_hindi_tts_numbers"]
+        self.assertEqual(normalize("17 नवंबर 1949"), "सत्रह नवंबर उन्नीस सौ उनचास")
+        self.assertEqual(normalize("1993"), "उन्नीस सौ तिरानवे")
+        self.assertEqual(normalize("35वाँ संशोधन"), "पैंतीसवाँ संशोधन")
+        self.assertEqual(normalize("अनुच्छेद 2A"), "अनुच्छेद दो ए")
+        self.assertEqual(normalize("धारा 1–5"), "धारा एक से पाँच")
+        self.assertEqual(normalize("17/11/1949"), "सत्रह नवंबर उन्नीस सौ उनचास")
+        self.assertEqual(normalize("वर्ष २०२६"), "वर्ष दो हज़ार छब्बीस")
+
+    def test_chatterbox_uses_normalized_tts_copy_without_mutating_article_text(self):
+        code = notebook_code("notebooks/chatterbox_hindi_voice_only.ipynb")
+        self.assertIn("tts_text=normalize_hindi_tts_numbers(text)", code)
+        self.assertIn("chunks=split_text_for_chatterbox(tts_text,max_chars=120)", code)
+        self.assertIn("expected_norm=normalize_for_speech_match(tts_text)", code)
+        self.assertIn("'source_script_unchanged':True", code)
+
     def test_workflow_runs_both_gpu_jobs_in_parallel_after_prepare(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("  image-generation:\n    needs: [prepare, submit-kaggle]", workflow)

@@ -90,17 +90,16 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn("drawtext=", render_source)
         self.assertIn("VIDEO_TEXT_OVERLAYS_DISABLED", render_source)
 
-    def test_source_media_is_searched_before_optional_flux_fallback(self):
+    def test_constitution_pipeline_skips_slow_external_media_search_and_uses_flux(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("p.collect_media_for_scenes(script,research)", workflow)
+        self.assertIn("EXTERNAL_MEDIA_SEARCH_SKIPPED:", workflow)
+        self.assertIn("found=[]", workflow)
+        self.assertNotIn("p.collect_media_for_scenes(script,research)", workflow)
         self.assertIn("flux_production_input.json", workflow)
         self.assertIn("source_media.json", workflow)
         self.assertIn("needs.prepare.outputs.flux_needed == 'true'", workflow)
-        self.assertIn("playwright install --with-deps chromium", workflow)
-        self.assertIn("SOURCE_MEDIA_SEMANTIC_COVERAGE", workflow)
-        self.assertIn("p._relevance(", workflow)
-        self.assertIn("best_score >= 0.30", workflow)
-        self.assertIn("SHOT_REQUIRES_FLUX_SEMANTIC_GAP", workflow)
+        self.assertIn("source_evidence.json", workflow)
+        self.assertIn("validate_evidence_asset_subset", workflow)
 
     def test_image_filter_rejects_logos_ads_unlabelled_and_off_topic_previews(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")

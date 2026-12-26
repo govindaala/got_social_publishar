@@ -376,5 +376,24 @@ class SourceEvidenceTests(unittest.TestCase):
                 capture_evidence_passages([passage], Path(temp))
 
 
+    def test_render_accepts_two_verified_captures_for_five_narrated_passages(self):
+        from source_evidence import validate_evidence_asset_subset
+        passages = [{"claim_text": f"claim {i}"} for i in range(5)]
+        assets = [{"file": "one.png"}, {"file": "two.png"}]
+        self.assertEqual(validate_evidence_asset_subset(passages, assets), assets)
+
+    def test_render_rejects_fewer_than_two_verified_captures(self):
+        from source_evidence import validate_evidence_asset_subset
+        passages = [{"claim_text": f"claim {i}"} for i in range(5)]
+        with self.assertRaisesRegex(RuntimeError, "minimum required is 2"):
+            validate_evidence_asset_subset(passages, [{"file": "one.png"}])
+
+    def test_render_accepts_all_when_only_one_passage_was_submitted(self):
+        from source_evidence import validate_evidence_asset_subset
+        passages = [{"claim_text": "single claim"}]
+        assets = [{"file": "one.png"}]
+        self.assertEqual(validate_evidence_asset_subset(passages, assets), assets)
+
+
 if __name__ == "__main__":
     unittest.main()

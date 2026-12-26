@@ -111,6 +111,21 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                       return null;
                     }"""
 
+
+def validate_evidence_asset_subset(passages, assets):
+    """Require the same minimum verified subset used by evidence capture (not one screenshot per claim)."""
+    passage_count = len(passages or [])
+    required = min(2, passage_count)
+    captured = len(assets or [])
+    if captured < required:
+        raise RuntimeError(
+            f"Insufficient source evidence screenshots: captured {captured} of "
+            f"{passage_count}; minimum required is {required}."
+        )
+    print("SOURCE_EVIDENCE_RENDER_SUBSET_ACCEPTED:", captured, "of", passage_count,
+          "minimum=", required, flush=True)
+    return assets
+
 def capture_evidence_passages(passages, output_dir):
     """Capture usable source evidence; tolerate individual quote/source misses and require a small verified subset."""
     from PIL import Image, ImageDraw, ImageFont

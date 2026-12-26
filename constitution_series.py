@@ -402,14 +402,31 @@ def build_article_episode(history=None):
     # A QA-approved final checkpoint is reusable: do not rerun research/writing/QA
     # just because publication failed or a new workflow run was started.
     final_checkpoint = base.load_checkpoint(f"constitution_article_{article}_episode_final")
+    ledger, _ = publication.load_ledger()
+    latest_publication = publication.latest_published(ledger)
     if isinstance(final_checkpoint, dict) and isinstance(final_checkpoint.get("final_qa"), dict) and final_checkpoint["final_qa"].get("approved") is True:
-        saved_research = base.load_checkpoint(f"constitution_article_{article}_research")
-        if not isinstance(saved_research, dict):
-            saved_research = state.get("research") if isinstance(state.get("research"), dict) else {}
-        print("CONSTITUTION_APPROVED_EPISODE_RESUMED:", article,
-              "part=", final_checkpoint.get("part_number", 1),
-              "episode_id=", final_checkpoint.get("episode_id"), flush=True)
-        return saved_research, final_checkpoint
+        final_part_id = str(final_checkpoint.get("episode_id") or "")
+        same_part_already_published = bool(
+            latest_publication
+            and str(latest_publication.get("article_number") or "") == article
+            and (
+                str(latest_publication.get("episode_id") or "") == final_part_id
+                or int(latest_publication.get("part_number") or 0) == int(final_checkpoint.get("part_number") or 1)
+            )
+        )
+        if not same_part_already_published:
+            saved_research = base.load_checkpoint(f"constitution_article_{article}_research")
+            if not isinstance(saved_research, dict):
+                saved_research = state.get("research") if isinstance(state.get("research"), dict) else {}
+            print("CONSTITUTION_APPROVED_EPISODE_RESUMED:", article,
+                  "part=", final_checkpoint.get("part_number", 1),
+                  "episode_id=", final_checkpoint.get("episode_id"), flush=True)
+            return saved_research, final_checkpoint
+        # The last approved Part is already published; continue the same Article with its next Part.
+        base.save_checkpoint(f"constitution_article_{article}_episode", None)
+        state["draft_episode"] = None
+        print("CONSTITUTION_PUBLISHED_PART_CONFIRMED_CONTINUE_NEXT_PART:", article,
+              "part=", final_checkpoint.get("part_number", 1), flush=True)
     research = base.load_checkpoint(f"constitution_article_{article}_research")
     if not isinstance(research, dict) or str(research.get("article", "")) != article:
         saved_research = state.get("research")
@@ -732,8 +749,13 @@ def build_article_episode(history=None):
         })
     draft["part_number"] = part_number
     draft["episode_id"] = f"article-{article}-part-{part_number}"
-    draft["episode_number"] = max([int(x.get("episode_number") or 0) for x in state.get("episodes", [])] or [0]) + 1
+    draft["episode_number"] = max(
+        len(state.get("episodes", [])),
+        max([int(x.get("episode_number") or 0) for x in state.get("episodes", [])] or [0])
+    ) + 1
     draft["content_sha256"] = draft_hash
+    if matching_entry:
+        matching_entry["episode_number"] = draft["episode_number"]
     if draft["article_complete"]:
         state["article_status"] = "complete"
         state["completed_articles"] = list(dict.fromkeys(state.get("completed_articles", []) + [article]))

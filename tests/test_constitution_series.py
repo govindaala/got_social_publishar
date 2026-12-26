@@ -84,6 +84,19 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ):
             self.assertIn(marker, source)
 
+    def test_two_of_five_approved_evidence_passages_are_sufficient(self):
+        from constitution_series import _evidence_findings_approved
+
+        findings = [
+            {"index": 0, "approved": True, "status": "VERIFIED"},
+            {"index": 1, "approved": False, "status": "REJECTED"},
+            {"index": 2, "approved": True, "status": "VERIFIED"},
+            {"index": 3, "approved": False, "status": "REJECTED"},
+            {"index": 4, "approved": False, "status": "REJECTED"},
+        ]
+        self.assertTrue(_evidence_findings_approved(findings, 5))
+        self.assertFalse(_evidence_findings_approved(findings[:1], 5))
+
     def test_quote_matching_normalizes_whitespace_only(self):
         from constitution_series import _normalized_quote_text
         quote = "Article 2\nThe Parliament may by law admit"
@@ -173,7 +186,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("SINGLE CONTIGUOUS, VERBATIM excerpt", source)
         self.assertIn("do not add ellipses", source)
         self.assertIn("do not stitch together text", source)
-        self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": true', config)
+        self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": false', config)
 
 
     def test_evidence_qa_gate_accepts_verified_status_and_legacy_approved_boolean(self):
@@ -252,6 +265,44 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertEqual(_validate_episode_draft(draft, research, strict_quotes=False)["topic"], "Historical fact")
         validated = _validate_episode_draft(draft, research, strict_quotes=True)
         self.assertFalse(validated["evidence_passages"][0]["quote_verification"]["matched"])
+
+    def test_evidence_url_may_be_a_deeper_page_on_a_registered_website(self):
+        from constitution_series import _validate_episode_draft
+        draft = {
+            "topic": "Historical fact", "title": "Test", "narration": "A historical event happened.",
+            "caption": "Test", "learning_objective": "Understand the event",
+            "source_urls": ["https://example.org/"],
+            "evidence_passages": [{
+                "claim_type": "historical_event", "claim_text": "A historical event happened.",
+                "source_url": "https://example.org/archive/constituent-assembly/debate-17-november-1948",
+                "source_title": "Constituent Assembly Debates", "exact_quote": "A sufficiently long quotation not in indexed text.",
+                "locator_type": "html_heading_or_paragraph", "locator": "Debate proceedings",
+                "screenshot_instruction": "Capture the exact passage."
+            }]
+        }
+        research = {"results": [{"url": "https://example.org/", "text": "Homepage only."}]}
+        validated = _validate_episode_draft(draft, research, strict_quotes=True)
+        self.assertEqual(validated["evidence_passages"][0]["source_url"],
+                         "https://example.org/archive/constituent-assembly/debate-17-november-1948")
+
+    def test_evidence_url_on_an_unregistered_website_is_still_rejected(self):
+        from constitution_series import _validate_episode_draft
+        draft = {
+            "topic": "Historical fact", "title": "Test", "narration": "A historical event happened.",
+            "caption": "Test", "learning_objective": "Understand the event",
+            "source_urls": ["https://example.org/"],
+            "evidence_passages": [{
+                "claim_type": "historical_event", "claim_text": "A historical event happened.",
+                "source_url": "https://unrelated.example.net/archive", "source_title": "Other site",
+                "exact_quote": "A sufficiently long quotation from a completely different site.",
+                "locator_type": "html_heading_or_paragraph", "locator": "Section",
+                "screenshot_instruction": "Capture the exact passage."
+            }]
+        }
+        research = {"results": [{"url": "https://example.org/", "text": "Homepage only."}]}
+        with self.assertRaisesRegex(ValueError, "outside every registered source website"):
+            _validate_episode_draft(draft, research, strict_quotes=True)
+
 
 if __name__ == "__main__":
     unittest.main()

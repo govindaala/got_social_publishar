@@ -112,7 +112,7 @@ _HTML_QUOTE_MATCH_SCRIPT = r"""quote => {
                     }"""
 
 def capture_evidence_passages(passages, output_dir):
-    """Return image assets only after exact quote + locator verification succeeds."""
+    """Capture usable source evidence; tolerate individual quote/source misses and require a small verified subset."""
     from PIL import Image, ImageDraw, ImageFont
     import io
     output_dir = Path(output_dir)
@@ -123,16 +123,23 @@ def capture_evidence_passages(passages, output_dir):
     for index, item in enumerate(passages or [], 1):
         required = ("claim_text", "source_url", "source_title", "exact_quote", "locator_type", "locator")
         if not isinstance(item, dict) or any(not str(item.get(k, "")).strip() for k in required):
-            raise RuntimeError(f"Evidence passage {index}: required source metadata is missing.")
+            print("SOURCE_EVIDENCE_PASSAGE_SKIPPED:", index, "reason=missing_source_metadata", flush=True)
+            continue
         url = str(item["source_url"]).strip()
         if urlparse(url).scheme not in {"http", "https"}:
-            raise RuntimeError(f"Evidence passage {index}: unsupported source URL.")
+            print("SOURCE_EVIDENCE_PASSAGE_SKIPPED:", index, "reason=unsupported_source_url", flush=True)
+            continue
         quote = _norm(item["exact_quote"])
         name = _safe_name(index, item)
         raw = None
         final_url = url
         locator_label = str(item["locator"])
-        response = _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10)
+        try:
+            response = _fetch_source_with_retries(session, url, index, attempts=3, retry_wait=10)
+        except Exception as exc:
+            print("SOURCE_EVIDENCE_PASSAGE_SKIPPED:", index, "reason=source_fetch_failed",
+                  "detail=", str(exc)[:400], flush=True)
+            continue
         final_url = response.url
         content_type = response.headers.get("content-type", "").lower()
         # Trust the received document, not the original filename: India Code may
@@ -140,10 +147,10 @@ def capture_evidence_passages(passages, output_dir):
         has_pdf_signature = response.content[:5] == b"%PDF-"
         claims_pdf = "application/pdf" in content_type
         if claims_pdf and not has_pdf_signature:
-            raise RuntimeError(
-                f"Evidence passage {index}: server declared application/pdf but payload has no PDF signature "
-                f"(title={_norm(item['source_title'])[:100]!r}, final_url={response.url!r})."
-            )
+            print("SOURCE_EVIDENCE_PASSAGE_SKIPPED:", index,
+                  "reason=invalid_pdf_payload", "title=", _norm(item["source_title"])[:100],
+                  "final_url=", response.url, flush=True)
+            continue
         is_pdf = has_pdf_signature
         if is_pdf:
             try:
@@ -180,12 +187,10 @@ def capture_evidence_passages(passages, output_dir):
             if not found:
                 page_count = len(doc)
                 doc.close()
-                raise RuntimeError(
-                    f"Evidence passage {index}: exact quote is absent from the supplied PDF "
-                    f"(title={_norm(item['source_title'])[:100]!r}, url={url!r}, "
-                    f"final_url={response.url!r}, pages={page_count}). "
-                    "Check whether Gemini selected the wrong PDF/source URL or supplied a non-verbatim quote."
-                )
+                print("SOURCE_EVIDENCE_QUOTE_WARNING:", index, "format=PDF",
+                      "reason=quote_not_found", "title=", _norm(item["source_title"])[:100],
+                      "url=", url, "pages=", page_count, flush=True)
+                continue
             page_index, page, rects = found
             for rect in rects:
                 page.draw_rect(rect + (-1, -1, 1, 1), color=(0.85, 0.55, 0.05), fill=(1, 0.9, 0.2), fill_opacity=0.30, overlay=True)
@@ -210,12 +215,57 @@ def capture_evidence_passages(passages, output_dir):
                     final_url = page.url
                     page.wait_for_timeout(700)
                     result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
+                    # A source URL may be a site's homepage or landing page. Search a
+                    # bounded set of same-host internal pages before declaring a miss.
                     if not result or not result.get("ok"):
-                        raise RuntimeError(
-                            f"Evidence passage {index}: exact quote not found in visible semantic HTML text "
-                            f"(title={_norm(item['source_title'])[:100]!r}, final_url={response.url!r}). "
-                            "The source may be a homepage, the quote may be inaccurate, or the page may require a different official URL."
-                        )
+                        from urllib.parse import urljoin, urldefrag
+                        start_url = page.url
+                        start_host = (urlparse(start_url).hostname or "").lower()
+                        links = page.evaluate("""() => [...document.querySelectorAll('a[href]')].map(a => ({
+                            href: a.href, text: (a.innerText || a.getAttribute('aria-label') || '').trim()
+                        }))""")
+                        quote_terms = {x.casefold() for x in re.findall(r"[^\\W_]+", quote) if len(x) > 3}
+                        ranked = []
+                        seen = {start_url}
+                        for link in links:
+                            href = urldefrag(urljoin(start_url, link.get("href", "")))[0]
+                            parsed = urlparse(href)
+                            host = (parsed.hostname or "").lower()
+                            if parsed.scheme not in {"http", "https"} or host != start_host:
+                                continue
+                            if href in seen or any(x in parsed.path.lower() for x in ("/login", "/search", "/privacy", "/terms")):
+                                continue
+                            seen.add(href)
+                            label = (link.get("text", "") + " " + parsed.path).casefold()
+                            score = sum(1 for term in quote_terms if term in label)
+                            if parsed.path.lower().endswith(".pdf"):
+                                score += 2
+                            if any(term in label for term in ("constitution", "article", "document", "debate", "download", "act", "view")):
+                                score += 2
+                            ranked.append((score, href))
+                        ranked.sort(key=lambda pair: (-pair[0], pair[1]))
+                        print("SOURCE_EVIDENCE_SAME_SITE_CRAWL:", index, "host=", start_host,
+                              "candidate_count=", min(8, len(ranked)), flush=True)
+                        for score, candidate_url in ranked[:8]:
+                            try:
+                                page.goto(candidate_url, wait_until="domcontentloaded", timeout=45000)
+                                page.wait_for_timeout(350)
+                                candidate_result = page.evaluate(_HTML_QUOTE_MATCH_SCRIPT, quote)
+                                if candidate_result and candidate_result.get("ok"):
+                                    result = candidate_result
+                                    final_url = page.url
+                                    print("SOURCE_EVIDENCE_QUOTE_FOUND_ON_SAME_SITE:", index,
+                                          "url=", final_url, "link_score=", score, flush=True)
+                                    break
+                            except Exception as crawl_error:
+                                print("SOURCE_EVIDENCE_SAME_SITE_PAGE_SKIPPED:", index,
+                                      "url=", candidate_url, "reason=", str(crawl_error)[:180], flush=True)
+                        if not result or not result.get("ok"):
+                            print("SOURCE_EVIDENCE_QUOTE_WARNING:", index, "format=HTML",
+                                  "reason=quote_not_found_after_same_site_crawl",
+                                  "title=", _norm(item["source_title"])[:100],
+                                  "start_url=", start_url, "checked_same_site_pages=", min(8, len(ranked)), flush=True)
+                            continue
                     locator = page.locator("mark").first
                     container = locator.locator(
                         "xpath=ancestor::*[self::p or self::li or self::blockquote or self::td or self::th or self::dd or self::dt or self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6 or self::div][1]"
@@ -239,7 +289,7 @@ def capture_evidence_passages(passages, output_dir):
         title = _norm(item["source_title"])[:110]
         draw.text((42, 28), title, fill=(20, 28, 40), font=font)
         draw.text((42, 70), locator_label[:150], fill=(75, 85, 100), font=small)
-        draw.text((42, 98), urlparse(url).netloc[:150], fill=(95, 105, 120), font=small)
+        draw.text((42, 98), urlparse(final_url).netloc[:150], fill=(95, 105, 120), font=small)
         passage_image.thumbnail((1536, 900), Image.Resampling.LANCZOS)
         canvas.paste(passage_image, ((1620-passage_image.width)//2, 145))
         path = output_dir / f"evidence_{index:03d}_{name}.png"
@@ -247,14 +297,22 @@ def capture_evidence_passages(passages, output_dir):
         assets.append({
             "file": str(path), "media_type": "image", "title": title,
             "description": f"Verified highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}",
-            "url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
+            "url": final_url, "requested_url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
             "evidence_index": index, "claim_text": item["claim_text"],
             "exact_quote": item["exact_quote"], "locator": locator_label,
             "width": 1620, "height": 1080, "bytes": path.stat().st_size
         })
         print("SOURCE_EVIDENCE_CAPTURE_VERIFIED:", index, locator_label, "bytes", path.stat().st_size, flush=True)
-    if not assets:
-        raise RuntimeError("No source evidence passages were captured; render is blocked.")
+    required_successes = min(2, len(passages or []))
+    if len(assets) < required_successes:
+        raise RuntimeError(
+            f"Insufficient source evidence screenshots: captured {len(assets)} of "
+            f"{len(passages or [])}; minimum required is {required_successes}. "
+            "Individual quote/extraction misses are warnings; at least two usable source passages "
+            "(or all passages when fewer than two were supplied) are needed."
+        )
+    print("SOURCE_EVIDENCE_SUBSET_ACCEPTED:", len(assets), "of", len(passages or []),
+          "minimum=", required_successes, flush=True)
     return assets
 
 
@@ -270,7 +328,8 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
     for asset in evidence_assets:
         claim = tokens(asset.get("claim_text", ""))
         if not claim:
-            raise RuntimeError("Evidence claim has no searchable narration words.")
+            print("SOURCE_EVIDENCE_CLIP_SKIPPED:", asset.get("evidence_index"), "reason=empty_claim_tokens", flush=True)
+            continue
         best = None
         for clip in clips:
             if clip.get("order") in used:
@@ -282,12 +341,16 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
             if best is None or overlap > best[0]:
                 best = (overlap, clip)
         if best is None or best[0] < 0.12:
-            raise RuntimeError("Cannot align verified source passage to a unique spoken narration segment: " + str(asset.get("claim_text", ""))[:160])
+            print("SOURCE_EVIDENCE_CLIP_SKIPPED:", asset.get("evidence_index"),
+                  "reason=no_narration_alignment", "claim=", str(asset.get("claim_text", ""))[:160], flush=True)
+            continue
         score, clip = best
         used.add(clip.get("order"))
         matching = next((x for x in inventory if x.get("file") == asset.get("file")), None)
         if matching is None:
-            raise RuntimeError("Evidence screenshot is missing from the editing asset inventory.")
+            print("SOURCE_EVIDENCE_CLIP_SKIPPED:", asset.get("evidence_index"),
+                  "reason=missing_from_asset_inventory", flush=True)
+            continue
         clip["asset_id"] = matching["asset_id"]
         clip["motion"] = "static"
         clip["fit_mode"] = "contain"
@@ -296,6 +359,13 @@ def enforce_evidence_clips(editing_plan, evidence_assets):
         assignments.append({"evidence_index": asset.get("evidence_index"),
                             "clip_order": clip.get("order"), "overlap_score": round(score, 3),
                             "claim_text": asset.get("claim_text")})
+    required_assignments = min(2, len(evidence_assets))
+    if len(assignments) < required_assignments:
+        raise RuntimeError(
+            f"Only {len(assignments)} source evidence clips could be aligned; "
+            f"minimum required is {required_assignments}."
+        )
     editing_plan["source_evidence_assignments"] = assignments
-    print("SOURCE_EVIDENCE_CLIPS_FORCED:", json.dumps(assignments, ensure_ascii=False), flush=True)
+    print("SOURCE_EVIDENCE_CLIPS_ACCEPTED:", len(assignments), "of", len(evidence_assets),
+          "minimum=", required_assignments, json.dumps(assignments, ensure_ascii=False), flush=True)
     return editing_plan

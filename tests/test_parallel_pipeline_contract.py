@@ -83,7 +83,12 @@ class ParallelPipelineContractTests(unittest.TestCase):
     def test_chatterbox_uses_normalized_tts_copy_without_mutating_article_text(self):
         code = notebook_code("notebooks/chatterbox_hindi_voice_only.ipynb")
         self.assertIn("tts_text=normalize_hindi_tts_numbers(text)", code)
-        self.assertIn("chunks=split_text_for_chatterbox(tts_text,max_chars=120)", code)
+        self.assertIn("chunks=split_text_for_chatterbox(tts_text)", code)
+        self.assertIn("def split_text_for_chatterbox(value, soft_target_chars=240, min_chunk_words=7)", code)
+        self.assertIn("sentence_boundary_only", code)
+        self.assertIn("short_sentence_merging", code)
+        self.assertNotIn("max_chars=120", code)
+        self.assertNotIn("candidate) > max_chars", code)
         self.assertIn("expected_norm=normalize_for_speech_match(tts_text)", code)
         self.assertIn("'source_script_unchanged':True", code)
 

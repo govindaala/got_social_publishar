@@ -11,7 +11,18 @@ from pathlib import Path
 import requests
 
 LEDGER_PATH = "data/constitution_publication_ledger.json"
+DEFAULT_FACEBOOK_PAGE_ID = "116287034717040"
 API = "https://api.github.com"
+
+def ledger_path_for_page(page_id=None):
+    page = str(page_id or os.getenv("FB_PAGE_ID") or DEFAULT_FACEBOOK_PAGE_ID).strip()
+    if not page or page == DEFAULT_FACEBOOK_PAGE_ID:
+        return LEDGER_PATH
+    import re
+    safe = re.sub(r"[^A-Za-z0-9_-]+", "_", page).strip("_")
+    if not safe:
+        raise ValueError("Facebook Page ID cannot be converted into a safe ledger key.")
+    return f"data/pages/{safe}/constitution_publication_ledger.json"
 
 def _headers():
     token = (os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
@@ -40,7 +51,8 @@ def _request(method, url, **kwargs):
 def load_ledger(repo=None, branch=None):
     repo = repo or os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
     branch = branch or os.getenv("GITHUB_HISTORY_BRANCH", "constitution-series-progress")
-    url = f"{API}/repos/{repo}/contents/{LEDGER_PATH}"
+    ledger_path = ledger_path_for_page()
+    url = f"{API}/repos/{repo}/contents/{ledger_path}"
     response = requests.get(url, headers=_headers(), params={"ref": branch}, timeout=30)
     if response.status_code == 404:
         return {"schema_version": 1, "publications": []}, None
@@ -58,7 +70,8 @@ def record_publication(platform, media_id, script, artifact_name=None, run_id=No
         raise ValueError("Only a confirmed Facebook/Instagram media ID can be recorded.")
     repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
     branch = os.getenv("GITHUB_HISTORY_BRANCH", "constitution-series-progress")
-    url = f"{API}/repos/{repo}/contents/{LEDGER_PATH}"
+    ledger_path = ledger_path_for_page()
+    url = f"{API}/repos/{repo}/contents/{ledger_path}"
     get = requests.get(url, headers=_headers(), params={"ref": branch}, timeout=30)
     if get.status_code == 404:
         ledger, sha = {"schema_version": 1, "publications": []}, None

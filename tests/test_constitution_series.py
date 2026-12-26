@@ -370,5 +370,35 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("There is no maximum Part count", source)
         self.assertIn("screenshots are illustrative supporting visuals", source)
 
+class ClaimSourceGroundingTests(unittest.TestCase):
+    def test_supported_claim_requires_verbatim_excerpt_from_cited_research_source(self):
+        from constitution_series import _semantic_claim_findings_safe
+        quote = "The Constituent Assembly adopted this provision after considering the proposed amendment."
+        research = {"results": [{"url": "https://example.org/debate.pdf", "browser_text": quote}]}
+        finding = [{"claim_text": "सभा ने विचार के बाद प्रावधान स्वीकार किया।",
+                    "source_url": "https://example.org/debate.pdf",
+                    "source_excerpt": quote, "status": "SUPPORTED"}]
+        self.assertTrue(_semantic_claim_findings_safe(finding, research))
+
+    def test_supported_claim_cannot_pass_with_invented_or_missing_excerpt(self):
+        from constitution_series import _semantic_claim_findings_safe
+        research = {"results": [{"url": "https://example.org/debate.pdf",
+                                 "browser_text": "The record contains a different historical passage."}]}
+        finding = [{"claim_text": "एक ऐतिहासिक दावा।",
+                    "source_url": "https://example.org/debate.pdf",
+                    "source_excerpt": "The Constituent Assembly adopted this provision after considering the proposed amendment.",
+                    "status": "SUPPORTED"}]
+        self.assertFalse(_semantic_claim_findings_safe(finding, research))
+
+    def test_needs_review_is_not_treated_as_approved(self):
+        from constitution_series import _semantic_claim_findings_safe
+        quote = "The Constituent Assembly adopted this provision after considering the proposed amendment."
+        research = {"results": [{"url": "https://example.org/debate.pdf", "browser_text": quote}]}
+        finding = [{"claim_text": "एक अस्पष्ट दावा।",
+                    "source_url": "https://example.org/debate.pdf",
+                    "source_excerpt": quote, "status": "NEEDS_REVIEW"}]
+        self.assertFalse(_semantic_claim_findings_safe(finding, research))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,137 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style, isometric explanatory compositions, matte surfaces, restrained color palette, even explanatory lighting, full-bleed landscape 3:2 framing, with authentic official document screenshots retaining legible legal text.",
+    "continuity_guide": "Consistent use of matte textures, neutral backgrounds, clear depth separation across foreground, midground, and background, and a restrained professional palette throughout all educational scenes.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A wide three-quarter angle 3D isometric educational composition featuring a clean architectural model of the Indian federal map as the central subject, resting on a matte neutral desk. The foreground displays abstract geometric boundary markers, the midground showcases interconnected territorial polygons with subtle color zoning, and the background features soft pastel architectural planes. The lighting is even and shadowless, highlighting matte surfaces and a restrained primary palette. Framed in landscape 3:2 format with generous safe crop margins for animation.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground abstract boundary markers, midground territorial polygons, background pastel architectural planes.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "An authentic official digital screenshot of the Legislative Department Constitution of India PDF document page, displaying legible statutory text of Article 3 clauses (a) and (b) against a clean neutral paper background. In the foreground, subtle document texture and page edges are visible; the midground clearly presents official legal typography and clause headings; the background contains neutral white margins. The viewpoint is eye-level direct orthographic, illuminated by flat, even office lighting across matte paper surfaces. Framed in landscape 3:2 format with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground document texture and page edge, midground official legal typography, background neutral paper margin.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "An authentic official digital screenshot of the Constitution of India official government PDF document page, presenting clear statutory clauses (c), (d), and (e) of Article 3 with legible legal typography. The foreground shows crisp page border edges, the midground exhibits detailed legislative text regarding areas and boundaries, and the background displays uniform neutral white paper tone. Captured from an eye-level overhead viewpoint under soft, even documentary lighting upon matte paper surfaces. Rendered in landscape 3:2 aspect ratio with professional safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground page border edges, midground legislative text paragraphs, background neutral paper tone.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A precise three-quarter angle 3D educational concept illustration depicting the constitutional link between the executive head and the legislative parliament building. In the foreground, a stylized presidential seal emblem rests on a minimalist podium; in the midground, a luminous pathway connects to a detailed 3D model of the parliament building; in the background, soft geometric architectural silhouettes stand against a neutral sky. Illuminated by even, shadowless explanatory lighting, utilizing matte surfaces and a restrained blue-grey palette. Formatted in landscape 3:2 with wide safe margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground presidential emblem podium, midground connecting pathway and parliament model, background geometric silhouettes.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "An overhead 3D infographic composition illustrating the formal communication channel between the Union executive and state legislative assemblies. The foreground features a stylized government dispatch folder icon, the midground displays a dynamic connecting vector line passing through transparent institutional nodes, and the background presents a subtle grid pattern on a matte surface. Lit with bright, even explanatory lighting across smooth matte surfaces with a restrained teal and grey palette. Composed in landscape 3:2 framing with secure crop margins for motion.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground dispatch folder icon, midground connecting vector line and institutional nodes, background matte grid pattern.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_3",
+        "image_prompt": "A low-angle 3D architectural balance scale model symbolizing legislative supremacy and federal consultation in parliamentary democracy. The foreground showcases polished brass-finish pivot weights on a matte wooden base, the midground features a perfectly balanced classical scale upholding abstract legislative documents, and the background exhibits clean minimalist administrative pillars. Employing soft, even studio lighting with zero glare, matte textures, and a restrained monochromatic palette. Formatted in full-bleed landscape 3:2 ratio with balanced safe crop margins.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground brass pivot weights on wooden base, midground classical balance scale with documents, background minimalist administrative pillars.",
+        "camera_motion": "subtle_parallax"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "An authentic official digital screenshot of the government gazette PDF for the Constitution Eighteenth Amendment Act 1966, displaying official Section 2 text and Explanation I. The foreground shows tangible paper grain and margin boundaries, the midground presents clear legible statutory text detailing Union territories inclusion, and the background contains clean neutral white document space. Captured from an eye-level perspective under flat, even document illumination across matte paper surfaces. Framed in landscape 3:2 aspect ratio with professional print margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground paper grain and margin, midground legible statutory text of Section 2 and Explanation I, background neutral white space.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "An authentic official digital screenshot of the government gazette PDF for the Constitution Eighteenth Amendment Act 1966, highlighting Explanation II in sharp focus. In the foreground, delicate document binding edges appear; in the midground, the exact legal wording regarding territorial amalgamation and union territories is clearly legible; in the background, soft neutral white document margins rest. Lit with even, flat editorial lighting on matte paper. Composed in landscape 3:2 framing with secure animation crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground document binding edge, midground legible legal wording of Explanation II, background neutral white margin.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "An authentic official title page screenshot of the official Constituent Assembly Debates Volume VII dated November 18 1948, focusing on historical parliamentary records. The foreground reveals aged archival paper texture, the midground displays formal government typography and session details regarding Draft Article 3, and the background consists of a neutral archival mount. Viewed from an eye-level angle under soft, even archival illumination on matte paper surfaces. Framed in landscape 3:2 format with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground aged archival paper texture, midground formal government typography and session details, background neutral archival mount.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "An authentic official digital screenshot of the government gazette PDF for the Constitution Fifth Amendment Act 1955, displaying Section 2 enactment details. The foreground exhibits document paper texture and edges, the midground presents clear legible legal text concerning presidential time limits for state legislatures, and the background provides neutral white document space. Shot from an eye-level perspective under flat, even documentary illumination on matte paper surfaces. Formatted in landscape 3:2 ratio with secure crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground document paper texture, midground clear legal text of Section 2, background neutral white document space.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A three-quarter angle 3D isometric infographic displaying a chronological sequence of major constitutional amendments affecting Article 3. The foreground features three ascending chronological marker blocks, the midground exhibits interconnected milestone pillars representing the fifth, seventh, and eighteenth amendments with symbolic icons, and the background presents abstract architectural planes. Illuminated by clean, even explanatory lighting across matte surfaces with a restrained earth-tone palette. Composed in landscape 3:2 framing with generous safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground ascending chronological marker blocks, midground interconnected milestone pillars with amendment icons, background abstract architectural planes.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "An authentic official digital screenshot of the Supreme Court of India judgment PDF for Babulal Parate versus State of Bombay 1960, displaying the legal headnote and bench details. The foreground shows document edges, the midground presents official judicial typography and case citations clearly, and the background displays neutral white paper margins. Captured from an eye-level viewpoint under flat, even archival lighting across matte paper surfaces. Framed in full-bleed landscape 3:2 format with professional safe margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground document edges, midground official judicial typography and case citations, background neutral white paper margins.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A three-quarter angle 3D educational concept illustration depicting judicial interpretation and statutory continuity in parliamentary lawmaking. The foreground features a minimalist gavel resting on a matte block, the midground displays a continuous flowing ribbon connecting a scale to a legislative scroll, and the background consists of soft architectural wall panels. Lit with even, shadowless explanatory lighting across smooth matte surfaces using a restrained blue and cream palette. Composed in landscape 3:2 framing with secure crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground minimalist gavel on matte block, midground continuous flowing ribbon connecting scale and scroll, background soft architectural wall panels.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "An overhead 3D educational relief map of India highlighting newly formed states including Chhattisgarh, Uttarakhand, Jharkhand, and Telangana with distinct regional borders. The foreground presents coastal land shelf models, the midground showcases elevated 3D territorial segments rendered in contrasting matte pastel tones, and the background features a minimalist topographical plane. Illuminated by bright, even explanatory lighting with zero glare across matte surfaces. Formatted in landscape 3:2 aspect ratio with generous animation crop margins.",
+        "camera_angle": "overhead",
+        "depth_design": "Foreground coastal land shelf models, midground elevated 3D territorial segments in pastel tones, background minimalist topographical plane.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "A three-quarter angle 3D isometric editorial illustration depicting civic empowerment, democratic representation, and local administrative growth in reorganized states. The foreground displays miniature civic symbols and community gathering models, the midground features modern regional administrative complexes with ascending civic figures, and the background exhibits soft geometric landscape planes. Utilizes even, shadowless explanatory lighting on matte surfaces with a warm, restrained civic palette. Composed in landscape 3:2 framing with secure safe margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground miniature civic symbols, midground regional administrative complexes with civic figures, background soft geometric landscape planes.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_1",
+        "image_prompt": "A high-angle 3D symbolic concept art piece representing national integrity, constitutional strength, and the dynamic unity of the Indian federal structure. The foreground features interconnected metallic rings resting on a matte plinth, the midground showcases a central pillar holding stylized federal emblems in harmonious balance, and the background fades into a clean neutral gradient wall. Lit with soft, even explanatory lighting across matte metal surfaces with a restrained patriotic palette. Framed in landscape 3:2 ratio with generous crop margins.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground interconnected metallic rings on plinth, midground central pillar with federal emblems, background clean neutral gradient wall.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

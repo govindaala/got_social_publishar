@@ -135,7 +135,7 @@ def _evidence_terms(value):
         "the", "and", "for", "from", "with", "that", "this", "was", "were",
         "are", "is", "by", "of", "to", "in", "on", "as", "an", "a"
     }
-    return {x for x in re.findall(r"[\\w]+", str(value or "").casefold())
+    return {x for x in re.findall(r"[\w]+", str(value or "").casefold())
             if len(x) > 1 and x not in stop}
 
 
@@ -408,7 +408,8 @@ def capture_evidence_passages(passages, output_dir):
             "semantic_truth_inferred": False,
             "width": 1620, "height": 1080, "bytes": path.stat().st_size
         })
-        print("SOURCE_EVIDENCE_CAPTURE_VERIFIED:", index, locator_label, "bytes", path.stat().st_size, flush=True)
+        capture_status = "SOURCE_EVIDENCE_CAPTURE_VERIFIED" if match_mode == "exact_quote" else "SOURCE_EVIDENCE_CANDIDATE_CAPTURED"
+        print(capture_status + ":", index, locator_label, "bytes", path.stat().st_size, flush=True)
     required_successes = min(2, len(passages or []))
     if len(assets) < required_successes:
         raise RuntimeError(

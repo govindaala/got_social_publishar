@@ -1,0 +1,43 @@
+{
+  "approved": true,
+  "issues": [],
+  "unsupported_claims": [],
+  "corrections_required": [],
+  "evidence_passage_findings": [
+    {
+      "index": 0,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Supported by primary legal text of Article 2 of the Constitution of India."
+    },
+    {
+      "index": 1,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Supported by Constituent Assembly Debates records for 17 November 1948 regarding Draft Article 2."
+    },
+    {
+      "index": 2,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Directly supported by the Supreme Court judgment in R.C. Poudyal v. Union of India (1993)."
+    },
+    {
+      "index": 3,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Supported by the text and provisions of the Constitution (Thirty-fifth Amendment) Act, 1974."
+    },
+    {
+      "index": 4,
+      "approved": true,
+      "status": "VERIFIED",
+      "notes": "Supported by the text and provisions of the Constitution (Thirty-sixth Amendment) Act, 1975."
+    }
+  ],
+  "verdict": "Approved. All material claims regarding Article 2, Constituent Assembly proceedings, Sikkim's integration via the 35th and 36th Amendments, and the Supreme Court ruling in R.C. Poudyal v. Union of India are fully supported by official primary sources.",
+  "content_sha256": "ac7192f527dea88df769488e32583265d0697ae52f5366495fcee0a56631c87f",
+  "article": "2",
+  "cycle": 1,
+  "created_at": "2026-12-26T01:35:47.365247+00:00"
+}

@@ -109,6 +109,47 @@ class SourceEvidenceTests(unittest.TestCase):
             self.assertEqual(len(assets), 1)
             self.assertIn("PDF page 2 (actual; supplied locator: PDF page 1)", assets[0]["locator"])
 
+    def test_two_of_three_pdf_passages_are_enough_when_one_quote_is_missing(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock, patch
+        import fitz
+        from source_evidence import capture_evidence_passages
+
+        def make_response(text, url):
+            doc = fitz.open()
+            page = doc.new_page()
+            page.insert_text((60, 100), text, fontsize=12)
+            payload = doc.tobytes()
+            doc.close()
+            response = Mock()
+            response.content = payload
+            response.headers = {"content-type": "application/pdf"}
+            response.url = url
+            response.raise_for_status.return_value = None
+            return response
+
+        first = make_response("India shall be a Union of States.", "https://example.test/one.pdf")
+        missed = make_response("This is an unrelated page.", "https://example.test/missed.pdf")
+        third = make_response("Parliament may admit new States.", "https://example.test/three.pdf")
+        passages = [
+            {"claim_text":"India shall be a Union of States", "source_url":first.url,
+             "source_title":"Constitution", "exact_quote":"India shall be a Union of States.",
+             "locator_type":"pdf_page", "locator":"PDF page 1"},
+            {"claim_text":"An unrelated statement", "source_url":missed.url,
+             "source_title":"Constitution", "exact_quote":"A quote not present on this page.",
+             "locator_type":"pdf_page", "locator":"PDF page 1"},
+            {"claim_text":"Parliament may admit new States", "source_url":third.url,
+             "source_title":"Constitution", "exact_quote":"Parliament may admit new States.",
+             "locator_type":"pdf_page", "locator":"PDF page 1"},
+        ]
+        with tempfile.TemporaryDirectory() as temp, patch(
+            "requests.Session.get", side_effect=[first, missed, third]
+        ):
+            assets = capture_evidence_passages(passages, Path(temp))
+        self.assertEqual(len(assets), 2)
+        self.assertTrue(all(asset["is_source_evidence"] for asset in assets))
+
     def test_pdf_capture_fails_closed_when_quote_is_not_present(self):
         import tempfile
         from pathlib import Path

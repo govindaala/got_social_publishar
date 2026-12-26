@@ -27,15 +27,16 @@ class SourceEvidenceTests(unittest.TestCase):
         self.assertEqual(len(result["source_evidence_assignments"]), 2)
         self.assertEqual(result["clips"][0]["motion"], "static")
 
-    def test_unmatched_evidence_passage_blocks_render_plan(self):
+    def test_unmatched_evidence_passage_is_skipped_without_blocking_render(self):
         plan = {
             "asset_inventory": [{"asset_id": "A009", "file": "evidence.png"}],
             "clips": [{"order": 1, "asset_id": "A001", "spoken_words": "संसद की कार्यवाही"}],
         }
         assets = [{"file": "evidence.png", "evidence_index": 1,
                    "claim_text": "सर्वोच्च न्यायालय ने मूल संरचना सिद्धांत प्रतिपादित किया"}]
-        with self.assertRaises(RuntimeError):
-            enforce_evidence_clips(plan, assets)
+        result = enforce_evidence_clips(plan, assets)
+        self.assertEqual(result["source_evidence_assignments"], [])
+        self.assertEqual(result["clips"][0]["asset_id"], "A001")
 
 
     def test_pdf_passage_is_found_highlighted_and_rendered_with_provenance(self):
@@ -176,8 +177,8 @@ class SourceEvidenceTests(unittest.TestCase):
             "locator": "PDF page 1",
         }
         with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=response):
-            with self.assertRaises(RuntimeError):
-                capture_evidence_passages([passage], Path(temp))
+            assets = capture_evidence_passages([passage], Path(temp))
+            self.assertEqual(assets, [])
 
 
 
@@ -276,8 +277,8 @@ class SourceEvidenceTests(unittest.TestCase):
             "screenshot_instruction": "Capture the quote",
         }
         with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=bad) as get, patch("time.sleep"):
-            with self.assertRaisesRegex(RuntimeError, "Insufficient source evidence screenshots"):
-                capture_evidence_passages([passage], Path(temp))
+            assets = capture_evidence_passages([passage], Path(temp))
+            self.assertEqual(assets, [])
             self.assertEqual(get.call_count, 3)
 
 
@@ -372,8 +373,8 @@ class SourceEvidenceTests(unittest.TestCase):
             "locator_type": "pdf_page", "locator": "PDF page 1"
         }
         with tempfile.TemporaryDirectory() as temp, patch("requests.Session.get", return_value=response):
-            with self.assertRaisesRegex(RuntimeError, "Insufficient source evidence screenshots"):
-                capture_evidence_passages([passage], Path(temp))
+            assets = capture_evidence_passages([passage], Path(temp))
+            self.assertEqual(assets, [])
 
 
     def test_render_accepts_two_verified_captures_for_five_narrated_passages(self):
@@ -382,11 +383,15 @@ class SourceEvidenceTests(unittest.TestCase):
         assets = [{"file": "one.png"}, {"file": "two.png"}]
         self.assertEqual(validate_evidence_asset_subset(passages, assets), assets)
 
-    def test_render_rejects_fewer_than_two_verified_captures(self):
+    def test_render_does_not_require_two_screenshots_to_proceed(self):
         from source_evidence import validate_evidence_asset_subset
         passages = [{"claim_text": f"claim {i}"} for i in range(5)]
-        with self.assertRaisesRegex(RuntimeError, "minimum required is 2"):
-            validate_evidence_asset_subset(passages, [{"file": "one.png"}])
+        assets = [{"file": "one.png"}]
+        self.assertEqual(validate_evidence_asset_subset(passages, assets), assets)
+
+    def test_render_can_proceed_without_any_screenshot_assets(self):
+        from source_evidence import validate_evidence_asset_subset
+        self.assertEqual(validate_evidence_asset_subset([], []), [])
 
     def test_render_accepts_all_when_only_one_passage_was_submitted(self):
         from source_evidence import validate_evidence_asset_subset

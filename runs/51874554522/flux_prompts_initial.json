@@ -1,0 +1,153 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style with matte surfaces, restrained color palette, isometric explanatory compositions, clean background, and clear 3D illustrative scenes. Absolutely no text, letters, numbers, labels, captions, or typography of any kind.",
+    "continuity_guide": "Maintain consistent lighting, matte surface textures, and a unified restrained color palette across all scenes to ensure seamless visual continuity throughout the educational video.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "A clean 3D editorial illustration of an open golden-bound constitutional book resting on a minimalist wooden pedestal. In the foreground, polished brass scales of justice glow softly under even diffused studio lighting. In the midground, the illuminated book page features delicate abstract geometric patterns symbolizing law without any readable text. In the background, a radiant golden sun rises above a serene abstract horizon, casting gentle warmth across matte surfaces. Three-quarter high-angle shot, landscape 3:2 framing with safe crop margins, clear depth separation.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground polished brass scales, midground open constitutional book on wooden pedestal, background radiant golden sun rising over serene abstract horizon",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh2",
+        "image_prompt": "A clean 3D editorial illustration featuring a minimalist architectural silhouette of a legislative parliament building centered in the midground. In the foreground, glowing interconnected boundary lines and geometric state expansion markers extend outward smoothly across a matte gray plane. In the background, a vast abstract geographical map rendered in soft pastel tones displays expanding regional borders without any readable text or numbers. Eye-level shot, landscape 3:2 framing with safe crop margins, balanced depth planes.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground glowing boundary lines on matte plane, midground minimalist parliament building silhouette, background soft pastel abstract geographical map",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "A clean 3D editorial illustration of an official legal parchment document resting flat on a clean matte desk. In the foreground, a polished metallic magnifying glass hovers above the paper surface. In the midground, stylized abstract horizontal lines of text represent official legal clauses without any readable letters, numbers, or words. In the background, a soft neutral grey studio backdrop with diffused even lighting creates professional academic ambiance. Overhead top-down shot, landscape 3:2 framing with safe crop margins, distinct depth layers.",
+        "camera_angle": "overhead",
+        "depth_design": "foreground polished metallic magnifying glass, midground legal parchment document with abstract lines, background neutral grey matte studio backdrop",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh2",
+        "image_prompt": "A clean 3D editorial infographic illustration depicting legislative authority through interlocking geometric flowchart symbols. In the foreground, polished ceramic nodes represent legal power distribution. In the midground, a central legislative pillar connects upward to branching administrative pathways rendered in restrained matte blue and terracotta tones, entirely devoid of typography or text. In the background, a subtle architectural grid pattern under even explanatory lighting. Three-quarter high-angle shot, landscape 3:2 framing with safe crop margins, well-separated depth planes.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground polished ceramic nodes, midground central legislative pillar with branching pathways, background subtle architectural grid pattern",
+        "camera_motion": "tilt_up"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "A clean 3D educational diagram illustrating external territory integration into a federal union. In the foreground, an independent sovereign landmass block smoothly transitions along glowing directional vectors. In the midground, a larger central federation structure opens its territorial boundary to receive the incoming element gracefully. In the background, a clean matte canvas with soft ambient lighting and balanced depth separation, completely free of any letters, numbers, or text overlays. Low-angle shot, landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground transitioning landmass block, midground central federation structure with open boundary, background clean matte canvas",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh2",
+        "image_prompt": "A clean isometric 3D educational diagram depicting the creation of brand new sovereign states within a structured federal framework. In the foreground, abstract raw territorial blocks rest on a gridded platform. In the midground, precision mechanical tools assemble these blocks into a newly formed autonomous state module with matte surfaces and restrained terracotta and slate palette. In the background, a minimalist architectural grid under even explanatory studio lighting, containing absolutely no text. Three-quarter angle shot, landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground raw territorial blocks on gridded platform, midground precision mechanical assembly of autonomous state, background minimalist architectural grid",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh3",
+        "image_prompt": "A clean 3D editorial illustration showcasing balanced scales of justice symbolizing legal conditions and parliamentary terms. In the foreground, polished brass weights rest neatly on one pan, while abstract legal documents rest on the opposite pan without any readable words. In the midground, a stately parliamentary pillar stands firm behind the scales, rendered in matte stone textures with restrained earthy color palette. In the background, a smooth neutral gradient wall under even studio illumination. Eye-level shot, landscape 3:2 framing with safe crop margins, clear depth planes.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground polished brass weights and abstract legal papers, midground stately parliamentary pillar, background smooth neutral gradient wall",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "A clean 3D editorial illustration of a vintage historical archival document set on a polished wooden drafting table. In the foreground, an antique brass fountain pen rests beside a blank parchment ledger. In the midground, stylized decorative document pages display neat rows of abstract calligraphic lines without any readable letters, numbers, or dates. In the background, warm vintage library shelves filled with leather-bound volumes under soft diffused lighting. High-angle shot, landscape 3:2 framing with safe crop margins, distinct depth separation.",
+        "camera_angle": "high-angle",
+        "depth_design": "foreground antique brass fountain pen and blank parchment ledger, midground stylized historical document pages, background warm vintage library shelves",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh2",
+        "image_prompt": "A clean 3D editorial illustration symbolizing drafting committee discussions and national unity under robust constitutional guidance. In the foreground, a stylized model of the Constituent Assembly chamber features semicircular seating arrangement around a central podium. In the midground, a towering matte-finish pillar of national integrity stands firmly flanked by harmonious civic figures rendered in geometric minimalist shapes. In the background, a soft dawn gradient sky illuminates the expansive landscape under even explanatory lighting. Three-quarter shot, landscape 3:2 framing with safe crop margins, clear depth separation.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground semicircular Assembly chamber seating, midground towering matte pillar of national integrity, background soft dawn gradient sky",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "A clean 3D editorial illustration of a formal legislative gazette volume opened on an executive podium. In the foreground, a polished silver bookmark rests across textured cream pages. In the midground, abstract architectural models of mountain terrain representing Sikkim link seamlessly with the central Indian Union emblem via glowing liaison bridges, completely devoid of any readable typography or numbers. In the background, a calm neutral blue studio backdrop with even diffused lighting. Overhead shot, landscape 3:2 framing with safe crop margins, clear depth planes.",
+        "camera_angle": "overhead",
+        "depth_design": "foreground polished silver bookmark on textured pages, midground mountain model linked to Union emblem via liaison bridges, background calm neutral studio backdrop",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh2",
+        "image_prompt": "A clean 3D editorial illustration representing democratic popular will and legislative amendment enactment. In the foreground, stacked matte legislative records with colored index tabs containing no readable text. In the midground, a stylized ballot urn crafted from brushed steel sits next to rising architectural pillars symbolizing democratic legislative action. In the background, a clean neutral slate-grey wall illuminated by even explanatory studio lighting. Three-quarter low-angle shot, landscape 3:2 framing with safe crop margins, well-defined depth separation.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground stacked matte legislative records, midground brushed steel ballot urn and rising architectural pillars, background clean neutral slate-grey wall",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh3",
+        "image_prompt": "A clean 3D educational map diagram illustrating the full integration of Sikkim as a sovereign state within the Indian Union. In the foreground, an ornate decorative seal represents special constitutional provisions. In the midground, a detailed matte topographical map of India highlights the northern Himalayan region seamlessly integrated into the national boundary outline with restrained terracotta and teal color palette, absolutely free of any text or numbers. High-angle overhead shot, landscape 3:2 framing with safe crop margins, distinct depth planes.",
+        "camera_angle": "overhead",
+        "depth_design": "foreground ornate decorative seal, midground detailed matte topographical map of India with Himalayan region integrated, background clean matte studio plane",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh1",
+        "image_prompt": "A clean 3D editorial illustration of a Supreme Court judicial judgment document resting on a dark polished marble bench. In the foreground, a ceremonial wooden gavel lies beside a brass pillar of justice. In the midground, stylized parchment pages display abstract legal paragraphs without any readable words or numbers. In the background, a dignified mahogany wood paneling wall under even explanatory studio lighting. Eye-level shot, landscape 3:2 framing with safe crop margins, structured depth planes.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground ceremonial wooden gavel and brass pillar of justice, midground stylized parchment pages with abstract paragraphs, background dignified mahogany wood paneling",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh2",
+        "image_prompt": "A clean 3D editorial illustration depicting the constitutional basic structure doctrine and legal limitations on parliamentary power. In the foreground, a sturdy architectural foundation block engraved with abstract geometric symbols of constitutional limits. In the midground, a towering legislative pillar of Parliament restrained by an overarching protective metallic arch representing fundamental judicial review, rendered in matte surfaces with a restrained palette. Background features a soft neutral gradient wall. Three-quarter shot, landscape 3:2 framing with safe crop margins, clear depth separation.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground architectural foundation block with geometric symbols, midground legislative pillar restrained by protective metallic arch, background soft neutral gradient wall",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh1",
+        "image_prompt": "A clean 3D graphic illustration representing citizen rights, equality, and freedom under the protective umbrella of the Indian Constitution. In the foreground, diverse matte-finish civic figures stand united beneath a symbolic emblem of liberty. In the midground, interconnected glowing geometric pathways link individual citizens to the central constitutional framework, rendered in soft pastel tones and restrained palette, completely free of any text. Background features a serene abstract landscape under even explanatory studio lighting. Eye-level shot, landscape 3:2 framing with safe crop margins.",
+        "camera_angle": "eye-level",
+        "depth_design": "foreground diverse civic figures beneath symbolic emblem, midground interconnected geometric pathways linking citizens to constitution, background serene abstract landscape",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh2",
+        "image_prompt": "A clean isometric 3D illustration depicting parliamentary representation with dual legislative chamber symbols. In the foreground, ballot boxes cast in matte ceramic material rest on a polished wooden floor. In the midground, two distinct architectural assembly domes representing the Lower and Upper Houses stand side-by-side, connected by smooth pedestrian walkways. In the background, a minimalist sky-blue gradient backdrop under even explanatory lighting, completely free of any text. Three-quarter high-angle shot, landscape 3:2 framing with safe crop margins, clear depth planes.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground matte ceramic ballot boxes on polished floor, midground dual legislative assembly domes, background minimalist sky-blue gradient backdrop",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_sh1",
+        "image_prompt": "A clean 3D conceptual pillar illustration representing national sovereignty, territorial expansion, and constitutional strength. In the foreground, polished metallic base rings anchor a monumental stone pillar. In the midground, the central pillar rises proudly, carved with abstract relief patterns symbolizing unity and democracy without any readable letters or numbers. In the background, a warm golden horizon under even explanatory studio lighting with clean matte surfaces and restrained color palette. Low-angle shot, landscape 3:2 framing with safe crop margins, clear depth planes.",
+        "camera_angle": "low-angle",
+        "depth_design": "foreground polished metallic base rings and stone pillar base, midground monumental carved stone pillar, background warm golden horizon under even lighting",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_sh2",
+        "image_prompt": "A clean minimalist 3D graphic composition displaying neatly stacked official legal documents, government gazettes, and bound judgment volumes. In the foreground, an antique brass bookmark rests elegantly across a stacked parchment folio. In the midground, orderly arranged legal volumes rendered in matte leather textures with restrained earth tones, entirely free of any typography or text overlays. In the background, a soft neutral grey studio backdrop under even explanatory lighting. Three-quarter shot, landscape 3:2 framing with safe crop margins, balanced depth separation.",
+        "camera_angle": "three-quarter",
+        "depth_design": "foreground antique brass bookmark across stacked folio, midground orderly arranged matte legal volumes, background soft neutral grey studio backdrop",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,121 @@
+{
+  "result": {
+    "visual_style": "Clean 3D editorial illustration style, symbolic constitutional concepts, institutions, rights and civic-life visual metaphors, isometric explanatory compositions and selective 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, and clear 3D illustrative scenes, full-bleed landscape 3:2.",
+    "continuity_guide": "Maintain consistent 3D illustrative rendering quality, matte textures, even explanatory lighting, and a restrained professional palette of teal, slate blue, terracotta, and warm cream across all scenes.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A three-quarter angle 3D editorial illustration depicting a stylized geographical map of India expanding flexibly across a neutral light-gray studio tabletop. In the foreground, translucent geometric boundary layers hover slightly above the matte-textured surface. In the midground, the central map expands outward with smooth territorial vectors. In the background, a soft studio-lit gradient wall maintains clean depth separation. Captured in landscape 3:2 framing with safe crop margins, utilizing even explanatory lighting and a restrained palette of terracotta, slate blue, and cream.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground translucent boundary layers, midground expanding territorial map, background soft gradient wall with distinct depth separation.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "An eye-level 3D editorial plate representing an authentic official government gazette document page resting on a matte surface, showcasing statutory text blocks. In the foreground, a clean paper edge casts a subtle shadow onto the flat desk. In the midground, structured lines of official legal text are neatly aligned on aged parchment paper. In the background, a soft neutral grey studio backdrop provides clean contrast. Captured in landscape 3:2 framing with safe crop margins, featuring simple even overhead lighting, matte surfaces, and a restrained monochromatic archival palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground desk shadow edge, midground official gazette document page, background neutral grey studio backdrop.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_3",
+        "image_prompt": "A high-angle 3D explanatory infographic composition displaying structured statutory components of constitutional law across a matte white surface. In the foreground, clean minimalist geometric blocks represent legislative authority. In the midground, interconnected modular 3D panels display the logical breakdown of territorial clauses. In the background, a soft institutional blue gradient wall maintains distinct depth planes. Captured in landscape 3:2 framing with safe crop margins, featuring simple even lighting, matte surfaces, and a restrained educational color palette of teal, grey, and ochre.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground minimalist geometric blocks, midground interconnected 3D statutory panels, background institutional blue gradient wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "An isometric educational diagram representing parliamentary law-making authority on a clean wooden architectural table. In the foreground, a stylized 3D wooden legislative gavel rests on a polished block. In the midground, stacked geometric statute books symbolize legislative enactment. In the background, a soft-focused architectural colonnade provides a dignified legislative backdrop with clear depth separation. Captured in landscape 3:2 framing with safe crop margins, utilizing simple even lighting, matte surfaces, and a restrained palette of deep brown, gold, and ivory.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground wooden legislative gavel, midground stacked geometric statute books, background soft-focused architectural colonnade.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A three-quarter angle 3D cutaway cross-section diagram comparing external territorial integration and internal state establishment on a clean studio table. In the foreground, a detailed cross-sectional model shows an external landmass merging into a federal boundary. In the midground, a second cutaway section illustrates the structural genesis of an unorganized territory forming a new state. In the background, a neutral matte grey wall separates depth planes. Captured in landscape 3:2 framing with safe crop margins, even lighting, and a restrained palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground external landmass cross-sectional model, midground unorganized territory structuring model, background neutral matte grey wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_3",
+        "image_prompt": "An eye-level 3D editorial illustration depicting parliamentary discretion and regulatory terms through a balanced sculptural scale on a flat oak desk. In the foreground, metallic legal scales balance evenly with abstract statutory weights. In the midground, neatly stacked parchment documents represent legislative conditions. In the background, a soft pastel teal studio wall creates distinct depth separation. Captured in landscape 3:2 framing with safe crop margins, featuring even explanatory lighting, matte finishes, and a restrained professional palette of brass, grey, and teal.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground metallic legal scales, midground stacked parchment documents, background soft pastel teal studio wall.",
+        "camera_motion": "slow_zoom_out"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A high-angle 3D editorial plate representing an authentic historical archive document detailing constituent assembly proceedings on matte parchment. In the foreground, the curved edge of an archival wooden desk surface. In the midground, printed historical meeting records clearly display statutory debate headings and date notations. In the background, a warm sepia-toned neutral wall provides clean depth separation. Captured in landscape 3:2 framing with safe crop margins, utilizing simple even lighting, matte surfaces, and a restrained archival sepia palette.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground archival wooden desk edge, midground historical meeting record document, background warm sepia-toned neutral wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A three-quarter angle 3D heritage hall concept art depicting the historical Constituent Assembly chamber during legislative deliberations. In the foreground, polished wooden desks with vintage microphones arranged in semicircular tiers. In the midground, symbolic architectural pillars and scholarly figures engaged in serious debate. In the background, a grand arched heritage wall with soft ambient light separation. Captured in landscape 3:2 framing with safe crop margins, featuring simple even lighting, matte surfaces, and a restrained heritage palette of mahogany, brass, and warm stone.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground polished wooden desks, midground scholarly assembly tiers, background grand arched heritage wall.",
+        "camera_motion": "pan_right_to_left"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "An eye-level 3D editorial plate presenting an official legislative amendment gazette document on a flat grey surface. In the foreground, a crisp document corner rests on the matte desk. In the midground, formal legal text paragraphs highlight the statutory insertion of associate state provisions. In the background, a clean institutional blue backdrop establishes clear depth separation. Captured in landscape 3:2 framing with safe crop margins, featuring simple even lighting, matte document finishes, and a restrained professional legal palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground crisp document corner, midground formal legislative amendment gazette text, background clean institutional blue backdrop.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A high-angle 3D editorial plate showcasing an authentic constitutional amendment enactment document on a dark matte table. In the foreground, the lower edge of the archival paper document. In the midground, printed statutory text clearly highlights the formal establishment of the twenty-second state entry and repeal provisions. In the background, a neutral slate-gray studio wall maintains clear depth separation. Captured in landscape 3:2 framing with safe crop margins, utilizing simple even lighting, matte textures, and a restrained monochromatic palette.",
+        "camera_angle": "high-angle",
+        "depth_design": "Foreground lower edge of archival paper, midground statutory enactment text highlighting state entry, background neutral slate-gray wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "An eye-level 3D editorial plate displaying an authentic Supreme Court judgment document page on a polished mahogany legal desk. In the foreground, a traditional wooden gavel handle rests across the bottom frame margin. In the midground, judicial summary text blocks outline constitutional case citations and rulings. In the background, a soft-focused oak-paneled courtroom wall creates distinct depth separation. Captured in landscape 3:2 framing with safe crop margins, featuring simple even lighting, matte paper surfaces, and a restrained judicial palette.",
+        "camera_angle": "eye-level",
+        "depth_design": "Foreground traditional wooden gavel handle, midground judicial summary text document, background soft-focused oak-paneled wall.",
+        "camera_motion": "tilt_down"
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A three-quarter angle 3D conceptual art piece featuring balanced judicial scales resting on a polished marble platform. In the foreground, golden calibration weights symbolizing legislative authority rest on one pan. In the midground, a solid geometric block engraved with constitutional basic structure principles balances the other side. In the background, a neutral gray architectural wall provides clean depth separation. Captured in landscape 3:2 framing with safe crop margins, featuring simple even lighting, matte finishes, and a restrained palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground golden calibration weights, midground balanced constitutional structure block, background neutral gray architectural wall.",
+        "camera_motion": "slow_zoom_in"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "An isometric educational infographic layout illustrating citizen rights and democratic participation across federal territories on a matte white grid plane. In the foreground, stylized 3D human figures stand beside interconnected civic icons. In the midground, geometric blocks represent equal constitutional rights and the rule of law. In the background, a soft teal gradient wall establishes clean depth separation. Captured in landscape 3:2 framing with safe crop margins, featuring simple even lighting, matte surfaces, and a restrained civic color palette.",
+        "camera_angle": "three-quarter",
+        "depth_design": "Foreground stylized 3D human figures and civic icons, midground geometric constitutional rights blocks, background soft teal gradient wall.",
+        "camera_motion": "pan_left_to_right"
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A low-angle 3D architectural concept art piece depicting a majestic monumental pillar representing constitutional federalism and national sovereignty. In the foreground, polished stone steps lead up to the structural base. In the midground, a tall fluted marble pillar stands tall, inscribed with abstract federal symbols. In the background, a luminous sky-blue studio backdrop creates grand depth separation. Captured in landscape 3:2 framing with safe crop margins, featuring simple even lighting, matte stone surfaces, and a restrained palette of cream, gold, and blue.",
+        "camera_angle": "low-angle",
+        "depth_design": "Foreground polished stone steps, midground monumental fluted marble pillar, background luminous sky-blue studio backdrop.",
+        "camera_motion": "slow_zoom_out"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}

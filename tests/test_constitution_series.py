@@ -1,4 +1,5 @@
 import ast
+import json
 import pathlib
 import unittest
 
@@ -379,7 +380,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ):
             self.assertIn(marker, source)
         self.assertIn("pdf_extracted", source)
-        self.assertIn("pdf_page_count", source)
+        self.assertIn("browser_page_count", source)
         self.assertIn("return text", source)
         self.assertNotIn("return text[:MAX_TEXT]", source)
         self.assertNotIn('re.sub(r"\\x00", "", text)[:MAX_TEXT]', source)

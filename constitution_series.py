@@ -750,12 +750,12 @@ def build_article_episode(history=None):
     draft["part_number"] = part_number
     draft["episode_id"] = f"article-{article}-part-{part_number}"
     draft["episode_number"] = max(
-        len(state.get("episodes", [])),
+        max(0, len(state.get("episodes", [])) - (0 if matching_entry else 1)),
         max([int(x.get("episode_number") or 0) for x in state.get("episodes", [])] or [0])
     ) + 1
     draft["content_sha256"] = draft_hash
-    if matching_entry:
-        matching_entry["episode_number"] = draft["episode_number"]
+    episode_entry = matching_entry or state["episodes"][-1]
+    episode_entry["episode_number"] = draft["episode_number"]
     if draft["article_complete"]:
         state["article_status"] = "complete"
         state["completed_articles"] = list(dict.fromkeys(state.get("completed_articles", []) + [article]))

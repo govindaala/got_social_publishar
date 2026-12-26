@@ -13,6 +13,17 @@ from research_sources import extract_source_texts
 ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "space_reels_output" / "constitution_progress.json"
 STATE_FILE = "data/constitution_progress.json"
+DEFAULT_FACEBOOK_PAGE_ID = "116287034717040"
+
+def state_file_for_page(page_id=None):
+    page = str(page_id or os.getenv("FB_PAGE_ID") or DEFAULT_FACEBOOK_PAGE_ID).strip()
+    if not page or page == DEFAULT_FACEBOOK_PAGE_ID:
+        return STATE_FILE
+    safe = re.sub(r"[^A-Za-z0-9_-]+", "_", page).strip("_")
+    if not safe:
+        raise ValueError("Facebook Page ID cannot be converted into a safe series key.")
+    return f"data/pages/{safe}/constitution_progress.json"
+
 STATE_BRANCH = os.getenv("GITHUB_PROGRESS_BRANCH", "constitution-series-progress")
 EXA_URL = "https://api.exa.ai/search"
 
@@ -25,12 +36,17 @@ def _headers():
 
 def load_state():
     repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
-    url = f"https://api.github.com/repos/{repo}/contents/{STATE_FILE}"
+    state_file = state_file_for_page()
+    url = f"https://api.github.com/repos/{repo}/contents/{state_file}"
     response = requests.get(url, headers=_headers(), params={"ref": STATE_BRANCH}, timeout=30)
     if response.status_code == 404:
-        state = {"series": "Bharatiya Samvidhan", "current_article": "1",
-                 "article_status": "in_progress", "completed_articles": [],
-                 "episodes": [], "article_coverage": [], "research_cycles": 0, "draft_episode": None, "last_updated": None}
+        page_id = str(os.getenv("FB_PAGE_ID") or DEFAULT_FACEBOOK_PAGE_ID).strip()
+        state = {"series": "Bharatiya Samvidhan", "facebook_page_id": page_id,
+                 "current_article": "1", "article_status": "in_progress",
+                 "completed_articles": [], "episodes": [], "article_coverage": [],
+                 "article_coverage_by_provision": {}, "research_cycles": 0,
+                 "draft_episode": None, "last_updated": None}
+        print("CONSTITUTION_NEW_PAGE_SERIES_INITIALIZED:", page_id, "state_file=", state_file, flush=True)
         return state, None
     response.raise_for_status()
     item = response.json()
@@ -39,7 +55,9 @@ def load_state():
 
 def save_state(state, sha):
     repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got_social_publishar")
-    url = f"https://api.github.com/repos/{repo}/contents/{STATE_FILE}"
+    state_file = state_file_for_page()
+    state["facebook_page_id"] = str(os.getenv("FB_PAGE_ID") or DEFAULT_FACEBOOK_PAGE_ID).strip()
+    url = f"https://api.github.com/repos/{repo}/contents/{state_file}"
     state["last_updated"] = datetime.now(timezone.utc).isoformat()
     body = {"message": "Persist Constitution series Article progress",
             "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode()).decode(),
@@ -50,7 +68,7 @@ def save_state(state, sha):
         raise RuntimeError("Constitution progress write conflict; refusing to overwrite another run.")
     response.raise_for_status()
     new_sha = (response.json().get("content") or {}).get("sha")
-    print("CONSTITUTION_PROGRESS_PERSISTED:", STATE_FILE, "branch=", STATE_BRANCH, flush=True)
+    print("CONSTITUTION_PROGRESS_PERSISTED:", state_file, "branch=", STATE_BRANCH, flush=True)
     return new_sha
 
 def exa_search(query, cycle):

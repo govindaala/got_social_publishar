@@ -56,5 +56,21 @@ class GeminiOnlyRoutingTests(unittest.TestCase):
                 [("gemini", "gemini-3.5-flash"), ("gemini", "gemini-3.5-flash-lite")])
 
 
+    def test_checkpoint_path_selection_prefers_latest_prior_run(self):
+        from z_image_base_pipeline import _latest_checkpoint_paths
+        paths = [
+            "runs/51890000000/constitution_article_3_episode.json",
+            "runs/51908875601/constitution_article_3_episode.json",
+            "runs/51900000000/constitution_article_3_qa_note_01.json",
+            "runs/51915857353/other.json",
+        ]
+        self.assertEqual(
+            _latest_checkpoint_paths(paths, "constitution_article_3_episode.json"),
+            [
+                "runs/51908875601/constitution_article_3_episode.json",
+                "runs/51890000000/constitution_article_3_episode.json",
+            ],
+        )
+
 if __name__ == "__main__":
     unittest.main()

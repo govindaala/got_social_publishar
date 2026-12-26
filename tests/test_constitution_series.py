@@ -262,6 +262,21 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ):
             self.assertIn(marker, source)
 
+    def test_semantic_qa_requires_findings_and_rejects_unsupported_claims(self):
+        from constitution_series import _semantic_claim_findings_safe
+
+        self.assertFalse(_semantic_claim_findings_safe(None))
+        self.assertTrue(_semantic_claim_findings_safe([
+            {"claim_text": "वध किया", "status": "SUPPORTED"},
+            {"claim_text": "एक अस्पष्ट विवरण", "status": "NEEDS_REVIEW"},
+        ]))
+        self.assertFalse(_semantic_claim_findings_safe([
+            {"claim_text": "कर्ता उलट गया", "status": "UNSUPPORTED"},
+        ]))
+        self.assertFalse(_semantic_claim_findings_safe([
+            {"claim_text": "स्थिति", "status": "MAYBE"},
+        ]))
+
     def test_exact_source_excerpt_is_separate_from_narration_wording(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn("source evidence quote is a separate verbatim excerpt", source)

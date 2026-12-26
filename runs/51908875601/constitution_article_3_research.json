@@ -108,7 +108,8 @@
     }
   ],
   "queries": [
-    "Research the CURRENT and historical text of Article 3 of the Constitution of India. Prioritize the Legislative Department official Constitution editions, India Code, every potentially relevant Constitution Amendment Act and Gazette notification, Supreme Court and High Court judgments interpreting Article 3, relevant Constituent Assembly debates, official Parliament records. Identify every amendment that actually changed Article 3 itself; do not assume a related Schedule change amended the Article text. Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 3 text from related Schedule changes. Also consult the relevant English/Hindi Wikipedia article as an encyclopedia-level secondary starting point when useful. Extract its inline citation links and independently retrieve/check those linked sources; do not treat Wikipedia itself as primary law or as sufficient proof by itself."
+    "Research the CURRENT and historical text of Article 3 of the Constitution of India. Prioritize the Legislative Department official Constitution editions, India Code, every potentially relevant Constitution Amendment Act and Gazette notification, Supreme Court and High Court judgments interpreting Article 3, relevant Constituent Assembly debates, official Parliament records. Identify every amendment that actually changed Article 3 itself; do not assume a related Schedule change amended the Article text. Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 3 text from related Schedule changes. Also consult the relevant English/Hindi Wikipedia article as an encyclopedia-level secondary starting point when useful. Extract its inline citation links and independently retrieve/check those linked sources; do not treat Wikipedia itself as primary law or as sufficient proof by itself.",
+    "Constituent Assembly Debates Volume VII Draft Article 3 formation of new states parliament recommendation president state legislature views"
   ],
   "query_log": [
     {
@@ -117,7 +118,83 @@
       "status": "completed",
       "returned_source_count": 10,
       "new_source_count": 10
+    },
+    {
+      "cycle": 2,
+      "query": "Constituent Assembly Debates Volume VII Draft Article 3 formation of new states parliament recommendation president state legislature views",
+      "status": "started",
+      "new_source_count": 0
     }
   ],
-  "cycle": 1
+  "cycle": 1,
+  "legal_review": {
+    "verified_claims": [
+      {
+        "claim": "Article 3 of the Constitution of India empowers Parliament by law to form new States, increase or diminish area, alter boundaries, or alter names of existing States, subject to presidential recommendation and reference of the Bill to affected State legislatures.",
+        "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
+        "exact_support": "3. Parliament may by law— (a) form a new State by separation of territory from any State or by uniting two or more States or parts of States or by uniting any territory to a part of any State; (b) increase the area of any State; (c) diminish the area of any State; (d) alter the boundaries of any State; (e) alter the name of any State...",
+        "source_type": "government_primary_candidate"
+      },
+      {
+        "claim": "The Constitution (Fifth Amendment) Act, 1955 substituted the proviso to Article 3 regarding presidential recommendation and reference of Bills affecting State areas, boundaries, or names to State legislatures.",
+        "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/b465c9d672c55778e7701f795e2ce1fb.pdf",
+        "exact_support": "2. Amendment of article 3.-In article 3 of the Constitution, for the proviso, the following proviso shall be substituted, namely:--'Provided that no Bill for the purpose shall be introduced in either House of Parliament except on the recommendation of the President...'",
+        "source_type": "government_primary_candidate"
+      },
+      {
+        "claim": "The Constitution (Eighteenth Amendment) Act, 1966 inserted Explanations I and II at the end of Article 3, clarifying that \"State\" in clauses (a) to (e) includes Union territories (except in the proviso) and that parliamentary power includes uniting parts of Union territories or States.",
+        "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/75c9ecd6164365d5816e0de381d33194.pdf",
+        "exact_support": "2. Amendment of article 3.-In article 3 of the Constitution, the following Explanations shall be inserted at the end, namely:- `Explanation I.-In this article in clauses (a) to (e), \"State\" includes a Union territory, but in the proviso, \"State\" does not include a Union territory. Explanation II.-The power conferred on Parliament by clause (a) includes the power to form a new State or Union territory by uniting a part of any State or Union territory to any other State or Union territory.'",
+        "source_type": "government_primary_candidate"
+      },
+      {
+        "claim": "In Babulal Parate v. State of Bombay (1960), the Supreme Court held that the proviso to Article 3 requires reference of the proposal contained in the Bill to the State Legislature, and subsequent parliamentary modifications do not mandate a fresh bill or fresh reference.",
+        "source_url": "https://api.sci.gov.in/judgment/judis/325.pdf",
+        "exact_support": "Held, that the proviso to Art. 3 lays down two conditions and under the second condition therein stated, what the President has to refer to the State Legislature for its opinion is the proposal contained in the Bill. On a true construction, the proviso does not contemplate that if Parliament subsequently modifies that proposal, there must be a fresh bill or a fresh reference to the State Legislature.",
+        "source_type": "judicial_primary_candidate"
+      }
+    ],
+    "gaps": [
+      "Official primary records of the Constituent Assembly Debates (CAD) specifically discussing Draft Article 3 (Article 3 of the Constitution) are missing from the current evidence set."
+    ],
+    "contradictions": [],
+    "amendment_findings": [
+      {
+        "amendment_act": "Constitution (Fifth Amendment) Act, 1955",
+        "date_of_assent": "24th December 1955",
+        "effect_on_article": "Substituted the proviso to Article 3 regarding presidential recommendation and reference of proposed legislation to State legislatures."
+      },
+      {
+        "amendment_act": "Constitution (Eighteenth Amendment) Act, 1966",
+        "date_of_assent": "27th August 1966",
+        "effect_on_article": "Inserted Explanation I and Explanation II at the end of Article 3 to clarify the inclusion of Union territories within 'State' for clauses (a) to (e) and parliamentary powers of amalgamation."
+      }
+    ],
+    "case_law_findings": [
+      {
+        "case_name": "Babulal Parate v. State of Bombay and Another",
+        "citation": "1960 AIR 51, 1960 SCR (1) 605",
+        "date_of_judgment": "28/08/1959",
+        "court": "Supreme Court of India",
+        "bench": "S.K. Das, S.R. Das (CJ), A.K. Sarkar, K.N. Wanchoo, M. Hidayatullah",
+        "holding": "The proviso to Article 3 only requires the initial proposal contained in the Bill to be referred to the State Legislature; subsequent amendments or modifications made during parliamentary proceedings do not require a fresh bill or a second reference under Article 3."
+      }
+    ],
+    "followup_exa_queries": [
+      "Constituent Assembly Debates Volume VII Draft Article 3 formation of new states parliament recommendation president state legislature views"
+    ],
+    "recommended_websites": [
+      {
+        "domain": "eparlib.nic.in",
+        "rationale": "Official Parliament digital repository containing digitized Constituent Assembly Debates and parliamentary proceedings.",
+        "gap": "Missing official primary Constituent Assembly Debates for Draft Article 3.",
+        "suggested_query": "Constituent Assembly Debates volume 7 Draft Article 3 November 1948"
+      }
+    ],
+    "research_complete": false,
+    "model_used": "gemini-3.5-flash-lite",
+    "website_queries_generated": [
+      "site:eparlib.nic.in Constituent Assembly Debates volume 7 Draft Article 3 November 1948 Missing official primary Constituent Assembly Debates for Draft Article 3."
+    ]
+  }
 }

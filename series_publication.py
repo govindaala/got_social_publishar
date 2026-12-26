@@ -205,6 +205,12 @@ def choose_next_action(latest, progress, registry, skipped_articles=None):
     if latest.get("article_complete") is not True:
         return {"action": "continue_article", "article": published_article, "based_on": latest,
                 "reason": "The published Part explicitly leaves learning objectives or required coverage unfinished."}
+    # Publication metadata cannot override the QA/cumulative-coverage state. If progress
+    # does not mark this Article complete, continue it instead of advancing to the next one.
+    completed = set(map(str, progress.get("completed_articles", [])))
+    if published_article not in completed:
+        return {"action": "continue_article", "article": published_article, "based_on": latest,
+                "reason": "The ledger says a Part was published, but cumulative QA progress does not confirm Article completion."}
 
     if published_article in skipped:
         pass

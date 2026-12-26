@@ -185,6 +185,12 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("FFMPEG_APPLYING_GEMINI_EDITING_PLAN", render_source)
         self.assertIn("GEMINI_EDITING_PLAN_SEQUENCE_LOCKED", render_source)
 
+    def test_writer_must_use_exact_retrieved_urls_for_evidence_passages(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn("Every evidence_passages[].source_url MUST be copied verbatim", source)
+        self.assertIn("Every URL used by an evidence passage MUST also appear in source_urls", source)
+        self.assertIn("do not cite it: request a targeted research follow-up", source)
+
     def test_canonical_workflow_is_the_only_full_production_dispatch_path(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", workflow)

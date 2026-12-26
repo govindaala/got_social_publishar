@@ -262,6 +262,22 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ):
             self.assertIn(marker, source)
 
+    def test_final_qa_reviews_chatterbox_hindi_tts_readiness(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        for marker in (
+            "CHATTERBOX HINDI TTS READINESS REVIEW",
+            "ResembleAI/Chatterbox-Multilingual-hi",
+            "exaggeration=0.35", "cfg_weight=0.5", "temperature=0.65",
+            "chunks of at most 120 characters",
+            "large numbers >=10000", "arbitrary slash-separated labels",
+            "tts_readiness", "NEEDS_TEXT_FIX", "NEEDS_AUDIO_TEST",
+            "100 ms of silence after every chunk",
+            "def _tts_readiness_safe",
+            "CONSTITUTION_TTS_READINESS_SUMMARY",
+        ):
+            self.assertIn(marker, source)
+        self.assertIn('"tts_readiness": qa.get("tts_readiness", {})', source)
+
     def test_semantic_qa_requires_findings_and_rejects_unsupported_claims(self):
         from constitution_series import _semantic_claim_findings_safe
 

@@ -351,6 +351,8 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         }
         research = {"results": [{"url": "https://example.org/", "text": "Retrieved and checked source text."}]}
         self.assertEqual(_validate_episode_draft(draft, research)["evidence_passages"], [])
+        draft.pop("evidence_passages")
+        self.assertEqual(_validate_episode_draft(draft, research)["evidence_passages"], [])
 
     def test_writer_prompt_supports_storytelling_and_unlimited_parts(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")

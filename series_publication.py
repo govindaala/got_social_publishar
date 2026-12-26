@@ -79,6 +79,8 @@ def record_publication(platform, media_id, script, artifact_name=None, run_id=No
         "artifact_name": artifact_name or f"got-constitution-final-{os.getenv('GITHUB_RUN_NUMBER','')}",
         "article_number": str(script.get("article_number") or script.get("article") or ""),
         "episode_number": script.get("episode_number"),
+        "part_number": script.get("part_number"),
+        "episode_id": str(script.get("episode_id") or ""),
         "title": str(script.get("title", "")),
         "topic": str(script.get("topic", "")),
         "learning_objective": str(script.get("learning_objective", "")),
@@ -101,7 +103,7 @@ def latest_published(ledger):
                if x.get("platform") in {"facebook", "instagram"} and x.get("media_id")]
     if not entries:
         return None
-    # Same rendered artifact posted on both platforms counts as one episode.
+    # Same rendered artifact posted on both platforms counts as one Part.
     entries.sort(key=lambda x: (x.get("published_at", ""), int(x.get("run_number") or 0)))
     return entries[-1]
 

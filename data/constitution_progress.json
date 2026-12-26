@@ -165,7 +165,7 @@
   ],
   "research_cycles": 5,
   "draft_episode": null,
-  "last_updated": "2026-12-26T06:27:06.247943+00:00",
+  "last_updated": "2026-12-26T06:27:09.561949+00:00",
   "skipped_articles": [
     "1"
   ],
@@ -393,7 +393,8 @@
     ],
     "queries": [
       "Research the CURRENT and historical text of Article 3 of the Constitution of India. Prioritize the Legislative Department official Constitution editions, India Code, every potentially relevant Constitution Amendment Act and Gazette notification, Supreme Court and High Court judgments interpreting Article 3, relevant Constituent Assembly debates, official Parliament records. Identify every amendment that actually changed Article 3 itself; do not assume a related Schedule change amended the Article text. Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 3 text from related Schedule changes. Also consult the relevant English/Hindi Wikipedia article as an encyclopedia-level secondary starting point when useful. Extract its inline citation links and independently retrieve/check those linked sources; do not treat Wikipedia itself as primary law or as sufficient proof by itself.",
-      "Constituent Assembly Debates Volume VII Draft Article 3 formation of new states parliament recommendation president state legislature views"
+      "Constituent Assembly Debates Volume VII Draft Article 3 formation of new states parliament recommendation president state legislature views",
+      "site:eparlib.nic.in Constituent Assembly Debates volume 7 Draft Article 3 November 1948 Missing official primary Constituent Assembly Debates for Draft Article 3."
     ],
     "query_log": [
       {
@@ -409,6 +410,12 @@
         "status": "completed",
         "new_source_count": 10,
         "returned_source_count": 10
+      },
+      {
+        "cycle": 2,
+        "query": "site:eparlib.nic.in Constituent Assembly Debates volume 7 Draft Article 3 November 1948 Missing official primary Constituent Assembly Debates for Draft Article 3.",
+        "status": "started",
+        "new_source_count": 0
       }
     ],
     "cycle": 1,

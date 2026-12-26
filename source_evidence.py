@@ -1,4 +1,4 @@
-"""Capture and verify exact primary-source passages for Constitution video evidence."""
+"""Capture exact matches or claim-aligned source-page candidates for Constitution evidence."""
 from __future__ import annotations
 import json, re, hashlib, unicodedata
 from pathlib import Path
@@ -126,6 +126,54 @@ def validate_evidence_asset_subset(passages, assets):
           "minimum=", required, flush=True)
     return assets
 
+
+def _evidence_terms(value):
+    """Tokenize Hindi/English evidence text without requiring exact sentence wording."""
+    stop = {
+        "और", "या", "है", "हैं", "था", "थे", "थी", "को", "का", "की", "के",
+        "में", "पर", "से", "द्वारा", "लिए", "एक", "यह", "वह", "जो", "कि",
+        "the", "and", "for", "from", "with", "that", "this", "was", "were",
+        "are", "is", "by", "of", "to", "in", "on", "as", "an", "a"
+    }
+    return {x for x in re.findall(r"[\w]+", str(value or "").casefold())
+            if len(x) > 1 and x not in stop}
+
+
+def rank_pdf_page_candidates(page_texts, claim_text, exact_quote):
+    """Rank pages by claim/quote concept terms; this locates candidates, not truth."""
+    claim_terms = _evidence_terms(claim_text)
+    quote_terms = _evidence_terms(exact_quote)
+    if not claim_terms and not quote_terms:
+        return []
+    ranked = []
+    for page_index, page_text in enumerate(page_texts):
+        page_terms = _evidence_terms(page_text)
+        claim_hits = claim_terms & page_terms
+        quote_hits = quote_terms & page_terms
+        claim_coverage = len(claim_hits) / max(1, len(claim_terms))
+        quote_coverage = len(quote_hits) / max(1, len(quote_terms))
+        # Hindi narration and English primary sources may use different languages.
+        # Use the stronger of claim/quote coverage while retaining both diagnostics.
+        score = (0.70 * max(claim_coverage, quote_coverage)
+                 + 0.30 * min(claim_coverage, quote_coverage))
+        matched = claim_hits | quote_hits
+        ranked.append({
+            "page_index": page_index, "score": round(score, 4),
+            "claim_coverage": round(claim_coverage, 4),
+            "quote_coverage": round(quote_coverage, 4),
+            "matched_terms": sorted(matched),
+            "claim_terms_matched": len(claim_hits),
+            "total_matched_terms": len(matched)
+        })
+    ranked.sort(key=lambda x: (-x["score"], -x["claim_coverage"], x["page_index"]))
+    # Require multiple claim-specific terms and meaningful page overlap. A topic-only
+    # coincidence must not be presented as a supporting source passage.
+    minimum_matched_terms = 1 if len(claim_terms | quote_terms) <= 2 else 3
+    return [x for x in ranked
+            if x["total_matched_terms"] >= minimum_matched_terms
+            and max(x["claim_coverage"], x["quote_coverage"]) >= 0.60
+            and x["score"] >= 0.45]
+
 def capture_evidence_passages(passages, output_dir):
     """Capture usable source evidence; tolerate individual quote/source misses and require a small verified subset."""
     from PIL import Image, ImageDraw, ImageFont
@@ -199,20 +247,56 @@ def capture_evidence_passages(passages, output_dir):
                     rects = [fitz.Rect(*page_words[i][:4]) for i in range(start_at, start_at + len(wanted_words))]
                 found = (page_index, page, rects)
                 break
+            match_mode = "exact_quote"
+            matched_terms = []
             if not found:
-                page_count = len(doc)
-                doc.close()
-                print("SOURCE_EVIDENCE_QUOTE_WARNING:", index, "format=PDF",
-                      "reason=quote_not_found", "title=", _norm(item["source_title"])[:100],
-                      "url=", url, "pages=", page_count, flush=True)
-                continue
+                # Exact wording can differ even when the source supports the same claim.
+                # Rank pages using both the narrated claim and proposed quotation, then
+                # capture the best source-page candidate for the independent semantic QA.
+                page_texts = [page.get_text("text", sort=True) for page in doc]
+                ranked = rank_pdf_page_candidates(
+                    page_texts, item.get("claim_text", ""), quote
+                )
+                if not ranked:
+                    page_count = len(doc)
+                    doc.close()
+                    print("SOURCE_EVIDENCE_QUOTE_WARNING:", index, "format=PDF",
+                          "reason=exact_and_claim_aligned_page_not_found",
+                          "title=", _norm(item["source_title"])[:100],
+                          "url=", url, "pages=", page_count, flush=True)
+                    continue
+                candidate = ranked[0]
+                page_index = candidate["page_index"]
+                page = doc[page_index]
+                matched_terms = candidate["matched_terms"]
+                # Highlight only the matching source words; never fabricate or insert
+                # the writer's wording into the original document.
+                for term in matched_terms:
+                    try:
+                        for rect in page.search_for(term):
+                            page.draw_rect(rect + (-1, -1, 1, 1),
+                                color=(0.85, 0.55, 0.05), fill=(1, 0.9, 0.2),
+                                fill_opacity=0.30, overlay=True)
+                    except Exception:
+                        continue
+                found = (page_index, page, [])
+                match_mode = "claim_aligned_candidate"
+                print("SOURCE_EVIDENCE_SEMANTIC_PAGE_CANDIDATE:", index,
+                      "pdf_page=", page_index + 1, "score=", candidate["score"],
+                      "claim_coverage=", candidate["claim_coverage"],
+                      "quote_coverage=", candidate["quote_coverage"],
+                      "matched_terms=", json.dumps(matched_terms, ensure_ascii=False),
+                      "semantic_truth_not_inferred=true", flush=True)
             page_index, page, rects = found
-            for rect in rects:
-                page.draw_rect(rect + (-1, -1, 1, 1), color=(0.85, 0.55, 0.05), fill=(1, 0.9, 0.2), fill_opacity=0.30, overlay=True)
+            if match_mode == "exact_quote":
+                for rect in rects:
+                    page.draw_rect(rect + (-1, -1, 1, 1), color=(0.85, 0.55, 0.05), fill=(1, 0.9, 0.2), fill_opacity=0.30, overlay=True)
             pix = page.get_pixmap(matrix=fitz.Matrix(1.65, 1.65), alpha=False)
             raw = pix.tobytes("png")
             locator_label = (f"PDF page {page_index + 1}" if declared_index == page_index or declared_index is None
                              else f"PDF page {page_index + 1} (actual; supplied locator: {locator_label})")
+            if match_mode == "claim_aligned_candidate":
+                locator_label += " [claim-aligned page candidate; wording differs]"
             if declared_index is not None and declared_index != page_index:
                 print("SOURCE_EVIDENCE_LOCATOR_CORRECTED:", index, "declared=", page_number,
                       "actual_pdf_page=", page_index + 1, "source=", url, flush=True)
@@ -311,13 +395,21 @@ def capture_evidence_passages(passages, output_dir):
         canvas.save(path, format="PNG", optimize=True)
         assets.append({
             "file": str(path), "media_type": "image", "title": title,
-            "description": f"Verified highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}",
+            "description": (
+                f"Claim-aligned source-page candidate; semantic QA required for claim: {_norm(item['claim_text'])[:260]}"
+                if match_mode == "claim_aligned_candidate"
+                else f"Exact highlighted primary-source passage for claim: {_norm(item['claim_text'])[:300]}"
+            ),
             "url": final_url, "requested_url": url, "final_url": final_url, "ai_generated": False, "is_source_evidence": True,
             "evidence_index": index, "claim_text": item["claim_text"],
             "exact_quote": item["exact_quote"], "locator": locator_label,
+            "evidence_match_mode": match_mode,
+            "matched_source_terms": matched_terms,
+            "semantic_truth_inferred": False,
             "width": 1620, "height": 1080, "bytes": path.stat().st_size
         })
-        print("SOURCE_EVIDENCE_CAPTURE_VERIFIED:", index, locator_label, "bytes", path.stat().st_size, flush=True)
+        capture_status = "SOURCE_EVIDENCE_CAPTURE_VERIFIED" if match_mode == "exact_quote" else "SOURCE_EVIDENCE_CANDIDATE_CAPTURED"
+        print(capture_status + ":", index, locator_label, "bytes", path.stat().st_size, flush=True)
     required_successes = min(2, len(passages or []))
     if len(assets) < required_successes:
         raise RuntimeError(

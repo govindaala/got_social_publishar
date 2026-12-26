@@ -218,6 +218,31 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("FFMPEG_APPLYING_GEMINI_EDITING_PLAN", render_source)
         self.assertIn("GEMINI_EDITING_PLAN_SEQUENCE_LOCKED", render_source)
 
+    def test_source_evidence_pdf_fallback_ranks_claim_aligned_pages_without_exact_wording(self):
+        from source_evidence import rank_pdf_page_candidates
+        pages = [
+            "The Assembly discussed language and cultural identity.",
+            "Parliament may form a new State by separating territory from an existing State.",
+            "A court considered an unrelated taxation dispute."
+        ]
+        ranked = rank_pdf_page_candidates(
+            pages,
+            "संसद मौजूदा राज्य से क्षेत्र अलग करके नया राज्य बना सकती है",
+            "Parliament may create a new State by separating territory from a State"
+        )
+        self.assertTrue(ranked)
+        self.assertEqual(ranked[0]["page_index"], 1)
+        self.assertGreaterEqual(ranked[0]["quote_coverage"], 0.60)
+
+    def test_source_evidence_pdf_fallback_rejects_topic_only_matches(self):
+        from source_evidence import rank_pdf_page_candidates
+        ranked = rank_pdf_page_candidates(
+            ["This document mentions Parliament and State in a general introduction."],
+            "Parliament can alter the boundaries of a State",
+            "Parliament may alter the boundaries of a State"
+        )
+        self.assertEqual(ranked, [])
+
     def test_writer_must_use_exact_retrieved_urls_for_evidence_passages(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn("Every evidence_passages[].source_url MUST be copied verbatim", source)

@@ -148,63 +148,62 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
     ]
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
-    """Retry Lite three times, Flash three times, then repeat the same cycle until success.
+    """Try each configured model three times, then fail visibly instead of looping forever.
 
-    No model is permanently blacklisted. A provider-side 4xx/5xx response does not
-    cause a completed upstream stage to run again; callers checkpoint each stage.
+    Callers checkpoint each stage, so a later workflow run resumes this stage without
+    restarting completed research, FLUX, Chatterbox or rendering work.
     """
     if not os.getenv("GEMINI_API_KEY", "").strip():
         raise RuntimeError("GEMINI_API_KEY is missing; both configured routes use Gemini.")
     routes = _model_routes(task)
-    cycle = 0
-    while True:
-        cycle += 1
-        print(f"MODEL_{label}_CYCLE_START:", cycle, "task", task, "models",
-              ",".join(model for _, model in routes), flush=True)
-        for provider, model in routes:
-            for attempt in range(1, 4):
-                client = None
-                try:
-                    client = _gemini_client()
-                    result = run_with_heartbeat(
-                        lambda: client.models.generate_content(
-                            model=model, contents=prompt,
-                            config=types.GenerateContentConfig(
-                                response_mime_type="application/json",
-                                # Evidence review, narrative synthesis, visual planning and QA
-                                # are multi-step tasks; use Gemini 3.5's highest thinking level.
-                                thinking_config=types.ThinkingConfig(thinking_level="high"),
-                            ),
+    print(f"MODEL_{label}_CYCLE_START:", 1, "task", task, "models",
+          ",".join(model for _, model in routes), flush=True)
+    for route_index, (provider, model) in enumerate(routes):
+        for attempt in range(1, 4):
+            client = None
+            try:
+                client = _gemini_client()
+                result = run_with_heartbeat(
+                    lambda: client.models.generate_content(
+                        model=model, contents=prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            thinking_config=types.ThinkingConfig(thinking_level="high"),
                         ),
-                        label=label,
-                        model=model,
-                    )
-                    raw = (result.text or "").strip()
-                    if not raw:
-                        raise ValueError("Model returned an empty response.")
-                    parsed = json.loads(raw)
-                    if not isinstance(parsed, dict):
-                        raise ValueError("Model response JSON must be an object.")
-                    print(f"MODEL_{label}_SUCCESS:", provider, model, "cycle", cycle,
-                          "attempt", attempt, "task", task, flush=True)
-                    return parsed, model
-                except Exception as exc:
-                    response = getattr(exc, "response", None)
-                    status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
-                              or getattr(exc, "status_code", None) or getattr(exc, "status", None))
-                    print(f"MODEL_{label}_FAILED:", model, "cycle", cycle, "attempt", attempt,
-                          "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
-                    if attempt < 3:
-                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", model, "next_attempt", attempt + 1, flush=True)
-                finally:
-                    if client is not None:
-                        close = getattr(client, "close", None)
-                        if callable(close):
-                            try: close()
-                            except Exception as close_exc:
-                                print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
-                                      str(close_exc)[:160], flush=True)
-            print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
+                    ),
+                    label=label,
+                    model=model,
+                )
+                raw = (result.text or "").strip()
+                if not raw:
+                    raise ValueError("Model returned an empty response.")
+                parsed = json.loads(raw)
+                if not isinstance(parsed, dict):
+                    raise ValueError("Model response JSON must be an object.")
+                print(f"MODEL_{label}_SUCCESS:", provider, model, "attempt", attempt,
+                      "task", task, flush=True)
+                return parsed, model
+            except Exception as exc:
+                response = getattr(exc, "response", None)
+                status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
+                          or getattr(exc, "status_code", None) or getattr(exc, "status", None))
+                print(f"MODEL_{label}_FAILED:", model, "attempt", attempt,
+                      "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
+                if attempt < 3 or route_index < len(routes) - 1:
+                    print(f"MODEL_{label}_RETRY_WAIT: 10 seconds before next attempt/route", flush=True)
+                    time.sleep(10)
+            finally:
+                if client is not None:
+                    close = getattr(client, "close", None)
+                    if callable(close):
+                        try: close()
+                        except Exception as close_exc:
+                            print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
+                                  str(close_exc)[:160], flush=True)
+        print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
+    raise RuntimeError(
+        f"All configured model routes failed for {label}/{task}; three attempts per model were exhausted.         "Completed checkpoints are preserved."
+    )
 
 def review_research(research: dict):
     """Retired legacy political workflow; Constitution series uses constitution_series.py."""

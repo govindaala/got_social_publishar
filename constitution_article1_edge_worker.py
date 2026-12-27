@@ -50,33 +50,93 @@ def hindi_speech_text(text):
         except Exception: return match.group(0)
     return re.sub(r"(?<![\w])\d{1,9}(?![\w])", convert, str(text or ""))
 
+def _split_narration_into_batches(text, max_batches=3):
+    """Split narration at sentence boundaries into at most three balanced, lossless batches."""
+    value = str(text or "").strip()
+    if not value:
+        raise ValueError("Narration is empty; cannot plan source media.")
+    sentences = [part.strip() for part in re.split(r"(?<=[।.!?])\\s+", value) if part.strip()]
+    if len(sentences) < 2:
+        words = value.split()
+        if len(words) < 2:
+            return [value]
+        midpoint = len(words) // 2
+        sentences = [" ".join(words[:midpoint]), " ".join(words[midpoint:])]
+    batch_count = min(max_batches, len(sentences))
+    batches = [[] for _ in range(batch_count)]
+    lengths = [0] * batch_count
+    for sentence in sentences:
+        target = min(range(batch_count), key=lambda index: lengths[index])
+        batches[target].append(sentence)
+        lengths[target] += len(sentence)
+    result = [" ".join(items) for items in batches if items]
+    if " ".join(result).replace("  ", " ") != " ".join(sentences).replace("  ", " "):
+        raise RuntimeError("Narration batch split did not preserve all source text.")
+    return result
+
+
 def build_source_media_plan(script, research):
-    prompt = (
-        "आप भारतीय संविधान की शैक्षिक डॉक्यूमेंट्री के दृश्य-संपादक हैं। स्वीकृत हिंदी narration को बिना तथ्य बदले 9:16 scenes में बाँटें। "
-        "केवल इंटरनेट पर उपलब्ध वास्तविक मूल स्रोत-मीडिया: सरकारी/अभिलेखीय दस्तावेज़, वास्तविक ऐतिहासिक फोटो, संसद/संविधान सभा के रिकॉर्ड, "
-        "वास्तविक वीडियो, न्यायालय के मूल दस्तावेज़ और संबंधित संस्थाओं के वास्तविक दृश्य। कोई AI-generated image, काल्पनिक दृश्य, "
-        "procedural illustration, logo, विज्ञापन या generic stock photo नहीं। हर scene में 1-3 shots; हर shot में 2-4 छोटे English "
-        "search_queries, कम-से-कम 2 fallback_queries, asset_type image/video, script_text, visual_description, duration_seconds, motion "
-        "और overlay_text खाली string। स्क्रीन पर कोई text overlay नहीं। स्रोत-मीडिया न मिले तो invented visual न बनाएं। JSON object में scenes दें। "
-        "SCRIPT: " + json.dumps(script, ensure_ascii=False) + " RESEARCH: " + json.dumps(research, ensure_ascii=False)
-    )
-    plan, model = base._generate_json(prompt, "ARTICLE1_SOURCE_MEDIA_PLAN", task="visual")
-    scenes = plan.get("scenes")
-    if not isinstance(scenes, list) or not scenes: raise RuntimeError("Gemini source-media plan did not contain scenes.")
-    for n, scene in enumerate(scenes, 1):
-        scene["scene_no"] = int(scene.get("scene_no") or n)
+    narration_batches = _split_narration_into_batches(script.get("narration", ""), 3)
+    script_context = {
+        "title": script.get("title", ""),
+        "topic": script.get("topic", ""),
+        "learning_objective": script.get("learning_objective", ""),
+        "article_number": script.get("article_number", "1"),
+    }
+    digest = research.get("gemini_evidence_digest") or {
+        "source_registry": [
+            {"title": str(item.get("title") or "")[:180], "url": str(item.get("url") or "")}
+            for item in research.get("results", []) if isinstance(item, dict) and item.get("url")
+        ]
+    }
+    all_scenes = []
+    models = []
+    for batch_index, narration_part in enumerate(narration_batches, 1):
+        prompt = (
+            "आप भारतीय संविधान की शैक्षिक डॉक्यूमेंट्री के दृश्य-संपादक हैं। नीचे दिए narration segment के लिए "
+            "केवल उसी segment के दृश्य बनाएं; दूसरे segments का अनुमान न लगाएं। इसे बिना तथ्य बदले 9:16 scenes में बाँटें। "
+            "केवल इंटरनेट पर उपलब्ध वास्तविक मूल स्रोत-मीडिया: सरकारी/अभिलेखीय दस्तावेज़, वास्तविक ऐतिहासिक फोटो, "
+            "संसद/संविधान सभा के रिकॉर्ड, वास्तविक वीडियो, न्यायालय के मूल दस्तावेज़ और संबंधित संस्थाओं के वास्तविक दृश्य। "
+            "कोई AI-generated image, काल्पनिक दृश्य, procedural illustration, logo, विज्ञापन या generic stock photo नहीं। "
+            "हर scene में 1-3 shots; हर shot में 2-4 छोटे English search_queries, कम-से-कम 2 fallback_queries, "
+            "asset_type image/video, script_text, visual_description, duration_seconds, motion और overlay_text खाली string। "
+            "स्क्रीन पर कोई text overlay नहीं। स्रोत-मीडिया न मिले तो invented visual न बनाएं। JSON object में scenes दें। "
+            f"SEGMENT {batch_index}/{len(narration_batches)}\\nSCRIPT CONTEXT: "
+            + json.dumps(script_context, ensure_ascii=False)
+            + "\\nNARRATION SEGMENT: " + narration_part
+            + "\\nCOMPACT VERIFIED SOURCE DIGEST: " + json.dumps(digest, ensure_ascii=False)
+        )
+        plan, model = base._generate_json(
+            prompt, f"ARTICLE1_SOURCE_MEDIA_PLAN_{batch_index}_OF_{len(narration_batches)}",
+            task="visual"
+        )
+        scenes = plan.get("scenes")
+        if not isinstance(scenes, list) or not scenes:
+            raise RuntimeError(f"Gemini source-media plan batch {batch_index} did not contain scenes.")
+        models.append(model)
+        all_scenes.extend(scenes)
+        print("ARTICLE1_MEDIA_PLAN_BATCH_COMPLETE:",
+              f"{batch_index}/{len(narration_batches)}", "scenes=", len(scenes), flush=True)
+    for n, scene in enumerate(all_scenes, 1):
+        scene["scene_no"] = n
         shots = scene.get("shots")
-        if not isinstance(shots, list) or not shots: raise RuntimeError(f"Scene {n} has no shots.")
+        if not isinstance(shots, list) or not shots:
+            raise RuntimeError(f"Scene {n} has no shots.")
         for j, shot in enumerate(shots, 1):
-            shot["shot_id"] = str(shot.get("shot_id") or f"{n:02d}{chr(64+j)}")
+            shot["shot_id"] = f"{n:02d}{chr(64+j)}"
             shot["asset_type"] = shot.get("asset_type") if shot.get("asset_type") in {"image", "video"} else "image"
             shot["search_queries"] = [str(x).strip() for x in shot.get("search_queries", []) if str(x).strip()][:4]
             shot["fallback_queries"] = [str(x).strip() for x in shot.get("fallback_queries", []) if str(x).strip()][:4]
             shot["overlay_text"] = ""
-            if not shot["search_queries"]: shot["search_queries"] = [str(scene.get("visual_description") or script.get("title") or "Indian Constitution archive")]
-    plan["media_policy"] = "original internet-sourced media only; no generated visuals"
-    plan["model_used"] = model
-    return plan
+            if not shot["search_queries"]:
+                shot["search_queries"] = [str(scene.get("visual_description") or script.get("title") or "Indian Constitution archive")]
+    return {
+        "scenes": all_scenes,
+        "media_policy": "original internet-sourced media only; no generated visuals",
+        "model_used": models,
+        "batch_count": len(narration_batches),
+        "batching_policy": "up to three sequential narration segments; no full research JSON sent to media planner"
+    }
 
 async def make_edge_voice(text, target):
     spoken = hindi_speech_text(text)

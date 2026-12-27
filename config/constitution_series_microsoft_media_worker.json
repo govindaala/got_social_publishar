@@ -21,7 +21,13 @@
       "public YouTube videos and posts",
       "public websites",
       "news articles",
-      "image and video search results"
+      "image and video search results",
+      "Bing Images",
+      "Google Images",
+      "Internet Archive",
+      "Openverse",
+      "NASA Image and Video Library",
+      "Pexels and Pixabay when API keys are configured"
     ],
     "social_platform_search": true,
     "public_post_download": true,
@@ -29,7 +35,27 @@
     "drm_or_access_control_bypass": false,
     "copyright_filtering_required": false,
     "user_accepts_copyright_and_platform_claim_risk": true,
-    "quality_policy": "Keep relevance and resolution checks; do not reject a useful public post solely because it comes from a social platform."
+    "quality_policy": "Keep relevance and resolution checks; do not reject a useful public post solely because it comes from a social platform.",
+    "search_policy": {
+      "search_each_shot_independently": true,
+      "search_multiple_queries_per_shot": true,
+      "search_broad_web_and_social_sources": true,
+      "try_original_download_before_browser_capture": true,
+      "browser_capture_fallback_for_public_pages": true,
+      "rank_by_shot_relevance_and_resolution": true,
+      "deduplicate_by_url_and_sha256": true,
+      "do_not_stop_after_first_source_returns_results": true,
+      "never_claim_every_site_is_accessible": true
+    },
+    "screenshot_framing": {
+      "viewport": "1920x1080",
+      "fit_main_content_to_viewport": true,
+      "preserve_aspect_ratio": true,
+      "avoid_unnecessary_blank_margins": true,
+      "avoid_clipping_main_content": true,
+      "auto_adjust_zoom_and_scroll_before_capture": true,
+      "capture_main_content_region_not_entire_unrelated_page": true
+    }
   },
   "voice": {
     "provider": "Microsoft Edge Read Aloud neural TTS via edge-tts",
@@ -53,13 +79,15 @@
   },
   "publishing": {
     "platform": "Facebook Page",
-    "page_name_exact": "न्यायिक न्यूज़",
-    "resolve_page_by_exact_name_from_meta_me_accounts": true,
+    "page_name_exact": "न्यायिक ज्ञान न्यूज",
+    "resolve_page_by_exact_name_from_meta_me_accounts": false,
     "publish_only_when_explicit_publish_input_is_true": true,
     "instagram": false,
     "secrets": [
       "FB_TOKEN"
-    ]
+    ],
+    "page_id_exact": "594991824177930",
+    "resolve_page_by_exact_id_from_meta_me_accounts": true
   },
   "legacy_protection": {
     "keep_chatterbox_notebook": true,
@@ -73,5 +101,14 @@
     "no_gpu_kaggle_job_for_voice": true,
     "preserve_all_diagnostics_even_on_failure": true,
     "voice_api_key_required": false
+  },
+  "rendering": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "fit": "cover_with_subject_safe_center_crop",
+    "preserve_source_aspect_ratio": true,
+    "no_burned_in_text": true
   }
 }

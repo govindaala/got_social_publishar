@@ -107,7 +107,41 @@ def convert_to_portrait(video):
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
     print("ARTICLE1_FRESH_WORKER_START", flush=True)
-    research, script = constitution_series.build_article_episode([])
+    try:
+        research, script = constitution_series.build_article_episode([])
+    except RuntimeError as exc:
+        if "failed after" not in str(exc).lower():
+            raise
+        # Keep the best corrected draft and QA memo instead of discarding it.
+        research = base.load_checkpoint("constitution_article_1_research") or {}
+        script = None
+        for cycle in range(4, 0, -1):
+            candidate = base.load_checkpoint(f"constitution_article_1_content_v{cycle:02d}")
+            if isinstance(candidate, dict) and candidate.get("narration"):
+                script = candidate
+                break
+        qa_note = None
+        for cycle in range(4, 0, -1):
+            candidate = base.load_checkpoint(f"constitution_article_1_qa_note_{cycle:02d}")
+            if isinstance(candidate, dict):
+                qa_note = candidate
+                break
+        if not isinstance(script, dict):
+            raise
+        script["article_number"] = "1"
+        script["final_qa"] = {"approved": False, "verdict": "retained_for_improvement",
+                              "issues": (qa_note or {}).get("issues", []),
+                              "unsupported_claims": (qa_note or {}).get("unsupported_claims", []),
+                              "source_qa_memo": qa_note}
+        script["review_status"] = "needs_review"
+        write_json("article1_research.json", research)
+        write_json("article1_retained_draft_needs_review.json", script)
+        write_json("article1_worker_result.json", {
+            "status":"retained_needs_review", "article":"1", "rendered":False,
+            "published":False, "reason":str(exc), "qa_memo":qa_note
+        })
+        print("ARTICLE1_DRAFT_RETAINED_FOR_IMPROVEMENT_NO_PUBLICATION:", flush=True)
+        return
     article = str(script.get("article_number") or script.get("article") or "")
     if article != "1": raise RuntimeError("Fresh Article 1 invariant failed: " + article)
     write_json("article1_research.json", research)

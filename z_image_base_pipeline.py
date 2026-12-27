@@ -1045,6 +1045,7 @@ def _social_platform_results(query: str, media_type: str) -> list[dict]:
     try:
         response=SESSION.post(EXA_SEARCH,json={
             "query":search_query,"type":"auto","numResults":24,
+            "includeDomains":list(domains),
             "contents":{"text":{"maxCharacters":1200}}
         },headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
         response.raise_for_status()

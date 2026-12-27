@@ -9,7 +9,7 @@
   "article_coverage_by_provision": {},
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-27T17:25:51.916435+00:00",
+  "last_updated": "2026-12-27T23:28:51.724598+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -123,7 +123,8 @@
       }
     ],
     "queries": [
-      "Research the CURRENT and historical text of Article 1 of the Constitution of India. Prioritize the Legislative Department official Constitution editions, India Code, every potentially relevant Constitution Amendment Act and Gazette notification, Supreme Court and High Court judgments interpreting Article 1, relevant Constituent Assembly debates, official Parliament records. Identify every amendment that actually changed Article 1 itself; do not assume a related Schedule change amended the Article text. Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 1 text from related Schedule changes. Also consult the relevant English/Hindi Wikipedia article as an encyclopedia-level secondary starting point when useful. Extract its inline citation links and independently retrieve/check those linked sources; do not treat Wikipedia itself as primary law or as sufficient proof by itself."
+      "Research the CURRENT and historical text of Article 1 of the Constitution of India. Prioritize the Legislative Department official Constitution editions, India Code, every potentially relevant Constitution Amendment Act and Gazette notification, Supreme Court and High Court judgments interpreting Article 1, relevant Constituent Assembly debates, official Parliament records. Identify every amendment that actually changed Article 1 itself; do not assume a related Schedule change amended the Article text. Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 1 text from related Schedule changes. Also consult the relevant English/Hindi Wikipedia article as an encyclopedia-level secondary starting point when useful. Extract its inline citation links and independently retrieve/check those linked sources; do not treat Wikipedia itself as primary law or as sufficient proof by itself.",
+      "\"In re Berubari Union\" \"Article 1\" \"1960\" site:main.sci.gov.in"
     ],
     "query_log": [
       {
@@ -132,8 +133,502 @@
         "status": "completed",
         "returned_source_count": 10,
         "new_source_count": 10
+      },
+      {
+        "cycle": 2,
+        "query": "\"In re Berubari Union\" \"Article 1\" \"1960\" site:main.sci.gov.in",
+        "status": "started",
+        "new_source_count": 0
       }
     ],
-    "cycle": 1
+    "cycle": 1,
+    "gemini_evidence_digest": {
+      "article": "1",
+      "cycle": 1,
+      "source_count": 10,
+      "source_registry": [
+        {
+          "title": "The Gazette of India",
+          "url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "भारत का संविधान",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "Law & Justice2.pmd",
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "THE CONSTITUTION (SEVENTH AMENDMENT)",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS) - VOLUME IX",
+          "url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "Article 1 in Constitution of India",
+          "url": "https://indiankanoon.org/doc/1406924/",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "Article 1 of the Constitution of India — Name and territory of the Union | Dear Colleague",
+          "url": "https://dearcolleague.in/constitution/article/1",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "[1 मई, 2026",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/16124/1/the_constitution_of_india.pdf",
+          "source_type": "government_primary_candidate"
+        }
+      ],
+      "batches": [
+        {
+          "source_findings": [
+            {
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf",
+              "source_title": "The Gazette of India",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The Constitution (Seventh Amendment) Act, 1956 received presidential assent on October 19, 1956.",
+                "The Act came into force on November 1, 1956.",
+                "Section 2 amended Article 1(2) and Article 1(3)(b) of the Constitution of India.",
+                "The First Schedule was substituted for the First Schedule as amended by the States Reorganisation Act, 1956, and the Bihar and West Bengal (Transfer of Territories) Act, 1956."
+              ],
+              "exact_key_passages": [
+                "The following Act of Parliament received the assent of the President on the 19th October, 1956 and is hereby published for general information: — THE CONSTITUTION (SEVENTH AMENDMENT) ACT, 1956",
+                "It shall come into force on the 1st day of November, 1956.",
+                "\"(2) The States and the territories thereof shall be as specified in the First Schedule.\" ; and",
+                "\"(b) the Union territories specified in the First Schedule; and\"."
+              ],
+              "limitations": "The excerpt cuts off during the listing of States under the First Schedule at item 6 ('Te')."
+            },
+            {
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
+              "source_title": "THE CONSTITUTION (SEVENTH AMENDMENT)",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The Constitution (Seventh Amendment) Act, 1956 originated as the Constitution (Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956).",
+                "The scheme of States reorganisation involved abolishing Part A, Part B, and Part C States and classifying certain areas as Union territories."
+              ],
+              "exact_key_passages": [
+                "Statement of Objects and Reasons appended to the Constitution Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956) which was enacted as THE CONSTITUTION (Seventh Amendment) Act, 1956",
+                "The reorganisation scheme involves not only the establishment of new States and alterations in the area and boundaries of the existing States, but also the abolition of the three categories of States (Part A, Part B and Part C States) and the classification of certain areas as Union territories."
+              ],
+              "limitations": "The text excerpt ends abruptly at Clause 2 ('First Schedule completely ')."
+            },
+            {
+              "source_url": "https://indiankanoon.org/doc/1406924/",
+              "source_title": "Article 1 in Constitution of India",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [],
+              "exact_key_passages": [
+                "Warning: Target URL returned error 403: Forbidden"
+              ],
+              "limitations": "Access was blocked by a HTTP 403 Forbidden error screen / bot check; no substantive content available."
+            },
+            {
+              "source_url": "https://www.indiacode.nic.in/bitstream/123456789/16124/1/the_constitution_of_india.pdf",
+              "source_title": "",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [],
+              "exact_key_passages": [
+                "Title: India Code :: Home"
+              ],
+              "limitations": "The extracted text contains website navigation elements from India Code rather than the document content."
+            }
+          ],
+          "legal_facts": [
+            {
+              "fact": "The Constitution (Seventh Amendment) Act, 1956 received the assent of the President on October 19, 1956.",
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+            },
+            {
+              "fact": "The Constitution (Seventh Amendment) Act, 1956 came into force on November 1, 1956.",
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+            },
+            {
+              "fact": "Section 2(1)(a) of the Constitution (Seventh Amendment) Act, 1956 substituted clause (2) of Article 1 to state: 'The States and the territories thereof shall be as specified in the First Schedule.'",
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+            },
+            {
+              "fact": "Section 2(1)(b) of the Constitution (Seventh Amendment) Act, 1956 substituted sub-clause (b) of clause (3) of Article 1 to state: 'the Union territories specified in the First Schedule; and'.",
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+            },
+            {
+              "fact": "Section 2(2) substituted the First Schedule to the Constitution as previously amended by the States Reorganisation Act, 1956, and the Bihar and West Bengal (Transfer of Territories) Act, 1956.",
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+            }
+          ],
+          "historical_facts": [
+            {
+              "fact": "The Constitution (Seventh Amendment) Act, 1956 was published in The Gazette of India Extraordinary (No. 60) on Friday, October 19, 1956.",
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+            },
+            {
+              "fact": "The Bill for the Constitution (Seventh Amendment) Act, 1956 was introduced as the Constitution (Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956).",
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf"
+            },
+            {
+              "fact": "The States reorganisation scheme abolished Part A, Part B, and Part C States.",
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf"
+            }
+          ],
+          "case_law": [],
+          "gaps": [
+            {
+              "gap_description": "The complete list of States and Union territories in the First Schedule is truncated in the Gazette excerpt at entry 6 ('Te').",
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+            },
+            {
+              "gap_description": "The text of the Statement of Objects and Reasons is truncated at Clause 2.",
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf"
+            },
+            {
+              "gap_description": "Source 3 returned a HTTP 403 Forbidden error and provided no substantive text of Article 1.",
+              "source_url": "https://indiankanoon.org/doc/1406924/"
+            },
+            {
+              "gap_description": "Source 4 returned home page navigation text instead of the PDF text of the Constitution of India.",
+              "source_url": "https://www.indiacode.nic.in/bitstream/123456789/16124/1/the_constitution_of_india.pdf"
+            }
+          ],
+          "contradictions": [
+            {
+              "contradiction_description": "The Statement of Objects and Reasons in Bill No. 29 of 1956 indicates an intended effective date of October 1, 1956, whereas Section 1(2) of the enacted Act specifies the enforcement date as November 1, 1956.",
+              "source_urls": [
+                "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
+                "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+              ]
+            }
+          ],
+          "useful_context": [
+            {
+              "context": "The Constitution (Seventh Amendment) Act, 1956 included amendments relating to High Courts, High Court Judges, the executive power of the Union and the States, and entries in the legislative lists.",
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf"
+            },
+            {
+              "context": "The Act mentions prior statutory modifications to the First Schedule via the States Reorganisation Act, 1956, and the Bihar and West Bengal (Transfer of Territories) Act, 1956.",
+              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+            }
+          ],
+          "model_used": "gemini-3.5-flash"
+        },
+        {
+          "source_findings": [
+            {
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
+              "source_title": "भारत का संविधान",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The publication is the sixth pocket size edition of the Constitution of India in diglot form.",
+                "The text of the Constitution of India incorporates all amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "The Constitution (One Hundredth Amendment) Act, 2015 contains details of acquired and transferred territories between governments."
+              ],
+              "exact_key_passages": [
+                "This is the sixth pocket size edition of the Constitution of India in the diglot form. In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "The Constitution (One Hundredth Amendment) Act, 2015 containing details of acquired and transferred territories between the Governments of In"
+              ],
+              "limitations": "The excerpt is truncated at 1,600 out of 1,046,785 characters and cuts off mid-sentence ('Governments of In'). It contains only the preface and does not include the full text of the Constitution articles."
+            },
+            {
+              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
+              "source_title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS) - VOLUME IX",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The Constituent Assembly of India met on Sunday, 18th September 1949 in the Constitution Hall, New Delhi, at 9:00 AM with Dr. Rajendra Prasad in the Chair.",
+                "Shri K. M. Munshi moved a motion authorizing the President to fix a date in October 1949 for the next Constituent Assembly meeting.",
+                "President Dr. Rajendra Prasad provisionally announced proposing to call the next meeting to begin on 6th October 1949."
+              ],
+              "exact_key_passages": [
+                "The Constituent Assembly of India met in the Constitution Hall, New Delhi, at Nine of the Clock, Mr. President (The Honourable Dr. Rajendra Prasad) in the Chair.",
+                "\"That the President may be authorised to fix such a date in October as he considers suitable for the next meeting of the Constituent Assembly.\"",
+                "I may provisionally announce that as at present advised I propose to all the next meeting to begin on 6th October."
+              ],
+              "limitations": "The excerpt is truncated at 1,600 out of 63,206 characters, ending mid-sentence ('Due notice wi')."
+            },
+            {
+              "source_url": "https://dearcolleague.in/constitution/article/1",
+              "source_title": "Article 1 of the Constitution of India — Name and territory of the Union | Dear Colleague",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [
+                "Article 1(1) provides that 'India, that is Bharat, shall be a Union of States.'",
+                "Article 1(2) provides that 'The States and the territories thereof shall be as specified in the First Schedule.'",
+                "Article 1(3) provides that the territory of India shall comprise (a) territories of States, (b) Union territories specified in the First Schedule, and (c) acquired territories.",
+                "Draft Article 1 was discussed across 4 indexed sittings of the Constituent Assembly: 15 Nov 1948, 17 Nov 1948, 17 Sep 1949, and 18 Sep 1949."
+              ],
+              "exact_key_passages": [
+                "(1) India, that is Bharat, shall be a Union of States.",
+                "[(2) The States and the territories thereof shall be as specified in the First Schedule.]",
+                "(3) The territory of India shall comprise— (a) the territories of the States; [(b) the Union territories specified in the First Schedule; and] (c) such other territories as may be acquired."
+              ],
+              "limitations": "The excerpt is truncated at 1,600 out of 2,491 characters and cuts off mid-word ('instruc') under version history."
+            }
+          ],
+          "legal_facts": [
+            {
+              "fact": "Article 1(1) of the Constitution of India provides: 'India, that is Bharat, shall be a Union of States.'",
+              "source_url": "https://dearcolleague.in/constitution/article/1",
+              "classification": "Operative Law"
+            },
+            {
+              "fact": "Article 1(2) of the Constitution of India provides: 'The States and the territories thereof shall be as specified in the First Schedule.'",
+              "source_url": "https://dearcolleague.in/constitution/article/1",
+              "classification": "Operative Law"
+            },
+            {
+              "fact": "Article 1(3) of the Constitution of India provides: 'The territory of India shall comprise— (a) the territories of the States; (b) the Union territories specified in the First Schedule; and (c) such other territories as may be acquired.'",
+              "source_url": "https://dearcolleague.in/constitution/article/1",
+              "classification": "Operative Law"
+            },
+            {
+              "fact": "The text of the Constitution of India in the sixth pocket-size diglot edition is updated to incorporate all amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
+              "classification": "Current Fact / Publication Record"
+            },
+            {
+              "fact": "The Constitution (One Hundredth Amendment) Act, 2015 contains details regarding acquired and transferred territories between governments.",
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
+              "classification": "Operative Law / Enacted Amendment"
+            }
+          ],
+          "historical_facts": [
+            {
+              "fact": "On Sunday, 18th September 1949, the Constituent Assembly of India convened in Constitution Hall, New Delhi, at 9:00 AM under the presidency of Dr. Rajendra Prasad.",
+              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+            },
+            {
+              "fact": "During the sitting on 18th September 1949, Shri K. M. Munshi moved a motion authorizing the President to fix a date in October 1949 for the next Constituent Assembly meeting.",
+              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+            },
+            {
+              "fact": "President Dr. Rajendra Prasad provisionally announced during the 18th September 1949 sitting that he proposed to convene the next meeting of the Assembly on 6th October 1949.",
+              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+            },
+            {
+              "fact": "Draft Article 1 was debated in clause-by-clause Constituent Assembly sittings on 15 November 1948 (Vol. 7, pp. 398-424), 17 November 1948 (Vol. 7, pp. 425-432), 17 September 1949 (Vol. 9, pp. 1671-1673), and 18 September 1949 (Vol. 9, pp. 1675-1693).",
+              "source_url": "https://dearcolleague.in/constitution/article/1"
+            }
+          ],
+          "case_law": [],
+          "gaps": [
+            {
+              "gap_description": "The diglot edition preface excerpt truncates mid-sentence after 'between the Governments of In', leaving the precise full text regarding the Constitution (One Hundredth Amendment) Act, 2015 incomplete.",
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
+            },
+            {
+              "gap_description": "The Constituent Assembly debate excerpt for 18th September 1949 cuts off at 'Due notice wi', omitting the remainder of President Dr. Rajendra Prasad's statement and the outcome of the motion.",
+              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+            },
+            {
+              "gap_description": "The version history section on Dear Colleague cuts off at 'Each enacted change instruc', omitting which specific Amendment Act changed Article 1.",
+              "source_url": "https://dearcolleague.in/constitution/article/1"
+            }
+          ],
+          "contradictions": [],
+          "useful_context": [
+            {
+              "context": "The official diglot sixth pocket size edition of the Constitution of India was published by the Legislative Department, Ministry of Law and Justice, Government of India, reflecting the text as existing on 10th September, 2026.",
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
+            },
+            {
+              "context": "Prior to Shri K. M. Munshi's motion on 18th September 1949, Assembly members Shri Mahavir Tyagi, Shri M. Thirumala Rao, and Shri H. V. Kamath raised queries regarding quorum and the planned date of the October meeting.",
+              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+            }
+          ],
+          "model_used": "gemini-3.5-flash"
+        },
+        {
+          "source_findings": [
+            {
+              "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+              "source_title": "Law & Justice2.pmd",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "India Code is a digital repository maintained by the Government of India providing access to Central Laws and State Laws across multiple Indian languages."
+              ],
+              "exact_key_passages": [
+                "Title: India Code :: Home",
+                "We collect and process your personal information for the following purposes: **Functional, Statistical**",
+                "[Central Laws](https://indiacode.gov.in/collections/69a0c1fb-7b22-4481-b16a-1dc59b5d02e6?spc.sf=dc.date.issued&spc.sd=DESC)"
+              ],
+              "limitations": "The excerpt contains web portal landing page text, cookie notices, and navigation links only; it does not contain substantive constitutional provisions or Article 1 text."
+            },
+            {
+              "source_url": "https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf",
+              "source_title": "",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The first edition of the Constitution of India in the Sindhi language was prepared by the National Translation Mission (NTM), Central Institute of Indian Languages (CIIL), Mysuru, on behalf of the Official Languages Wing of the Legislative Department, Ministry of Law and Justice.",
+                "The edition brings the constitutional text up to date incorporating all amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "Appendix I contains the Constitution (One Hundredth Amendment) Act, 2015.",
+                "Appendix II and Appendix III contain the Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under article 370(3) of the Constitution, respectively."
+              ],
+              "exact_key_passages": [
+                "It is with great pride that we present the first edition of the Constitution of India in the Sindhi language. This edition has been prepared by the National Translation Mission (NTM), Central Institute of Indian Languages (CIIL), Mysuru on behalf of the Official Languages Wing of the Legislative Department, Ministry of Law and Justice.",
+                "In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "The Constitution (One Hundred Amendment) Act, 2015 has been provided in Appendix I. The Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under article 370(3) of the Constitution have been provided respectively in Appendix II and Appendix III for reference."
+              ],
+              "limitations": "Excerpt is limited to the Preface of the Sindhi edition (As on April, 2026); the main constitutional text, including Article 1, is not contained in the provided excerpt."
+            },
+            {
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf",
+              "source_title": "[1 मई, 2026",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The publication is the sixth pocket size edition of the Constitution of India in diglot form, brought up to date as of 1st May, 2026 by the Legislative Department, Ministry of Law and Justice, Government of India.",
+                "The edition incorporates amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "The Constitution (One Hundredth Amendment) Act, 2015 details acquired and transferred territories between India and Bangladesh and is provided in Appendix I.",
+                "Appendix II and Appendix III contain the Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under article 370(3) of the Constitution, respectively.",
+                "The preface was issued in New Delhi on 1st May, 2026 by Dr. Rajiv Mani, Secretary to the Government of India."
+              ],
+              "exact_key_passages": [
+                "This is the sixth pocket size edition of the Constitution of India in the diglot form. In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "The Constitution (One Hundredth Amendment) Act, 2015 containing details of acquired and transferred territories between the Governments of India and Bangladesh has been provided in Appendix I.",
+                "The Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under article 370(3) of the Constitution have been provided respectively in Appendix II and Appendix III for reference.",
+                "New Delhi; 1st May, 2026 Dr. Rajiv Mani, Secretary to the Government of India."
+              ],
+              "limitations": "Excerpt contains only the Preface of the sixth pocket size diglot edition (As on 1st May, 2026); the actual text of Article 1 and subsequent constitutional sections are not included."
+            }
+          ],
+          "legal_facts": [
+            "As of official government editions updated to 2026, the text of the Constitution of India incorporates amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023 (Source: https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf and https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf).",
+            "The Constitution (One Hundredth Amendment) Act, 2015 contains details of acquired and transferred territories between the Governments of India and Bangladesh and is included in Appendix I of official editions (Source: https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf).",
+            "The Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under Article 370(3) of the Constitution are published in Appendix II and Appendix III respectively in official editions (Source: https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf and https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf)."
+          ],
+          "historical_facts": [
+            "The first edition of the Constitution of India in the Sindhi language was produced by the National Translation Mission (NTM), Central Institute of Indian Languages (CIIL), Mysuru on behalf of the Official Languages Wing of the Legislative Department, Ministry of Law and Justice (Source: https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf).",
+            "The sixth pocket size edition of the Constitution of India in diglot form was published with a preface signed by Dr. Rajiv Mani, Secretary to the Government of India, dated 1st May, 2026 (Source: https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf)."
+          ],
+          "case_law": [],
+          "gaps": [
+            "None of the excerpts in batch 3/3 contain the verbatim text of Article 1 of the Constitution of India.",
+            "The specific boundary schedules, territorial details, and text of the Constitution (One Hundredth Amendment) Act, 2015 are omitted from the prefaces.",
+            "The text of the Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under Article 370(3) are referenced as Appendix II and III but omitted from the excerpts."
+          ],
+          "contradictions": [],
+          "useful_context": [
+            "Official publications of the Constitution of India updated to 2026 consistently appended the 100th Amendment Act (India-Bangladesh land boundary agreement) as Appendix I, and the 2019 Jammu and Kashmir orders as Appendices II and III, providing relevant reference points for constitutional territorial research under Article 1."
+          ],
+          "model_used": "gemini-3.5-flash"
+        }
+      ],
+      "retained_research_checkpoint": "constitution_article_1_research"
+    },
+    "legal_review": {
+      "verified_claims": [
+        {
+          "claim": "The Constitution (Seventh Amendment) Act, 1956 received Presidential assent on October 19, 1956, and came into force on November 1, 1956, amending Article 1(2) and Article 1(3)(b) of the Constitution of India.",
+          "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf",
+          "exact_support": "The following Act of Parliament received the assent of the President on the 19th October, 1956... It shall come into force on the 1st day of November, 1956... '(2) The States and the territories thereof shall be as specified in the First Schedule.' ; and '(b) the Union territories specified in the First Schedule; and'.",
+          "source_type": "primary_government"
+        },
+        {
+          "claim": "The Constitution (Seventh Amendment) Act, 1956 originated as the Constitution (Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956) and restructured Indian territory by abolishing Part A, Part B, and Part C States and introducing Union territories.",
+          "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
+          "exact_support": "Statement of Objects and Reasons appended to the Constitution Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956) which was enacted as THE CONSTITUTION (Seventh Amendment) Act, 1956... The reorganisation scheme involves not only the establishment of new States and alterations in the area and boundaries of the existing States, but also the abolition of the three categories of States (Part A, Part B and Part C States) and the classification of certain areas as Union territories.",
+          "source_type": "primary_government"
+        },
+        {
+          "claim": "The Constituent Assembly of India debated Draft Article 1 across sittings including September 18, 1949, in Constitution Hall, New Delhi, presided over by Dr. Rajendra Prasad.",
+          "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
+          "exact_support": "The Constituent Assembly of India met in the Constitution Hall, New Delhi, at Nine of the Clock, Mr. President (The Honourable Dr. Rajendra Prasad) in the Chair.",
+          "source_type": "primary_government"
+        },
+        {
+          "claim": "Article 1 of the Constitution of India defines the Union and its territory: (1) India, that is Bharat, shall be a Union of States; (2) The States and the territories thereof shall be as specified in the First Schedule; (3) The territory of India shall comprise (a) the territories of the States, (b) the Union territories specified in the First Schedule, and (c) such other territories as may be acquired.",
+          "source_url": "https://dearcolleague.in/constitution/article/1",
+          "exact_support": "(1) India, that is Bharat, shall be a Union of States. [(2) The States and the territories thereof shall be as specified in the First Schedule.] (3) The territory of India shall comprise— (a) the territories of the States; [(b) the Union territories specified in the First Schedule; and] (c) such other territories as may be acquired.",
+          "source_type": "secondary_legal_portal"
+        },
+        {
+          "claim": "Official diglot editions of the Constitution published by the Legislative Department incorporate amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023, and list the Constitution (One Hundredth Amendment) Act, 2015 regarding India-Bangladesh land boundary exchange in Appendix I.",
+          "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf",
+          "exact_support": "In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023. The Constitution (One Hundredth Amendment) Act, 2015 containing details of acquired and transferred territories between the Governments of India and Bangladesh has been provided in Appendix I.",
+          "source_type": "primary_government"
+        }
+      ],
+      "gaps": [
+        {
+          "gap_description": "Absence of official primary Gazette text of the original unamended 1950 Article 1 text (which defined Part A, Part B, and Part C States under clauses 2 and 3).",
+          "source_needed": "Official 1950 Constitution of India publication or 1950 Gazette notification from the Legislative Department."
+        },
+        {
+          "gap_description": "Absence of primary Supreme Court of India judgments interpreting Article 1, specifically regarding territorial acquisition and cession under Article 1(3)(c) (e.g., In re Berubari Union, AIR 1960 SC 845).",
+          "source_needed": "Original Supreme Court judgment text from Supreme Court Reports (SCR) or official judicial repository."
+        },
+        {
+          "gap_description": "Full verbatim Constituent Assembly Debate transcripts for earlier sittings on Draft Article 1 (15 November 1948, 17 November 1948, 17 September 1949).",
+          "source_needed": "Official Parliament Digital Library (eparllib.nic.in) Volume VII and Volume IX transcripts."
+        }
+      ],
+      "contradictions": [
+        {
+          "contradiction_description": "The Statement of Objects and Reasons in Bill No. 29 of 1956 proposed an effective target date of October 1, 1956, whereas Section 1(2) of the enacted Constitution (Seventh Amendment) Act, 1956 appointed November 1, 1956 as the date of commencement.",
+          "source_urls": [
+            "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
+            "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
+          ]
+        }
+      ],
+      "amendment_findings": [
+        {
+          "amendment_act": "Constitution (Seventh Amendment) Act, 1956",
+          "assent_date": "1956-10-19",
+          "commencement_date": "1956-11-01",
+          "effect_on_article_1": "Directly substituted Article 1(2) and Article 1(3)(b), replacing references to Part A, Part B, and Part C States with 'The States and the territories thereof shall be as specified in the First Schedule' and 'the Union territories specified in the First Schedule'.",
+          "is_direct_article_amendment": true
+        },
+        {
+          "amendment_act": "Constitution (One Hundredth Amendment) Act, 2015",
+          "assent_date": "2015-05-28",
+          "commencement_date": "2015-07-31",
+          "effect_on_article_1": "Amended the First Schedule to give effect to the acquiring and transferring of territories between India and Bangladesh pursuant to the 1974 Land Boundary Agreement; did not alter the operative text of Article 1 itself.",
+          "is_direct_article_amendment": false
+        }
+      ],
+      "case_law_findings": [],
+      "followup_exa_queries": [
+        "\"In re Berubari Union\" \"Article 1\" \"1960\" site:main.sci.gov.in",
+        "\"Article 1\" \"Part A\" \"Part B\" \"Part C\" \"1950\" \"Constitution of India\" site:legislative.gov.in",
+        "\"Draft Article 1\" \"India, that is Bharat\" \"15th November 1948\" site:eparllib.nic.in"
+      ],
+      "recommended_websites": [
+        {
+          "domain": "main.sci.gov.in",
+          "rationale": "Official website of the Supreme Court of India hosting primary binding judgment texts interpreting Article 1.",
+          "gap": "Missing primary judicial rulings on Article 1(3)(c) territory acquisition and cession.",
+          "suggested_query": "\"In re Berubari Union\" site:main.sci.gov.in"
+        },
+        {
+          "domain": "eparllib.nic.in",
+          "rationale": "Parliament of India Digital Library holding official Constituent Assembly debate volumes.",
+          "gap": "Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949.",
+          "suggested_query": "\"Draft Article 1\" \"Union of States\" site:eparllib.nic.in"
+        }
+      ],
+      "research_complete": false,
+      "model_used": "gemini-3.5-flash",
+      "website_queries_generated": [
+        "site:main.sci.gov.in \"In re Berubari Union\" site:main.sci.gov.in Missing primary judicial rulings on Article 1(3)(c) territory acquisition and cession.",
+        "site:eparllib.nic.in \"Draft Article 1\" \"Union of States\" site:eparllib.nic.in Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949."
+      ]
+    }
   }
 }

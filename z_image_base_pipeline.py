@@ -203,10 +203,10 @@ def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    # Bound one accepted-but-slow request to two minutes. Disable hidden SDK retries
-    # so the explicit three-attempt/10-second policy below remains deterministic.
+    # Bound each in-flight request to 60 seconds. The caller waits for the
+    # request to finish or time out before starting another; SDK retries stay off.
     http_options = types.HttpOptions(
-        timeout=120000,
+        timeout=60000,
         retry_options=types.HttpRetryOptions(attempts=1),
     )
     return genai.Client(api_key=key, http_options=http_options)
@@ -218,22 +218,6 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
         ("gemini", "gemini-3.5-flash"),
         ("gemini", "gemini-3.5-flash-lite"),
     ]
-
-class GeminiQuotaExhausted(RuntimeError):
-    """Non-retryable Gemini project/account quota exhaustion."""
-
-
-def _is_hard_quota_exhaustion(exc, status=None) -> bool:
-    message = str(exc).lower()
-    explicit_quota_message = any(token in message for token in (
-        "you exceeded your current quota", "quota exceeded",
-        "check your plan and billing", "billing details",
-    ))
-    resource_exhausted = "resource_exhausted" in message
-    return bool(status == 429 and explicit_quota_message) or (
-        resource_exhausted and explicit_quota_message
-    )
-
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
     """Try each configured model three times, then fail visibly instead of looping forever.
@@ -277,14 +261,9 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                           or getattr(exc, "status_code", None) or getattr(exc, "status", None))
                 print(f"MODEL_{label}_FAILED:", model, "attempt", attempt,
                       "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
-                if _is_hard_quota_exhaustion(exc, status):
-                    print(f"MODEL_{label}_QUOTA_EXHAUSTED_STOP:", model,
-                          "No further model retries; preserve checkpoints and stop this run.", flush=True)
-                    raise GeminiQuotaExhausted(
-                        "Gemini project/account quota is exhausted. No more API retries were sent. "
-                        "Check Google AI Studio quota, billing and the API key's project; "
-                        "resume after quota becomes available."
-                    ) from exc
+                if status == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc).upper():
+                    print(f"MODEL_{label}_429_RETRY_POLICY:", model,
+                          "wait_seconds=10; retry_after_current_response=true", flush=True)
                 if attempt < 3 or route_index < len(routes) - 1:
                     print(f"MODEL_{label}_RETRY_WAIT: 10 seconds before next attempt/route", flush=True)
                     time.sleep(10)

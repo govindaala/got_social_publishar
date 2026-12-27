@@ -177,9 +177,23 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_media_renderer_can_choose_relevant_public_video_and_keep_article_collage(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
-        self.assertIn('desired_video_count=1 if kind=="image" else 2', source)
-        self.assertIn('x.get("media_type") in {kind,"video"}', source)
+        self.assertIn("desired_image_count=2,desired_video_count=1", source)
+        self.assertIn("PER_SCENE_MEDIA_SEARCH_DONE", source)
+        self.assertIn("SOURCE_MEDIA_FALLBACK_USED", source)
         self.assertIn("is_article_screenshot_collage", source)
+
+    def test_constitution_media_search_is_bounded_per_scene_and_never_uses_browser_preview_fallback(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        start = source.index("def collect_media_for_scenes(")
+        collector = source[start:source.index("\ndef capture_article_screenshot_collage(", start)]
+        start = source.index("def collect_media(")
+        media = source[start:source.index("\ndef collect_media_for_scenes(", start)]
+        self.assertIn("[:2]", collector)
+        self.assertIn("MEDIA_SCENE_SEARCH_FAILED_CONTINUING", collector)
+        self.assertIn("media_search_diagnostics.json", collector)
+        self.assertNotIn("_browser_image_search_screenshots(", media)
+        self.assertIn("SOURCE_MEDIA_FALLBACK_USED", source)
+        self.assertNotIn("visual_fallbacks", source)
 
     def test_article_screenshots_are_large_one_page_per_slide_without_added_titles(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")

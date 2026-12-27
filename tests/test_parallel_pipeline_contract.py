@@ -235,7 +235,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_article_screenshot_auto_fits_main_content_before_capture(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
-        capture = source[source.index("def capture_article_screenshot_collage("):source.index("\\ndef _gemini_cookie_list(", source.index("def capture_article_screenshot_collage("))]
+        capture = source[source.index("def capture_article_screenshot_collage("):source.index("\ndef _gemini_cookie_list(", source.index("def capture_article_screenshot_collage("))]
         self.assertIn("el.style.zoom=String(scale)", capture)
         self.assertIn('target.screenshot(type="jpeg"', capture)
 

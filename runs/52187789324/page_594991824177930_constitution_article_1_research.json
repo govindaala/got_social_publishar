@@ -202,7 +202,8 @@
   ],
   "queries": [
     "Research the CURRENT and historical text of Article 1 of the Constitution of India. Prioritize the Legislative Department official Constitution editions, India Code, every potentially relevant Constitution Amendment Act and Gazette notification, Supreme Court and High Court judgments interpreting Article 1, relevant Constituent Assembly debates, official Parliament records. Identify every amendment that actually changed Article 1 itself; do not assume a related Schedule change amended the Article text. Return official source URLs and relevant exact paragraphs/pages. Include commencement dates and distinguish Article 1 text from related Schedule changes. Also consult the relevant English/Hindi Wikipedia article as an encyclopedia-level secondary starting point when useful. Extract its inline citation links and independently retrieve/check those linked sources; do not treat Wikipedia itself as primary law or as sufficient proof by itself.",
-    "\"In re Berubari Union\" \"Article 1\" \"1960\" site:main.sci.gov.in"
+    "\"In re Berubari Union\" \"Article 1\" \"1960\" site:main.sci.gov.in",
+    "\"Article 1\" \"Part A\" \"Part B\" \"Part C\" \"1950\" \"Constitution of India\" site:legislative.gov.in"
   ],
   "query_log": [
     {
@@ -218,6 +219,12 @@
       "status": "completed",
       "new_source_count": 10,
       "returned_source_count": 10
+    },
+    {
+      "cycle": 2,
+      "query": "\"Article 1\" \"Part A\" \"Part B\" \"Part C\" \"1950\" \"Constitution of India\" site:legislative.gov.in",
+      "status": "started",
+      "new_source_count": 0
     }
   ],
   "cycle": 1,

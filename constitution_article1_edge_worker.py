@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fresh Article 1 Constitution worker: Gemini research, original-source media, Edge Hindi TTS."""
 from __future__ import annotations
-import asyncio, json, re, subprocess, sys
+import asyncio, json, re, subprocess, sys, time
 from pathlib import Path
 import edge_tts
 from num2words import num2words
@@ -11,6 +11,33 @@ import z_image_base_pipeline as base
 ROOT = Path(__file__).resolve().parent
 OUT = base.OUT
 VOICE = "hi-IN-MadhurNeural"
+
+# 60-second heartbeat checks; retry failed requests without a total-attempt cap.
+_original_generate_json = base._generate_json
+def _generate_json_forever(prompt, label, task="visual"):
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            return _original_generate_json(prompt, label, task=task)
+        except Exception as exc:
+            print("MODEL_RETRY_WITHOUT_TOTAL_LIMIT:", label, attempt, type(exc).__name__, str(exc)[:240], flush=True)
+            time.sleep(10)
+
+base._generate_json = _generate_json_forever
+
+_original_exa_search = constitution_series.exa_search
+def _exa_search_forever(query, cycle):
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            return _original_exa_search(query, cycle)
+        except Exception as exc:
+            print("EXA_RETRY_WITHOUT_TOTAL_LIMIT:", cycle, attempt, type(exc).__name__, str(exc)[:240], flush=True)
+            time.sleep(10)
+
+constitution_series.exa_search = _exa_search_forever
 
 def write_json(name, value):
     OUT.mkdir(parents=True, exist_ok=True)

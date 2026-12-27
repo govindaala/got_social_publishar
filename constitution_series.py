@@ -870,6 +870,9 @@ def build_article_episode(history=None):
                                   "query=", followup_query[:160],
                                   "error=", type(exc).__name__, str(exc)[:220], flush=True)
                     if fresh_total:
+                        research["gemini_evidence_digest"] = _build_gemini_evidence_digest(
+                            research, article, int(research.get("cycle", 1)) + qa_cycle
+                        )
                         base.save_checkpoint(f"constitution_article_{article}_research", research)
                         state["research"] = research
                         sha = save_state(state, sha)

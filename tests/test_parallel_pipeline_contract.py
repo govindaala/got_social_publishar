@@ -179,6 +179,16 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("SOURCE_MEDIA_FALLBACK_USED", source)
         self.assertIn("is_article_screenshot_collage", source)
 
+    def test_social_video_download_falls_back_to_real_browser_playback_recording_and_frame_screenshot(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn("def _capture_social_video_playback(", source)
+        self.assertIn("record_video_dir=str(temp_dir)", source)
+        self.assertIn("SOCIAL_VIDEO_SCREEN_RECORDING_SAVED", source)
+        self.assertIn("SOCIAL_VIDEO_FRAME_SCREENSHOT_SAVED", source)
+        self.assertIn("_capture_social_video_playback(", source)
+        self.assertIn("captured_from_playback", source)
+        self.assertIn("video.play()", source)
+
     def test_public_social_media_sources_are_searched_and_downloaded_when_accessible(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         self.assertIn("Facebook Instagram X YouTube public posts", source)

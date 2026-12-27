@@ -55,7 +55,7 @@ def _split_narration_into_batches(text, max_batches=3):
     value = str(text or "").strip()
     if not value:
         raise ValueError("Narration is empty; cannot plan source media.")
-    sentences = [part.strip() for part in re.split(r"(?<=[।.!?])\\s+", value) if part.strip()]
+    sentences = [part.strip() for part in re.split(r"(?<=[।.!?])\s+", value) if part.strip()]
     if len(sentences) < 2:
         words = value.split()
         if len(words) < 2:

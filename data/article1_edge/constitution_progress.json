@@ -9,7 +9,7 @@
   "article_coverage_by_provision": {},
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-27T23:48:54.539341+00:00",
+  "last_updated": "2026-12-27T23:49:07.567988+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -659,6 +659,15 @@
         "source_type": "other_secondary_or_unclassified",
         "browser_text": "",
         "browser_status": "blocked_unsafe_url"
+      },
+      {
+        "title": "",
+        "url": "https://main.sci.gov.in/judgment/judis/5022.pdf",
+        "published_date": null,
+        "text": "http://JUDIS.NIC.IN SUPREME COURT OF INDIA Page 1 of 95 \nPETITIONER:\nSUNIL BATRA ETC.\n Vs.\nRESPONDENT:\nDELHI ADMINISTRATION AND ORS. ETC.\nDATE OF JUDGMENT30/08/1978\nBENCH:\nKRISHNAIYER, V.R.\nBENCH:\nKRISHNAIYER, V.R.\nCHANDRACHUD, Y.V. ((CJ)\nFAZALALI, SYED MURTAZA\nSHINGAL, P.N.\nDESAI, D.A.\nCITATION:\n 1978 AIR 1675 1979 SCR (1) 392\n 1978 SCC (4) 494\n CITATOR INFO :\n RF 1979 SC 916 (82)\n E 1980 SC 249 (4)\n R 1980 SC 470 (10)\n F 1980 SC1535 (2,11,20,21,23,30,38)\n REL 1980 SC1579 (3)\n RF 1980 SC1789 (112)\n RF 1980 SC2147 (51)\n R 1981 SC 625 (2,4,7,8,10,11,12,14)\n RF 1981 SC 746 (3,4,6)\n R 1981 SC 939 (3)\n R 1981 SC1767 (11,22)\n MV 1982 SC1325 (75)\n F 1982 SC1413 (45)\n R 1983 SC 361 ((2)1,12,14,17)\n RF 1983 SC 465 (3,5,12,16,17)\n R 1983 SC 473 (6)\n RF 1985 SC 231 (2,3)\n R 1986 SC 180 (39)\n F 1989 SC1375 (20,71)\n RF 1991 SC 101 (30,70,115,227,278)\n RF 1991 SC 345 (6)\n RF 1991 SC2176 (39)\nACT:\n Prisons Act 1894-Section 30-Scope of-Solitary\nconfinement-Imposition of bar-fetters under. s. 56 on a\nprisoner-Whether violates Articles 14, 19, 21 of the\nConstitution 1950.\n Practice and Procedure-Necessity of social welfare\norganisation to intervene in the litigative process.\n Prisons Act 1894 and Punjab Jail Manual-Need for\nrevision to reflect the deeper meaning in the behavioural\nnorms correctional attitudes and luimane orientation for the\nprison staff and prisoners alike.\n Words & Phrases-Under sentence of Death and ’apart from\nall other prisoner’s-Meaning of\nHEADNOTE:\n Section 30(2) of the Prisons Act provides that every\nhttp://JUDIS.NIC.IN SUPREME COURT OF INDIA Page 2 of 95 \nprisoner under sentence of death shall be confined in a cell\napart from all other prisoners and shall be placed by day\nand by night under the charge of a guard.\n The petitioner in W.P. No. 2202 of 1977 who was a\nconvict under sentence of death challenged his solitary\nconfinement. It was contended on his behalf that s. 30(2)\ndoes not authorise placing a prisoner under sentence of\ndeath in solitary confinement and that the jail authority\ncould not arrogate to itself the power to impose such\npunishment under the garb of giving effect to s. 30(2). On\nthe other hand it was contended on behalf of the State that\nthe section merely permits statutory segregation for safety\nof the prisoner in the prisoner’s own interest and that\ninstead of striking down the provision, the Court should\nadopt a course of so reading down the section as to denude\nit of its ugly inhuman features.\n The petitioner in W.P. 565 of 1977 contended that s. 56\nof the Prisons Act which confers unguided, uncanalised, and\narbitrary powers on the Superintendent to confine a prisoner\nin irons is ultra vires Arts. 14 and 21 of the Constitution.\n Dismissing the petitions.\n^\n HELD: (per Chandradchud C.J. Fazal Ali, Shinghal and\nDesai, JJ.).\n 1. Section 30(2) does not empower the prison authority\nto impose solitary confinement upon a prisoner under\nsentence of death. Even jail discipline inhibits solitary\nconfinement as a measure of jail punishment. [499H]\n 2. It has been well established that convicts are not\nby mere reason of the conviction denuded of all the\nfundamental rights which they otherwise possess. For example\na man of profession who is convicted would stand stripped of\nhis right to hold consultations while serving out his\nsentence; but the Constitution guarantees other freedoms\nlike the right to acquire, hold and dispose of property for\nthe exercise of which incarceration can be no impediment.\nLikewise even\n393\na ",
+        "source_type": "judicial_primary_candidate",
+        "browser_text": "",
+        "browser_status": "blocked_unsafe_url"
       }
     ],
     "queries": [
@@ -748,8 +757,9 @@
       {
         "cycle": 4,
         "query": "\"Special Reference No. 1 of 1959\" \"Berubari Union\" \"Supreme Court of India\" site:main.sci.gov.in",
-        "status": "started",
-        "new_source_count": 0
+        "status": "completed",
+        "new_source_count": 1,
+        "returned_source_count": 10
       }
     ],
     "cycle": 3,

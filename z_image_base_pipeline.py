@@ -1134,6 +1134,109 @@ def _download_social_video(page_url: str, destination: Path, max_bytes: int=100*
         return None
 
 
+def _capture_social_video_playback(page_url: str, destination: Path, max_seconds: int=12) -> dict | None:
+    """Play a public post in a real browser, save a screen recording and useful frame screenshots."""
+    import hashlib
+    import shutil
+    import subprocess
+    import tempfile
+    from playwright.sync_api import sync_playwright
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    capture_root=OUT/"media"/"social_playback_captures"
+    capture_root.mkdir(parents=True,exist_ok=True)
+    temp_dir=Path(tempfile.mkdtemp(prefix="social_playback_",dir=str(capture_root)))
+    recording=None
+    frame_path=None
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage","--autoplay-policy=no-user-gesture-required"])
+            context=browser.new_context(viewport={"width":1920,"height":1080},record_video_dir=str(temp_dir),
+                                        record_video_size={"width":1920,"height":1080})
+            page=context.new_page()
+            page.set_default_timeout(9000)
+            page.goto(page_url,wait_until="domcontentloaded",timeout=35000)
+            page.wait_for_timeout(1800)
+            # Attempt normal user-visible play controls, then HTML5 playback where available.
+            for selector in ['video','button[aria-label*="Play" i]','button[title*="Play" i]',
+                             '[data-testid*="play" i]','[aria-label*="play" i]']:
+                try:
+                    loc=page.locator(selector).first
+                    if loc.count():
+                        if selector=="video":
+                            awaitable=False
+                            state=loc.evaluate("""v => ({ready:v.readyState,paused:v.paused,duration:Number.isFinite(v.duration)?v.duration:0})""")
+                            loc.evaluate("""v => {v.muted=true; const p=v.play(); if(p&&p.catch)p.catch(()=>{});}""")
+                        else:
+                            loc.click(timeout=1800,force=True)
+                        break
+                except Exception:
+                    continue
+            # Wait for actual playback progress; a blocked/consent page is not misrepresented as a video.
+            page.wait_for_timeout(max(4000,min(int(max_seconds*1000),12000)))
+            videos=page.locator("video")
+            video_state=[]
+            try:
+                for idx in range(min(videos.count(),5)):
+                    video_state.append(videos.nth(idx).evaluate("""v => ({
+                        currentTime:v.currentTime||0, ready:v.readyState||0,
+                        width:v.videoWidth||0,height:v.videoHeight||0,
+                        paused:v.paused, duration:Number.isFinite(v.duration)?v.duration:0
+                    })"""))
+            except Exception:
+                pass
+            try:
+                page.screenshot(path=str(capture_root/(destination.stem+"_page.jpg")),full_page=False,timeout=12000)
+            except Exception:
+                pass
+            if video_state and any(x["width"]>=320 and x["height"]>=180 and x["currentTime"]>0 for x in video_state):
+                try:
+                    videos.first.screenshot(path=str(capture_root/(destination.stem+"_frame.jpg")),timeout=12000)
+                    frame_path=capture_root/(destination.stem+"_frame.jpg")
+                except Exception:
+                    pass
+            video_handle=page.video
+            await_close=True
+            page.close()
+            context.close()
+            try:
+                recording=Path(video_handle.path())
+            except Exception:
+                recording=None
+            browser.close()
+        if not recording or not recording.is_file() or recording.stat().st_size<8000:
+            print("SOCIAL_PLAYBACK_NO_RECORDING:",page_url,"video_state=",video_state,flush=True)
+            return None
+        final=destination.with_suffix(".mp4")
+        if shutil.which("ffmpeg"):
+            proc=subprocess.run(["ffmpeg","-y","-i",str(recording),"-an","-c:v","libx264","-preset","veryfast",
+                                 "-pix_fmt","yuv420p","-movflags","+faststart",str(final)],
+                                capture_output=True,text=True,timeout=90)
+            if proc.returncode==0 and final.is_file() and final.stat().st_size>8000:
+                recording=final
+            else:
+                print("SOCIAL_PLAYBACK_MP4_CONVERSION_FAILED:",proc.stderr[-500:],flush=True)
+        if recording.stat().st_size>100*1024*1024:
+            print("SOCIAL_PLAYBACK_RECORDING_TOO_LARGE:",recording.stat().st_size,flush=True)
+            return None
+        payload=recording.read_bytes()
+        digest=hashlib.sha256(payload).hexdigest()
+        print("SOCIAL_VIDEO_SCREEN_RECORDING_SAVED:",page_url,str(recording),len(payload),
+              "frames=",video_state,flush=True)
+        return {"file":str(recording.relative_to(ROOT)),"bytes":len(payload),"sha256":digest,
+                "media_type":"video","url":page_url,"source":"Public social video screen recording",
+                "captured_from_playback":True,"playback_frames":video_state,
+                "frame_screenshot":str(frame_path.relative_to(ROOT)) if frame_path and frame_path.is_file() else None}
+    except Exception as exc:
+        print("SOCIAL_VIDEO_PLAYBACK_CAPTURE_FAILED:",type(exc).__name__,str(exc)[:220],flush=True)
+        return None
+    finally:
+        # Keep recordings and screenshots for debugging; remove only an empty temp directory.
+        try:
+            if temp_dir.exists() and not any(temp_dir.iterdir()): temp_dir.rmdir()
+        except Exception:
+            pass
+
+
 def collect_media(topic: str, search_queries: list[str] | None = None,
                   desired_image_count: int = 10, desired_video_count: int = 3,
                   article_urls: list[str] | None = None, file_prefix: str = "") -> list[dict]:
@@ -1252,8 +1355,12 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                         downloaded = None
                         try:
                             if media_type == "video" and (result.get("webpage_url") or result.get("source_page_url")):
-                                downloaded = _download_social_video(
-                                    str(result.get("webpage_url") or result.get("source_page_url")), target, limit)
+                                social_page=str(result.get("webpage_url") or result.get("source_page_url"))
+                                downloaded = _download_social_video(social_page, target, limit)
+                                if not downloaded:
+                                    # Second path: open the public post, play the video and record the rendered viewport.
+                                    downloaded = _capture_social_video_playback(
+                                        social_page,target.with_name(target.stem+"_screen_recording"),max_seconds=12)
                             else:
                                 downloaded = _download_media(url, target, media_type, limit)
                         except Exception as exc:

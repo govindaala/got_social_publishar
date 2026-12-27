@@ -3,6 +3,7 @@ name: Constitution Edge Worker — Static Checks
 on:
   push:
     branches:
+      - main
       - constitution-article1-edge-worker-clean
     paths:
       - "constitution_article1_edge_worker.py"

@@ -14,6 +14,8 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("collect_media_for_scenes", source)
         self.assertIn("base.render", source)
         self.assertIn("convert_to_portrait", source)
+        self.assertIn("article1_retained_draft_needs_review.json", source)
+        self.assertIn("retained_for_improvement", source)
 
     def test_unlimited_research_retry_and_sixty_second_watchdog(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
@@ -34,6 +36,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("default: false", workflow)
         self.assertIn("inputs.publish == true", workflow)
+        self.assertIn("public publishing is blocked", workflow)
         self.assertIn("if: always()", workflow)
         self.assertIn("actions/upload-artifact@v4", workflow)
         self.assertIn("secrets.EXA_API_KEY", workflow)

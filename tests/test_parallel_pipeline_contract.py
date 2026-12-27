@@ -190,6 +190,8 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("media_search_diagnostics.json", collector)
         self.assertNotIn("_browser_image_search_screenshots(", media)
         self.assertIn("SOURCE_MEDIA_FALLBACK_USED", source)
+        self.assertIn("MEDIA_SEARCH_EXHAUSTED_PROCEDURAL_FALLBACK_USED", source)
+        self.assertIn("def _create_procedural_documentary_fallback", source)
         self.assertNotIn("visual_fallbacks", source)
 
     def test_article_screenshots_are_large_one_page_per_slide_without_added_titles(self):

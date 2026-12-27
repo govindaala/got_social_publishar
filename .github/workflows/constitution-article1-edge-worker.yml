@@ -86,7 +86,12 @@ jobs:
           from series_publication import record_publication
           root = pathlib.Path("space_reels_output")
           video = root / "final_space_reel.mp4"
-          script = json.loads((root / "article1_approved_script.json").read_text(encoding="utf-8"))
+          script_path = root / "article1_approved_script.json"
+          if not script_path.is_file():
+              raise SystemExit("Article 1 was retained for improvement, not QA-approved; public publishing is blocked.")
+          script = json.loads(script_path.read_text(encoding="utf-8"))
+          if not isinstance(script.get("final_qa"), dict) or script["final_qa"].get("approved") is not True:
+              raise SystemExit("Article 1 QA approval is absent; public publishing is blocked.")
           if not video.is_file() or video.stat().st_size < 100000:
               raise SystemExit("Final MP4 missing or too small; Facebook upload refused.")
           base = "https://graph.facebook.com/v27.0"

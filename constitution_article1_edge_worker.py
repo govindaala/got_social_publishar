@@ -20,6 +20,10 @@ def _generate_json_forever(prompt, label, task="visual"):
         attempt += 1
         try:
             return _original_generate_json(prompt, label, task=task)
+        except base.GeminiQuotaExhausted:
+            print("MODEL_QUOTA_STOP_NO_RETRY:", label,
+                  "Gemini quota is exhausted; this worker will stop and retain checkpoints.", flush=True)
+            raise
         except Exception as exc:
             print("MODEL_RETRY_WITHOUT_TOTAL_LIMIT:", label, attempt, type(exc).__name__, str(exc)[:240], flush=True)
             time.sleep(10)

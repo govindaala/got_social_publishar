@@ -1192,24 +1192,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                     print("MEDIA_SOURCE_FAILED_CONTINUING:", source_name, media_type, status, type(exc).__name__, str(exc)[:160], flush=True)
                     if status in (403, 429):
                         blocked.add(source_name)
-        if media_type == "image" and image_total < desired_image_count:
-            remaining = max(0, desired_image_count - image_total)
-            if remaining:
-                browser_items = _browser_image_search_screenshots(
-                    query, capture_dir / f"{file_prefix_text}browser_search_{query_index:03d}", max_images=min(6, remaining)
-                )
-                for item in browser_items:
-                    digest = item.get("sha256", "")
-                    if digest and digest in hashes:
-                        Path(item["file"]).unlink(missing_ok=True)
-                        continue
-                    if digest:
-                        hashes.add(digest)
-                    item["file"] = str(Path(item["file"]).relative_to(ROOT))
-                    records.append(item)
-                    image_total += 1
-                    print("MEDIA_FILE_DOWNLOADED:", item["source"], "image screenshot", item["file"], item["bytes"], flush=True)
-
+        # Browser image-search screenshots are deliberately disabled: they are often UI previews,
+        # can be low-provenance, and add long unpredictable waits. Continue with licensed/direct sources.
         if image_total >= desired_image_count and video_total >= desired_video_count:
             break
 
@@ -1953,15 +1937,30 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
                 if selected:
                     units.append((ROOT/selected["file"],selected.get("media_type")=="image",float(shot.get("duration_seconds") or 5),shot))
                 else:
-                    # Never put generated text cards on screen; narration transcription is the only text layer.
-                    from PIL import Image
-                    fallback_dir = OUT / "media" / "visual_fallbacks"
-                    fallback_dir.mkdir(parents=True, exist_ok=True)
-                    card = fallback_dir / f"scene_{scene_no:03d}_shot_{shot_index:02d}_blank.png"
-                    if not card.exists():
-                        Image.new("RGB", (1620, 1080), (12, 18, 28)).save(card)
-                    print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
-                    units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
+                    # Do not substitute an empty dark card. Reuse a real, episode-sourced visual
+                    # only when its provenance is known; otherwise let the article-source capture
+                    # serve as the scene's documentary fallback.
+                    article_fallback=next((x for x in media if x.get("captured_from_article_pages") and x.get("file")),None)
+                    global_candidates=[x for x in media if x.get("media_type") in {"image","video"}
+                        and not x.get("is_article_screenshot_collage")
+                        and (ROOT/str(x.get("file",""))).is_file()]
+                    global_best=max(global_candidates,key=lambda x:_relevance(
+                        x.get("title",""),x.get("description",""),queries),default=None)
+                    fallback=article_fallback or (global_best if global_best and
+                        _relevance(global_best.get("title",""),global_best.get("description",""),queries)>=0.12 else None)
+                    if fallback:
+                        fallback_path=ROOT/str(fallback["file"])
+                        fallback_image=fallback.get("media_type")=="image"
+                        fallback_shot=dict(shot)
+                        fallback_shot["motion"]="slow_zoom_in" if fallback_image else "static"
+                        fallback_shot["source_fallback"]=True
+                        print("SOURCE_MEDIA_FALLBACK_USED:",scene_no,shot_id,fallback.get("source",""),flush=True)
+                        units.append((fallback_path,fallback_image,float(shot.get("duration_seconds") or 5),fallback_shot))
+                    else:
+                        raise RuntimeError(
+                            "No verified internet media or captured source-page visual is available for "
+                            f"scene {scene_no}, shot {shot_id}; refusing to insert a blank/low-quality placeholder."
+                        )
     if not editing_plan:
         article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
         if article_collage:

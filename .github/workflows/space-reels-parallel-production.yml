@@ -240,10 +240,12 @@ jobs:
                 'FLUX_REQUIRED=',str(needed).lower(),flush=True)
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: got-constitution-input-${{ github.run_number }}
           path: parallel_input/
-          retention-days: 2
+          if-no-files-found: warn
+          retention-days: 30
 
   submit-kaggle:
     permissions:
@@ -379,13 +381,24 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p image-output
+          set +e
           python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-generation --title "GOT FLUX2 Image Generation" --wait-only
-          test -n "$(find image-output -name z_image_manifest.json -print -quit)"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > image-output/kaggle_exit_code.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: got-constitution-images-${{ github.run_number }}
           path: image-output/
-          retention-days: 2
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Enforce FLUX result after preserving diagnostics
+        if: always()
+        run: |
+          test "$(cat image-output/kaggle_exit_code.txt 2>/dev/null || echo 1)" = "0"
+          test -n "$(find image-output -name z_image_manifest.json -print -quit)"
 
   voice-generation:
     needs: [prepare, submit-kaggle]
@@ -425,15 +438,27 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p voice-output
+          set +e
           python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-space-reel-chatterbox-input --kernel-slug got-science-reel-chatterbox --title "GOT Science Reel Chatterbox" --wait-only
-          test -n "$(find voice-output -name narration.wav -print -quit)"
-          test -n "$(find voice-output -name narration.srt -print -quit)"
-          test -n "$(find voice-output -name audio_manifest.json -print -quit)"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > voice-output/kaggle_exit_code.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: got-constitution-voice-${{ github.run_number }}
           path: voice-output/
-          retention-days: 2
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Enforce Chatterbox result after preserving diagnostics
+        if: always()
+        run: |
+          test "$(cat voice-output/kaggle_exit_code.txt 2>/dev/null || echo 1)" = "0"
+          test -n "$(find voice-output -name narration.wav -print -quit)"
+          test -n "$(find voice-output -name narration.srt -print -quit)"
+          test -n "$(find voice-output -name audio_manifest.json -print -quit)"
+          test -n "$(find voice-output -name speech_quality_report.json -print -quit)"
 
   render:
     needs: [prepare, image-generation, voice-generation]
@@ -528,9 +553,11 @@ jobs:
           print('PARALLEL_RENDER_COMPLETE',video.stat().st_size,'bytes','shots',len(shots),'audio_seconds',am.get('duration_seconds'))
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: got-constitution-final-${{ github.run_number }}
           path: space_reels_output/
+          if-no-files-found: warn
           retention-days: 30
 
   publish-facebook-page:
@@ -558,6 +585,7 @@ jobs:
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
+          exec > >(tee -a facebook-publish.log) 2>&1
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
           python - <<'PY'
           import os,pathlib,json,requests
@@ -611,6 +639,13 @@ jobs:
               print('FACEBOOK_PAGE_FEED_VIDEO_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
               record_publication("facebook", vid, script)
           PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: got-facebook-publishing-diagnostics-${{ github.run_number }}
+          path: facebook-publish.log
+          if-no-files-found: warn
+          retention-days: 30
 
 
   publish-instagram-sciencewala:
@@ -643,6 +678,7 @@ jobs:
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
+          exec > >(tee -a instagram-publish.log) 2>&1
           test -n "$SUPABASE_API_KEY" || (echo "::error::SUPABASE_API_KEY missing in YT_TOKEN_ID" && exit 1)
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
           python -m pip install --disable-pip-version-check requests
@@ -773,6 +809,13 @@ jobs:
                   raise RuntimeError("Instagram step ended, but temporary Supabase object cleanup failed: HTTP "+str(deleted.status_code)+" "+deleted.text[:1000])
               print("SUPABASE_TEMP_VIDEO_CLEANUP_OK",flush=True)
           PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: got-instagram-publishing-diagnostics-${{ github.run_number }}
+          path: instagram-publish.log
+          if-no-files-found: warn
+          retention-days: 30
 
   report:
     if: always()

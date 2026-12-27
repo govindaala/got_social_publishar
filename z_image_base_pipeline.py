@@ -1897,13 +1897,12 @@ def _create_procedural_documentary_fallback(scene_no: int, shot_id: str) -> Path
     if target.is_file():
         return target
     width,height=1620,1080
-    image=Image.new("RGB",(width,height))
-    pixels=image.load()
-    for y in range(height):
-        for x in range(width):
-            glow=max(0.0,1.0-math.sqrt(((x-810)/1150)**2+((y-470)/850)**2))
-            pixels[x,y]=(int(13+13*glow),int(22+17*glow),int(38+23*glow))
+    image=Image.new("RGB",(width,height),(18,30,48))
     draw=ImageDraw.Draw(image,"RGBA")
+    for radius in range(520,160,-60):
+        alpha=max(8,34-(520-radius)//12)
+        draw.ellipse((810-radius,500-radius,810+radius,500+radius),
+                     fill=(39,59,82,alpha),outline=(150,177,205,20),width=2)
     # Subtle editorial geometry and a clearly illustrative open-volume motif.
     for radius in range(420,180,-48):
         draw.ellipse((810-radius,500-radius,810+radius,500+radius),

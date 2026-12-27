@@ -1,0 +1,90 @@
+name: Constitution Article 1 — Edge Hindi TTS (No Kaggle)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to Facebook Page न्यायिक ज्ञान न्यूज (explicit approval only)
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: constitution-article1-edge-worker
+  cancel-in-progress: false
+
+jobs:
+  article1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: YT_TOKEN_ID
+    env:
+      EXA_AI: ${{ secrets.EXA_AI }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_HISTORY_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      FB_PAGE_ID: "594991824177930"
+      GITHUB_PROGRESS_BRANCH: constitution-article1-edge-progress
+      GITHUB_HISTORY_BRANCH: constitution-article1-edge-progress
+      GITHUB_CHECKPOINT_BRANCH: constitution-article1-edge-checkpoints
+      CHATTERBOX_ENABLED: "false"
+      GOT_SERIES_PAGE_ISOLATION: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: constitution-article1-edge-worker
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU-only research, browser, rendering and Edge TTS dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt edge-tts num2words pymupdf playwright
+          python -m playwright install --with-deps chromium
+      - name: Build official Constitution provision registry
+        run: |
+          python scripts/build_constitution_registry.py
+          python - <<'PY'
+          import series_publication
+          registry = series_publication.load_registry()
+          assert str(registry["sequence"][0]["id"]) == "1"
+          print("OFFICIAL_REGISTRY_READY", len(registry["sequence"]))
+          PY
+      - name: Compile and test the isolated worker
+        run: |
+          python -m py_compile constitution_series.py z_image_base_pipeline.py constitution_article1_edge_worker.py
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("constitution_article1_edge_worker.py").read_text(encoding="utf-8").lower()
+          assert "edge_tts" in source
+          assert "hi-in-madhurneural" in source
+          assert "collect_media_for_scenes" in source
+          assert "kaggle" not in source
+          assert "chatterbox" not in source
+          assert "flux" not in source
+          print("EDGE_WORKER_STATIC_CONTRACT_PASS")
+          PY
+      - name: Research, review, download original media, synthesize Hindi voice and render Article 1
+        run: |
+          test -n "$EXA_AI"
+          test -n "$GEMINI_API_KEY"
+          python constitution_article1_edge_worker.py
+      - name: Retain all research, diagnostics, downloaded media, voice and render outputs even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: constitution-article1-edge-run-${{ github.run_number }}
+          path: |
+            space_reels_output/
+            data/constitution_provision_registry.json
+          if-no-files-found: warn
+          retention-days: 30

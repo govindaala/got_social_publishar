@@ -57,6 +57,32 @@ jobs:
           assert str(registry["sequence"][0]["id"]) == "1"
           print("OFFICIAL_REGISTRY_READY", len(registry["sequence"]))
           PY
+      - name: Initialize the isolated Article 1 progress branch without importing legacy state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          repo = os.environ["REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          branch = "constitution-article1-edge-progress"
+          headers = {"Authorization":"Bearer " + token, "Accept":"application/vnd.github+json",
+                     "X-GitHub-Api-Version":"2022-11-28"}
+          api = "https://api.github.com/repos/" + repo
+          current = requests.get(api + "/git/ref/heads/" + branch, headers=headers, timeout=30)
+          if current.status_code == 404:
+              main = requests.get(api + "/git/ref/heads/main", headers=headers, timeout=30)
+              main.raise_for_status()
+              created = requests.post(api + "/git/refs", headers=headers,
+                  json={"ref":"refs/heads/" + branch,"sha":main.json()["object"]["sha"]}, timeout=30)
+              if created.status_code not in (201, 422):
+                  created.raise_for_status()
+              print("ARTICLE1_PROGRESS_BRANCH_INITIALIZED_FROM_MAIN:", branch, flush=True)
+          else:
+              current.raise_for_status()
+              print("ARTICLE1_PROGRESS_BRANCH_REUSED_FOR_RESUME:", branch, flush=True)
+          PY
       - name: Compile and test the isolated worker
         run: |
           python -m py_compile constitution_series.py z_image_base_pipeline.py constitution_article1_edge_worker.py

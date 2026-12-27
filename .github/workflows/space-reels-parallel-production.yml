@@ -462,7 +462,15 @@ jobs:
           ALLOW_FAILED_SPEECH_VALIDATION: ${{ inputs.allow_failed_speech_validation }}
         run: |
           set -euo pipefail
-          test "$(cat voice-output/kaggle_exit_code.txt 2>/dev/null || echo 1)" = "0"
+          rc="$(cat voice-output/kaggle_exit_code.txt 2>/dev/null || echo 1)"
+          override="${ALLOW_FAILED_SPEECH_VALIDATION,,}"
+          if [[ "$rc" != "0" && "$override" != "true" ]]; then
+            echo "Kaggle voice kernel failed (exit=$rc); diagnostics were uploaded. Rendering remains blocked."
+            exit 1
+          fi
+          if [[ "$rc" != "0" ]]; then
+            echo "WARNING: EXPLICIT OVERRIDE — Kaggle reported a voice-kernel error; checking whether usable audio and diagnostics were still recovered."
+          fi
           test -n "$(find voice-output -name narration.wav -print -quit)"
           test -n "$(find voice-output -name narration.srt -print -quit)"
           test -n "$(find voice-output -name audio_manifest.json -print -quit)"
@@ -473,13 +481,13 @@ jobs:
           report=json.load(open(sys.argv[1],encoding='utf-8'))
           passed=report.get('passed') is True
           override=os.environ.get('ALLOW_FAILED_SPEECH_VALIDATION','').lower()=='true'
-          print('VOICE_SPEECH_GATE_RESULT:',{'passed':passed,'override_enabled':override,
-                'similarity':report.get('sequence_similarity'),
+          print('VOICE_SPEECH_GATE_RESULT:',{'passed':passed,'status':report.get('status'),
+                'override_enabled':override,'similarity':report.get('sequence_similarity'),
                 'length_ratio':report.get('recognized_to_script_length_ratio')},flush=True)
           if not passed and not override:
               raise SystemExit('Hindi speech validation failed. Diagnostics were uploaded; rendering remains blocked. Re-run with the explicit one-run override only if you want to inspect/publish this failed-check output.')
           if not passed:
-              print('WARNING: EXPLICIT OVERRIDE — failed-validation audio may proceed to render.',flush=True)
+              print('WARNING: EXPLICIT OVERRIDE — recovered audio that failed or did not complete speech validation may proceed to render.',flush=True)
           PY
 
   render:

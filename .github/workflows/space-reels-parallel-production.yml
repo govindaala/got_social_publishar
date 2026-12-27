@@ -11,12 +11,12 @@ on:
         description: Facebook Page ID to publish to (defaults to the current production Page)
         required: true
         type: string
-        default: '116287034717040'
+        default: '594991824177930'
       publish_instagram:
         description: Also publish to @sciencewala479 when it is linked to the selected Facebook Page
         required: true
         type: boolean
-        default: true
+        default: false
       bypass_publication_confirmation:
         description: One-run override to resume the same QA-complete Article when its Meta media ID is missing; does not mark it published
         required: true

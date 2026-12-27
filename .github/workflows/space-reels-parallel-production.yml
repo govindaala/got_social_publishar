@@ -527,7 +527,7 @@ jobs:
           p.OUT.mkdir(parents=True,exist_ok=True)
           # Preserve the exact source, ASR transcript and both validation reports in
           # the final artifact even if a later render check or edit-plan step fails.
-          for source,name in [(amf[0],'audio_manifest.json'),(srts[0],'narration.srt')]:
+          for source,name in [(amf[0],'audio_manifest.json'),(wavs[0],'narration.wav'),(srts[0],'narration.srt')]:
               shutil.copy2(source,p.OUT/name)
           reports=list(vr.rglob('speech_quality_report.json'))
           if reports: shutil.copy2(reports[0],p.OUT/'speech_quality_report.json')

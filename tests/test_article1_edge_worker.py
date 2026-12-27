@@ -42,7 +42,10 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("EXA_AI: ${{ secrets.EXA_AI }}", workflow)
         self.assertNotIn("secrets.EXA_API_KEY", workflow)
         self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", workflow)
-        self.assertIn("GITHUB_RUN_ID: ${{ github.run_id }}", workflow)
+        self.assertIn("GITHUB_RUN_ID: ${{ github.run_id }}", workflow.split("    steps:", 1)[0])
+        series = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn("Git Blobs API", series)
+        self.assertIn("item.get(\"git_url\")", series)
         self.assertIn("FB_TOKEN: ${{ secrets.FB_TOKEN }}", workflow)
         self.assertNotIn("instagram", workflow.lower())
 

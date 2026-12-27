@@ -22,6 +22,11 @@ on:
         required: true
         type: boolean
         default: false
+      allow_failed_speech_validation:
+        description: One-run diagnostic override; allows a failed Hindi speech check to render, and to publish publicly only when Publish is also enabled
+        required: true
+        type: boolean
+        default: false
       reconcile_article1:
         description: Reconcile an already-published Article 1 Facebook video into the publication ledger (does not publish again)
         required: true
@@ -451,14 +456,31 @@ jobs:
           path: voice-output/
           if-no-files-found: warn
           retention-days: 30
-      - name: Enforce Chatterbox result after preserving diagnostics
+      - name: Enforce Chatterbox outputs and speech gate after preserving diagnostics
         if: always()
+        env:
+          ALLOW_FAILED_SPEECH_VALIDATION: ${{ inputs.allow_failed_speech_validation }}
         run: |
+          set -euo pipefail
           test "$(cat voice-output/kaggle_exit_code.txt 2>/dev/null || echo 1)" = "0"
           test -n "$(find voice-output -name narration.wav -print -quit)"
           test -n "$(find voice-output -name narration.srt -print -quit)"
           test -n "$(find voice-output -name audio_manifest.json -print -quit)"
-          test -n "$(find voice-output -name speech_quality_report.json -print -quit)"
+          report="$(find voice-output -name speech_quality_report.json -print -quit)"
+          test -n "$report"
+          python - "$report" <<'PY'
+          import json,os,sys
+          report=json.load(open(sys.argv[1],encoding='utf-8'))
+          passed=report.get('passed') is True
+          override=os.environ.get('ALLOW_FAILED_SPEECH_VALIDATION','').lower()=='true'
+          print('VOICE_SPEECH_GATE_RESULT:',{'passed':passed,'override_enabled':override,
+                'similarity':report.get('sequence_similarity'),
+                'length_ratio':report.get('recognized_to_script_length_ratio')},flush=True)
+          if not passed and not override:
+              raise SystemExit('Hindi speech validation failed. Diagnostics were uploaded; rendering remains blocked. Re-run with the explicit one-run override only if you want to inspect/publish this failed-check output.')
+          if not passed:
+              print('WARNING: EXPLICIT OVERRIDE — failed-validation audio may proceed to render.',flush=True)
+          PY
 
   render:
     needs: [prepare, image-generation, voice-generation]
@@ -490,22 +512,34 @@ jobs:
       - name: Validate both manifests and render full Reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ALLOW_FAILED_SPEECH_VALIDATION: ${{ inputs.allow_failed_speech_validation }}
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json,pathlib,shutil
+          import json,pathlib,shutil,os
           import z_image_base_pipeline as p
           root=pathlib.Path('parallel-input'); ir=pathlib.Path('image-output'); vr=pathlib.Path('voice-output')
           imf=list(ir.rglob('z_image_manifest.json')); amf=list(vr.rglob('audio_manifest.json'))
           wavs=list(vr.rglob('narration.wav')); srts=list(vr.rglob('narration.srt'))
           if not all((amf,wavs,srts)): raise SystemExit('Required voice outputs missing: audio manifest, WAV and timestamped narration SRT are all required for Gemini edit planning')
           am=json.loads(amf[0].read_text(encoding='utf-8'))
-          if am.get('speech_quality_passed') is not True:
-              raise SystemExit('Hindi speech quality gate missing or failed; refusing to render this Reel.')
-          if float(am.get('speech_script_similarity',0)) < 0.70:
-              raise SystemExit('Hindi speech does not sufficiently match the source script; refusing to render.')
           script=json.loads((root/'script.json').read_text(encoding='utf-8'))
           p.OUT.mkdir(parents=True,exist_ok=True)
+          # Preserve the exact source, ASR transcript and both validation reports in
+          # the final artifact even if a later render check or edit-plan step fails.
+          for source,name in [(amf[0],'audio_manifest.json'),(srts[0],'narration.srt')]:
+              shutil.copy2(source,p.OUT/name)
+          reports=list(vr.rglob('speech_quality_report.json'))
+          if reports: shutil.copy2(reports[0],p.OUT/'speech_quality_report.json')
+          (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
+          override=os.environ.get('ALLOW_FAILED_SPEECH_VALIDATION','').lower()=='true'
+          speech_passed=(am.get('speech_quality_passed') is True and float(am.get('speech_script_similarity',0))>=0.70)
+          print('RENDER_SPEECH_GATE:',{'passed':speech_passed,'override_enabled':override,
+                'similarity':am.get('speech_script_similarity'),'length_ratio':am.get('speech_length_ratio')},flush=True)
+          if not speech_passed and not override:
+              raise SystemExit('Hindi speech quality gate missing or failed; diagnostics preserved; refusing to render without the explicit one-run override.')
+          if not speech_passed:
+              print('WARNING: EXPLICIT OVERRIDE — rendering audio that failed Hindi speech validation.',flush=True)
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           expected=json.loads((root/'production_input.json').read_text(encoding='utf-8'))['jobs']
           flux_expected=json.loads((root/'flux_production_input.json').read_text(encoding='utf-8'))['jobs']

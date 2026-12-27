@@ -50,7 +50,37 @@ def load_state():
         return state, None
     response.raise_for_status()
     item = response.json()
-    state = json.loads(base64.b64decode(item["content"]).decode("utf-8"))
+    encoded = str(item.get("content") or "").strip()
+    if not encoded:
+        # GitHub Contents API omits the content body for files larger than 1 MiB.
+        # Fetch the same blob through the Git Blobs API instead of decoding an empty string.
+        blob_url = item.get("git_url")
+        if not blob_url:
+            raise RuntimeError(
+                "GitHub returned an empty progress-file body without a git_url; "
+                "cannot safely load Constitution progress."
+            )
+        blob_response = requests.get(blob_url, headers=_headers(), timeout=60)
+        blob_response.raise_for_status()
+        blob_item = blob_response.json()
+        if blob_item.get("encoding") != "base64" or not blob_item.get("content"):
+            raise RuntimeError(
+                "GitHub Git Blobs API did not return base64 progress content; "
+                "refusing to initialize over existing state."
+            )
+        encoded = str(blob_item["content"]).strip()
+        print("CONSTITUTION_PROGRESS_LOADED_VIA_GIT_BLOB_API:",
+              "bytes=", blob_item.get("size", "unknown"), flush=True)
+    try:
+        raw_state = base64.b64decode(encoded, validate=False).decode("utf-8")
+        state = json.loads(raw_state)
+    except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            "Constitution progress file is not valid JSON after GitHub content retrieval; "
+            "existing progress was preserved."
+        ) from exc
+    if not isinstance(state, dict):
+        raise RuntimeError("Constitution progress root must be a JSON object; existing progress was preserved.")
     return state, item.get("sha")
 
 def save_state(state, sha):

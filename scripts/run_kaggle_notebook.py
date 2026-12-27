@@ -118,6 +118,7 @@ def main():
         if a.submit_only:
             return
 
+    terminal_error = None
     for attempt in range(1, 361):
         status = subprocess.run(
             ["kaggle", "kernels", "status", kernel],
@@ -127,23 +128,44 @@ def main():
         upper = value.upper()
         print(f"KAGGLE_STATUS {attempt}/360: {value}", flush=True)
         if status.returncode and "COMPLETE" not in upper:
-            raise SystemExit("Kaggle kernel status lookup failed: " + value)
+            terminal_error = "Kaggle kernel status lookup failed: " + value
+            break
         if "COMPLETE" in upper:
             break
         if any(marker in upper for marker in ("ERROR", "CANCEL")):
-            subprocess.run(["kaggle", "kernels", "logs", kernel], check=False)
-            raise SystemExit("Kaggle kernel failed: " + value)
+            terminal_error = "Kaggle kernel failed: " + value
+            break
         if attempt % 5 == 0:
             subprocess.run(["kaggle", "kernels", "logs", kernel], check=False)
         time.sleep(60)
     else:
-        subprocess.run(["kaggle", "kernels", "logs", kernel], check=False)
-        raise SystemExit("Kaggle kernel exceeded six-hour window")
+        terminal_error = "Kaggle kernel exceeded six-hour window"
 
     output = pathlib.Path(a.output_dir)
     output.mkdir(parents=True, exist_ok=True)
-    run(["kaggle", "kernels", "output", kernel, "-p", output])
-    if not any(path.is_file() for path in output.rglob("*")):
+    log = subprocess.run(
+        ["kaggle", "kernels", "logs", kernel],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+    )
+    (output / "kaggle-kernel.log").write_text(log.stdout or "", encoding="utf-8")
+    output_result = subprocess.run(
+        ["kaggle", "kernels", "output", kernel, "-p", output],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+    )
+    (output / "kaggle-output-download.log").write_text(
+        output_result.stdout or "", encoding="utf-8"
+    )
+    files = [p for p in output.rglob("*") if p.is_file()]
+    print("KAGGLE_OUTPUT_PRESERVATION:", {
+        "kernel": kernel, "terminal_error": terminal_error,
+        "download_returncode": output_result.returncode,
+        "files": [str(p.relative_to(output)) for p in files],
+    }, flush=True)
+    if terminal_error:
+        raise SystemExit(terminal_error)
+    if output_result.returncode:
+        raise SystemExit("Kaggle output download failed: " + (output_result.stdout or "")[-2000:])
+    if not files:
         raise SystemExit("Kaggle output is empty")
 
 

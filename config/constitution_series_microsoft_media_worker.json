@@ -1,0 +1,62 @@
+{
+  "profile_id": "constitution_series_microsoft_media_worker",
+  "display_name": "Constitution Series — Microsoft Hindi Voice + Internet Media",
+  "status": "profile_defined_not_yet_activated",
+  "series_restart": {
+    "start_from": "Article 1",
+    "publication_ledger_namespace": "constitution-series-microsoft-worker",
+    "do_not_reuse_old_episode_progress": true
+  },
+  "media": {
+    "mode": "internet_search_only",
+    "allow_flux": false,
+    "allow_ai_image_generation": false,
+    "retain_source_url_title_creator_license_and_download_metadata": true,
+    "prefer_primary_sources_and_relevant_historical_or_documentary_media": true,
+    "reject_logos_ads_and_unrelated_stock_visuals": true
+  },
+  "voice": {
+    "provider": "Microsoft Azure AI Speech",
+    "locale": "hi-IN",
+    "preferred_voice": "hi-IN-SwaraNeural",
+    "alternate_voice": "hi-IN-MadhurNeural",
+    "output_format": "riff-24000hz-16bit-mono-pcm",
+    "secrets": [
+      "AZURE_SPEECH_KEY",
+      "AZURE_SPEECH_REGION"
+    ],
+    "preserve_original_narration": true,
+    "create_separate_spoken_text": true
+  },
+  "speech_normalization": {
+    "convert_arabic_and_devanagari_digits_to_spoken_hindi": true,
+    "expand_article_section_clause_amendment_date_and_year_references": true,
+    "normalize_slash_parentheses_hyphens_abbreviations_and_roman_numerals_contextually": true,
+    "never_silently_change_legal_meaning": true,
+    "keep_original_text_and_normalized_spoken_text_side_by_side": true,
+    "generate_pronunciation_audit_report": true,
+    "flag_ambiguous_legal_citations_for_review": true
+  },
+  "publishing": {
+    "platform": "Facebook Page",
+    "page_name_exact": "न्यायिक न्यूज़",
+    "resolve_page_by_exact_name_from_meta_me_accounts": true,
+    "publish_only_when_explicit_publish_input_is_true": true,
+    "instagram": false,
+    "secrets": [
+      "FB_TOKEN"
+    ]
+  },
+  "legacy_protection": {
+    "keep_chatterbox_notebook": true,
+    "keep_flux_notebook": true,
+    "do_not_modify_legacy_notebooks": true,
+    "do_not_change_legacy_workflow": true
+  },
+  "execution": {
+    "manual_dispatch_only": true,
+    "no_automatic_schedule": true,
+    "no_gpu_kaggle_job_for_voice": true,
+    "preserve_all_diagnostics_even_on_failure": true
+  }
+}

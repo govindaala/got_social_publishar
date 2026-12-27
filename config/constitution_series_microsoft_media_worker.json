@@ -13,7 +13,23 @@
     "allow_ai_image_generation": false,
     "retain_source_url_title_creator_license_and_download_metadata": true,
     "prefer_primary_sources_and_relevant_historical_or_documentary_media": true,
-    "reject_logos_ads_and_unrelated_stock_visuals": true
+    "reject_logos_ads_and_unrelated_stock_visuals": true,
+    "sources": [
+      "public Facebook posts",
+      "public Instagram posts",
+      "public X/Twitter posts",
+      "public YouTube videos and posts",
+      "public websites",
+      "news articles",
+      "image and video search results"
+    ],
+    "social_platform_search": true,
+    "public_post_download": true,
+    "login_required_content": false,
+    "drm_or_access_control_bypass": false,
+    "copyright_filtering_required": false,
+    "user_accepts_copyright_and_platform_claim_risk": true,
+    "quality_policy": "Keep relevance and resolution checks; do not reject a useful public post solely because it comes from a social platform."
   },
   "voice": {
     "provider": "Microsoft Edge Read Aloud neural TTS via edge-tts",

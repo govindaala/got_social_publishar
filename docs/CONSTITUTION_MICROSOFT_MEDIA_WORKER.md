@@ -18,14 +18,17 @@ The spoken version must expand digits, Article/अनुच्छेद referenc
 
 Generate a pronunciation audit report that lists each transformed legal reference, original token, spoken rendering and any unresolved ambiguity. Do not treat an ASR similarity score alone as proof that the audio is wrong; retain WAV, transcript and reports even when a check fails.
 
-## Microsoft configuration
-- Azure Speech key: GitHub Actions secret `AZURE_SPEECH_KEY`
-- Azure Speech region: GitHub Actions variable or secret `AZURE_SPEECH_REGION`
-- Hindi female voice default: `hi-IN-SwaraNeural`
-- Hindi male alternative: `hi-IN-MadhurNeural`
-- Output: 24 kHz, 16-bit, mono PCM WAV
+## Microsoft Edge Hindi TTS (no API key)
 
-The Azure Speech free tier is quota-limited, not unlimited. No API key or region is stored in this repository.
+Use the `edge-tts` Python package, which accesses Microsoft Edge Read Aloud neural voices. This does not require an Azure subscription, API key, or GitHub secret.
+
+- Hindi locale: `hi-IN`
+- Female voice: `hi-IN-SwaraNeural`
+- Male alternative: `hi-IN-MadhurNeural`
+- Install: `pip install edge-tts`
+- Generate audio with `edge-tts --voice hi-IN-SwaraNeural --text-file narration_spoken.txt --write-media narration.mp3`
+
+This is an online service, not offline TTS. It is free to use without an API key, but Microsoft does not promise unlimited availability; throttling or service changes are possible. Add bounded retries and preserve diagnostics. Do not silently switch to Azure paid API.
 
 ## Required Meta configuration
 - GitHub Actions secret: `FB_TOKEN`

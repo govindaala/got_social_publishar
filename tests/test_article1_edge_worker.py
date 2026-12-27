@@ -39,7 +39,11 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("public publishing is blocked", workflow)
         self.assertIn("if: always()", workflow)
         self.assertIn("actions/upload-artifact@v4", workflow)
-        self.assertIn("secrets.EXA_API_KEY", workflow)
+        self.assertIn("EXA_AI: ${{ secrets.EXA_AI }}", workflow)
+        self.assertNotIn("secrets.EXA_API_KEY", workflow)
+        self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", workflow)
+        self.assertIn("GITHUB_RUN_ID: ${{ github.run_id }}", workflow)
+        self.assertIn("FB_TOKEN: ${{ secrets.FB_TOKEN }}", workflow)
         self.assertNotIn("instagram", workflow.lower())
 
 

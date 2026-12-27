@@ -1293,52 +1293,77 @@ def _exa_source_images(query: str, media_type: str) -> list[dict]:
         return []
 
 def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
-    """Search independently for each shot; preserve exact scene/shot provenance."""
-    plan=script.get("visual_plan") or {}; scenes=plan.get("scenes") or []
+    """Collect a small, high-quality real-media set per scene; media outages never abort narration/render preparation."""
+    plan=script.get("visual_plan") or {}
+    scenes=plan.get("scenes") or []
     article_urls=[x.get("url","") for x in research.get("results",[]) if isinstance(x,dict) and x.get("url")]
-    merged=[]; hashes=set(); urls=set(); article_urls_searched=False
+    merged=[]; hashes=set(); urls=set()
+    diagnostics={"scenes":len(scenes),"scene_searches":0,"scene_failures":0,"accepted_assets":0}
     for scene_index,scene in enumerate(scenes,1):
         scene_no=int(scene.get("scene_no") or scene_index)
         shots=scene.get("shots") if isinstance(scene.get("shots"),list) else []
-        if not shots:
-            shots=[{"shot_id":f"{scene_no:02d}A","asset_type":scene.get("asset_type","image"),
-                    "search_queries":[scene.get("search_query","")]+list(scene.get("alternate_search_queries") or [])}]
-        for shot_index,shot in enumerate(shots,1):
-            kind=shot.get("asset_type","image")
-            if kind not in {"image","video"}: continue
-            queries=list(dict.fromkeys(str(q).strip() for q in shot.get("search_queries",[]) if str(q).strip()))
-            if not queries: continue
-            use_articles=article_urls if kind=="image" and not article_urls_searched else []
-            if use_articles: article_urls_searched=True
-            shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
-            found=collect_media(queries[0],queries[1:],desired_image_count=2 if kind=="image" else 0,
-                desired_video_count=1 if kind=="image" else 2,article_urls=use_articles,
-                file_prefix=f"scene_{scene_no:03d}_shot_{shot_index:02d}")
-            accepted=0
-            for item in found:
-                digest=item.get("sha256",""); url=item.get("url","")
-                if (digest and digest in hashes) or (url and url in urls): continue
-                if digest: hashes.add(digest)
-                if url: urls.add(url)
-                item["scene_no"]=scene_no; item["shot_id"]=shot_id
-                item["scene_search_query"]=queries[0]
-                item["shot_search_queries"]=queries
-                merged.append(item); accepted+=1
-            print("PER_SHOT_MEDIA_SEARCH_DONE:",scene_no,shot_id,"candidates=",len(found),"unique_assets=",accepted,flush=True)
-    # Capture real source pages as an attributed opening visual; never synthesize evidence.
-    article_capture = capture_article_screenshot_collage(
-        article_urls, OUT / "media" / "article_source_captures.jpg"
-    )
+        valid_shots=[x for x in shots if isinstance(x,dict) and x.get("asset_type","image") in {"image","video"}]
+        # One focused search per scene avoids multiplying 10+ provider calls by every storyboard shot.
+        shot_queries=[]
+        for shot in valid_shots:
+            shot_queries.extend(str(q).strip() for q in shot.get("search_queries",[]) if str(q).strip())
+        if not shot_queries:
+            shot_queries=[str(scene.get("search_query") or scene.get("visual_description") or script.get("title") or "").strip()]
+        queries=list(dict.fromkeys(q for q in shot_queries if q))[:2]
+        if not queries:
+            print("MEDIA_SCENE_SKIPPED_NO_QUERY:",scene_no,flush=True)
+            continue
+        primary=queries[0]
+        try:
+            diagnostics["scene_searches"]+=1
+            found=collect_media(primary,queries[1:],desired_image_count=2,desired_video_count=1,
+                article_urls=article_urls if scene_index==1 else None,
+                file_prefix=f"scene_{scene_no:03d}")
+        except Exception as exc:
+            diagnostics["scene_failures"]+=1
+            found=[]
+            print("MEDIA_SCENE_SEARCH_FAILED_CONTINUING:",scene_no,type(exc).__name__,str(exc)[:200],flush=True)
+        # Attribute each accepted asset to its best matching shot; never force an unrelated asset onto a shot.
+        for item in found:
+            digest=item.get("sha256",""); url=item.get("url","")
+            if (digest and digest in hashes) or (url and url in urls):
+                continue
+            if digest: hashes.add(digest)
+            if url: urls.add(url)
+            item["scene_no"]=scene_no
+            candidates=valid_shots or [{"shot_id":f"{scene_no:02d}A","search_queries":[primary]}]
+            def _shot_score(candidate):
+                qs=candidate.get("search_queries") or [primary]
+                return max((_relevance(item.get("title",""),item.get("description",""),[q]) for q in qs),default=0.0)
+            best=max(candidates,key=_shot_score)
+            item["shot_id"]=str(best.get("shot_id") or f"{scene_no:02d}A")
+            item["scene_search_query"]=primary
+            item["shot_search_queries"]=best.get("search_queries") or [primary]
+            merged.append(item)
+            diagnostics["accepted_assets"]+=1
+        print("PER_SCENE_MEDIA_SEARCH_DONE:",scene_no,"queries=",len(queries),
+              "candidates=",len(found),"unique_assets=",diagnostics["accepted_assets"],flush=True)
+    # Source-page capture is attempted once per episode and retained even if individual media providers fail.
+    try:
+        article_capture=capture_article_screenshot_collage(article_urls,OUT/"media"/"article_source_captures.jpg")
+    except Exception as exc:
+        article_capture=None
+        diagnostics["scene_failures"]+=1
+        print("ARTICLE_SOURCE_CAPTURE_FAILED_CONTINUING:",type(exc).__name__,str(exc)[:180],flush=True)
     if article_capture:
-        article_capture["scene_no"] = int(scenes[0].get("scene_no") or 1) if scenes else 1
-        first_shots = (scenes[0].get("shots") or []) if scenes else []
-        article_capture["shot_id"] = str(first_shots[0].get("shot_id") or "01A") if first_shots else "01A"
-        article_capture["downloaded_original_media"] = False
-        article_capture["captured_from_article_pages"] = True
+        article_capture["scene_no"]=int(scenes[0].get("scene_no") or 1) if scenes else 1
+        first_shots=(scenes[0].get("shots") or []) if scenes else []
+        article_capture["shot_id"]=str(first_shots[0].get("shot_id") or "01A") if first_shots else "01A"
+        article_capture["downloaded_original_media"]=False
+        article_capture["captured_from_article_pages"]=True
         merged.append(article_capture)
-        print("ARTICLE_SOURCE_CAPTURE_ADDED_TO_MEDIA_MANIFEST:", article_capture["file"], flush=True)
+        diagnostics["accepted_assets"]+=1
+        print("ARTICLE_SOURCE_CAPTURE_ADDED_TO_MEDIA_MANIFEST:",article_capture["file"],flush=True)
     else:
-        print("ARTICLE_SOURCE_CAPTURE_NOT_AVAILABLE: individual source media remain eligible", flush=True)
+        print("ARTICLE_SOURCE_CAPTURE_NOT_AVAILABLE: using only individually validated downloaded media",flush=True)
+    OUT.mkdir(parents=True,exist_ok=True)
+    (OUT/"media_search_diagnostics.json").write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2),encoding="utf-8")
+    print("MEDIA_SEARCH_DIAGNOSTICS:",json.dumps(diagnostics,ensure_ascii=False),flush=True)
     return merged
 
 def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:

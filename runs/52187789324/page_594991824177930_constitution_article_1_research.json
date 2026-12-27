@@ -439,7 +439,8 @@
     "\"In re Berubari Union\" \"Article 1\" \"1960\" site:main.sci.gov.in",
     "\"Article 1\" \"Part A\" \"Part B\" \"Part C\" \"1950\" \"Constitution of India\" site:legislative.gov.in",
     "\"Draft Article 1\" \"India, that is Bharat\" \"15th November 1948\" site:eparllib.nic.in",
-    "site:main.sci.gov.in \"In re Berubari Union\" site:main.sci.gov.in Missing primary judicial rulings on Article 1(3)(c) territory acquisition and cession."
+    "site:main.sci.gov.in \"In re Berubari Union\" site:main.sci.gov.in Missing primary judicial rulings on Article 1(3)(c) territory acquisition and cession.",
+    "site:eparllib.nic.in \"Draft Article 1\" \"Union of States\" site:eparllib.nic.in Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949."
   ],
   "query_log": [
     {
@@ -476,6 +477,12 @@
       "status": "completed",
       "new_source_count": 5,
       "returned_source_count": 10
+    },
+    {
+      "cycle": 2,
+      "query": "site:eparllib.nic.in \"Draft Article 1\" \"Union of States\" site:eparllib.nic.in Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949.",
+      "status": "started",
+      "new_source_count": 0
     }
   ],
   "cycle": 1,

@@ -164,16 +164,13 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn('"includeDomains":', exa)
         self.assertNotIn("political_media_sources.json", exa)
 
-    def test_browser_fallback_opens_large_image_previews_not_thumbnails(self):
+    def test_browser_image_search_is_not_used_as_production_media_fallback(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
-        capture = source[source.index("def _browser_image_search_screenshots("):source.index("\ndef collect_media(", source.index("def _browser_image_search_screenshots("))]
-        self.assertIn('device_scale_factor=2', capture)
-        self.assertIn('thumb.click(timeout=4500)', capture)
-        self.assertIn('info.get("w", 0) >= 500', capture)
-        self.assertIn('info.get("h", 0) >= 300', capture)
-        self.assertIn("BROWSER_IMAGE_LARGE_PREVIEW_CAPTURED", capture)
-        self.assertNotIn('thumb.screenshot(', capture)
-        self.assertIn("max_images=min(6, remaining)", source)
+        start = source.index("def collect_media(")
+        end = source.index("\ndef collect_media_for_scenes(", start)
+        media = source[start:end]
+        self.assertNotIn("_browser_image_search_screenshots(", media)
+        self.assertIn("Browser image-search screenshots are deliberately disabled", media)
 
     def test_media_renderer_can_choose_relevant_public_video_and_keep_article_collage(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")

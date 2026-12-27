@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = base.OUT
 VOICE = "hi-IN-MadhurNeural"
 
-# 60-second heartbeat checks; retry failed requests without a total-attempt cap.
+# Sequential requests: wait for each response (or the 60-second SDK timeout),
+# then retry failures after the base layer's 10-second delay.
 _original_generate_json = base._generate_json
 def _generate_json_forever(prompt, label, task="visual"):
     attempt = 0

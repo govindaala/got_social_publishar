@@ -22,6 +22,23 @@ class ModelRetryPolicyTests(unittest.TestCase):
         self.assertEqual(models, ["gemini-3.5-flash"] * 3 + ["gemini-3.5-flash-lite"] * 3)
         self.assertEqual(sleep.call_count, 5)
 
+    def test_429_quota_response_is_retried_after_ten_seconds(self):
+        class QuotaError(RuntimeError):
+            code = 429
+        failed = MagicMock()
+        failed.models.generate_content.side_effect = QuotaError(
+            "429 RESOURCE_EXHAUSTED: You exceeded your current quota; check your plan and billing details."
+        )
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
+             patch.object(pipeline, "_gemini_client", return_value=failed), \
+             patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()), \
+             patch.object(pipeline.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, "All configured model routes failed"):
+                pipeline._generate_json("test", "QUOTA", "legal_research")
+        self.assertEqual(failed.models.generate_content.call_count, 6)
+        self.assertEqual(sleep.call_count, 5)
+        self.assertTrue(all(call.args[0] == 10 for call in sleep.call_args_list))
+
     def test_switches_to_second_model_after_three_failures_on_first(self):
         failed = MagicMock()
         failed.models.generate_content.side_effect = RuntimeError("provider overloaded")
@@ -42,8 +59,15 @@ class ModelRetryPolicyTests(unittest.TestCase):
              patch.object(pipeline.genai, "Client") as client:
             pipeline._gemini_client()
         options = client.call_args.kwargs["http_options"]
-        self.assertEqual(options.timeout, 120000)
+        self.assertEqual(options.timeout, 60000)
         self.assertEqual(options.retry_options.attempts, 1)
+
+
+    def test_article1_worker_retries_sequentially_without_quota_stop(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertNotIn("except base.GeminiQuotaExhausted:", source)
+        self.assertIn("_original_generate_json(prompt, label, task=task)", source)
+        self.assertIn("time.sleep(10)", source)
 
 
 class GeminiOnlyRoutingTests(unittest.TestCase):

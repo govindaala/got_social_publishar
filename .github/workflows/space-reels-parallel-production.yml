@@ -540,7 +540,6 @@ jobs:
               raise SystemExit('Hindi speech quality gate missing or failed; diagnostics preserved; refusing to render without the explicit one-run override.')
           if not speech_passed:
               print('WARNING: EXPLICIT OVERRIDE — rendering audio that failed Hindi speech validation.',flush=True)
-          (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           expected=json.loads((root/'production_input.json').read_text(encoding='utf-8'))['jobs']
           flux_expected=json.loads((root/'flux_production_input.json').read_text(encoding='utf-8'))['jobs']
           shots=[]

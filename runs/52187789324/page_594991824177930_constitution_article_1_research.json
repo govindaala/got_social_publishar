@@ -630,7 +630,8 @@
     "site:main.sci.gov.in \"In re Berubari Union\" site:main.sci.gov.in Missing primary judicial rulings on Article 1(3)(c) territory acquisition and cession.",
     "site:eparllib.nic.in \"Draft Article 1\" \"Union of States\" site:eparllib.nic.in Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949.",
     "\"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in",
-    "\"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in"
+    "\"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in",
+    "site:main.sci.gov.in \"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in Missing original full text of Presidential Reference advisory opinion In re Berubari Union (1960)."
   ],
   "query_log": [
     {
@@ -688,6 +689,12 @@
       "status": "completed",
       "new_source_count": 10,
       "returned_source_count": 10
+    },
+    {
+      "cycle": 3,
+      "query": "site:main.sci.gov.in \"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in Missing original full text of Presidential Reference advisory opinion In re Berubari Union (1960).",
+      "status": "started",
+      "new_source_count": 0
     }
   ],
   "cycle": 2,

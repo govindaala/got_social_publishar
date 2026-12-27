@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     env:
-      EXA_AI: ${{ secrets.EXA_API_KEY }}
+      EXA_AI: ${{ secrets.EXA_AI }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GITHUB_TOKEN: ${{ github.token }}
       GH_HISTORY_TOKEN: ${{ github.token }}

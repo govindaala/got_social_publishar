@@ -16,17 +16,15 @@
     "reject_logos_ads_and_unrelated_stock_visuals": true
   },
   "voice": {
-    "provider": "Microsoft Azure AI Speech",
+    "provider": "Microsoft Edge Read Aloud neural TTS via edge-tts",
+    "package": "edge-tts",
     "locale": "hi-IN",
     "preferred_voice": "hi-IN-SwaraNeural",
     "alternate_voice": "hi-IN-MadhurNeural",
-    "output_format": "riff-24000hz-16bit-mono-pcm",
-    "secrets": [
-      "AZURE_SPEECH_KEY",
-      "AZURE_SPEECH_REGION"
-    ],
-    "preserve_original_narration": true,
-    "create_separate_spoken_text": true
+    "output_format": "audio-24khz-48kbitrate-mono-mp3",
+    "api_key_required": false,
+    "azure_subscription_required": false,
+    "notes": "Uses Microsoft's online Edge speech service; not an offline engine and not an officially guaranteed unlimited API. May be throttled or changed by Microsoft."
   },
   "speech_normalization": {
     "convert_arabic_and_devanagari_digits_to_spoken_hindi": true,
@@ -57,6 +55,7 @@
     "manual_dispatch_only": true,
     "no_automatic_schedule": true,
     "no_gpu_kaggle_job_for_voice": true,
-    "preserve_all_diagnostics_even_on_failure": true
+    "preserve_all_diagnostics_even_on_failure": true,
+    "voice_api_key_required": false
   }
 }

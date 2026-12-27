@@ -1,0 +1,153 @@
+name: Constitution Article 1 — Edge Hindi TTS (No Kaggle)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to Facebook Page न्यायिक ज्ञान न्यूज (explicit approval only)
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: constitution-article1-edge-worker
+  cancel-in-progress: false
+
+jobs:
+  article1:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    env:
+      EXA_AI: ${{ secrets.EXA_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_HISTORY_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      FB_PAGE_ID: "594991824177930"
+      GITHUB_PROGRESS_BRANCH: constitution-article1-edge-progress
+      GITHUB_HISTORY_BRANCH: constitution-article1-edge-progress
+      GITHUB_CHECKPOINT_BRANCH: constitution-article1-edge-checkpoints
+      MODEL_WAIT_HEARTBEAT_SECONDS: "60"
+      GOT_SERIES_PAGE_ISOLATION: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: constitution-article1-edge-worker-clean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU-only research, browser, rendering and Edge TTS dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt edge-tts num2words pymupdf playwright
+          python -m playwright install --with-deps chromium
+      - name: Build official Constitution provision registry
+        run: |
+          python scripts/build_constitution_registry.py
+          python - <<'PY'
+          import series_publication
+          registry = series_publication.load_registry()
+          assert str(registry["sequence"][0]["id"]) == "1"
+          print("OFFICIAL_REGISTRY_READY", len(registry["sequence"]))
+          PY
+      - name: Compile and test the isolated worker
+        run: |
+          python -m py_compile constitution_series.py z_image_base_pipeline.py constitution_article1_edge_worker.py
+          python -m unittest tests.test_article1_edge_worker -v
+      - name: Research, review, download original media, synthesize Hindi voice and render Article 1
+        run: |
+          test -n "$EXA_AI"
+          test -n "$GEMINI_API_KEY"
+          python constitution_article1_edge_worker.py
+      - name: Publish to the configured Facebook Page only when explicitly selected
+        if: ${{ inputs.publish == true }}
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: "594991824177930"
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: constitution-article1-edge-progress
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          mkdir -p space_reels_output
+          exec > >(tee -a space_reels_output/facebook-publish.log) 2>&1
+          test -n "$FB_TOKEN"
+          python - <<'PY'
+          import json, os, pathlib, requests
+          from series_publication import record_publication
+          root = pathlib.Path("space_reels_output")
+          video = root / "final_space_reel.mp4"
+          script = json.loads((root / "article1_approved_script.json").read_text(encoding="utf-8"))
+          if not video.is_file() or video.stat().st_size < 100000:
+              raise SystemExit("Final MP4 missing or too small; Facebook upload refused.")
+          base = "https://graph.facebook.com/v27.0"
+          token, page = os.environ["FB_TOKEN"], os.environ["FB_PAGE_ID"]
+          def checked(response, label):
+              if not response.ok: raise RuntimeError(label + ": " + response.text[:1500])
+              return response.json()
+          accounts = checked(requests.get(base + "/me/accounts", params={
+              "fields":"id,name,access_token,tasks","limit":100,"access_token":token
+          }, timeout=(20,90)), "Meta Page lookup")
+          matches = [x for x in accounts.get("data",[]) if str(x.get("id")) == page]
+          if len(matches) != 1: raise RuntimeError("Configured Facebook Page is not uniquely accessible.")
+          target = matches[0]
+          if str(target.get("name","")).strip() != "न्यायिक ज्ञान न्यूज":
+              raise RuntimeError("Page ID resolved to unexpected Page: " + str(target.get("name")))
+          page_token = str(target.get("access_token","")).strip()
+          if not page_token: raise RuntimeError("Meta did not return a Page access token.")
+          tasks = target.get("tasks") or []
+          if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
+              raise RuntimeError("Facebook Page token lacks publishing permission: " + str(tasks))
+          caption = str(script.get("caption","")).strip()
+          hashtags = script.get("hashtags") or []
+          if hashtags: caption = (caption + "\\n\\n" + " ".join(hashtags)).strip()
+          if not caption: raise RuntimeError("Article 1 caption is empty.")
+          existing = checked(requests.get(base + "/" + page + "/videos", params={
+              "fields":"id,description,created_time","limit":100,"access_token":page_token
+          }, timeout=(20,90)), "Existing Facebook video lookup")
+          prior = [x for x in existing.get("data",[]) if str(x.get("description") or "").strip() == caption]
+          if prior:
+              media_id = str(prior[0].get("id") or "")
+              if not media_id: raise RuntimeError("Matching existing Facebook Reel has no media ID.")
+              print("FACEBOOK_EXISTING_REEL_REUSED:", media_id, flush=True)
+          else:
+              started = checked(requests.post(base + "/" + page + "/video_reels", data={
+                  "upload_phase":"start","access_token":page_token
+              }, timeout=(30,180)), "Facebook Reel upload start")
+              media_id = str(started.get("video_id") or "")
+              upload_url = started.get("upload_url") or (
+                  "https://rupload.facebook.com/video-upload/v27.0/" + media_id if media_id else "")
+              if not media_id or not upload_url: raise RuntimeError("Meta did not return a Reel upload session.")
+              with video.open("rb") as stream:
+                  transfer = requests.post(upload_url, data=stream, headers={
+                      "Authorization":"OAuth " + page_token, "offset":"0",
+                      "file_size":str(video.stat().st_size),"Content-Type":"application/octet-stream"
+                  }, timeout=(30,1800))
+              if not transfer.ok: raise RuntimeError("Facebook binary upload failed: " + transfer.text[:1200])
+              checked(requests.post(base + "/" + page + "/video_reels", data={
+                  "upload_phase":"finish","video_id":media_id,"video_state":"PUBLISHED",
+                  "description":caption,"access_token":page_token
+              }, timeout=(30,1800)), "Facebook Reel publish")
+              print("FACEBOOK_REEL_PUBLISHED:", media_id, flush=True)
+          record_publication("facebook", media_id, script)
+          print("FACEBOOK_PUBLICATION_LEDGER_UPDATED", flush=True)
+          PY
+      - name: Retain research, diagnostics, media, Edge voice, render and publish logs on every outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: constitution-article1-edge-run-${{ github.run_number }}
+          path: |
+            space_reels_output/
+            data/constitution_provision_registry.json
+          if-no-files-found: warn
+          retention-days: 30

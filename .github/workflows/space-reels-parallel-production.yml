@@ -194,120 +194,13 @@ jobs:
           root=pathlib.Path('parallel_input')
           package=json.loads((root/'production_input.json').read_text(encoding='utf-8'))
           script=package['script']; research=package.get('research',{})
-          # Search every planned shot across independent public media sources.
-          # Do not stop after the first provider returns results: relevance is evaluated per shot.
-          found=[]
+          # Reuse the repository's existing multi-provider media engine. It searches
+          # public social posts, unrestricted Exa pages, Commons, Archive, Openverse,
+          # Pixabay/Pexels, LOC, GBIF, NLM, Smithsonian and Europeana (plus NASA for space).
+          # This engine already downloads originals, scores relevance and keeps diagnostics.
+          found=p.collect_media_for_scenes(script,research)
           source_dir=root/'source_media'
           source_dir.mkdir(parents=True,exist_ok=True)
-          research_urls=[str(x.get('url','')) for x in research.get('results',[])
-                         if isinstance(x,dict) and str(x.get('url','')).startswith(('http://','https://'))]
-          article_images=[]
-          try:
-              article_images=p._article_page_images(research_urls)
-          except Exception as exc:
-              print('ARTICLE_IMAGE_SEARCH_CONTINUING:',type(exc).__name__,str(exc)[:180],flush=True)
-          shot_map={(int(scene.get('scene_no') or 0),str(shot.get('shot_id') or '')):shot
-                    for scene in package.get('visual_plan',{}).get('scenes',[])
-                    for shot in (scene.get('shots') or [])}
-          seen_urls=set()
-          for job in jobs:
-              scene=int(job.get('scene_no') or 0)
-              shot_id=str(job.get('shot_id') or '')
-              shot=shot_map.get((scene,shot_id),{})
-              raw_queries=shot.get('search_queries') or []
-              raw_queries += [shot.get('visual_purpose',''),shot.get('visual_description',''),
-                              job.get('script_text','')]
-              queries=[]
-              for q in raw_queries:
-                  q=' '.join(str(q or '').split())
-                  if q and q not in queries: queries.append(q)
-              queries=queries[:3]
-              print('SHOT_MEDIA_SEARCH_START:',scene,shot_id,'queries=',len(queries),flush=True)
-              shot_candidates=[]
-              for query in queries:
-                  providers=[
-                      ('Wikimedia Commons',lambda q=query:p._commons_results(q,'image')),
-                      ('Internet Archive',lambda q=query:p._archive_results(q,'image')),
-                      ('Openverse',lambda q=query:p._openverse_results(q)),
-                      ('NASA',lambda q=query:p._nasa_results(q,'image')),
-                      ('Public social posts',lambda q=query:p._social_platform_results(q,'image')),
-                      ('Pexels',lambda q=query:p._pexels_results(q,'image')),
-                      ('Pixabay',lambda q=query:p._pixabay_results(q,'image')),
-                  ]
-                  for provider,search_fn in providers:
-                      try:
-                          results=search_fn()
-                          print('SHOT_MEDIA_PROVIDER_RESULTS:',scene,shot_id,provider,len(results),flush=True)
-                          for item in results[:5]:
-                              if isinstance(item,dict) and item.get('url'):
-                                  shot_candidates.append({**item,'source':item.get('source') or provider,
-                                                           'scene_no':scene,'shot_id':shot_id})
-                      except Exception as exc:
-                          print('SHOT_MEDIA_PROVIDER_FAILED_CONTINUING:',scene,shot_id,provider,
-                                type(exc).__name__,str(exc)[:150],flush=True)
-                  try:
-                      social_videos=p._social_platform_results(query,'video')
-                      for item in social_videos[:3]:
-                          if item.get('url'):
-                              shot_candidates.append({**item,'media_type':'video','scene_no':scene,
-                                                      'shot_id':shot_id,'source':'Public social video'})
-                  except Exception as exc:
-                      print('SHOT_SOCIAL_VIDEO_SEARCH_CONTINUING:',type(exc).__name__,str(exc)[:150],flush=True)
-                  try:
-                      browser_items=p._browser_image_search_screenshots(
-                          query,source_dir/f'browser_{scene}_{re.sub(r"[^A-Za-z0-9_-]","_",shot_id)}',
-                          max_images=2)
-                      for item in browser_items:
-                          item.update({'scene_no':scene,'shot_id':shot_id})
-                          shot_candidates.append(item)
-                  except Exception as exc:
-                      print('SHOT_BROWSER_IMAGE_SEARCH_CONTINUING:',type(exc).__name__,str(exc)[:150],flush=True)
-              for item in article_images:
-                  score=p._relevance(str(item.get('title','')),str(item.get('description','')),
-                                     queries)
-                  if score>=0.30:
-                      shot_candidates.append({**item,'scene_no':scene,'shot_id':shot_id,
-                                              'source':'Research article page'})
-              ranked=sorted(shot_candidates,key=lambda x:p._relevance(
-                  str(x.get('title','')),str(x.get('description','')),queries),reverse=True)
-              accepted=0
-              for candidate in ranked:
-                  if accepted>=6: break
-                  url=str(candidate.get('url') or '')
-                  if not url.startswith(('http://','https://')) or url in seen_urls: continue
-                  score=p._relevance(str(candidate.get('title','')),
-                                     str(candidate.get('description','')),queries)
-                  if score<0.22:
-                      continue
-                  seen_urls.add(url)
-                  media_type='video' if candidate.get('media_type')=='video' else 'image'
-                  stem=f's{scene:03d}_{re.sub(r"[^A-Za-z0-9_-]","_",shot_id)[:40]}_{accepted+1:02d}'
-                  saved=None
-                  if media_type=='video':
-                      saved=p._download_social_video(url,source_dir/(stem+'.mp4'))
-                      if saved is None:
-                          saved=p._capture_social_video_playback(url,source_dir/(stem+'.mp4'))
-                  else:
-                      suffix=Path(urlparse(url).path).suffix.lower()
-                      ext=suffix if suffix in {'.jpg','.jpeg','.png','.webp'} else '.jpg'
-                      saved=p._download_media(url,source_dir/(stem+ext),'image',30*1024*1024)
-                      if saved is None and candidate.get('page_url'):
-                          saved=p._screenshot_public_page_image(
-                              str(candidate['page_url']),url,source_dir/(stem+'_page.jpg'))
-                  if not saved:
-                      continue
-                  saved.update({k:candidate.get(k) for k in
-                      ('title','description','source','page_url','article_url','scene_no','shot_id','url')
-                      if candidate.get(k) is not None})
-                  saved['relevance_score']=round(score,4)
-                  found.append(saved)
-                  accepted+=1
-                  print('SHOT_MEDIA_ACCEPTED:',scene,shot_id,media_type,score,
-                        saved.get('file'),saved.get('bytes'),flush=True)
-              print('SHOT_MEDIA_SEARCH_COMPLETE:',scene,shot_id,'accepted=',accepted,
-                    'candidates=',len(shot_candidates),flush=True)
-          print('EXTERNAL_MEDIA_SEARCH_SKIPPED: FLUX explanatory visuals + verified source evidence only',flush=True)
-          source_dir=root/'source_media'; source_dir.mkdir(parents=True,exist_ok=True)
           copied=[]
           for index,item in enumerate(found,1):
               source=p.ROOT/str(item.get('file',''))

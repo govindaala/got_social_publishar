@@ -2307,7 +2307,7 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
             motion_stage = f",{motion}" if motion else ""
             fit_mode=shot.get("fit_mode","contain")
             foreground_scale=("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
-                if fit_mode=="cover" else "scale=1620:1080:force_original_aspect_ratio=decrease")
+                if fit_mode=="cover" else "scale=1080:1920:force_original_aspect_ratio=decrease")
             filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]{foreground_scale}[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2{motion_stage},setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
             if is_image:
                 print("FFMPEG_CAMERA_MOTION_APPLIED:", i, shot.get("motion", "slow_zoom_in"), flush=True)

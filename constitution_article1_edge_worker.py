@@ -78,6 +78,10 @@ def run():
                  x.get("media_type") in {"image","video"} and (ROOT / str(x.get("file",""))).is_file()]
         if not items:
             raise RuntimeError(f"Scene {number} has no downloaded original media; no invented visual will be substituted.")
+    # Fail closed rather than allowing the legacy renderer to insert a procedural image.
+    def no_synthetic_fallback(*args, **kwargs):
+        raise RuntimeError("Original-source media is missing for this shot; no generated/procedural fallback is allowed.")
+    base._create_procedural_documentary_fallback = no_synthetic_fallback
     audio = OUT / "article1_edge_hindi.mp3"
     asyncio.run(make_edge_voice(str(script.get("narration") or ""), audio))
     video = base.render(script, media, audio)

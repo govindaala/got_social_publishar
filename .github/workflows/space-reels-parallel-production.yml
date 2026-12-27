@@ -609,6 +609,10 @@ jobs:
         with:
           name: got-constitution-final-${{ github.run_number }}
           path: space_reels_output
+      - name: Install FFmpeg for exact Reel-dimension preflight
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
       - name: Publish completed Constitution Reel to न्यायिक ज्ञान न्यूज
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}

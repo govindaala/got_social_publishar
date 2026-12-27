@@ -1188,7 +1188,7 @@ def _capture_social_video_playback(page_url: str, destination: Path, max_seconds
                 page.screenshot(path=str(capture_root/(destination.stem+"_page.jpg")),full_page=False,timeout=12000)
             except Exception:
                 pass
-            if video_state and any(x["width"]>=320 and x["height"]>=180 and x["currentTime"]>0 for x in video_state):
+            if video_state and any(x["width"]>=320 and x["height"]>=180 and x["ready"]>=2 for x in video_state):
                 try:
                     videos.first.screenshot(path=str(capture_root/(destination.stem+"_frame.jpg")),timeout=12000)
                     frame_path=capture_root/(destination.stem+"_frame.jpg")

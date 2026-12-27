@@ -25,7 +25,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertIn("gemini-3.5-flash-lite", PIPELINE.read_text(encoding="utf-8"))
         self.assertIn("gemini-3.5-flash", PIPELINE.read_text(encoding="utf-8"))
         self.assertIn("time.sleep(10)", source)
-        self.assertIn("120000", PIPELINE.read_text(encoding="utf-8"))
+        self.assertIn("60000", PIPELINE.read_text(encoding="utf-8"))
         self.assertIn("All configured model routes failed", source)
 
     def test_constitution_research_and_episode_stages_use_durable_checkpoints(self):

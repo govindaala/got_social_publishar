@@ -716,7 +716,8 @@
     "site:eparlib.nic.in \"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in Missing full official transcript for 18 September 1949 Constituent Assembly vote on Draft Article 1.",
     "\"Special Reference No. 1 of 1959\" \"Berubari Union\" \"Supreme Court of India\" site:main.sci.gov.in",
     "site:main.sci.gov.in \"Special Reference No. 1 of 1959\" \"Berubari\" site:main.sci.gov.in Missing primary judicial ruling text for In re Berubari Union (1960).",
-    "\"In re Berubari Union\" site:main.sci.gov.in filetype:pdf"
+    "\"In re Berubari Union\" site:main.sci.gov.in filetype:pdf",
+    "\"18th September 1949\" \"Draft Article 1\" site:sansad.in filetype:pdf"
   ],
   "query_log": [
     {
@@ -809,6 +810,12 @@
       "status": "completed",
       "new_source_count": 5,
       "returned_source_count": 10
+    },
+    {
+      "cycle": 5,
+      "query": "\"18th September 1949\" \"Draft Article 1\" site:sansad.in filetype:pdf",
+      "status": "started",
+      "new_source_count": 0
     }
   ],
   "cycle": 4,

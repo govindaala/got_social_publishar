@@ -9,7 +9,7 @@
   "article_coverage_by_provision": {},
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-27T23:42:29.252534+00:00",
+  "last_updated": "2026-12-27T23:42:38.061188+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -641,6 +641,24 @@
         "source_type": "judicial_primary_candidate",
         "browser_text": "",
         "browser_status": "blocked_unsafe_url"
+      },
+      {
+        "title": "Parliament Digital Library: Constituent Assembly Debates: Vol. 1",
+        "url": "https://eparlib.nic.in/handle/123456789/760449?view_type=browse",
+        "published_date": null,
+        "text": "Parliament Digital Library: Constituent Assembly Debates: Vol. 1 -- --\n\nFiles in This Item:\n\n| File | Description | Size | Format |\n| --- | --- | --- | --- |\n| CA_Debate_Eng_Vol_01_edited_page_217-218.pdf | 5.15 MB | Adobe PDF | View/Open |\n\n| Title: | Constituent Assembly Debates: Vol. 1 |\n| --- | --- |\n| Type: | Books |\n| Date: | 2014 |\n| Language: | English |\n| Appears in Collections: | Books |\n\nItems in Parliament Digital Library are protected by copyright, with all rights reserved, unless otherwise indicated.",
+        "source_type": "other_secondary_or_unclassified",
+        "browser_text": "",
+        "browser_status": "blocked_unsafe_url"
+      },
+      {
+        "title": "CA-DEBATE BOOK-5.pdf",
+        "url": "https://eparlib.nic.in/bitstream/123456789/763227/1/cad_24-01-1950.pdf",
+        "published_date": null,
+        "text": "CONSTITUENT ASSEMBLY\nDEBATES\nOFFICIAL REPORT\nVolume XII 24-1-1950\nREPRINTED BY LOK SABHA SECRETARIAT, NEW DELHI\nSIXTH REPRINT 2014\nPrinted at JAINCO ART INDIA, New Delhi.\nTuesday, 24th January, 1950\nTHE CONSTITUENT ASSEMBLY OF INDIA\nPresident:\nTHE HONOURABLE DR. RAJENDRA PRASAD.\nVice-President:\nDR. H.C. MOOKHERJEE.\nConstitutional Adviser:\nSIR B.N. RAU, C.I.E.\nSecretary:\nSHRI H.V.R. IENGAR, C.I.E., I.C.S.\nJoint Secretary:\nMR. S.N. MUKHERJEE.\nDeputy Secretary:\nSHRI JUGAL KISHORE KHANNA.\nUnder Secretary:\nPROF. BAL KRISHNA.\nMarshal:\nSUBEDAR MAJOR HARBANS LAL JAIDKA.\nCONTENTS\nVolume XII—24TH JANUARY 1950\nPAGES\nElection of New Members .................. 1—2\nElection of President of India ............ 2—6\nSigning of the Constitution ................. 6—7\nPAGES\nTuesday, 24th January 1950—\nTaking the Pledge and Signing\nthe Register ...................................... 1\nStatement re. National Anthem ......... 1\nELECTION OF PRESIDENT OF INDIA 1\nCON-12-1.PM6 1\n1\nCONSTITUENT ASSEMBLY OF INDIA\nTuesday, the 24th January 1950\n————\nThe Constituent Assembly met in the Constitution Hall, New Delhi, at\nEleven of the Clock, Mr. President (The Honourable Dr. Rajendra Prasad), in\nthe Chair.\n————\nTAKING THE PLEDGE AND SIGNING THE REGISTER\nThe following Members took the Pledge and signed the Register :—\nShri Ratnappa Bharmappa Kurnbhar (Bombay States).\nDr. Y. S. Parmar (Himachal Pradesh).\n————\nSTATEMENT RE : NATIONAL ANTHEM\nMr. President : There is one matter which has been pending for discussion, namely\nthe question of the National Anthem. At one time it was thought that the matter might\nbe brought up before the House and a decision taken by the House by way of a resolution.\nBut it has been felt that, instead of taking a formal decision by means of a resolution, it\nis better if I make a statement with regard to the National Anthem. Accordingly I make\nthis statement.\nThe composition consisting of the words and music known as Jana Gana Mana is the\nNational Anthem of India, subject to such alterations in the words as the Government\nmay authorise as occasion arises; and the song Vande Mataram, which has played a\nhistoric part in the struggle for Indian freedom, shall be honoured equally with Jana Gana\nMana and shall have equal status with it. (Applause). I hope this will satisfy the Members.\n————\nELECTION OF NEW MEMBERS\nShri B. Das (Orissa : General) : Sir, before we dispersed on the last occasion, we\ngave full power to you, the Honourable President of the Constituent Assembly of India,\nto direct the provincial Governments and the Government of India about the way in\nwhich elections Will take place for the seats vacated by the displaced persons, who will\nnot be Members of this place any more. Further, we read in the papers that the Honourable\nthe Prime Minister made a statement that more women should be elected to the Parliament.\nWe saw certain statement issued by Rashtrapati Dr. Pattabhi Sitaramayya in connection\nwith election of more women Members.\nAn Honourable Member : On a point of order, Sir.\nShri B. Das : There is no occasion for any point of order now. The present position,\nI may say, is that the United Provinces has sent two lady Members in place of three now\ndisplaced. The Orissa province has not sent any lady Member. No other Province has\nmade any extra effort to send in lady Members. Women are about 50 per cent of the\npopulation. I do not want that they should give battle at the time of the next elections on\nthis ground. I do not want a pitched batt",
+        "source_type": "other_secondary_or_unclassified",
+        "browser_text": "",
+        "browser_status": "blocked_unsafe_url"
       }
     ],
     "queries": [
@@ -722,8 +740,9 @@
       {
         "cycle": 3,
         "query": "site:eparlib.nic.in \"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in Missing full official transcript for 18 September 1949 Constituent Assembly vote on Draft Article 1.",
-        "status": "started",
-        "new_source_count": 0
+        "status": "completed",
+        "new_source_count": 2,
+        "returned_source_count": 10
       }
     ],
     "cycle": 2,

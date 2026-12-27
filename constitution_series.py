@@ -16,6 +16,14 @@ STATE_FILE = "data/constitution_progress.json"
 DEFAULT_FACEBOOK_PAGE_ID = "116287034717040"
 
 def state_file_for_page(page_id=None):
+    # A dedicated worker may opt into a completely separate progress file.
+    # Never fall back to the legacy page-scoped progress file when this is set.
+    isolated_path = str(os.getenv("CONSTITUTION_STATE_FILE") or "").strip()
+    if isolated_path:
+        candidate = Path(isolated_path)
+        if candidate.is_absolute() or ".." in candidate.parts or not isolated_path.endswith(".json"):
+            raise ValueError("CONSTITUTION_STATE_FILE must be a safe repository-relative JSON path.")
+        return isolated_path
     page = str(page_id or os.getenv("FB_PAGE_ID") or DEFAULT_FACEBOOK_PAGE_ID).strip()
     if not page or page == DEFAULT_FACEBOOK_PAGE_ID:
         return STATE_FILE

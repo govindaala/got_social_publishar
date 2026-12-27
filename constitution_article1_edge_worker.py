@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = base.OUT
 VOICE = "hi-IN-MadhurNeural"
 
-# 60-second heartbeat checks; retry failed requests without a total-attempt cap.
+# Sequential requests: wait for each response (or the 60-second SDK timeout),
+# then retry failures after the base layer's 10-second delay.
 _original_generate_json = base._generate_json
 def _generate_json_forever(prompt, label, task="visual"):
     attempt = 0
@@ -20,10 +21,6 @@ def _generate_json_forever(prompt, label, task="visual"):
         attempt += 1
         try:
             return _original_generate_json(prompt, label, task=task)
-        except base.GeminiQuotaExhausted:
-            print("MODEL_QUOTA_STOP_NO_RETRY:", label,
-                  "Gemini quota is exhausted; this worker will stop and retain checkpoints.", flush=True)
-            raise
         except Exception as exc:
             print("MODEL_RETRY_WITHOUT_TOTAL_LIMIT:", label, attempt, type(exc).__name__, str(exc)[:240], flush=True)
             time.sleep(10)

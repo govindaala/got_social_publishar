@@ -60,7 +60,7 @@ jobs:
       - name: Compile and test the isolated worker
         run: |
           python -m py_compile constitution_series.py z_image_base_pipeline.py constitution_article1_edge_worker.py
-          python -m unittest tests.test_article1_edge_worker -v
+          python -m unittest discover -s tests -p 'test_article1_edge_worker.py' -v
       - name: Research, review, download original media, synthesize Hindi voice and render Article 1
         run: |
           test -n "$EXA_AI"

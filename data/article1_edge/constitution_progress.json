@@ -9,7 +9,7 @@
   "article_coverage_by_provision": {},
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-27T23:56:47.169357+00:00",
+  "last_updated": "2026-12-27T23:56:51.084868+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -927,7 +927,7 @@
         "returned_source_count": 10
       }
     ],
-    "cycle": 4,
+    "cycle": 5,
     "gemini_evidence_digest": {
       "article": "1",
       "cycle": 4,

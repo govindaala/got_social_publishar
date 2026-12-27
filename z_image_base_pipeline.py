@@ -1203,6 +1203,21 @@ def _capture_social_video_playback(page_url: str, destination: Path, max_seconds
             except Exception:
                 recording=None
             browser.close()
+        playing=any(x["width"]>=320 and x["height"]>=180 and x["currentTime"]>0 for x in video_state)
+        loaded_frame=any(x["width"]>=320 and x["height"]>=180 and x["ready"]>=2 for x in video_state)
+        if not playing:
+            if loaded_frame and frame_path and frame_path.is_file():
+                from PIL import Image
+                with Image.open(frame_path) as shot:
+                    width,height=shot.size
+                payload=frame_path.read_bytes()
+                print("SOCIAL_VIDEO_FRAME_SCREENSHOT_SAVED:",page_url,str(frame_path),flush=True)
+                return {"file":str(frame_path.relative_to(ROOT)),"bytes":len(payload),
+                        "sha256":hashlib.sha256(payload).hexdigest(),"media_type":"image",
+                        "width":width,"height":height,"url":page_url,
+                        "source":"Public social video frame screenshot","captured_from_playback":True}
+            print("SOCIAL_PLAYBACK_NO_PLAYING_VIDEO:",page_url,"video_state=",video_state,flush=True)
+            return None
         if not recording or not recording.is_file() or recording.stat().st_size<8000:
             print("SOCIAL_PLAYBACK_NO_RECORDING:",page_url,"video_state=",video_state,flush=True)
             return None
@@ -1384,19 +1399,22 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                             Path(downloaded["file"]).unlink(missing_ok=True)
                             continue
                         hashes.add(downloaded["sha256"])
+                        actual_media_type=downloaded.get("media_type") or media_type
                         records.append({
-                            "source": source_name,
+                            "source": downloaded.get("source") or source_name,
                             "title": str(result.get("title") or query),
                             "description": str(result.get("description") or query),
                             "url": url,
                             "file": downloaded["file"],
-                            "media_type": media_type,
+                            "media_type": actual_media_type,
                             "bytes": downloaded["bytes"],
                             "sha256": downloaded["sha256"],
                             "natural_dimensions": ([downloaded["width"], downloaded["height"]] if downloaded.get("width") and downloaded.get("height") else None),
-                            "downloaded_original_media": True,
+                            "downloaded_original_media": not bool(downloaded.get("captured_from_playback")),
+                            "captured_from_playback": bool(downloaded.get("captured_from_playback")),
+                            "frame_screenshot": downloaded.get("frame_screenshot"),
                         })
-                        if media_type == "image":
+                        if actual_media_type == "image":
                             image_total += 1
                         else:
                             video_total += 1

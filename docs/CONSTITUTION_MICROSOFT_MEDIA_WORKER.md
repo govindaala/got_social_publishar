@@ -37,7 +37,7 @@ This is an online service, not offline TTS. It is free to use without an API key
 - Keep image quality filters for dimensions, descriptive labels, topic relevance, and decorative/ad rejection.
 - Do not use browser image-search UI screenshots as production media; they are slow and have weak provenance.
 - Continue after an individual scene/provider failure and write `media_search_diagnostics.json`.
-- For a shot with no direct match, use a verified source-page capture or another strongly relevant episode asset. Never insert a blank dark placeholder or unrelated low-quality image. If no verified visual exists at all, stop that render with a clear diagnostic rather than silently degrading the episode.
+- For a shot with no direct match, use a verified source-page capture or another strongly relevant episode asset. Never insert a blank dark placeholder or unrelated low-quality image. If every real-media source fails, use a clearly logged, non-AI procedural documentary illustration as a last-resort visual. It must never be represented as a real photograph, source evidence, or downloaded media. This keeps a media outage from blocking the episode without inserting a blank screen or an unrelated low-resolution asset.
 
 ## Required Meta configuration
 - GitHub Actions secret: `FB_TOKEN`

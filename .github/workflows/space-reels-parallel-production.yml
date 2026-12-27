@@ -17,6 +17,11 @@ on:
         required: true
         type: boolean
         default: true
+      allow_failed_validation_publish:
+        description: EXPERIMENTAL: allow rendering and (only if Publish is also enabled) public posting when the Hindi ASR-to-script validation fails. Review the video and diagnostics yourself.
+        required: true
+        type: boolean
+        default: false
       bypass_publication_confirmation:
         description: One-run override to resume the same QA-complete Article when its Meta media ID is missing; does not mark it published
         required: true
@@ -490,23 +495,36 @@ jobs:
       - name: Validate both manifests and render full Reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ALLOW_FAILED_VALIDATION_PUBLISH: ${{ inputs.allow_failed_validation_publish }}
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json,pathlib,shutil
+          import json,pathlib,shutil,os
           import z_image_base_pipeline as p
           root=pathlib.Path('parallel-input'); ir=pathlib.Path('image-output'); vr=pathlib.Path('voice-output')
           imf=list(ir.rglob('z_image_manifest.json')); amf=list(vr.rglob('audio_manifest.json'))
           wavs=list(vr.rglob('narration.wav')); srts=list(vr.rglob('narration.srt'))
           if not all((amf,wavs,srts)): raise SystemExit('Required voice outputs missing: audio manifest, WAV and timestamped narration SRT are all required for Gemini edit planning')
           am=json.loads(amf[0].read_text(encoding='utf-8'))
-          if am.get('speech_quality_passed') is not True:
-              raise SystemExit('Hindi speech quality gate missing or failed; refusing to render this Reel.')
-          if float(am.get('speech_script_similarity',0)) < 0.70:
-              raise SystemExit('Hindi speech does not sufficiently match the source script; refusing to render.')
+          speech_gate_passed=(am.get('speech_quality_passed') is True and float(am.get('speech_script_similarity',0)) >= 0.70)
+          override=os.environ.get('ALLOW_FAILED_VALIDATION_PUBLISH','false').strip().lower()=='true'
+          if not speech_gate_passed and not override:
+              raise SystemExit('Hindi ASR-to-script validation failed. Diagnostics are preserved; enable the explicit one-run override only if you want to inspect/publish this unapproved render.')
+          if not speech_gate_passed:
+              print('EXPLICIT_FAILED_ASR_VALIDATION_OVERRIDE: rendering continues; publication still requires publish=true.',flush=True)
           script=json.loads((root/'script.json').read_text(encoding='utf-8'))
           p.OUT.mkdir(parents=True,exist_ok=True)
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
+          shutil.copy2(amf[0],p.OUT/'audio_manifest.json')
+          report_files=list(vr.rglob('speech_quality_report.json'))
+          if report_files: shutil.copy2(report_files[0],p.OUT/'speech_quality_report.json')
+          shutil.copy2(srts[0],p.OUT/'narration.srt')
+          (p.OUT/'validation_override.json').write_text(json.dumps({
+              'speech_quality_passed':bool(speech_gate_passed),
+              'failed_validation_override_enabled':bool(override),
+              'public_publish_requested':os.environ.get('ALLOW_FAILED_VALIDATION_PUBLISH','false').strip().lower()=='true' and '${{ inputs.publish }}'=='true',
+              'note':'An override permits this ASR-gate-failed render; it does not certify narration correctness.'
+          },ensure_ascii=False,indent=2),encoding='utf-8')
           expected=json.loads((root/'production_input.json').read_text(encoding='utf-8'))['jobs']
           flux_expected=json.loads((root/'flux_production_input.json').read_text(encoding='utf-8'))['jobs']
           shots=[]

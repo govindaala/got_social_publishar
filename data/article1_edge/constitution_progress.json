@@ -9,7 +9,7 @@
   "article_coverage_by_provision": {},
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-27T23:32:16.725024+00:00",
+  "last_updated": "2026-12-27T23:41:38.358907+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -514,7 +514,8 @@
       "\"Article 1\" \"Part A\" \"Part B\" \"Part C\" \"1950\" \"Constitution of India\" site:legislative.gov.in",
       "\"Draft Article 1\" \"India, that is Bharat\" \"15th November 1948\" site:eparllib.nic.in",
       "site:main.sci.gov.in \"In re Berubari Union\" site:main.sci.gov.in Missing primary judicial rulings on Article 1(3)(c) territory acquisition and cession.",
-      "site:eparllib.nic.in \"Draft Article 1\" \"Union of States\" site:eparllib.nic.in Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949."
+      "site:eparllib.nic.in \"Draft Article 1\" \"Union of States\" site:eparllib.nic.in Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949.",
+      "\"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in"
     ],
     "query_log": [
       {
@@ -558,13 +559,19 @@
         "status": "completed",
         "new_source_count": 6,
         "returned_source_count": 10
+      },
+      {
+        "cycle": 3,
+        "query": "\"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in",
+        "status": "started",
+        "new_source_count": 0
       }
     ],
-    "cycle": 1,
+    "cycle": 2,
     "gemini_evidence_digest": {
       "article": "1",
-      "cycle": 1,
-      "source_count": 10,
+      "cycle": 2,
+      "source_count": 49,
       "source_registry": [
         {
           "title": "The Gazette of India",
@@ -615,6 +622,201 @@
           "title": "",
           "url": "https://www.indiacode.nic.in/bitstream/123456789/16124/1/the_constitution_of_india.pdf",
           "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/jonew/judis/12205.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/judgment/judis/1174.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/jonew/judis/1227.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/judgment/judis/1271.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "1994.02.SCR.644",
+          "url": "https://main.sci.gov.in/judgment/judis/11570.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/judgment/judis/1251.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/jonew/judis/3130.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/judgment/judis/1504.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/judgment/judis/5154.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://www.legislative.gov.in/constitution-of-india-1950",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "Constitution Of India | Legislative Department",
+          "url": "https://www.legislative.gov.in/documents/constitution-of-india/constitution-of-india-AjN2EjMtQWa",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://www.legislative.gov.in/documents/constitution-of-india",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/07/891d8e1b35489ba43892ae03b0c85853.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "भारतस्य संविधानम्",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/07/b3fd33b004bc6b3a1b08ff4321ddd2c4.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "`mcXØns‚ `cWLS\\",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/7af1daa22d65f9d04c00ae9b9aa5a799.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "Constitution of India",
+          "url": "https://lddashboard.legislative.gov.in/constitution-of-india",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/06/436b1d48c396a16af42ece2e7099997c.pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://lddashboard.legislative.gov.in/sites/default/files/COI...pdf",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "NN-7-17.PM6",
+          "url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/Debates/15111948.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "NN-7-17.PM6",
+          "url": "https://eparlib.nic.in/bitstream/123456789/762996/1/cad_04-11-1948.pdf",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "NN-7-17.PM6",
+          "url": "https://eparlib.nic.in/bitstream/123456789/763009/1/cad_23-11-1948.pdf",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "Constituent Assembly Debates — 15 Nov 1948 (Pages 1–25) — Sansad · OpenIndica",
+          "url": "https://indica.akshara.ink/sansad/constituent_assembly_draft_1946_1950/1948/elib%3A89fff100-9821-4f1b-92ab-2651d01a38d3%3Ac691fc22-b125-442f-9865-0fbce3f8a829",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "Article 1: Name and Territory of the Union - Constitution of India",
+          "url": "https://www.constitutionofindia.net/articles/article-1-name-and-territory-of-the-union/",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "Constituent Assembly, 15 November 1948",
+          "url": "https://nyayapathshala.co.in/assembly/1948-11-15/",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "Article 1 in the Constituent Assembly of India Debates (Proceedings); Volume VII – November 15 and 17, 1948 - PARI",
+          "url": "https://ruralindiaonline.org/library/resource/constituent-assembly-of-india-debates-proceedings-volume-vii---november-15-and-17-1948",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "Articles of the Constitution and the Draft Constitution: a concordance",
+          "url": "https://www.vertarilegal.com/constitution/draft-articles/",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "Parliament Digital Library: Constituent Assembly Debates: Vol. 2",
+          "url": "https://eparlib.nic.in/handle/123456789/760458?view_type=search",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/supremecourt/2016/29357/29357_2016_1_1501_44512_Judgement_11-May-2023.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/judgment/judis/15490.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/supremecourt/2013/7829/7829_2013_Judgement_05-Feb-2019.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/supremecourt/2019/28817/28817_2019_2_1501_19350_Judgement_10-Jan-2020.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "",
+          "url": "https://main.sci.gov.in/jonew/judis/29981.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "“That the discussion be adjourned till tomorrow morning.”",
+          "url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/assembleyDebate/pages/Page_1687498154_17.09.1949%20Page%20No%201671-1673.pdf",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "Constituent Assembly Debates",
+          "url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/New-constituent_assembly_debates.html",
+          "source_type": "judicial_primary_candidate"
+        },
+        {
+          "title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS) - VOLUME IX",
+          "url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf?updated_at=2022-09-15T08%3A46%3A43.164Z",
+          "source_type": "government_primary_candidate"
+        },
+        {
+          "title": "NN-7-17.PM6",
+          "url": "https://eparlib.nic.in/bitstream/123456789/763029/1/cad_19-11-1948.pdf",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS)- VOLUME VII",
+          "url": "https://production.ruralindiaonline.org/uploads/CAD_Nov_15_17_1948_3af59be6e5.pdf",
+          "source_type": "other_secondary_or_unclassified"
+        },
+        {
+          "title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS)- VOLUME VII",
+          "url": "https://production.ruralindiaonline.org/uploads/CAD_Nov_17_18_1948_757424bea2.pdf",
+          "source_type": "other_secondary_or_unclassified"
         }
       ],
       "batches": [
@@ -625,32 +827,26 @@
               "source_title": "The Gazette of India",
               "source_type": "government_primary_candidate",
               "supported_claims": [
-                "The Constitution (Seventh Amendment) Act, 1956 received presidential assent on October 19, 1956.",
-                "The Act came into force on November 1, 1956.",
-                "Section 2 amended Article 1(2) and Article 1(3)(b) of the Constitution of India.",
-                "The First Schedule was substituted for the First Schedule as amended by the States Reorganisation Act, 1956, and the Bihar and West Bengal (Transfer of Territories) Act, 1956."
+                "The Constitution (Seventh Amendment) Act, 1956 received the assent of the President on October 19, 1956, and came into force on November 1, 1956.",
+                "It amended Article 1 clauses (2) and (3)(b) and substituted the First Schedule."
               ],
               "exact_key_passages": [
-                "The following Act of Parliament received the assent of the President on the 19th October, 1956 and is hereby published for general information: — THE CONSTITUTION (SEVENTH AMENDMENT) ACT, 1956",
-                "It shall come into force on the 1st day of November, 1956.",
-                "\"(2) The States and the territories thereof shall be as specified in the First Schedule.\" ; and",
-                "\"(b) the Union territories specified in the First Schedule; and\"."
+                "THE CONSTITUTION (SEVENTH AMENDMENT) ACT, 1956 [19th October, 1956] ... 1. (1) This Act may be called the Constitution (Seventh Amend ment) Act, 1956. (2) It shall come into force on the 1st day of November, 1956."
               ],
-              "limitations": "The excerpt cuts off during the listing of States under the First Schedule at item 6 ('Te')."
+              "limitations": "Excerpt is incomplete at the end of the document."
             },
             {
               "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
               "source_title": "THE CONSTITUTION (SEVENTH AMENDMENT)",
               "source_type": "government_primary_candidate",
               "supported_claims": [
-                "The Constitution (Seventh Amendment) Act, 1956 originated as the Constitution (Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956).",
-                "The scheme of States reorganisation involved abolishing Part A, Part B, and Part C States and classifying certain areas as Union territories."
+                "The States reorganisation scheme involved establishing new States, altering boundaries, abolishing Part A, Part B, and Part C states, and classifying certain areas as Union territories.",
+                "Article 1 and the First Schedule required amendments to implement this reorganisation."
               ],
               "exact_key_passages": [
-                "Statement of Objects and Reasons appended to the Constitution Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956) which was enacted as THE CONSTITUTION (Seventh Amendment) Act, 1956",
-                "The reorganisation scheme involves not only the establishment of new States and alterations in the area and boundaries of the existing States, but also the abolition of the three categories of States (Part A, Part B and Part C States) and the classification of certain areas as Union territories."
+                "Clause 2.-The reorganisation scheme involves not only the establishment of new States and alterations in the area and boundaries of the existing States, but also the abolition of the three categories of States (Part A, Part B and Part C States) and the classification of certain areas as Union territories. Article 1 has to be suitably amended for this purpose..."
               ],
-              "limitations": "The text excerpt ends abruptly at Clause 2 ('First Schedule completely ')."
+              "limitations": "Excerpt is incomplete."
             },
             {
               "source_url": "https://indiankanoon.org/doc/1406924/",
@@ -660,218 +856,332 @@
               "exact_key_passages": [
                 "Warning: Target URL returned error 403: Forbidden"
               ],
-              "limitations": "Access was blocked by a HTTP 403 Forbidden error screen / bot check; no substantive content available."
+              "limitations": "Target URL returned 403 Forbidden due to security verification/bot protection block; substantive text is unavailable."
             },
             {
               "source_url": "https://www.indiacode.nic.in/bitstream/123456789/16124/1/the_constitution_of_india.pdf",
               "source_title": "",
               "source_type": "government_primary_candidate",
-              "supported_claims": [],
-              "exact_key_passages": [
-                "Title: India Code :: Home"
+              "supported_claims": [
+                "India Code portal provides digital access to central laws."
               ],
-              "limitations": "The extracted text contains website navigation elements from India Code rather than the document content."
+              "exact_key_passages": [
+                "Title: India Code :: Home ... We collect and process your personal information for the following purposes: Functional, Statistical"
+              ],
+              "limitations": "Excerpt contains website UI and cookie consent text rather than constitutional provisions."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/jonew/judis/1227.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Supreme Court judgment delivered in Chiranjit Lal Chowdhuri v. The Union of India and Others on December 4, 1950."
+              ],
+              "exact_key_passages": [
+                "PETITIONER: CHIRANJIT LAL CHOWDHURI Vs. RESPONDENT: THE UNION OF INDIA AND OTHERS. DATE OF JUDGMENT: 04/12/1950 CITATION: 1951 AIR 41 1950 SCR 869"
+              ],
+              "limitations": "Excerpt is restricted to the front page header and citator information."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Dr. B.R. Ambedkar introduced the Draft Constitution settled by the Drafting Committee on November 4, 1948.",
+                "The Drafting Committee was appointed by a Constituent Assembly resolution on August 29, 1947."
+              ],
+              "exact_key_passages": [
+                "The Honourable Dr. B. R. Ambedkar... introduce the Draft Constitution as settled by the Drafting Committee and move that it be taken into consideration... Drafting Committee was appointed by a Resolution passed by the Constituent Assembly on August 29, 1947."
+              ],
+              "limitations": "Excerpt is incomplete."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/judgment/judis/1504.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Supreme Court judgment delivered in Rustom Cavasjee Cooper v. Union of India on February 10, 1970."
+              ],
+              "exact_key_passages": [
+                "PETITIONER: RUSTOM CAVASJEE COOPER Vs. RESPONDENT: UNION OF INDIA DATE OF JUDGMENT: 10/02/1970 CITATION: 1970 AIR 564 1970 SCR (3) 530"
+              ],
+              "limitations": "Excerpt is restricted to header and citator references."
+            },
+            {
+              "source_url": "https://www.legislative.gov.in/documents/constitution-of-india/constitution-of-india-AjN2EjMtQWa",
+              "source_title": "Constitution Of India | Legislative Department",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The Legislative Department of the Ministry of Law and Justice hosts official copies of the Constitution of India."
+              ],
+              "exact_key_passages": [
+                "Government of India Ministry of Law & Justice Legislative Department"
+              ],
+              "limitations": "Excerpt contains website UI headers and cookie consent prompts."
+            },
+            {
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/b3fd33b004bc6b3a1b08ff4321ddd2c4.pdf",
+              "source_title": "भारतस्य संविधानम्",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The Sanskrit edition of the Constitution of India includes footnotes reflecting constitutional amendments (such as the 1976 amendment)."
+              ],
+              "exact_key_passages": [
+                "सविधानस (विचताररशतम सशोधनम) अजधवनयम, १९७६..."
+              ],
+              "limitations": "Excerpt is brief and in Sanskrit."
+            },
+            {
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/06/436b1d48c396a16af42ece2e7099997c.pdf",
+              "source_title": "",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The third edition of the Constitution of India in Sanskrit (2024) was prepared by the National Translation Mission (NTM), CIIL, Mysuru, incorporating amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023."
+              ],
+              "exact_key_passages": [
+                "It is with great pride that we present the third edition of the Constitution of India in the Sanskrit language... incorporated therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023."
+              ],
+              "limitations": "Excerpt is incomplete."
+            },
+            {
+              "source_url": "https://eparlib.nic.in/bitstream/123456789/762996/1/cad_04-11-1948.pdf",
+              "source_title": "NN-7-17.PM6",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [
+                "Dr. Rajendra Prasad served as President and Sir B.N. Rau as Constitutional Adviser during the Constituent Assembly."
+              ],
+              "exact_key_passages": [
+                "CONSTITUENT ASSEMBLY OF INDIA President : THE HONOURABLE DR. RAJENDRA PRASAD... Constitutional Adviser : SIR B.N. RAU"
+              ],
+              "limitations": "Excerpt is restricted to the title page and table of contents."
+            },
+            {
+              "source_url": "https://www.constitutionofindia.net/articles/article-1-name-and-territory-of-the-union/",
+              "source_title": "Article 1: Name and Territory of the Union - Constitution of India",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [
+                "The Constitution of India consists of 395 Articles, 25 Parts, and 12 Schedules."
+              ],
+              "exact_key_passages": [
+                "395 Articles, organised into 25 Parts and 12 Schedules, make up the Constitution of India"
+              ],
+              "limitations": "Excerpt is introductory website navigation material."
+            },
+            {
+              "source_url": "https://www.vertarilegal.com/constitution/draft-articles/",
+              "source_title": "Articles of the Constitution and the Draft Constitution: a concordance",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [
+                "The Draft Constitution was published in February 1948, debated clause by clause starting November 1948, and renumbered upon adoption in November 1949."
+              ],
+              "exact_key_passages": [
+                "The Draft Constitution was settled by the Drafting Committee and published in February 1948. The Assembly took it up clause by clause from November 1948 and renumbered it when the text was revised for adoption in November 1949..."
+              ],
+              "limitations": "Secondary legal blog commentary."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/judgment/judis/15490.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "The National Capital Region Planning Board Act, 1985 came into force on February 11, 1985.",
+                "The Master Plan for Delhi 1962 (MPD-62) was enforced under the Delhi Development Act, 1957."
+              ],
+              "exact_key_passages": [
+                "The National Capital Region Planning Board Act, 1985 (Capital Region Act) came into force on February 11, 1985."
+              ],
+              "limitations": "Excerpt is restricted to the order headnote."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/jonew/judis/29981.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Kesavananda Bharati Sripadagalvaru and Ors v. State of Kerala and Anr (Writ Petition (civil) 135 of 1970) was decided on April 24, 1973 by a 13-judge bench."
+              ],
+              "exact_key_passages": [
+                "CASE NO.: Writ Petition (civil) 135 of 1970 ... PETITIONER: Kesavananda Bharati Sripadagalvaru and Ors RESPONDENT: State of Kerala and Anr DATE OF JUDGMENT: 24/04/1973"
+              ],
+              "limitations": "Excerpt is restricted to the introduction of Chief Justice S.M. Sikri's judgment."
+            },
+            {
+              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf?updated_at=2022-09-15T08%3A46%3A43.164Z",
+              "source_title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS) - VOLUME IX",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "The Constituent Assembly met on Sunday, September 18, 1949, in New Delhi, chaired by Dr. Rajendra Prasad, where Shri K.M. Munshi moved a resolution regarding the October meeting."
+              ],
+              "exact_key_passages": [
+                "Sunday, the 18th September 1949... Mr. President (The Honourable Dr. Rajendra Prasad) in the Chair... Shri K. M. Munshi... 'That the President may be authorised to fix such a date in October as he considers suitable for the next meeting of the Constituent Assembly.'"
+              ],
+              "limitations": "Excerpt is incomplete."
+            },
+            {
+              "source_url": "https://production.ruralindiaonline.org/uploads/CAD_Nov_17_18_1948_757424bea2.pdf",
+              "source_title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS)- VOLUME VII",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [
+                "On November 17, 1948, during CAD Volume VII chaired by Dr. H.C. Mookherjee, Prof. K.T. Shah moved Amendment No. 126 to add 'or as may agree to join or accede to or merge with the Union' to sub-clause (c) of clause (3) of Article 1 of the Draft Constitution."
+              ],
+              "exact_key_passages": [
+                "Wednesday, the 17th November, 1948... DRAFT CONSTITUTION-contd. ARTICLE 1-contd... Prof. K. T. Shah... 'That at the end of sub-clause (c) of clause (3) of article 1, the following be added: \"or as may agree to join or accede to or merge with the Union\".'"
+              ],
+              "limitations": "Excerpt is incomplete."
             }
           ],
           "legal_facts": [
-            {
-              "fact": "The Constitution (Seventh Amendment) Act, 1956 received the assent of the President on October 19, 1956.",
-              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-            },
-            {
-              "fact": "The Constitution (Seventh Amendment) Act, 1956 came into force on November 1, 1956.",
-              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-            },
-            {
-              "fact": "Section 2(1)(a) of the Constitution (Seventh Amendment) Act, 1956 substituted clause (2) of Article 1 to state: 'The States and the territories thereof shall be as specified in the First Schedule.'",
-              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-            },
-            {
-              "fact": "Section 2(1)(b) of the Constitution (Seventh Amendment) Act, 1956 substituted sub-clause (b) of clause (3) of Article 1 to state: 'the Union territories specified in the First Schedule; and'.",
-              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-            },
-            {
-              "fact": "Section 2(2) substituted the First Schedule to the Constitution as previously amended by the States Reorganisation Act, 1956, and the Bihar and West Bengal (Transfer of Territories) Act, 1956.",
-              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-            }
+            "The Constitution (Seventh Amendment) Act, 1956 amended Article 1 clauses (2) and (3)(b) and replaced the First Schedule, entering into force on November 1, 1956 (assented on October 19, 1956) [https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf].",
+            "The States reorganisation scheme abolished Part A, Part B, and Part C states and classified certain areas as Union territories under Article 1 [https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf].",
+            "The National Capital Region Planning Board Act, 1985 came into force on February 11, 1985 [https://main.sci.gov.in/judgment/judis/15490.pdf]."
           ],
           "historical_facts": [
-            {
-              "fact": "The Constitution (Seventh Amendment) Act, 1956 was published in The Gazette of India Extraordinary (No. 60) on Friday, October 19, 1956.",
-              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-            },
-            {
-              "fact": "The Bill for the Constitution (Seventh Amendment) Act, 1956 was introduced as the Constitution (Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956).",
-              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf"
-            },
-            {
-              "fact": "The States reorganisation scheme abolished Part A, Part B, and Part C States.",
-              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf"
-            }
+            "The Drafting Committee was appointed by a resolution of the Constituent Assembly on August 29, 1947 [https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf].",
+            "Dr. B.R. Ambedkar introduced the Draft Constitution in the Constituent Assembly on November 4, 1948 [https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf].",
+            "On November 17, 1948, Prof. K.T. Shah moved Amendment No. 126 to Draft Article 1(3)(c) to include territories that may agree to join, accede, or merge with the Union [https://production.ruralindiaonline.org/uploads/CAD_Nov_17_18_1948_757424bea2.pdf].",
+            "The Constituent Assembly met on September 18, 1949, under the chairmanship of Dr. Rajendra Prasad [https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf?updated_at=2022-09-15T08%3A46%3A43.164Z]."
           ],
-          "case_law": [],
+          "case_law": [
+            "Chiranjit Lal Chowdhuri v. The Union of India and Others, decided on December 4, 1950 (Citational references: 1951 AIR 41, 1950 SCR 869) [https://main.sci.gov.in/jonew/judis/1227.pdf].",
+            "Rustom Cavasjee Cooper v. Union of India, decided on February 10, 1970 (Citational references: 1970 AIR 564, 1970 SCR (3) 530, 1970 SCC (1) 248) [https://main.sci.gov.in/judgment/judis/1504.pdf].",
+            "M.C. Mehta v. Union of India & Ors., decided on July 8, 1996 (Citational reference: 1996 SCC (4) 750) [https://main.sci.gov.in/judgment/judis/15490.pdf].",
+            "Kesavananda Bharati Sripadagalvaru and Ors v. State of Kerala and Anr, decided on April 24, 1973 by a 13-judge bench (Writ Petition (civil) 135 of 1970) [https://main.sci.gov.in/jonew/judis/29981.pdf]."
+          ],
           "gaps": [
-            {
-              "gap_description": "The complete list of States and Union territories in the First Schedule is truncated in the Gazette excerpt at entry 6 ('Te').",
-              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-            },
-            {
-              "gap_description": "The text of the Statement of Objects and Reasons is truncated at Clause 2.",
-              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf"
-            },
-            {
-              "gap_description": "Source 3 returned a HTTP 403 Forbidden error and provided no substantive text of Article 1.",
-              "source_url": "https://indiankanoon.org/doc/1406924/"
-            },
-            {
-              "gap_description": "Source 4 returned home page navigation text instead of the PDF text of the Constitution of India.",
-              "source_url": "https://www.indiacode.nic.in/bitstream/123456789/16124/1/the_constitution_of_india.pdf"
-            }
+            "The complete active statutory text of Article 1 could not be extracted from Indian Kanoon due to a 403 Forbidden error and bot security block [https://indiankanoon.org/doc/1406924/].",
+            "Several source excerpts for Supreme Court judgments and Constituent Assembly debates are truncated to title headers or initial pages [https://main.sci.gov.in/jonew/judis/1227.pdf, https://production.ruralindiaonline.org/uploads/CAD_Nov_17_18_1948_757424bea2.pdf]."
           ],
-          "contradictions": [
-            {
-              "contradiction_description": "The Statement of Objects and Reasons in Bill No. 29 of 1956 indicates an intended effective date of October 1, 1956, whereas Section 1(2) of the enacted Act specifies the enforcement date as November 1, 1956.",
-              "source_urls": [
-                "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
-                "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-              ]
-            }
-          ],
+          "contradictions": [],
           "useful_context": [
-            {
-              "context": "The Constitution (Seventh Amendment) Act, 1956 included amendments relating to High Courts, High Court Judges, the executive power of the Union and the States, and entries in the legislative lists.",
-              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf"
-            },
-            {
-              "context": "The Act mentions prior statutory modifications to the First Schedule via the States Reorganisation Act, 1956, and the Bihar and West Bengal (Transfer of Territories) Act, 1956.",
-              "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-            }
+            "The Constitution of India comprises 395 Articles, 25 Parts, and 12 Schedules [https://www.constitutionofindia.net/articles/article-1-name-and-territory-of-the-union/].",
+            "Draft articles discussed during Constituent Assembly debates were renumbered when the text was finalized for adoption in November 1949 [https://www.vertarilegal.com/constitution/draft-articles/].",
+            "The third edition of the Constitution of India in Sanskrit (2024) incorporates amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023 [https://www.legislative.gov.in/static/uploads/2025/06/436b1d48c396a16af42ece2e7099997c.pdf]."
           ],
-          "model_used": "gemini-3.5-flash"
+          "model_used": "gemini-3.5-flash-lite"
         },
         {
           "source_findings": [
             {
               "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
-              "source_title": "भारत का संविधान",
+              "source_title": "भारत का संविधान (The Constitution of India)",
               "source_type": "government_primary_candidate",
               "supported_claims": [
-                "The publication is the sixth pocket size edition of the Constitution of India in diglot form.",
-                "The text of the Constitution of India incorporates all amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
-                "The Constitution (One Hundredth Amendment) Act, 2015 contains details of acquired and transferred territories between governments."
+                "The text of the Constitution of India has been brought up-to-date by incorporating amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "The Constitution (One Hundredth Amendment) Act, 2015 contains details of acquired and transferred territories between the Governments of India and Bangladesh."
               ],
               "exact_key_passages": [
-                "This is the sixth pocket size edition of the Constitution of India in the diglot form. In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
-                "The Constitution (One Hundredth Amendment) Act, 2015 containing details of acquired and transferred territories between the Governments of In"
+                "In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023."
               ],
-              "limitations": "The excerpt is truncated at 1,600 out of 1,046,785 characters and cuts off mid-sentence ('Governments of In'). It contains only the preface and does not include the full text of the Constitution articles."
+              "limitations": "Text excerpt is an incomplete preview of a large statutory document."
             },
             {
               "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
               "source_title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS) - VOLUME IX",
               "source_type": "government_primary_candidate",
               "supported_claims": [
-                "The Constituent Assembly of India met on Sunday, 18th September 1949 in the Constitution Hall, New Delhi, at 9:00 AM with Dr. Rajendra Prasad in the Chair.",
-                "Shri K. M. Munshi moved a motion authorizing the President to fix a date in October 1949 for the next Constituent Assembly meeting.",
-                "President Dr. Rajendra Prasad provisionally announced proposing to call the next meeting to begin on 6th October 1949."
+                "The Constituent Assembly met in the Constitution Hall, New Delhi, on Sunday, the 18th September 1949, with Dr. Rajendra Prasad in the chair.",
+                "Shri K.M. Munshi moved a motion authorizing the President to fix a suitable date in October for the next meeting of the Constituent Assembly."
               ],
               "exact_key_passages": [
-                "The Constituent Assembly of India met in the Constitution Hall, New Delhi, at Nine of the Clock, Mr. President (The Honourable Dr. Rajendra Prasad) in the Chair.",
-                "\"That the President may be authorised to fix such a date in October as he considers suitable for the next meeting of the Constituent Assembly.\"",
-                "I may provisionally announce that as at present advised I propose to all the next meeting to begin on 6th October."
+                "Sunday, the 18th September 1949... Shri K. M. Munshi : Mr. President, Sir, may I move..... \"That the President may be authorised to fix such a date in October as he considers suitable for the next meeting of the Constituent Assembly.\""
               ],
-              "limitations": "The excerpt is truncated at 1,600 out of 63,206 characters, ending mid-sentence ('Due notice wi')."
+              "limitations": "Excerpt is a truncated extract from Volume IX of the Constituent Assembly Debates."
             },
             {
               "source_url": "https://dearcolleague.in/constitution/article/1",
               "source_title": "Article 1 of the Constitution of India — Name and territory of the Union | Dear Colleague",
               "source_type": "other_secondary_or_unclassified",
               "supported_claims": [
-                "Article 1(1) provides that 'India, that is Bharat, shall be a Union of States.'",
-                "Article 1(2) provides that 'The States and the territories thereof shall be as specified in the First Schedule.'",
-                "Article 1(3) provides that the territory of India shall comprise (a) territories of States, (b) Union territories specified in the First Schedule, and (c) acquired territories.",
-                "Draft Article 1 was discussed across 4 indexed sittings of the Constituent Assembly: 15 Nov 1948, 17 Nov 1948, 17 Sep 1949, and 18 Sep 1949."
+                "Article 1(1) states that India, that is Bharat, shall be a Union of States.",
+                "Article 1(3) specifies that the territory of India comprises territories of the States, Union territories specified in the First Schedule, and other acquired territories."
               ],
               "exact_key_passages": [
-                "(1) India, that is Bharat, shall be a Union of States.",
-                "[(2) The States and the territories thereof shall be as specified in the First Schedule.]",
-                "(3) The territory of India shall comprise— (a) the territories of the States; [(b) the Union territories specified in the First Schedule; and] (c) such other territories as may be acquired."
+                "(1) India, that is, Bharat, shall be a Union of States.",
+                "(3) The territory of India shall comprise— (a) the territories of the States; (b) the Union territories specified in the First Schedule; and (c) such other territories as may be acquired."
               ],
-              "limitations": "The excerpt is truncated at 1,600 out of 2,491 characters and cuts off mid-word ('instruc') under version history."
+              "limitations": "Secondary compilation website summarizing constitutional text and Assembly sittings."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/jonew/judis/12205.pdf",
+              "source_title": "R.C. Poudyal v. Union of India and Ors.",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "The Supreme Court examined the constitutional validity of provisions under the Representation of People Act, 1950 and 1951 regarding Sikkim Assembly seat reservations.",
+                "The judgment discusses Parliament's powers under Articles 1(3)(c), 2, 3, and 4 regarding the admission of a new State into the Indian Union."
+              ],
+              "exact_key_passages": [
+                "Constitution of India, 1950: Articles 1(3) (c), 2, 3, and 4. Admission of a new State into Indian Union-Power of Parliament to impose terms and conditions."
+              ],
+              "limitations": "Excerpt is the opening page of a 97-page Supreme Court judgment."
+            },
+            {
+              "source_url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/assembleyDebate/pages/Page_1687498154_17.09.1949%20Page%20No%201671-1673.pdf",
+              "source_title": "Constituent Assembly Debates - 17.09.1949",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "On 17 September 1949, Dr. B.R. Ambedkar moved an amendment regarding clauses (1) and (2) of Article 1.",
+                "Maulana Hasrat Mohani objected to the wording 'Union of States' in Article 1."
+              ],
+              "exact_key_passages": [
+                "The Honourable Dr. B. R. Ambedkar : Sir, I propose to move amendment No. 130 and incorporate in it my amendment No. 197 which makes a little verbal change in sub clause (2)... 'That for clauses (1) and (2) of article 1, the following clauses be substituted:— (1) India, that is, Bharat shall be a Union of States.'"
+              ],
+              "limitations": "Excerpt is a scanned extract from official Assembly debates covering specific page numbers."
             }
           ],
           "legal_facts": [
-            {
-              "fact": "Article 1(1) of the Constitution of India provides: 'India, that is Bharat, shall be a Union of States.'",
-              "source_url": "https://dearcolleague.in/constitution/article/1",
-              "classification": "Operative Law"
-            },
-            {
-              "fact": "Article 1(2) of the Constitution of India provides: 'The States and the territories thereof shall be as specified in the First Schedule.'",
-              "source_url": "https://dearcolleague.in/constitution/article/1",
-              "classification": "Operative Law"
-            },
-            {
-              "fact": "Article 1(3) of the Constitution of India provides: 'The territory of India shall comprise— (a) the territories of the States; (b) the Union territories specified in the First Schedule; and (c) such other territories as may be acquired.'",
-              "source_url": "https://dearcolleague.in/constitution/article/1",
-              "classification": "Operative Law"
-            },
-            {
-              "fact": "The text of the Constitution of India in the sixth pocket-size diglot edition is updated to incorporate all amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
-              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
-              "classification": "Current Fact / Publication Record"
-            },
-            {
-              "fact": "The Constitution (One Hundredth Amendment) Act, 2015 contains details regarding acquired and transferred territories between governments.",
-              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
-              "classification": "Operative Law / Enacted Amendment"
-            }
+            "Article 1(1) provides: 'India, that is Bharat, shall be a Union of States.' (https://dearcolleague.in/constitution/article/1)",
+            "Article 1(2) provides that the States and the territories thereof shall be as specified in the First Schedule. (https://dearcolleague.in/constitution/article/1)",
+            "Article 1(3) dictates that the territory of India comprises the territories of the States, the Union territories specified in the First Schedule, and such other territories as may be acquired. (https://dearcolleague.in/constitution/article/1)",
+            "Parliament holds powers under Articles 1(3)(c), 2, 3, and 4 concerning the admission or establishment of new States and imposing terms upon admission. (https://main.sci.gov.in/jonew/judis/12205.pdf)"
           ],
           "historical_facts": [
+            "The Constituent Assembly debated Article 1 across multiple sittings, including 15 November 1948, 17 November 1948, 17 September 1949, and 18 September 1949. (https://dearcolleague.in/constitution/article/1)",
+            "On 17 September 1949, Dr. B.R. Ambedkar formally proposed amendments to clauses (1) and (2) of Draft Article 1. (https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/assembleyDebate/pages/Page_1687498154_17.09.1949%20Page%20No%201671-1673.pdf)",
+            "On 18 September 1949, the Constituent Assembly met in Constitution Hall, New Delhi, where Shri K.M. Munshi moved a procedural motion regarding the October meeting schedule. (https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf)",
+            "The Constitution (One Hundredth Amendment) Act, 2015 details acquired and transferred territories between India and Bangladesh. (https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf)",
+            "The Constitution of India text has been updated up to the Constitution (One Hundred and Sixth Amendment) Act, 2023 in recent statutory editions. (https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf)"
+          ],
+          "case_law": [
             {
-              "fact": "On Sunday, 18th September 1949, the Constituent Assembly of India convened in Constitution Hall, New Delhi, at 9:00 AM under the presidency of Dr. Rajendra Prasad.",
-              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+              "case_name": "R.C. Poudyal v. Union of India and Ors.",
+              "citation": "1993 AIR 1804, 1993 SCR (1) 891",
+              "date_of_judgment": "10/02/1993",
+              "bench": "Venkatachalliah, M.N. (J), Sharma, L.M. (CJ), Verma, Jagdish Saran (J), Reddy, K. Jayachandra (J), Agrawal, S.C. (J)",
+              "holding": "Examined constitutional validity of Representation of People Act provisions and Parliament's powers under Articles 1(3)(c), 2, 3, and 4 regarding the admission of a new State into the Indian Union and the imposition of terms. (https://main.sci.gov.in/jonew/judis/12205.pdf)"
             },
             {
-              "fact": "During the sitting on 18th September 1949, Shri K. M. Munshi moved a motion authorizing the President to fix a date in October 1949 for the next Constituent Assembly meeting.",
-              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+              "case_name": "H.H. Maharajadhiraja Madhav Rao Jiwaji Rao Scindia Bahadur v. Union of India",
+              "citation": "1971 AIR 530, 1971 SCR (3) 9",
+              "date_of_judgment": "15/12/1970",
+              "bench": "Shah, J.C., Hidayatullah, M. (CJ), Sikri, S.M., Shelat, J.M., et al.",
+              "holding": "Addressed scope of Article 366(22) (recognition of Rulers by the President), Article 291 (Privy Purse), Article 362, and Article 363. (https://main.sci.gov.in/judgment/judis/1271.pdf)"
             },
             {
-              "fact": "President Dr. Rajendra Prasad provisionally announced during the 18th September 1949 sitting that he proposed to convene the next meeting of the Assembly on 6th October 1949.",
-              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+              "case_name": "A.K. Gopalan v. The State of Madras",
+              "citation": "1950 AIR 27, 1950 SCR 88",
+              "date_of_judgment": "19/05/1950",
+              "bench": "Kania, Hiralal J. (CJ), Fazal Ali, Saiyid, Sastri, M. Patanjali, et al.",
+              "holding": " Landmark early Supreme Court ruling concerning preventive detention and fundamental rights. (https://main.sci.gov.in/judgment/judis/1251.pdf)"
             },
             {
-              "fact": "Draft Article 1 was debated in clause-by-clause Constituent Assembly sittings on 15 November 1948 (Vol. 7, pp. 398-424), 17 November 1948 (Vol. 7, pp. 425-432), 17 September 1949 (Vol. 9, pp. 1671-1673), and 18 September 1949 (Vol. 9, pp. 1675-1693).",
-              "source_url": "https://dearcolleague.in/constitution/article/1"
+              "case_name": "Maneka Gandhi v. Union of India",
+              "citation": "1978 AIR 597, 1978 SCR (2) 621",
+              "date_of_judgment": "25/01/1978",
+              "bench": "Beg, M. Hameedullah (CJ), Chandrachud, Y.V., Bhagwati, P.N., et al.",
+              "holding": "Expanded the interpretation of personal liberty and procedure established by law under Article 21. (https://main.sci.gov.in/judgment/judis/5154.pdf)"
             }
           ],
-          "case_law": [],
           "gaps": [
-            {
-              "gap_description": "The diglot edition preface excerpt truncates mid-sentence after 'between the Governments of In', leaving the precise full text regarding the Constitution (One Hundredth Amendment) Act, 2015 incomplete.",
-              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
-            },
-            {
-              "gap_description": "The Constituent Assembly debate excerpt for 18th September 1949 cuts off at 'Due notice wi', omitting the remainder of President Dr. Rajendra Prasad's statement and the outcome of the motion.",
-              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
-            },
-            {
-              "gap_description": "The version history section on Dear Colleague cuts off at 'Each enacted change instruc', omitting which specific Amendment Act changed Article 1.",
-              "source_url": "https://dearcolleague.in/constitution/article/1"
-            }
+            "Most provided PDF records contain truncated text excerpts rather than complete judgments or full debate transcripts.",
+            "The arguments raised by members objecting to Article 1 (such as Maulana Hasrat Mohani's full explanation) are cut off in the excerpted Assembly debates. (https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/assembleyDebate/pages/Page_1687498154_17.09.1949%20Page%20No%201671-1673.pdf)"
           ],
-          "contradictions": [],
+          "contradictions": [
+            "No direct factual contradictions are present among the records, though different constitutional editions reflect different amendment milestones (e.g., updates up to the 105th Amendment Act, 2021 vs. the 106th Amendment Act, 2023). (https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf, https://lddashboard.legislative.gov.in/sites/default/files/COI...pdf)"
+          ],
           "useful_context": [
-            {
-              "context": "The official diglot sixth pocket size edition of the Constitution of India was published by the Legislative Department, Ministry of Law and Justice, Government of India, reflecting the text as existing on 10th September, 2026.",
-              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
-            },
-            {
-              "context": "Prior to Shri K. M. Munshi's motion on 18th September 1949, Assembly members Shri Mahavir Tyagi, Shri M. Thirumala Rao, and Shri H. V. Kamath raised queries regarding quorum and the planned date of the October meeting.",
-              "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
-            }
+            "Official pocket-size diglot editions of the Constitution of India are prepared and published by the Legislative Department, Ministry of Law and Justice, Government of India, in multiple languages including English-Hindi and English-Malayalam. (https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf, https://www.legislative.gov.in/static/uploads/2025/08/7af1daa22d65f9d04c00ae9b9aa5a799.pdf)",
+            "Constituent Assembly Debates (Volumes VII and IX) provide official historical records of the drafting, discussion, and voting on Draft Article 1 and associated provisions. (https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf, https://eparlib.nic.in/bitstream/123456789/763009/1/cad_23-11-1948.pdf)"
           ],
-          "model_used": "gemini-3.5-flash"
+          "model_used": "gemini-3.5-flash-lite"
         },
         {
           "source_findings": [
@@ -880,70 +1190,255 @@
               "source_title": "Law & Justice2.pmd",
               "source_type": "government_primary_candidate",
               "supported_claims": [
-                "India Code is a digital repository maintained by the Government of India providing access to Central Laws and State Laws across multiple Indian languages."
+                "India Code website hosts central and state laws and provides multi-language interface options."
               ],
               "exact_key_passages": [
-                "Title: India Code :: Home",
-                "We collect and process your personal information for the following purposes: **Functional, Statistical**",
-                "[Central Laws](https://indiacode.gov.in/collections/69a0c1fb-7b22-4481-b16a-1dc59b5d02e6?spc.sf=dc.date.issued&spc.sd=DESC)"
+                "We collect and process your personal information for the following purposes: Functional, Statistical"
               ],
-              "limitations": "The excerpt contains web portal landing page text, cookie notices, and navigation links only; it does not contain substantive constitutional provisions or Article 1 text."
+              "limitations": "The excerpt contains website interface landing metadata rather than full textual provisions of the Constitution of India."
             },
             {
               "source_url": "https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf",
               "source_title": "",
               "source_type": "government_primary_candidate",
               "supported_claims": [
-                "The first edition of the Constitution of India in the Sindhi language was prepared by the National Translation Mission (NTM), Central Institute of Indian Languages (CIIL), Mysuru, on behalf of the Official Languages Wing of the Legislative Department, Ministry of Law and Justice.",
-                "The edition brings the constitutional text up to date incorporating all amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
-                "Appendix I contains the Constitution (One Hundredth Amendment) Act, 2015.",
-                "Appendix II and Appendix III contain the Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under article 370(3) of the Constitution, respectively."
+                "First edition of the Constitution of India in the Sindhi language was prepared by National Translation Mission (NTM), CIIL, Mysuru on behalf of Official Languages Wing, Legislative Department, Ministry of Law and Justice.",
+                "Incorporates amendments up to Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "Contains 100th Amendment Act 2015 in Appendix I, J&K Application Order 2019 in Appendix II, and Article 370(3) declaration in Appendix III."
               ],
               "exact_key_passages": [
-                "It is with great pride that we present the first edition of the Constitution of India in the Sindhi language. This edition has been prepared by the National Translation Mission (NTM), Central Institute of Indian Languages (CIIL), Mysuru on behalf of the Official Languages Wing of the Legislative Department, Ministry of Law and Justice.",
-                "In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
-                "The Constitution (One Hundred Amendment) Act, 2015 has been provided in Appendix I. The Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under article 370(3) of the Constitution have been provided respectively in Appendix II and Appendix III for reference."
+                "It is with great pride that we present the first edition of the Constitution of India in the Sindhi language.",
+                "text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023."
               ],
-              "limitations": "Excerpt is limited to the Preface of the Sindhi edition (As on April, 2026); the main constitutional text, including Article 1, is not contained in the provided excerpt."
+              "limitations": "Excerpt contains only the Preface portion of the Sindhi edition."
             },
             {
               "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf",
               "source_title": "[1 मई, 2026",
               "source_type": "government_primary_candidate",
               "supported_claims": [
-                "The publication is the sixth pocket size edition of the Constitution of India in diglot form, brought up to date as of 1st May, 2026 by the Legislative Department, Ministry of Law and Justice, Government of India.",
-                "The edition incorporates amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
-                "The Constitution (One Hundredth Amendment) Act, 2015 details acquired and transferred territories between India and Bangladesh and is provided in Appendix I.",
-                "Appendix II and Appendix III contain the Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under article 370(3) of the Constitution, respectively.",
-                "The preface was issued in New Delhi on 1st May, 2026 by Dr. Rajiv Mani, Secretary to the Government of India."
+                "Sixth pocket size diglot edition of the Constitution of India updated up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+                "Signed by Dr. Rajiv Mani, Secretary to the Government of India, dated 1st May, 2026.",
+                "Includes Appendix I (100th Amendment Act 2015), Appendix II (J&K Order 2019), and Appendix III (Article 370(3) declaration)."
               ],
               "exact_key_passages": [
-                "This is the sixth pocket size edition of the Constitution of India in the diglot form. In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
-                "The Constitution (One Hundredth Amendment) Act, 2015 containing details of acquired and transferred territories between the Governments of India and Bangladesh has been provided in Appendix I.",
-                "The Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under article 370(3) of the Constitution have been provided respectively in Appendix II and Appendix III for reference.",
-                "New Delhi; 1st May, 2026 Dr. Rajiv Mani, Secretary to the Government of India."
+                "This is the sixth pocket size edition of the Constitution of India in the diglot form.",
+                "incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023."
               ],
-              "limitations": "Excerpt contains only the Preface of the sixth pocket size diglot edition (As on 1st May, 2026); the actual text of Article 1 and subsequent constitutional sections are not included."
+              "limitations": "Excerpt is limited to Preface and preliminary list header."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/judgment/judis/1174.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Sri Sankari Prasad Singh Deo v. Union of India judgment delivered on 05/10/1951.",
+                "Constitution (First Amendment) Act, 1951 (inserting Arts 31A and 31B) held valid.",
+                "Provisional Parliament held competent to exercise amending power under Article 368."
+              ],
+              "exact_key_passages": [
+                "The Constitution (First Amendment) Act, 1951, which has inserted, inter alia, Arts. 31A and 3lB in the Constitution of India is not ultra vires or unconstitutional.",
+                "The provisional Parliament is competent to exercise the power of amending the Constitution under Art. 368."
+              ],
+              "limitations": "Excerpt limited to cover page and headnote."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/judgment/judis/11570.pdf",
+              "source_title": "1994.02.SCR.644",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "S.R. Bommai v. Union of India judgment delivered on March 11, 1994 by 9-judge bench.",
+                "Article 356 (President's Rule) subjective satisfaction must be based on objective material.",
+                "State Government ideology must be consistent with Constitution; federal structure and essential features must be respected."
+              ],
+              "exact_key_passages": [
+                "Satisfaction must be based on Objective material",
+                "Disregard by any State of the basic values and essential features of the Constitution—Regard to federal structure and Centre—State relation—Need for"
+              ],
+              "limitations": "Truncated at headnote/table of contents."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/jonew/judis/3130.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Sajjan Singh v. State of Rajasthan judgment delivered on 30/10/1964 by 5-judge bench.",
+                "Examined validity of Constitution (Seventeenth Amendment) Act, 1964 and protection of agrarian reform laws under Arts 31A and 31B."
+              ],
+              "exact_key_passages": [
+                "Constitution (Seventeenth Amendment) Act, 1964-Validity of.",
+                "In order to save the validity of those Acts as well as of other Acts which were likely to be struck down, Parliament enacted the Con"
+              ],
+              "limitations": "Excerpt cuts off mid-sentence in headnote."
+            },
+            {
+              "source_url": "https://www.legislative.gov.in/constitution-of-india-1950",
+              "source_title": "",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "Legislative Department website provides access to the Constitution in multiple official languages."
+              ],
+              "exact_key_passages": [
+                "Powered by Bhashini Logo",
+                "Government of India Ministry of Law & Justice Legislative Department"
+              ],
+              "limitations": "Landing webpage content without substantive constitutional body text."
+            },
+            {
+              "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/891d8e1b35489ba43892ae03b0c85853.pdf",
+              "source_title": "",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "Third edition of Constitution of India in Assamese language prepared by NTM, CIIL Mysuru for Legislative Department.",
+                "Updated up to Constitution (106th Amendment) Act, 2023."
+              ],
+              "exact_key_passages": [
+                "we present the third edition of the Constitution of India in the Assamese language.",
+                "text of the Constitution of India has been brought up-to date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023."
+              ],
+              "limitations": "Excerpt limited to Preface section."
+            },
+            {
+              "source_url": "https://lddashboard.legislative.gov.in/constitution-of-india",
+              "source_title": "Constitution of India",
+              "source_type": "government_primary_candidate",
+              "supported_claims": [
+                "Legislative Department dashboard offers downloadable PDF versions of the Constitution in English, Hindi, Urdu, Marathi, Tamil, Malayalam, and regional languages.",
+                "Official disclaimer notes continuous efforts to update amendments while directing users to authoritative text for confirmation."
+              ],
+              "exact_key_passages": [
+                "Constitution of India - in Diglot Edition (English-Marathi)",
+                "Though efforts have been made to provide complete and updated edition... user may refer the authoritative text of the Constitution of India."
+              ],
+              "limitations": "Dashboard list excerpt only."
+            },
+            {
+              "source_url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/Debates/15111948.pdf",
+              "source_title": "NN-7-17.PM6",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Constituent Assembly Debates Volume VII covers sittings from 4 November 1948 to 8 January 1949.",
+                "Sitting on Monday, 15 November 1948 chaired by Dr. Rajendra Prasad (President) and Dr. H.C. Mookerjee (Vice-President)."
+              ],
+              "exact_key_passages": [
+                "Volume VII 4-11-1948 to 8-1-1949",
+                "Monday, 15th November, 1948 CONSTITUENT ASSEMBLY OF INDIA"
+              ],
+              "limitations": "Excerpt contains table of contents and officer listings."
+            },
+            {
+              "source_url": "https://indica.akshara.ink/sansad/constituent_assembly_draft_1946_1950/1948/elib%3A89fff100-9821-4f1b-92ab-2651d01a38d3%3Ac691fc22-b125-442f-9865-0fbce3f8a829",
+              "source_title": "Constituent Assembly Debates — 15 Nov 1948 (Pages 1–25) — Sansad · OpenIndica",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [
+                "Digital record indexing 31 pages of Constituent Assembly proceedings dated 1948-11-15."
+              ],
+              "exact_key_passages": [
+                "Constituent Assembly Debates — 15 Nov 1948",
+                "Date 1948-11-15 Language English Extent 31 pages"
+              ],
+              "limitations": "Metadata header only."
+            },
+            {
+              "source_url": "https://ruralindiaonline.org/library/resource/constituent-assembly-of-india-debates-proceedings-volume-vii---november-15-and-17-1948",
+              "source_title": "Article 1 in the Constituent Assembly of India Debates (Proceedings); Volume VII – November 15 and 17, 1948 - PARI",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [
+                "Resource documenting Article 1 proceedings in Constituent Assembly Volume VII on November 15 and 17, 1948."
+              ],
+              "exact_key_passages": [
+                "Article 1 in the Constituent Assembly of India Debates (Proceedings); Volume VII – November 15 and 17, 1948"
+              ],
+              "limitations": "Library record header page."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/supremecourt/2016/29357/29357_2016_1_1501_44512_Judgement_11-May-2023.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Government of NCT of Delhi v. Union of India Supreme Court judgment dated 11 May 2023 (Civil Appeal No 2357 of 2017) by CJI Dr. D.Y. Chandrachud.",
+                "Interprets Article 239AA, legislative/executive powers of NCTD, UT classification, federalism ('The Constitution is not Unitary'), and 'triple chain of accountability'."
+              ],
+              "exact_key_passages": [
+                "Interpretation of Article 239AA: The 2018 Constitution Bench judgment",
+                "The Constitution is not Unitary",
+                "Triple chain of accountability: Civil Servants in a Cabinet Form of Government"
+              ],
+              "limitations": "Excerpt limited to Table of Contents."
+            },
+            {
+              "source_url": "https://main.sci.gov.in/supremecourt/2019/28817/28817_2019_2_1501_19350_Judgement_10-Jan-2020.pdf",
+              "source_title": "",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Anuradha Bhasin v. Union of India / Ghulam Nabi Azad v. Union of India Supreme Court judgment dated 10 Jan 2020 by N.V. Ramana, J.",
+                "Addresses fundamental rights under Part III, internet shutdowns, Section 144 CrPC restrictions, and freedom of the press."
+              ],
+              "exact_key_passages": [
+                "WRIT PETITION (CIVIL) NO. 1031 OF 2019 ANURADHA BHASIN VERSUS UNION OF INDIA AND ORS.",
+                "Fundamental Rights under Part III and restrictions thereof",
+                "Internet Shutdown"
+              ],
+              "limitations": "Excerpt limited to introductory pages and table of contents."
+            },
+            {
+              "source_url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/New-constituent_assembly_debates.html",
+              "source_title": "Constituent Assembly Debates",
+              "source_type": "judicial_primary_candidate",
+              "supported_claims": [
+                "Constituent Assembly met first on 9 Dec 1946; took 2 years, 11 months, 17 days over 11 sessions (165 days total, 114 days on Draft Constitution).",
+                "Constitution adopted on Nov 26, 1949; signed by 284 members on Jan 24, 1950; came into force on Jan 26, 1950.",
+                "Article 1 (Draft Clause 1) debated on 15 Nov 1948, 17 Nov 1948, 17 Sep 1949, and 18 Sep 1949 (Volumes 7 & 9)."
+              ],
+              "exact_key_passages": [
+                "The Constituent Assembly took almost three years (two years, eleven months and seventeen days to be precise) to complete its historic task",
+                "Article 1 | 1 | Name and Territory of The Union | 15 Nov, 1948 17 Nov, 1948 17 Sep, 1949 18 Sep, 1949 | 7 7 9 9 | 398-424 425-432 1671-1673 1675-1693"
+              ],
+              "limitations": "Excerpt provides Ready Reckoner index summary."
+            },
+            {
+              "source_url": "https://production.ruralindiaonline.org/uploads/CAD_Nov_15_17_1948_3af59be6e5.pdf",
+              "source_title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS)- VOLUME VII",
+              "source_type": "other_secondary_or_unclassified",
+              "supported_claims": [
+                "On Monday, 15 November 1948, Vice-President Dr. H.C. Mookerjee presided.",
+                "Shri P.S. Nataraja Pillai (Travancore) took pledge and signed register.",
+                "Maulana Hasrat Mohani moved to postpone clause-by-clause consideration until Preamble phraseology ('Sovereign Independent Republic', 'Sovereign Democratic Republic', or 'Sovereign Democratic State') was decided."
+              ],
+              "exact_key_passages": [
+                "Monday, the 15th November ,1948... Mr. Vice-President (Dr. H. C. Mookerjee) in the Chair.",
+                "That the consideration of the Draft Constitution clause by clause be postponed till after it has been finally decided which of the following three sets of words are to be incorporated in the Preamble... Sovereign Independent Republic, Sovereign Democratic Republic, Sovereign Democratic State."
+              ],
+              "limitations": "Excerpt captures opening statements of 15 Nov 1948 sitting."
             }
           ],
           "legal_facts": [
-            "As of official government editions updated to 2026, the text of the Constitution of India incorporates amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023 (Source: https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf and https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf).",
-            "The Constitution (One Hundredth Amendment) Act, 2015 contains details of acquired and transferred territories between the Governments of India and Bangladesh and is included in Appendix I of official editions (Source: https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf).",
-            "The Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under Article 370(3) of the Constitution are published in Appendix II and Appendix III respectively in official editions (Source: https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf and https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf)."
+            "Official editions of the Constitution of India published by the Legislative Department incorporate all constitutional amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023 (https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf, https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf, https://www.legislative.gov.in/static/uploads/2025/07/891d8e1b35489ba43892ae03b0c85853.pdf).",
+            "Appendix I of modern official editions provides the Constitution (One Hundredth Amendment) Act, 2015 regarding acquired and transferred territories between India and Bangladesh (https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf).",
+            "Appendix II and Appendix III of official editions provide the Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under Article 370(3) respectively (https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf)."
           ],
           "historical_facts": [
-            "The first edition of the Constitution of India in the Sindhi language was produced by the National Translation Mission (NTM), Central Institute of Indian Languages (CIIL), Mysuru on behalf of the Official Languages Wing of the Legislative Department, Ministry of Law and Justice (Source: https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf).",
-            "The sixth pocket size edition of the Constitution of India in diglot form was published with a preface signed by Dr. Rajiv Mani, Secretary to the Government of India, dated 1st May, 2026 (Source: https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf)."
+            "The Constituent Assembly met for the first time on 9 December 1946 in the Constitution Hall (now Central Hall of Parliament House) and worked for 2 years, 11 months, and 17 days over 11 sessions covering 165 days (114 days on Draft Constitution) (https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/New-constituent_assembly_debates.html).",
+            "The Constitution of India was adopted on 26 November 1949, signed by 284 members on 24 January 1950, and came into force on 26 January 1950 (https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/New-constituent_assembly_debates.html).",
+            "Draft Clause 1 / Article 1 ('Name and Territory of The Union') was debated in the Constituent Assembly on 15 Nov 1948, 17 Nov 1948, 17 Sep 1949, and 18 Sep 1949 (https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/New-constituent_assembly_debates.html).",
+            "On 15 November 1948, Maulana Hasrat Mohani raised a motion to postpone clause-by-clause consideration until the Preamble terminology ('Sovereign Independent Republic', 'Sovereign Democratic Republic', or 'Sovereign Democratic State') was settled (https://production.ruralindiaonline.org/uploads/CAD_Nov_15_17_1948_3af59be6e5.pdf).",
+            "The first edition of the Constitution of India in the Sindhi language was prepared by NTM, CIIL Mysuru for the Legislative Department (https://www.legislative.gov.in/static/uploads/2026/05/a22c049f9989a68ad264185dae78601f.pdf)."
           ],
-          "case_law": [],
+          "case_law": [
+            "Sri Sankari Prasad Singh Deo v. Union of India and State of Bihar (1951 AIR 458 / 1952 SCR 89, judgment 05/10/1951): Supreme Court held Constitution (First Amendment) Act, 1951 (inserting Arts 31A & 31B) constitutional and ruled Provisional Parliament competent under Art. 368 (https://main.sci.gov.in/judgment/judis/1174.pdf).",
+            "Sajjan Singh v. State of Rajasthan (1965 AIR 845 / 1965 SCR (1) 933, judgment 30/10/1964): 5-judge bench evaluated validity of Constitution (Seventeenth Amendment) Act, 1964 and protection of agrarian reform legislation under Arts 31A and 31B (https://main.sci.gov.in/jonew/judis/3130.pdf).",
+            "S.R. Bommai v. Union of India (1994.02.SCR.644, judgment 11/03/1994): 9-judge bench ruled that President's satisfaction under Art 356 must be based on objective material and subject to constitutional basic values, federalism, and Centre-State relations (https://main.sci.gov.in/judgment/judis/11570.pdf).",
+            "Government of NCT of Delhi v. Union of India (Civil Appeal No 2357 of 2017, judgment 11/05/2023): Supreme Court held that the Constitution is not unitary, interpreted Article 239AA legislative/executive powers for NCTD, and established 'triple chain of accountability' for civil servants in cabinet government (https://main.sci.gov.in/supremecourt/2016/29357/29357_2016_1_1501_44512_Judgement_11-May-2023.pdf).",
+            "Anuradha Bhasin v. Union of India / Ghulam Nabi Azad v. Union of India (Writ Petition (Civil) No. 1031 of 2019, judgment 10/01/2020): Addressed Part III fundamental rights restrictions regarding internet shutdowns, Section 144 CrPC orders, and freedom of the press (https://main.sci.gov.in/supremecourt/2019/28817/28817_2019_2_1501_19350_Judgement_10-Jan-2020.pdf)."
+          ],
           "gaps": [
-            "None of the excerpts in batch 3/3 contain the verbatim text of Article 1 of the Constitution of India.",
-            "The specific boundary schedules, territorial details, and text of the Constitution (One Hundredth Amendment) Act, 2015 are omitted from the prefaces.",
-            "The text of the Constitution (Application to Jammu and Kashmir) Order, 2019 and the declaration under Article 370(3) are referenced as Appendix II and III but omitted from the excerpts."
+            "None of the provided batch 3 excerpts contain the complete verbatim operative text of Article 1 of the Constitution of India itself (https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf, https://www.legislative.gov.in/constitution-of-india-1950).",
+            "Judicial decision excerpts (Sankari Prasad, Sajjan Singh, Bommai, NCT Delhi, Anuradha Bhasin) consist of headnotes or tables of contents, omitting full analytical sub-reasoning."
           ],
           "contradictions": [],
           "useful_context": [
-            "Official publications of the Constitution of India updated to 2026 consistently appended the 100th Amendment Act (India-Bangladesh land boundary agreement) as Appendix I, and the 2019 Jammu and Kashmir orders as Appendices II and III, providing relevant reference points for constitutional territorial research under Article 1."
+            "Official publication disclaimer notes that while all effort is taken to update amendments, users should consult authoritative texts to resolve potential errors (https://lddashboard.legislative.gov.in/constitution-of-india).",
+            "Constituent Assembly member Maulana Hasrat Mohani explicitly opposed debating clauses before resolving foundational Preamble phraseology (https://production.ruralindiaonline.org/uploads/CAD_Nov_15_17_1948_3af59be6e5.pdf)."
           ],
           "model_used": "gemini-3.5-flash"
         }
@@ -953,100 +1448,121 @@
     "legal_review": {
       "verified_claims": [
         {
-          "claim": "The Constitution (Seventh Amendment) Act, 1956 received Presidential assent on October 19, 1956, and came into force on November 1, 1956, amending Article 1(2) and Article 1(3)(b) of the Constitution of India.",
+          "claim": "The Constitution (Seventh Amendment) Act, 1956 received the assent of the President on October 19, 1956, came into force on November 1, 1956, and amended Article 1 clauses (2) and (3)(b) while substituting the First Schedule.",
           "source_url": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf",
-          "exact_support": "The following Act of Parliament received the assent of the President on the 19th October, 1956... It shall come into force on the 1st day of November, 1956... '(2) The States and the territories thereof shall be as specified in the First Schedule.' ; and '(b) the Union territories specified in the First Schedule; and'.",
-          "source_type": "primary_government"
+          "exact_support": "THE CONSTITUTION (SEVENTH AMENDMENT) ACT, 1956 [19th October, 1956] ... 1. (1) This Act may be called the Constitution (Seventh Amend ment) Act, 1956. (2) It shall come into force on the 1st day of November, 1956.",
+          "source_type": "government_primary"
         },
         {
-          "claim": "The Constitution (Seventh Amendment) Act, 1956 originated as the Constitution (Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956) and restructured Indian territory by abolishing Part A, Part B, and Part C States and introducing Union territories.",
+          "claim": "The States reorganisation scheme under the Seventh Amendment abolished the three categories of States (Part A, Part B, and Part C States) and classified specific areas as Union territories, necessitating amendments to Article 1.",
           "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
-          "exact_support": "Statement of Objects and Reasons appended to the Constitution Ninth Amendment) Bill, 1956 (Bill No. 29 of 1956) which was enacted as THE CONSTITUTION (Seventh Amendment) Act, 1956... The reorganisation scheme involves not only the establishment of new States and alterations in the area and boundaries of the existing States, but also the abolition of the three categories of States (Part A, Part B and Part C States) and the classification of certain areas as Union territories.",
-          "source_type": "primary_government"
+          "exact_support": "Clause 2.-The reorganisation scheme involves not only the establishment of new States and alterations in the area and boundaries of the existing States, but also the abolition of the three categories of States (Part A, Part B and Part C States) and the classification of certain areas as Union territories. Article 1 has to be suitably amended for this purpose...",
+          "source_type": "government_primary"
         },
         {
-          "claim": "The Constituent Assembly of India debated Draft Article 1 across sittings including September 18, 1949, in Constitution Hall, New Delhi, presided over by Dr. Rajendra Prasad.",
-          "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
-          "exact_support": "The Constituent Assembly of India met in the Constitution Hall, New Delhi, at Nine of the Clock, Mr. President (The Honourable Dr. Rajendra Prasad) in the Chair.",
-          "source_type": "primary_government"
+          "claim": "On September 17, 1949, Dr. B.R. Ambedkar proposed an amendment to substituted clauses (1) and (2) of Draft Article 1 to read: '(1) India, that is, Bharat shall be a Union of States.'",
+          "source_url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/assembleyDebate/pages/Page_1687498154_17.09.1949%20Page%20No%201671-1673.pdf",
+          "exact_support": "The Honourable Dr. B. R. Ambedkar : Sir, I propose to move amendment No. 130 and incorporate in it my amendment No. 197 which makes a little verbal change in sub clause (2)... 'That for clauses (1) and (2) of article 1, the following clauses be substituted:— (1) India, that is, Bharat shall be a Union of States.'",
+          "source_type": "judicial_primary"
         },
         {
-          "claim": "Article 1 of the Constitution of India defines the Union and its territory: (1) India, that is Bharat, shall be a Union of States; (2) The States and the territories thereof shall be as specified in the First Schedule; (3) The territory of India shall comprise (a) the territories of the States, (b) the Union territories specified in the First Schedule, and (c) such other territories as may be acquired.",
-          "source_url": "https://dearcolleague.in/constitution/article/1",
-          "exact_support": "(1) India, that is Bharat, shall be a Union of States. [(2) The States and the territories thereof shall be as specified in the First Schedule.] (3) The territory of India shall comprise— (a) the territories of the States; [(b) the Union territories specified in the First Schedule; and] (c) such other territories as may be acquired.",
-          "source_type": "secondary_legal_portal"
+          "claim": "On November 17, 1948, during Constituent Assembly Volume VII proceedings, Prof. K.T. Shah moved Amendment No. 126 to add 'or as may agree to join or accede to or merge with the Union' to sub-clause (c) of clause (3) of Draft Article 1.",
+          "source_url": "https://production.ruralindiaonline.org/uploads/CAD_Nov_17_18_1948_757424bea2.pdf",
+          "exact_support": "Prof. K. T. Shah... 'That at the end of sub-clause (c) of clause (3) of article 1, the following be added: \"or as may agree to join or accede to or merge with the Union\".'",
+          "source_type": "other_secondary"
         },
         {
-          "claim": "Official diglot editions of the Constitution published by the Legislative Department incorporate amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023, and list the Constitution (One Hundredth Amendment) Act, 2015 regarding India-Bangladesh land boundary exchange in Appendix I.",
-          "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/88cca69e868e50b217f855be2fb8bdba.pdf",
-          "exact_support": "In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023. The Constitution (One Hundredth Amendment) Act, 2015 containing details of acquired and transferred territories between the Governments of India and Bangladesh has been provided in Appendix I.",
-          "source_type": "primary_government"
+          "claim": "On November 15, 1948, Maulana Hasrat Mohani moved to postpone clause-by-clause consideration of the Draft Constitution until the phraseology of the Preamble was finalized.",
+          "source_url": "https://production.ruralindiaonline.org/uploads/CAD_Nov_15_17_1948_3af59be6e5.pdf",
+          "exact_support": "That the consideration of the Draft Constitution clause by clause be postponed till after it has been finally decided which of the following three sets of words are to be incorporated in the Preamble... Sovereign Independent Republic, Sovereign Democratic Republic, Sovereign Democratic State.",
+          "source_type": "other_secondary"
+        },
+        {
+          "claim": "In R.C. Poudyal v. Union of India (1993), the Supreme Court examined Parliamentary authority under Articles 1(3)(c), 2, 3, and 4 concerning the admission of a new State into the Indian Union.",
+          "source_url": "https://main.sci.gov.in/jonew/judis/12205.pdf",
+          "exact_support": "Constitution of India, 1950: Articles 1(3) (c), 2, 3, and 4. Admission of a new State into Indian Union-Power of Parliament to impose terms and conditions.",
+          "source_type": "judicial_primary"
+        },
+        {
+          "claim": "In Government of NCT of Delhi v. Union of India (2023), the Supreme Court affirmed that the Constitution is not unitary, interpreting Article 239AA and governance frameworks for Union territories under Article 1.",
+          "source_url": "https://main.sci.gov.in/supremecourt/2016/29357/29357_2016_1_1501_44512_Judgement_11-May-2023.pdf",
+          "exact_support": "Interpretation of Article 239AA: The 2018 Constitution Bench judgment ... The Constitution is not Unitary ... Triple chain of accountability: Civil Servants in a Cabinet Form of Government",
+          "source_type": "judicial_primary"
+        },
+        {
+          "claim": "Official digital editions of the Constitution of India issued by the Legislative Department incorporate amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+          "source_url": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf",
+          "exact_support": "In this edition, the text of the Constitution of India has been brought up-to-date by incorporating therein all the amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023.",
+          "source_type": "government_primary"
         }
       ],
       "gaps": [
-        {
-          "gap_description": "Absence of official primary Gazette text of the original unamended 1950 Article 1 text (which defined Part A, Part B, and Part C States under clauses 2 and 3).",
-          "source_needed": "Official 1950 Constitution of India publication or 1950 Gazette notification from the Legislative Department."
-        },
-        {
-          "gap_description": "Absence of primary Supreme Court of India judgments interpreting Article 1, specifically regarding territorial acquisition and cession under Article 1(3)(c) (e.g., In re Berubari Union, AIR 1960 SC 845).",
-          "source_needed": "Original Supreme Court judgment text from Supreme Court Reports (SCR) or official judicial repository."
-        },
-        {
-          "gap_description": "Full verbatim Constituent Assembly Debate transcripts for earlier sittings on Draft Article 1 (15 November 1948, 17 November 1948, 17 September 1949).",
-          "source_needed": "Official Parliament Digital Library (eparllib.nic.in) Volume VII and Volume IX transcripts."
-        }
+        "Missing primary official text of the Supreme Court judgment/advisory opinion In re Berubari Union (1960) [AIR 1960 SC 845 / (1960) 3 SCR 250] interpreting Article 1(3)(c) regarding cession of territory.",
+        "Missing complete verbatim transcript for the Constituent Assembly sitting on 18 September 1949 covering the final adoption vote on Draft Article 1."
       ],
-      "contradictions": [
-        {
-          "contradiction_description": "The Statement of Objects and Reasons in Bill No. 29 of 1956 proposed an effective target date of October 1, 1956, whereas Section 1(2) of the enacted Constitution (Seventh Amendment) Act, 1956 appointed November 1, 1956 as the date of commencement.",
-          "source_urls": [
-            "https://www.legislative.gov.in/static/uploads/2025/07/7f6bac8249d681944c3218b11ef4d62a.pdf",
-            "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
-          ]
-        }
-      ],
+      "contradictions": [],
       "amendment_findings": [
         {
-          "amendment_act": "Constitution (Seventh Amendment) Act, 1956",
-          "assent_date": "1956-10-19",
-          "commencement_date": "1956-11-01",
-          "effect_on_article_1": "Directly substituted Article 1(2) and Article 1(3)(b), replacing references to Part A, Part B, and Part C States with 'The States and the territories thereof shall be as specified in the First Schedule' and 'the Union territories specified in the First Schedule'.",
-          "is_direct_article_amendment": true
+          "amendment_act": "The Constitution (Seventh Amendment) Act, 1956",
+          "date_of_assent": "19th October 1956",
+          "date_of_commencement": "1st November 1956",
+          "effect_on_article_1": "Amended clause (2) to state that States and their territories shall be as specified in the First Schedule; amended clause (3)(b) to substitute Union territories specified in the First Schedule for Part C States; abolished Part A, Part B, and Part C State classifications.",
+          "primary_source": "https://egazette.gov.in/WriteReadData/1956/E-2176-1956-0060-99251.pdf"
         },
         {
-          "amendment_act": "Constitution (One Hundredth Amendment) Act, 2015",
-          "assent_date": "2015-05-28",
-          "commencement_date": "2015-07-31",
-          "effect_on_article_1": "Amended the First Schedule to give effect to the acquiring and transferring of territories between India and Bangladesh pursuant to the 1974 Land Boundary Agreement; did not alter the operative text of Article 1 itself.",
-          "is_direct_article_amendment": false
+          "amendment_act": "Subsequent First Schedule Amendments (e.g., 100th Amendment Act, 2015)",
+          "date_of_assent": "28th May 2015",
+          "date_of_commencement": "31st July 2015",
+          "effect_on_article_1": "Altered the territorial boundaries listed in the First Schedule referenced by Article 1(2) and Article 1(3)(b) without altering the text of Article 1 itself.",
+          "primary_source": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
         }
       ],
-      "case_law_findings": [],
+      "case_law_findings": [
+        {
+          "case_name": "R.C. Poudyal v. Union of India and Ors.",
+          "citation": "1993 AIR 1804 / 1993 SCR (1) 891",
+          "date_of_judgment": "10/02/1993",
+          "legal_relevance_to_article_1": "Analyzed Parliamentary powers under Articles 1(3)(c), 2, 3, and 4 regarding the admission of acquired territories/new States into the Union and the terms imposed upon such admission.",
+          "primary_source": "https://main.sci.gov.in/jonew/judis/12205.pdf"
+        },
+        {
+          "case_name": "Government of NCT of Delhi v. Union of India",
+          "citation": "Civil Appeal No. 2357 of 2017 / (2023) 12 SCC 1",
+          "date_of_judgment": "11/05/2023",
+          "legal_relevance_to_article_1": "Interpreted the constitutional status of Union territories under Article 1(3)(b) and Article 239AA, establishing that India's constitutional framework is non-unitary and adheres to federal principles.",
+          "primary_source": "https://main.sci.gov.in/supremecourt/2016/29357/29357_2016_1_1501_44512_Judgement_11-May-2023.pdf"
+        },
+        {
+          "case_name": "S.R. Bommai v. Union of India",
+          "citation": "1994 AIR 1918 / 1994 SCR (2) 644",
+          "date_of_judgment": "11/03/1994",
+          "legal_relevance_to_article_1": "Established federalism as a basic feature of the Indian Constitution, governing the relationship between the Union and the States listed under Article 1.",
+          "primary_source": "https://main.sci.gov.in/judgment/judis/11570.pdf"
+        }
+      ],
       "followup_exa_queries": [
-        "\"In re Berubari Union\" \"Article 1\" \"1960\" site:main.sci.gov.in",
-        "\"Article 1\" \"Part A\" \"Part B\" \"Part C\" \"1950\" \"Constitution of India\" site:legislative.gov.in",
-        "\"Draft Article 1\" \"India, that is Bharat\" \"15th November 1948\" site:eparllib.nic.in"
+        "\"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in",
+        "\"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in"
       ],
       "recommended_websites": [
         {
           "domain": "main.sci.gov.in",
-          "rationale": "Official website of the Supreme Court of India hosting primary binding judgment texts interpreting Article 1.",
-          "gap": "Missing primary judicial rulings on Article 1(3)(c) territory acquisition and cession.",
-          "suggested_query": "\"In re Berubari Union\" site:main.sci.gov.in"
+          "rationale": "Official Supreme Court repository holding original full-text judgments and Presidential advisory opinions.",
+          "gap": "Missing original full text of Presidential Reference advisory opinion In re Berubari Union (1960).",
+          "suggested_query": "\"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in"
         },
         {
-          "domain": "eparllib.nic.in",
-          "rationale": "Parliament of India Digital Library holding official Constituent Assembly debate volumes.",
-          "gap": "Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949.",
-          "suggested_query": "\"Draft Article 1\" \"Union of States\" site:eparllib.nic.in"
+          "domain": "eparlib.nic.in",
+          "rationale": "Parliament of India Digital Library hosting complete transcripts of Constituent Assembly debates.",
+          "gap": "Missing full official transcript for 18 September 1949 Constituent Assembly vote on Draft Article 1.",
+          "suggested_query": "\"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in"
         }
       ],
       "research_complete": false,
       "model_used": "gemini-3.5-flash",
       "website_queries_generated": [
-        "site:main.sci.gov.in \"In re Berubari Union\" site:main.sci.gov.in Missing primary judicial rulings on Article 1(3)(c) territory acquisition and cession.",
-        "site:eparllib.nic.in \"Draft Article 1\" \"Union of States\" site:eparllib.nic.in Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949."
+        "site:main.sci.gov.in \"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in Missing original full text of Presidential Reference advisory opinion In re Berubari Union (1960).",
+        "site:eparlib.nic.in \"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in Missing full official transcript for 18 September 1949 Constituent Assembly vote on Draft Article 1."
       ]
     }
   }

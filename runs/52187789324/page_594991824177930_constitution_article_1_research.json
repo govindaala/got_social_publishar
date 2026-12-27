@@ -620,6 +620,15 @@
       "source_type": "other_secondary_or_unclassified",
       "browser_text": "",
       "browser_status": "blocked_unsafe_url"
+    },
+    {
+      "title": "1976.02.SCR.347",
+      "url": "https://main.sci.gov.in/judgment/judis/21398.pdf",
+      "published_date": null,
+      "text": "347\nSMT. INDIRA NEHRU GANDHI\n\nv.\nSHRI RAJ NARAIN\n(and Vice Versa)\n\n/ November 7, 1975\n(With Review Application dated December 19,.- 1975)\n\n[A. N. Ray, C.J., H. R, KHANNA, K. K. MATHEW, M. H. Bro AND\nY. V. CHanpracuup, JJ.]\n\nConstitution of India—Art. 3294 (4) and (5) as inserted by the Consti-\ntution (Thirty Ninth Amendment) Act, 1975—Validity of. 7 :\n\nElection Laws (Amendment) Act, (Act, 40) 1975 and the Constitution of\nIndia (Thirty Ninth Amendment) Act, 1975-—Validity of—Not open to challenge\non the score thet some members of Parliament were in preventive detention——\nScope of Articles 79, 81, 85, 105(3) and 122 of the Constitution of India.\n\nPreventive detention of the Members of Parliament-—Challenge to—Not\npermissible collaterally while challenging the yalidity of. the Statute.\n\nRepresentation of the People (Amendment Act 58) of 1974—YValidity of.\n\nElection Laws (Amendment Act 40) of 1975—Ss. 7, 8 and 10. Validity of-—\nConstitution of India Art, 31-B, 245 and 246 intent.\n\nElection Laws (Amendment Act 40) of 1975—S. 7 is only clarificatory of\nthe State of Law and not changing the law—Validity of the amendment is not\nopen to challenge when unamended §. 123(7) of the Representation of the People\nAct (Act 43) of 1951 was not assailed—Amendment is intra vires, the powers\nof the Parliament to legislate—Constitution of India Art, 327.\n\nConstitution of India—Art. 368—Constituent powers of Parliament—\nSupremacy of.\n\nBasic structure, theory of —A pplicability to “ordinary legislation” under Arts.\n245, 246 of the Constitution of India,\n\nRepresentation of the People Act (Act 43) of 1951—S. 123(3) as amended\nby Election Law Amendment Act 40 of 1975—Use of “Cow and Calf symbol”\n—Neither a religious nor a national symbol. :\n\nElection expenses—Expenditure “incurred” or “authorised”—-Meaning and\ntest of authorisation—S. 77, 83( 1)(b) and 123(6) of the Representation of the\nPeople Act 1951—Evidence and Proof of allegations of exceeding. the limit of\nauthorised expenditure—Candidate not required to disavow or denounce expendi-\nture . .\n\nCorrupt Practice—Proof of “Mens Rea’ and “Actus Reus” is necessary ufs\n123(7) of the Representation of the: People Act.\n\nConstitution of India: Art. 14—Amendment to Election ‘Laws by Act 40\nof 1975, special treatment to the Prime Minister and Speaker.on account of\nunique office—Placing the statutes in the protected Schedule under Art. 31-B\ndoes not offend Art, 14.\n\nH\n\n348 SUPREME COURT REPORTS [1976} 2 s.c.R.\n\nPleading and Evidence in Election petitions—Allegation of vorrupt practice—\nS. 83(1) (b) and 123 of the Representation of the People Act—Insufficient\nParticulars of corrupt practice—No amount of evidence be jiooked into a casé\nnot really set up. :\n\nAdverse inference, presumption df S. 114 illustration (g) of the Evidence Act\n(Act 1), 1872—Presumption is always optional and one of fact and not obliga-\ntory.\n\nConclusive Proof—Gazette notification of appointment suspension, retirement\nor resignation of Government employeés—Cl. 8 of the Election Laws Amend-\ninent Act 40 of 1975,\n\nInterpretation of Statutes—Rule of construction of provision widely worded.\n\nReview Application—Order XXXVI Supreme Court Rules 1966 read with\norder XLVI Rule 1 C.P.C.—Failure to make a submission is not a ground for\nreopening or review of a case.\n\nDuty—Counsel’s, duty while arguing a case, one of law and facts—What is.\n\nPursuant to the Notification dated January 27, 1971 u/s-14(2) of the Re-\npresentation of the People Act, 1951, Smt. Indir",
+      "source_type": "judicial_primary_candidate",
+      "browser_text": "",
+      "browser_status": "blocked_unsafe_url"
     }
   ],
   "queries": [
@@ -693,8 +702,9 @@
     {
       "cycle": 3,
       "query": "site:main.sci.gov.in \"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in Missing original full text of Presidential Reference advisory opinion In re Berubari Union (1960).",
-      "status": "started",
-      "new_source_count": 0
+      "status": "completed",
+      "new_source_count": 1,
+      "returned_source_count": 10
     }
   ],
   "cycle": 2,

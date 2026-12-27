@@ -219,6 +219,22 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
         ("gemini", "gemini-3.5-flash-lite"),
     ]
 
+class GeminiQuotaExhausted(RuntimeError):
+    """Non-retryable Gemini project/account quota exhaustion."""
+
+
+def _is_hard_quota_exhaustion(exc, status=None) -> bool:
+    message = str(exc).lower()
+    explicit_quota_message = any(token in message for token in (
+        "you exceeded your current quota", "quota exceeded",
+        "check your plan and billing", "billing details",
+    ))
+    resource_exhausted = "resource_exhausted" in message
+    return bool(status == 429 and explicit_quota_message) or (
+        resource_exhausted and explicit_quota_message
+    )
+
+
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
     """Try each configured model three times, then fail visibly instead of looping forever.
 
@@ -261,6 +277,14 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                           or getattr(exc, "status_code", None) or getattr(exc, "status", None))
                 print(f"MODEL_{label}_FAILED:", model, "attempt", attempt,
                       "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
+                if _is_hard_quota_exhaustion(exc, status):
+                    print(f"MODEL_{label}_QUOTA_EXHAUSTED_STOP:", model,
+                          "No further model retries; preserve checkpoints and stop this run.", flush=True)
+                    raise GeminiQuotaExhausted(
+                        "Gemini project/account quota is exhausted. No more API retries were sent. "
+                        "Check Google AI Studio quota, billing and the API key's project; "
+                        "resume after quota becomes available."
+                    ) from exc
                 if attempt < 3 or route_index < len(routes) - 1:
                     print(f"MODEL_{label}_RETRY_WAIT: 10 seconds before next attempt/route", flush=True)
                     time.sleep(10)

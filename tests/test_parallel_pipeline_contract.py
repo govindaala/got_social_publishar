@@ -128,11 +128,11 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn("drawtext=", render_source)
         self.assertIn("VIDEO_TEXT_OVERLAYS_DISABLED", render_source)
 
-    def test_constitution_pipeline_skips_slow_external_media_search_and_uses_flux(self):
+    def test_constitution_pipeline_uses_multi_source_media_search_before_visual_fallback(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("EXTERNAL_MEDIA_SEARCH_SKIPPED:", workflow)
-        self.assertIn("found=[]", workflow)
-        self.assertNotIn("p.collect_media_for_scenes(script,research)", workflow)
+        self.assertIn("p.collect_media_for_scenes(script,research)", workflow)
+        self.assertNotIn("EXTERNAL_MEDIA_SEARCH_SKIPPED:", workflow)
+        self.assertIn("source_media.json", workflow)
         self.assertIn("flux_production_input.json", workflow)
         self.assertIn("source_media.json", workflow)
         self.assertIn("needs.prepare.outputs.flux_needed == 'true'", workflow)
@@ -174,7 +174,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_media_renderer_can_choose_relevant_public_video_and_keep_article_collage(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
-        self.assertIn("desired_image_count=2,desired_video_count=1", source)
+        self.assertIn("desired_image_count=4,desired_video_count=2", source)
         self.assertIn("PER_SCENE_MEDIA_SEARCH_DONE", source)
         self.assertIn("SOURCE_MEDIA_FALLBACK_USED", source)
         self.assertIn("is_article_screenshot_collage", source)
@@ -204,7 +204,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
         collector = source[start:source.index("\ndef capture_article_screenshot_collage(", start)]
         start = source.index("def collect_media(")
         media = source[start:source.index("\ndef collect_media_for_scenes(", start)]
-        self.assertIn("[:2]", collector)
+        self.assertIn("[:3]", collector)
         self.assertIn("MEDIA_SCENE_SEARCH_FAILED_CONTINUING", collector)
         self.assertIn("media_search_diagnostics.json", collector)
         self.assertNotIn("_browser_image_search_screenshots(", media)
@@ -220,6 +220,24 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("One full-size article screenshot per slide", capture)
         self.assertNotIn("मूल समाचार स्रोत", capture)
         self.assertNotIn("रिपोर्ट और संदर्भ", capture)
+
+
+    def test_constitution_render_is_portrait_1080x1920_and_facebook_only(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("1080x1920", source)
+        self.assertIn("(1080,1920)", source)
+        self.assertIn("FB_PAGE_ID: 594991824177930", workflow)
+        self.assertIn("न्यायिक ज्ञान न्यूज", workflow)
+        self.assertIn("/video_reels", workflow)
+        self.assertNotIn("publish-instagram-sciencewala:", workflow)
+        self.assertNotIn("inputs.publish_instagram", workflow)
+
+    def test_article_screenshot_auto_fits_main_content_before_capture(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        capture = source[source.index("def capture_article_screenshot_collage("):source.index("\\ndef _gemini_cookie_list(", source.index("def capture_article_screenshot_collage("))]
+        self.assertIn("el.style.zoom=String(scale)", capture)
+        self.assertIn('target.screenshot(type="jpeg"', capture)
 
     def test_renderer_prefers_relevant_real_source_media_and_varies_transitions(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")

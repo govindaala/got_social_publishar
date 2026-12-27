@@ -1887,6 +1887,50 @@ def _camera_motion_filter(motion: str, duration: float) -> str:
     return "zoompan=z='min(zoom+0.0008,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1620x1080:fps=30"
 
 
+def _create_procedural_documentary_fallback(scene_no: int, shot_id: str) -> Path:
+    """Last-resort, non-AI vector illustration; avoids blank frames without pretending to be source media."""
+    from PIL import Image, ImageDraw, ImageFilter
+    import math
+    folder=OUT/"media"/"procedural_fallbacks"
+    folder.mkdir(parents=True,exist_ok=True)
+    target=folder/f"scene_{int(scene_no):03d}_{re.sub(r'[^A-Za-z0-9_-]','_',str(shot_id))}.png"
+    if target.is_file():
+        return target
+    width,height=1620,1080
+    image=Image.new("RGB",(width,height))
+    pixels=image.load()
+    for y in range(height):
+        for x in range(width):
+            glow=max(0.0,1.0-math.sqrt(((x-810)/1150)**2+((y-470)/850)**2))
+            pixels[x,y]=(int(13+13*glow),int(22+17*glow),int(38+23*glow))
+    draw=ImageDraw.Draw(image,"RGBA")
+    # Subtle editorial geometry and a clearly illustrative open-volume motif.
+    for radius in range(420,180,-48):
+        draw.ellipse((810-radius,500-radius,810+radius,500+radius),
+                     outline=(150,177,205,22),width=2)
+    draw.polygon([(310,350),(790,405),(790,820),(310,730)],fill=(225,215,190,255),outline=(247,238,218,255))
+    draw.polygon([(830,405),(1310,350),(1310,730),(830,820)],fill=(239,230,207,255),outline=(255,247,225,255))
+    draw.polygon([(790,405),(810,405),(830,405),(830,820),(810,850),(790,820)],fill=(104,83,61,255))
+    for row in range(8):
+        y=455+row*38
+        draw.line((370,y,735,y+35),fill=(93,104,112,100),width=4)
+        draw.line((865,y+35,1230,y),fill=(93,104,112,100),width=4)
+    draw.line((310,350,790,405),fill=(255,255,255,180),width=5)
+    draw.line((830,405,1310,350),fill=(255,255,255,180),width=5)
+    # Abstract constitutional wheel motif; decorative, not a reproduced official seal.
+    cx,cy=810,250
+    draw.ellipse((cx-76,cy-76,cx+76,cy+76),outline=(185,204,224,150),width=5)
+    draw.ellipse((cx-12,cy-12,cx+12,cy+12),fill=(185,204,224,170))
+    for angle in range(0,360,15):
+        rad=math.radians(angle)
+        draw.line((cx+18*math.cos(rad),cy+18*math.sin(rad),
+                   cx+69*math.cos(rad),cy+69*math.sin(rad)),fill=(185,204,224,135),width=3)
+    image=image.filter(ImageFilter.GaussianBlur(0.25))
+    image.save(target,optimize=True)
+    print("PROCEDURAL_DOCUMENTARY_FALLBACK_CREATED:",scene_no,shot_id,str(target),flush=True)
+    return target
+
+
 def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict | None = None):
     import subprocess, math
     validate_audio(audio_path)
@@ -1957,10 +2001,15 @@ def render(script: dict, media: list[dict], audio_path: Path, editing_plan: dict
                         print("SOURCE_MEDIA_FALLBACK_USED:",scene_no,shot_id,fallback.get("source",""),flush=True)
                         units.append((fallback_path,fallback_image,float(shot.get("duration_seconds") or 5),fallback_shot))
                     else:
-                        raise RuntimeError(
-                            "No verified internet media or captured source-page visual is available for "
-                            f"scene {scene_no}, shot {shot_id}; refusing to insert a blank/low-quality placeholder."
-                        )
+                        # Last resort only: a clean, explicitly logged procedural illustration.
+                        # It is never labeled as a photograph or source evidence and prevents media outages
+                        # from blocking narration/render completion.
+                        fallback_path=_create_procedural_documentary_fallback(scene_no,shot_id)
+                        print("MEDIA_SEARCH_EXHAUSTED_PROCEDURAL_FALLBACK_USED:",scene_no,shot_id,flush=True)
+                        fallback_shot=dict(shot)
+                        fallback_shot["motion"]="slow_zoom_in"
+                        fallback_shot["procedural_fallback"]=True
+                        units.append((fallback_path,True,float(shot.get("duration_seconds") or 5),fallback_shot))
     if not editing_plan:
         article_collage=next((x for x in media if x.get("is_article_screenshot_collage") and x.get("file")),None)
         if article_collage:

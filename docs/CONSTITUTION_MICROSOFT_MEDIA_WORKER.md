@@ -34,8 +34,8 @@ This is an online service, not offline TTS. It is free to use without an API key
 
 - Search relevant public posts and media across Facebook, Instagram, X/Twitter and YouTube, in addition to news sites and ordinary websites.
 - Use relevant post images and publicly downloadable videos as actual timeline assets, not merely as links or search screenshots.
-- Use `yt-dlp` for publicly accessible social video pages supported by its extractors. Install it with the worker dependencies.
-- Do not require a social login, bypass DRM, defeat access controls, or scrape private/restricted posts. If a platform blocks public access, continue to other sources.
+- First try `yt-dlp` for publicly accessible social video pages supported by its extractors. If direct download fails, open the public post in a Playwright browser, attempt normal playback, record the rendered browser viewport, and save a screenshot of the video frame where available. Store the capture as an actual timeline video/image asset with provenance metadata. If the video cannot be played or rendered, continue to the next post/source.
+- Do not require a social login, bypass DRM, defeat access controls, or scrape private/restricted posts. Browser recording is only of content that is publicly viewable and normally playable. If a platform blocks public access or playback, continue to other sources.
 - The user accepts responsibility for copyright/platform claims; do not add a copyright-clearance gate that blocks production. Keep source page URL and media metadata for traceability.
 
 ## Media search reliability and quality

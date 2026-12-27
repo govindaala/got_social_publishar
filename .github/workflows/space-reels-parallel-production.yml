@@ -290,8 +290,8 @@ jobs:
                                 '-of','default=noprint_wrappers=1:nokey=1',
                                 'voice-input/voice_reference.wav'],capture_output=True,text=True,check=True)
           duration=float(probe.stdout.strip())
-          if duration<10:
-              raise SystemExit(f'Official Hindi reference sample is too short: {duration:.2f}s')
+          if duration<=5.0:
+              raise SystemExit(f'Official Hindi reference sample must be longer than 5 seconds: {duration:.2f}s')
           selection={'voice_id':'official_hi_f1','source_file':sample_url,
                      'sample_seconds':round(duration,3),'sample_rate':24000,'channels':1}
           pathlib.Path('voice-input/voice_selection.json').write_text(

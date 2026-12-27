@@ -1,0 +1,38 @@
+name: Constitution Edge Worker — Static Checks
+
+on:
+  push:
+    branches:
+      - constitution-article1-edge-worker-clean
+    paths:
+      - "constitution_article1_edge_worker.py"
+      - "tests/test_article1_edge_worker.py"
+      - ".github/workflows/constitution-article1-edge-worker.yml"
+      - ".github/workflows/constitution-edge-worker-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and run isolated worker contract tests
+        run: |
+          python -m py_compile constitution_article1_edge_worker.py
+          python -m unittest discover -s tests -p 'test_article1_edge_worker.py' -v
+      - name: Verify no Kaggle or Chatterbox references in the worker runtime
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("constitution_article1_edge_worker.py").read_text(encoding="utf-8").lower()
+          assert "kaggle" not in source
+          assert "chatterbox" not in source
+          assert "edge_tts.communicate" in source
+          assert "collect_media_for_scenes" in source
+          print("STATIC_RUNTIME_POLICY_PASS")
+          PY

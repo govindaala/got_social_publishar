@@ -640,7 +640,8 @@
     "site:eparllib.nic.in \"Draft Article 1\" \"Union of States\" site:eparllib.nic.in Missing complete transcripts of Constituent Assembly sittings on Draft Article 1 dated 15 Nov 1948, 17 Nov 1948, and 17 Sep 1949.",
     "\"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in",
     "\"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in",
-    "site:main.sci.gov.in \"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in Missing original full text of Presidential Reference advisory opinion In re Berubari Union (1960)."
+    "site:main.sci.gov.in \"SPECIAL REFERENCE NO. 1 OF 1959\" \"Berubari\" site:main.sci.gov.in Missing original full text of Presidential Reference advisory opinion In re Berubari Union (1960).",
+    "site:eparlib.nic.in \"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in Missing full official transcript for 18 September 1949 Constituent Assembly vote on Draft Article 1."
   ],
   "query_log": [
     {
@@ -705,6 +706,12 @@
       "status": "completed",
       "new_source_count": 1,
       "returned_source_count": 10
+    },
+    {
+      "cycle": 3,
+      "query": "site:eparlib.nic.in \"18th September 1949\" \"India, that is Bharat\" site:eparlib.nic.in Missing full official transcript for 18 September 1949 Constituent Assembly vote on Draft Article 1.",
+      "status": "started",
+      "new_source_count": 0
     }
   ],
   "cycle": 2,

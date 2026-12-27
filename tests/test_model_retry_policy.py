@@ -29,10 +29,12 @@ class ModelRetryPolicyTests(unittest.TestCase):
         failed.models.generate_content.side_effect = QuotaError(
             "429 RESOURCE_EXHAUSTED: You exceeded your current quota; check your plan and billing details."
         )
-        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \\
-             patch.object(pipeline, "_gemini_client", return_value=failed), \\
-             patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()), \\
-             patch.object(pipeline.time, "sleep") as sleep:
+        with (
+            patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False),
+            patch.object(pipeline, "_gemini_client", return_value=failed),
+            patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()),
+            patch.object(pipeline.time, "sleep") as sleep,
+        ):
             with self.assertRaises(pipeline.GeminiQuotaExhausted):
                 pipeline._generate_json("test", "QUOTA", "legal_research")
         self.assertEqual(failed.models.generate_content.call_count, 1)

@@ -22,6 +22,22 @@ class ModelRetryPolicyTests(unittest.TestCase):
         self.assertEqual(models, ["gemini-3.5-flash"] * 3 + ["gemini-3.5-flash-lite"] * 3)
         self.assertEqual(sleep.call_count, 5)
 
+    def test_hard_quota_exhaustion_stops_without_retrying_second_model(self):
+        class QuotaError(RuntimeError):
+            code = 429
+        failed = MagicMock()
+        failed.models.generate_content.side_effect = QuotaError(
+            "429 RESOURCE_EXHAUSTED: You exceeded your current quota; check your plan and billing details."
+        )
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \\
+             patch.object(pipeline, "_gemini_client", return_value=failed), \\
+             patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()), \\
+             patch.object(pipeline.time, "sleep") as sleep:
+            with self.assertRaises(pipeline.GeminiQuotaExhausted):
+                pipeline._generate_json("test", "QUOTA", "legal_research")
+        self.assertEqual(failed.models.generate_content.call_count, 1)
+        sleep.assert_not_called()
+
     def test_switches_to_second_model_after_three_failures_on_first(self):
         failed = MagicMock()
         failed.models.generate_content.side_effect = RuntimeError("provider overloaded")
@@ -44,6 +60,12 @@ class ModelRetryPolicyTests(unittest.TestCase):
         options = client.call_args.kwargs["http_options"]
         self.assertEqual(options.timeout, 120000)
         self.assertEqual(options.retry_options.attempts, 1)
+
+
+    def test_article1_worker_does_not_retry_hard_quota_exhaustion(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn("except base.GeminiQuotaExhausted:", source)
+        self.assertIn("MODEL_QUOTA_STOP_NO_RETRY:", source)
 
 
 class GeminiOnlyRoutingTests(unittest.TestCase):

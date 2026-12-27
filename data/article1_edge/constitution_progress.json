@@ -9,7 +9,7 @@
   "article_coverage_by_provision": {},
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-27T23:49:14.806020+00:00",
+  "last_updated": "2026-12-27T23:49:25.595698+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -765,8 +765,9 @@
       {
         "cycle": 4,
         "query": "site:main.sci.gov.in \"Special Reference No. 1 of 1959\" \"Berubari\" site:main.sci.gov.in Missing primary judicial ruling text for In re Berubari Union (1960).",
-        "status": "started",
-        "new_source_count": 0
+        "status": "no_new_sources",
+        "new_source_count": 0,
+        "returned_source_count": 10
       }
     ],
     "cycle": 3,

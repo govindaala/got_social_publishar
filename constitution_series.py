@@ -336,6 +336,65 @@ def _website_followup_queries(websites):
     return queries
 
 
+
+def _build_gemini_evidence_digest(research, article, cycle):
+    """Summarize all retained sources in at most three sequential, bounded Gemini requests."""
+    records = [x for x in research.get("results", []) if isinstance(x, dict)]
+    if not records:
+        raise RuntimeError("Cannot build Gemini evidence digest without retained source records.")
+    groups = [records[i::3] for i in range(min(3, len(records)))]
+    partials = []
+    for batch_no, group in enumerate(groups, 1):
+        compact_sources = []
+        for item in group:
+            text_value = str(item.get("browser_text") or item.get("text") or "")
+            compact_sources.append({
+                "title": str(item.get("title") or "")[:240],
+                "url": str(item.get("url") or ""),
+                "published_date": item.get("published_date"),
+                "source_type": item.get("source_type") or item.get("browser_status") or "retrieved_source",
+                "text_excerpt": text_value[:1600],
+                "text_characters_retained": min(len(text_value), 1600),
+                "text_characters_total": len(text_value)
+            })
+        prompt = (
+            f"Article {article}, evidence digest batch {batch_no}/{len(groups)}. "
+            "Extract a concise, source-grounded evidence digest for later constitutional research, writing and QA. "
+            "Do not infer facts not present in these records. Preserve exact dates, numbers, legal provisions, "
+            "case names, actors, negations and uncertainty. Distinguish operative law, court holdings, historical "
+            "events, current facts and analysis/opinion. Return strict JSON with: source_findings (array of "
+            "objects containing source_url, source_title, source_type, supported_claims, exact_key_passages, "
+            "limitations), legal_facts (array), historical_facts (array), case_law (array), gaps (array), "
+            "contradictions (array), and useful_context (array). Keep each item concise and cite the exact "
+            "source_url from the supplied records. If excerpt is incomplete, say so; do not treat omitted text "
+            "as proof that a claim is false.\nSOURCES:\n"
+            + json.dumps(compact_sources, ensure_ascii=False)
+        )
+        digest, model = base._generate_json(
+            prompt, f"CONSTITUTION_ARTICLE_EVIDENCE_DIGEST_{batch_no}_OF_{len(groups)}",
+            task="legal_research"
+        )
+        if not isinstance(digest, dict):
+            raise ValueError("Gemini evidence digest response must be a JSON object.")
+        digest["model_used"] = model
+        partials.append(digest)
+        print("CONSTITUTION_GEMINI_EVIDENCE_BATCH_COMPLETE:",
+              f"{batch_no}/{len(groups)}", "sources=", len(group), flush=True)
+    merged = {
+        "article": str(article), "cycle": cycle,
+        "source_count": len(records),
+        "source_registry": [{"title": str(x.get("title") or "")[:240],
+                             "url": str(x.get("url") or ""),
+                             "source_type": x.get("source_type") or x.get("browser_status") or "retrieved_source"}
+                            for x in records if x.get("url")],
+        "batches": partials,
+        "retained_research_checkpoint": f"constitution_article_{article}_research"
+    }
+    print("CONSTITUTION_GEMINI_EVIDENCE_DIGEST_READY:",
+          "source_count=", len(records), "requests=", len(partials),
+          "serialized_chars=", len(json.dumps(merged, ensure_ascii=False)), flush=True)
+    return merged
+
 def _source_bundle(results):
     seen = set(); out = []
     for item in results:
@@ -587,6 +646,7 @@ def build_article_episode(history=None):
     first_cycle = max(1, int(research.get("cycle", 1)))
     for review_attempt in range(4):
         cycle = first_cycle + review_attempt
+        research["gemini_evidence_digest"] = _build_gemini_evidence_digest(research, article, cycle)
         prompt = (f"ROLE: Independent Indian constitutional-law research auditor. Article {article} only. "
           "Use exclusively the supplied source records and browser-extracted text; do not fill gaps from memory. " 
           "Identify the relevant Constituent Assembly debate for this provision if one exists. Verify the date and text from official Parliament records; do not assume a debate or invent historical details. " 
@@ -609,7 +669,7 @@ def build_article_episode(history=None):
           "\\nPRIOR SEARCH HISTORY (do not repeat):\\n" + json.dumps(research.get("queries", []), ensure_ascii=False) +
           "\\nKNOWN SOURCE URLS (do not rediscover):\\n" +
           json.dumps([x.get("url") for x in research.get("results", []) if x.get("url")], ensure_ascii=False) +
-          "\\nSOURCES AND CURRENT GAPS:\\n" + json.dumps(research, ensure_ascii=False))
+          "\\nSOURCES AND CURRENT GAPS (BATCHED DIGEST; full source archive remains in checkpoint):\\n" + json.dumps(research.get("gemini_evidence_digest", {}), ensure_ascii=False))
         review, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_RESEARCH_REVIEW", task="legal_research")
         for field in ("verified_claims","gaps","contradictions","followup_exa_queries"):
             if not isinstance(review.get(field), list):
@@ -721,7 +781,7 @@ def build_article_episode(history=None):
           + "\\nPRIOR INDEPENDENT QA REJECTIONS (must correct; do not repeat): " + json.dumps(state.get("last_rejected_draft_issues", []), ensure_ascii=False)
           + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)
           + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)
-          + "\\nVERIFIED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
+          + "\\nVERIFIED RESEARCH (BATCHED EVIDENCE DIGEST):\\n" + json.dumps(research.get("gemini_evidence_digest", {}), ensure_ascii=False))
         draft, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_WRITER", task="narration")
         # Preserve the raw response before validation so failures remain diagnosable.
         base.save_checkpoint(f"constitution_article_{article}_writer_raw", {
@@ -759,7 +819,7 @@ def build_article_episode(history=None):
           "Each evidence_passage_findings item MUST include index (zero-based), approved (boolean), status (VERIFIED or REJECTED), and concise notes. "
           "Set approved=true when the material claims are reasonably supported by relevant sources and the article is coherent. Do not reject for minor wording, punctuation, extraction, quote-formatting or locator-format differences; flag those as warnings. Reject only material unsupported claims, source-domain confusion that changes meaning, or fabricated citations. "
           "No hidden reasoning; concise defects and source references.\\nRESEARCH:\\n"
-          + json.dumps(research, ensure_ascii=False) + "\\nEPISODE:\\n" + json.dumps(draft, ensure_ascii=False))
+          + json.dumps(research.get("gemini_evidence_digest", {}), ensure_ascii=False) + "\\nEPISODE:\\n" + json.dumps(draft, ensure_ascii=False))
         qa, qa_model = base._generate_json(qa_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA", task="qa")
         if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
             raise ValueError("Independent constitutional QA schema invalid.")
@@ -819,7 +879,7 @@ def build_article_episode(history=None):
                             "Accept semantically equivalent wording; do not require exact narration lines. "
                             "Check actual retrieved source text and context, not just titles/snippets. "
                             "If now supported, approve. Otherwise state the remaining gap and return only new targeted queries.\\n"
-                            + "EXPANDED RESEARCH:\\n" + json.dumps(research, ensure_ascii=False)
+                            + "EXPANDED RESEARCH (BATCHED EVIDENCE DIGEST):\\n" + json.dumps(research.get("gemini_evidence_digest", {}), ensure_ascii=False)
                         )
                         qa, qa_model = base._generate_json(
                             followup_prompt, "CONSTITUTION_ARTICLE_INDEPENDENT_QA_EXA_RECHECK", task="qa"
@@ -864,7 +924,7 @@ def build_article_episode(history=None):
           "A claim of 'fixed' without exact changed text and source is invalid. writer_response is a separate memo, not narration.\\nQA MEMO:\\n"
           + json.dumps(findings, ensure_ascii=False) + "\\nPREVIOUS CONTENT HASH: " + draft_hash
           + "\\nPREVIOUS CONTENT:\\n" + json.dumps(draft, ensure_ascii=False)
-          + "\\nRESEARCH:\\n" + json.dumps(research, ensure_ascii=False))
+          + "\\nRESEARCH (BATCHED EVIDENCE DIGEST):\\n" + json.dumps(research.get("gemini_evidence_digest", {}), ensure_ascii=False))
         correction, correction_model = base._generate_json(correction_prompt, "CONSTITUTION_ARTICLE_WRITER_CORRECTION", task="narration")
         corrected = correction.get("corrected_episode") if isinstance(correction, dict) else None
         response_note = correction.get("writer_response") if isinstance(correction, dict) else None

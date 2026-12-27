@@ -179,6 +179,15 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("SOURCE_MEDIA_FALLBACK_USED", source)
         self.assertIn("is_article_screenshot_collage", source)
 
+    def test_public_social_media_sources_are_searched_and_downloaded_when_accessible(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn("Facebook Instagram X YouTube public posts", source)
+        self.assertIn("def _social_platform_results(", source)
+        self.assertIn("def _download_social_video(", source)
+        self.assertIn("yt_dlp.YoutubeDL", source)
+        self.assertIn("SOCIAL_PLATFORM_SEARCH_FAILED_CONTINUING", source)
+        self.assertIn("login/DRM bypass", source)
+
     def test_constitution_media_search_is_bounded_per_scene_and_never_uses_browser_preview_fallback(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         start = source.index("def collect_media_for_scenes(")

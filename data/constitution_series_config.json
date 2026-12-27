@@ -53,9 +53,9 @@
     "include_real_citizen_facing_examples": true
   },
   "visuals": {
-    "format": "landscape 3:2",
-    "width": 1620,
-    "height": 1080,
+    "format": "portrait 9:16",
+    "width": 1080,
+    "height": 1920,
     "one_primary_image_or_document_per_frame": true,
     "no_arbitrary_image_search_source_restrictions": true,
     "search_all_suitable_sources": true,
@@ -92,9 +92,10 @@
     "retry_only_failed_stage_from_checkpoint": true
   },
   "publication": {
-    "feed_video_post_not_reel": true,
+    "feed_video_post_not_reel": false,
     "verify_platform_aspect_ratio_and_crop_before_publish": true,
-    "do_not_publish_if_render_dimensions_or_source_legibility_fail": true
+    "do_not_publish_if_render_dimensions_or_source_legibility_fail": true,
+    "facebook_reel": true
   },
   "content_requirements": {
     "word_limits": "No fixed minimum or maximum word count, sentence count, or runtime. Length is determined by completeness, clarity, and the complexity of the Article. Never compress away a legal detail for brevity; avoid padding and repetition.",

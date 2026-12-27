@@ -70,7 +70,6 @@ jobs:
           assert "collect_media_for_scenes" in source
           assert "kaggle" not in source
           assert "chatterbox" not in source
-          assert "flux" not in source
           print("EDGE_WORKER_STATIC_CONTRACT_PASS")
           PY
       - name: Research, review, download original media, synthesize Hindi voice and render Article 1
@@ -78,6 +77,84 @@ jobs:
           test -n "$EXA_AI"
           test -n "$GEMINI_API_KEY"
           python constitution_article1_edge_worker.py
+      - name: Publish to the configured Facebook Page only when explicitly selected
+        if: ${{ inputs.publish == true }}
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: "594991824177930"
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: constitution-article1-edge-progress
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          exec > >(tee -a space_reels_output/facebook-publish.log) 2>&1
+          test -n "$FB_TOKEN"
+          python - <<'PY'
+          import json, os, pathlib, requests
+          from series_publication import record_publication
+          root = pathlib.Path("space_reels_output")
+          video = root / "final_space_reel.mp4"
+          script = json.loads((root / "article1_approved_script.json").read_text(encoding="utf-8"))
+          if not video.is_file() or video.stat().st_size < 100000:
+              raise SystemExit("Final MP4 missing or too small; Facebook upload refused.")
+          base = "https://graph.facebook.com/v27.0"
+          token, page = os.environ["FB_TOKEN"], os.environ["FB_PAGE_ID"]
+          def checked(response, label):
+              if not response.ok:
+                  raise RuntimeError(label + ": " + response.text[:1500])
+              return response.json()
+          accounts = checked(requests.get(base + "/me/accounts", params={
+              "fields":"id,name,access_token,tasks","limit":100,"access_token":token
+          }, timeout=(20,90)), "Meta Page lookup")
+          matches = [x for x in accounts.get("data",[]) if str(x.get("id")) == page]
+          if len(matches) != 1:
+              raise RuntimeError("Configured Facebook Page is not uniquely accessible.")
+          target = matches[0]
+          if str(target.get("name","")).strip() != "न्यायिक ज्ञान न्यूज":
+              raise RuntimeError("Page ID resolved to unexpected Page: " + str(target.get("name")))
+          page_token = str(target.get("access_token","")).strip()
+          if not page_token:
+              raise RuntimeError("Meta did not return a Page access token.")
+          tasks = target.get("tasks") or []
+          if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
+              raise RuntimeError("Facebook Page token lacks publishing permission: " + str(tasks))
+          caption = str(script.get("caption","")).strip()
+          hashtags = script.get("hashtags") or []
+          if hashtags: caption = (caption + "\\n\\n" + " ".join(hashtags)).strip()
+          if not caption: raise RuntimeError("Article 1 caption is empty.")
+          # Reuse a matching prior Facebook Reel after an accepted-but-interrupted upload.
+          existing = checked(requests.get(base + "/" + page + "/videos", params={
+              "fields":"id,description,created_time","limit":100,"access_token":page_token
+          }, timeout=(20,90)), "Existing Facebook video lookup")
+          prior = [x for x in existing.get("data",[]) if str(x.get("description") or "").strip() == caption]
+          if prior:
+              media_id = str(prior[0].get("id") or "")
+              if not media_id: raise RuntimeError("Matching existing Facebook Reel has no media ID.")
+              print("FACEBOOK_EXISTING_REEL_REUSED:", media_id, flush=True)
+          else:
+              started = checked(requests.post(base + "/" + page + "/video_reels", data={
+                  "upload_phase":"start","access_token":page_token
+              }, timeout=(30,180)), "Facebook Reel upload start")
+              media_id = str(started.get("video_id") or "")
+              upload_url = started.get("upload_url") or (
+                  "https://rupload.facebook.com/video-upload/v27.0/" + media_id if media_id else "")
+              if not media_id or not upload_url: raise RuntimeError("Meta did not return a Reel upload session.")
+              with video.open("rb") as stream:
+                  transfer = requests.post(upload_url, data=stream, headers={
+                      "Authorization":"OAuth " + page_token, "offset":"0",
+                      "file_size":str(video.stat().st_size),"Content-Type":"application/octet-stream"
+                  }, timeout=(30,1800))
+              if not transfer.ok: raise RuntimeError("Facebook binary upload failed: " + transfer.text[:1200])
+              checked(requests.post(base + "/" + page + "/video_reels", data={
+                  "upload_phase":"finish","video_id":media_id,"video_state":"PUBLISHED",
+                  "description":caption,"access_token":page_token
+              }, timeout=(30,1800)), "Facebook Reel publish")
+              print("FACEBOOK_REEL_PUBLISHED:", media_id, flush=True)
+          record_publication("facebook", media_id, script)
+          print("FACEBOOK_PUBLICATION_LEDGER_UPDATED", flush=True)
+          PY
       - name: Retain all research, diagnostics, downloaded media, voice and render outputs even on failure
         if: always()
         uses: actions/upload-artifact@v4

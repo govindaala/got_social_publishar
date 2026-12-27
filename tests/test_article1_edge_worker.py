@@ -25,6 +25,34 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("EXA_RETRY_WITHOUT_TOTAL_LIMIT", source)
         self.assertIn('MODEL_WAIT_HEARTBEAT_SECONDS: "60"', workflow)
 
+
+    def test_media_planner_splits_narration_into_at_most_three_lossless_batches(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        function = next(node for node in tree.body
+                        if isinstance(node, ast.FunctionDef)
+                        and node.name == "_split_narration_into_batches")
+        namespace = {"re": __import__("re"), "ValueError": ValueError, "RuntimeError": RuntimeError}
+        exec(compile(ast.Module(body=[function], type_ignores=[]),
+                     "<media-batcher>", "exec"), namespace)
+        splitter = namespace["_split_narration_into_batches"]
+        narration = "पहला वाक्य। दूसरा वाक्य। तीसरा वाक्य। चौथा वाक्य। पाँचवाँ वाक्य।"
+        batches = splitter(narration, 3)
+        self.assertLessEqual(len(batches), 3)
+        self.assertEqual(" ".join(batches), narration)
+        self.assertIn("at most three balanced", source)
+        self.assertIn("COMPACT VERIFIED SOURCE DIGEST", source)
+        self.assertIn("ARTICLE1_SOURCE_MEDIA_PLAN_", source)
+
+    def test_constitution_gemini_evidence_is_batched_and_full_archive_retained(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn("def _build_gemini_evidence_digest", source)
+        self.assertIn("groups = [records[i::3]", source)
+        self.assertIn("CONSTITUTION_GEMINI_EVIDENCE_BATCH_COMPLETE", source)
+        self.assertIn("full source archive remains in checkpoint", source)
+        self.assertIn("gemini_evidence_digest", source)
+        self.assertNotIn('SOURCES AND CURRENT GAPS:\\n" + json.dumps(research, ensure_ascii=False)', source)
+
     def test_fresh_article_one_and_facebook_only_target_are_explicit(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('article != "1"', source)

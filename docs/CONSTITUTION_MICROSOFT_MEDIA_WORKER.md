@@ -5,7 +5,7 @@ This is a separate worker profile. It does not replace or modify the existing Ch
 ## Profile intent
 - Restart the Constitution series at Article 1 with a separate progress/publication namespace.
 - Search the internet for relevant original media and source material. Do not generate images with FLUX or another image generator.
-- Use Microsoft Azure AI Speech for Hindi narration.
+- Use Microsoft Edge Read Aloud Hindi neural voices through `edge-tts` (no API key).
 - Publish only to the Facebook Page whose exact name is **न्यायिक न्यूज़**. The worker must resolve the Page ID from the connected Meta account at runtime and fail closed if there is not exactly one exact-name match.
 - No Instagram cross-posting in this profile.
 
@@ -29,6 +29,15 @@ Use the `edge-tts` Python package, which accesses Microsoft Edge Read Aloud neur
 - Generate audio with `edge-tts --voice hi-IN-SwaraNeural --text-file narration_spoken.txt --write-media narration.mp3`
 
 This is an online service, not offline TTS. It is free to use without an API key, but Microsoft does not promise unlimited availability; throttling or service changes are possible. Add bounded retries and preserve diagnostics. Do not silently switch to Azure paid API.
+
+## Media search reliability and quality
+
+- Search once per scene with at most two focused queries instead of repeating a full provider cascade for every shot.
+- Collect a small set of relevant, original image/video assets per scene; preserve source URLs and metadata.
+- Keep image quality filters for dimensions, descriptive labels, topic relevance, and decorative/ad rejection.
+- Do not use browser image-search UI screenshots as production media; they are slow and have weak provenance.
+- Continue after an individual scene/provider failure and write `media_search_diagnostics.json`.
+- For a shot with no direct match, use a verified source-page capture or another strongly relevant episode asset. Never insert a blank dark placeholder or unrelated low-quality image. If no verified visual exists at all, stop that render with a clear diagnostic rather than silently degrading the episode.
 
 ## Required Meta configuration
 - GitHub Actions secret: `FB_TOKEN`

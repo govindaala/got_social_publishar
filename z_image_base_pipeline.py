@@ -1030,6 +1030,109 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
         print("BROWSER_IMAGE_SEARCH_SCREENSHOT_FAILED:", type(exc).__name__, str(exc)[:160], flush=True)
     return captured
 
+def _social_platform_results(query: str, media_type: str) -> list[dict]:
+    """Find public, topic-related posts/media across major social platforms via Exa."""
+    key=os.getenv("EXA_AI","").strip()
+    if not key:
+        print("SOCIAL_MEDIA_SEARCH_SKIPPED: EXA_AI key unavailable",flush=True)
+        return []
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin
+    domains=("facebook.com","instagram.com","x.com","twitter.com","youtube.com","youtu.be")
+    search_query=(f'Public {media_type} posts and media about: {query}. '
+                  f'Find relevant content on Facebook, Instagram, X Twitter and YouTube. '
+                  'Return actual post or media pages, not profile homepages or advertisements.')
+    try:
+        response=SESSION.post(EXA_SEARCH,json={
+            "query":search_query,"type":"auto","numResults":24,
+            "contents":{"text":{"maxCharacters":1200}}
+        },headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
+        response.raise_for_status()
+        pages=[]
+        for result in response.json().get("results",[]):
+            page=str(result.get("url") or "").strip()
+            host=urlparse(page).netloc.lower().removeprefix("www.")
+            if page.startswith("http") and any(host==d or host.endswith("."+d) for d in domains):
+                pages.append({"url":page,"title":str(result.get("title") or query),
+                              "description":str(result.get("text") or query)[:900]})
+        output=[]; seen=set()
+        if media_type=="video":
+            for item in pages:
+                if item["url"] not in seen:
+                    seen.add(item["url"])
+                    output.append({**item,"webpage_url":item["url"],"source_page_url":item["url"],
+                                   "source":"Public social-media post"})
+            print("SOCIAL_VIDEO_POSTS_FOUND:",len(output),flush=True)
+            return output
+        class SocialImageParser(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.images=[]
+            def handle_starttag(self,tag,attrs):
+                a={str(k).lower():str(v) for k,v in attrs if k and v}
+                if tag.lower()=="meta":
+                    prop=(a.get("property") or a.get("name") or "").lower()
+                    if prop in {"og:image","og:image:url","twitter:image","twitter:image:src"}:
+                        self.images.append((a.get("content",""),a.get("alt","")))
+                elif tag.lower()=="img":
+                    raw=a.get("src") or a.get("data-src") or a.get("data-original") or a.get("data-lazy-src") or ""
+                    alt=a.get("alt") or a.get("title") or ""
+                    if raw: self.images.append((raw,alt))
+        for page in pages[:16]:
+            try:
+                response=SESSION.get(page["url"],timeout=(12,22),allow_redirects=True)
+                if not response.ok or "html" not in response.headers.get("Content-Type","").lower():
+                    continue
+                parser=SocialImageParser(); parser.feed(response.text[:2_000_000])
+                for raw,alt in parser.images:
+                    url=urljoin(response.url,raw.strip())
+                    if not url.startswith("http") or url in seen: continue
+                    label=(alt+" "+page["title"]+" "+page["description"]).strip()
+                    if _image_candidate_rejection(url,label,page["description"],query):
+                        continue
+                    seen.add(url)
+                    output.append({"url":url,"title":alt or page["title"],
+                        "description":page["description"] or query,"page_url":response.url,
+                        "source":"Public social-media post image"})
+                    if len(output)>=12: break
+            except Exception as exc:
+                print("SOCIAL_IMAGE_POST_SKIPPED:",type(exc).__name__,str(exc)[:120],flush=True)
+            if len(output)>=12: break
+        print("SOCIAL_IMAGES_FOUND:",len(output),"from",len(pages),"public posts",flush=True)
+        return output
+    except Exception as exc:
+        print("SOCIAL_PLATFORM_SEARCH_FAILED_CONTINUING:",type(exc).__name__,str(exc)[:180],flush=True)
+        return []
+
+
+def _download_social_video(page_url: str, destination: Path, max_bytes: int=100*1024*1024) -> dict | None:
+    """Download a publicly accessible social video with yt-dlp; no login/DRM bypass."""
+    try:
+        import yt_dlp
+        import hashlib
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        template=str(destination.with_suffix(""))+".%(ext)s"
+        options={"outtmpl":template,"format":"best[height<=1080]/best",
+                 "merge_output_format":"mp4","noplaylist":True,"quiet":True,
+                 "no_warnings":True,"socket_timeout":25,"retries":2,
+                 "extractor_retries":2,"max_filesize":max_bytes}
+        with yt_dlp.YoutubeDL(options) as ydl:
+            info=ydl.extract_info(page_url,download=True)
+            path=Path(ydl.prepare_filename(info))
+            if not path.is_file():
+                candidates=list(destination.parent.glob(destination.stem+".*"))
+                path=next((x for x in candidates if x.suffix.lower() in {".mp4",".webm",".mkv",".mov"}),None)
+            if not path or not path.is_file() or path.stat().st_size<8000:
+                return None
+            if path.stat().st_size>max_bytes:
+                path.unlink(missing_ok=True); return None
+            digest=hashlib.sha256(path.read_bytes()).hexdigest()
+            return {"file":str(path.relative_to(ROOT)),"bytes":path.stat().st_size,
+                    "sha256":digest,"media_type":"video","url":page_url}
+    except Exception as exc:
+        print("SOCIAL_VIDEO_DOWNLOAD_SKIPPED:",type(exc).__name__,str(exc)[:180],flush=True)
+        return None
+
+
 def collect_media(topic: str, search_queries: list[str] | None = None,
                   desired_image_count: int = 10, desired_video_count: int = 3,
                   article_urls: list[str] | None = None, file_prefix: str = "") -> list[dict]:
@@ -1095,6 +1198,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                 continue
             providers = [
                 ("Science source websites (Exa)", lambda q, mt=media_type: _exa_source_images(q, mt)),
+                ("Facebook Instagram X YouTube public posts", lambda q, mt=media_type: _social_platform_results(q, mt)),
                 ("Openverse", _openverse_results if media_type == "image" else None),
                 ("Wikimedia Commons", lambda q, mt=media_type: _commons_results(q, mt)),
                 ("Internet Archive", lambda q, mt=media_type: _archive_results(q, mt)),
@@ -1146,7 +1250,11 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                         target = capture_dir / f"{file_prefix_text}{media_type}_{slug}_{query_index:03d}_{len(records)+1:04d}{ext}"
                         downloaded = None
                         try:
-                            downloaded = _download_media(url, target, media_type, limit)
+                            if media_type == "video" and (result.get("webpage_url") or result.get("source_page_url")):
+                                downloaded = _download_social_video(
+                                    str(result.get("webpage_url") or result.get("source_page_url")), target, limit)
+                            else:
+                                downloaded = _download_media(url, target, media_type, limit)
                         except Exception as exc:
                             print("MEDIA_DIRECT_DOWNLOAD_FAILED:", source_name, media_type, type(exc).__name__, str(exc)[:140], flush=True)
                         if not downloaded and media_type == "image":

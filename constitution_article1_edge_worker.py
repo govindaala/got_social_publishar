@@ -64,11 +64,10 @@ def _split_narration_into_batches(text, max_batches=3):
         sentences = [" ".join(words[:midpoint]), " ".join(words[midpoint:])]
     batch_count = min(max_batches, len(sentences))
     batches = [[] for _ in range(batch_count)]
-    lengths = [0] * batch_count
-    for sentence in sentences:
-        target = min(range(batch_count), key=lambda index: lengths[index])
+    # Contiguous partitions preserve the original narration order.
+    for index, sentence in enumerate(sentences):
+        target = min(batch_count - 1, (index * batch_count) // len(sentences))
         batches[target].append(sentence)
-        lengths[target] += len(sentence)
     result = [" ".join(items) for items in batches if items]
     if " ".join(result).replace("  ", " ") != " ".join(sentences).replace("  ", " "):
         raise RuntimeError("Narration batch split did not preserve all source text.")

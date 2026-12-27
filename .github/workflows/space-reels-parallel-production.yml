@@ -276,31 +276,27 @@ jobs:
           cp parallel-input/production_input.json voice-input/production_input.json
           cp parallel-input/script.json voice-input/
           python - <<'PY'
-          import pathlib,random,subprocess,json,os,base64,requests
-          samples=sorted(pathlib.Path('assets/voice_samples').glob('voice_*.mp3'))
-          if not samples:
-              fallback=pathlib.Path('aavaj.mp3')
-              if not fallback.is_file(): raise SystemExit('No voice samples found. Add 4-5 MP3 files under assets/voice_samples/.')
-              samples=[fallback]
-          token=os.environ['GH_HISTORY_TOKEN']; repo=os.environ['GITHUB_REPOSITORY']; branch=os.environ['GITHUB_HISTORY_BRANCH']
-          api=f'https://api.github.com/repos/{repo}/contents/data/voice_rotation.json'
-          headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
-          state={'last_voice_id':None}; sha=None
-          response=requests.get(api,headers=headers,params={'ref':branch},timeout=30)
-          if response.status_code==200:
-              payload=response.json(); sha=payload.get('sha')
-              state=json.loads(base64.b64decode(payload.get('content','')).decode('utf-8'))
-          elif response.status_code!=404: response.raise_for_status()
-          previous=state.get('last_voice_id')
-          eligible=[x for x in samples if x.stem!=previous] or samples
-          chosen=random.SystemRandom().choice(eligible)
-          subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',str(chosen),'-ss','0','-t','12','-ac','1','-ar','24000','voice-input/voice_reference.wav'],check=True)
-          state={'last_voice_id':chosen.stem,'selected_at':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}
-          body={'message':'Rotate Chatterbox reference voice','content':base64.b64encode(json.dumps(state,indent=2).encode()).decode(),'branch':branch}
-          if sha: body['sha']=sha
-          saved=requests.put(api,headers=headers,json=body,timeout=30); saved.raise_for_status()
-          pathlib.Path('voice-input/voice_selection.json').write_text(json.dumps({'voice_id':chosen.stem,'source_file':str(chosen),'sample_seconds':12,'sample_rate':24000,'channels':1},indent=2),encoding='utf-8')
-          print('CHATTERBOX_VOICE_SELECTED:',chosen.stem,'previous:',previous,flush=True)
+          import pathlib,subprocess,json,requests
+          sample_url='https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/hi_f1.flac'
+          sample_path=pathlib.Path('voice-input/hi_f1.flac')
+          response=requests.get(sample_url,timeout=(20,120))
+          response.raise_for_status()
+          if len(response.content)<10000:
+              raise SystemExit('Official Hindi reference sample download is unexpectedly small.')
+          sample_path.write_bytes(response.content)
+          subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',str(sample_path),
+                          '-ac','1','-ar','24000','voice-input/voice_reference.wav'],check=True)
+          probe=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration',
+                                '-of','default=noprint_wrappers=1:nokey=1',
+                                'voice-input/voice_reference.wav'],capture_output=True,text=True,check=True)
+          duration=float(probe.stdout.strip())
+          if duration<10:
+              raise SystemExit(f'Official Hindi reference sample is too short: {duration:.2f}s')
+          selection={'voice_id':'official_hi_f1','source_file':sample_url,
+                     'sample_seconds':round(duration,3),'sample_rate':24000,'channels':1}
+          pathlib.Path('voice-input/voice_selection.json').write_text(
+              json.dumps(selection,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('CHATTERBOX_VOICE_SELECTED: official_hi_f1 duration_seconds=',round(duration,3),flush=True)
           PY
           test -s image-input/production_input.json
           test -s voice-input/script.json

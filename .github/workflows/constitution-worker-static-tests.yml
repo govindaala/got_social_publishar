@@ -1,0 +1,50 @@
+name: Constitution Worker — Static Tests
+on:
+  push:
+    branches:
+      - constitution-microsoft-media-worker
+    paths:
+      - "z_image_base_pipeline.py"
+      - "z_image_full_pipeline.py"
+      - "constitution_series.py"
+      - "series_publication.py"
+      - "source_evidence.py"
+      - "config/**"
+      - "data/constitution_series_config.json"
+      - "tests/**"
+      - ".github/workflows/space-reels-parallel-production.yml"
+      - ".github/workflows/constitution-worker-static-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: constitution-worker-static-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install lightweight test dependencies
+        run: python -m pip install --disable-pip-version-check requests google-genai pillow
+      - name: Compile Constitution worker modules
+        run: |
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py constitution_series.py series_publication.py source_evidence.py
+      - name: Run complete unit and contract test suite
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Verify worker profile is locked to Facebook-only target
+        run: |
+          python - <<'PY'
+          import json
+          p=json.load(open('config/constitution_series_microsoft_media_worker.json',encoding='utf-8'))
+          assert p['publishing']['page_id_exact']=='594991824177930'
+          assert p['publishing']['page_name_exact']=='न्यायिक ज्ञान न्यूज'
+          assert p['publishing']['instagram'] is False
+          assert p['rendering']['width']==1080 and p['rendering']['height']==1920
+          print('WORKER_PROFILE_CONTRACT_PASS')
+          PY

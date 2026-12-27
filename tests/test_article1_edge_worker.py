@@ -47,6 +47,13 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("Git Blobs API", series)
         self.assertIn("item.get(\"git_url\")", series)
         self.assertIn("FB_TOKEN: ${{ secrets.FB_TOKEN }}", workflow)
+        self.assertIn("CONSTITUTION_STATE_FILE: data/article1_edge/constitution_progress.json", workflow)
+        self.assertIn("GOT_SERIES_PAGE_ISOLATION: \"true\"", workflow)
+        self.assertIn("constitution-article1-edge-progress-v2", workflow)
+        self.assertIn("constitution-article1-edge-checkpoints-v2", workflow)
+        self.assertIn("CONSTITUTION_STATE_FILE", series)
+        self.assertIn("candidate.is_absolute()", series)
+        self.assertIn('".." in candidate.parts', series)
         self.assertNotIn("instagram", workflow.lower())
 
 

@@ -109,6 +109,27 @@ def save_state(state, sha):
     print("CONSTITUTION_PROGRESS_PERSISTED:", state_file, "branch=", STATE_BRANCH, flush=True)
     return new_sha
 
+def record_rendered_episode(script):
+    """Persist a successful local render independently of social publication."""
+    article = str(script.get("article_number") or script.get("article") or "").strip()
+    episode_id = str(script.get("episode_id") or "").strip()
+    if not article or not episode_id:
+        raise RuntimeError("Cannot record a rendered episode without Article and episode IDs.")
+    state, sha = load_state()
+    rendered = state.get("rendered_episodes") if isinstance(state.get("rendered_episodes"), list) else []
+    rendered = [item for item in rendered if not (
+        isinstance(item, dict) and str(item.get("episode_id")) == episode_id
+    )]
+    rendered.append({
+        "article": article, "episode_id": episode_id,
+        "part_number": int(script.get("part_number") or 1),
+        "article_complete": script.get("article_complete") is True,
+        "rendered_at": datetime.now(timezone.utc).isoformat()
+    })
+    state["rendered_episodes"] = rendered[-500:]
+    save_state(state, sha)
+    print("CONSTITUTION_RENDER_PROGRESS_RECORDED:", article, episode_id, flush=True)
+
 def exa_search(query, cycle):
     key = os.getenv("EXA_AI", "").strip()
     if not key:
@@ -775,13 +796,20 @@ def build_article_episode(history=None):
     latest_publication = publication.latest_published(ledger)
     if isinstance(final_checkpoint, dict) and isinstance(final_checkpoint.get("final_qa"), dict) and final_checkpoint["final_qa"].get("approved") is True:
         final_part_id = str(final_checkpoint.get("episode_id") or "")
+        rendered_episodes = state.get("rendered_episodes", []) if isinstance(state.get("rendered_episodes"), list) else []
+        same_part_already_rendered = any(
+            isinstance(item, dict) and str(item.get("article")) == article
+            and str(item.get("episode_id")) == final_part_id
+            for item in rendered_episodes
+        )
         same_part_already_published = bool(
-            latest_publication
-            and str(latest_publication.get("article_number") or "") == article
-            and (
-                str(latest_publication.get("episode_id") or "") == final_part_id
-                or int(latest_publication.get("part_number") or 0) == int(final_checkpoint.get("part_number") or 1)
-            )
+            (latest_publication
+             and str(latest_publication.get("article_number") or "") == article
+             and (
+                 str(latest_publication.get("episode_id") or "") == final_part_id
+                 or int(latest_publication.get("part_number") or 0) == int(final_checkpoint.get("part_number") or 1)
+             ))
+            or same_part_already_rendered
         )
         if not same_part_already_published:
             saved_research = base.load_checkpoint(f"constitution_article_{article}_research")
@@ -803,7 +831,7 @@ def build_article_episode(history=None):
         if pending_is_published_part:
             base.save_checkpoint(f"constitution_article_{article}_episode", None)
             state["draft_episode"] = None
-        print("CONSTITUTION_PUBLISHED_PART_CONFIRMED_CONTINUE_NEXT_PART:", article,
+        print("CONSTITUTION_RENDERED_OR_PUBLISHED_PART_CONFIRMED_CONTINUE_NEXT_PART:", article,
               "part=", final_checkpoint.get("part_number", 1),
               "pending_part_preserved=", not pending_is_published_part, flush=True)
     # Migrate legacy QA-approved checkpoints created before final episode checkpoints existed.

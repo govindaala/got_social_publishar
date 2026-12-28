@@ -315,7 +315,10 @@ def run():
     try:
         research, script = constitution_series.build_article_episode([])
     except Exception as exc:
-        # Recover only when a complete, narration-bearing Article 1 checkpoint exists.
+        current_state, _ = constitution_series.load_state()
+        requested_article = str(current_state.get("current_article") or requested_article)
+        article_prefix = f"article{requested_article}"
+        # Recover only when a complete, narration-bearing Article checkpoint exists.
         # This covers model/network/QA exceptions after the draft was safely checkpointed;
         # with no complete draft, preserve the original technical failure.
         # Keep the best corrected draft and QA memo instead of discarding it.
@@ -355,7 +358,7 @@ def run():
         record_worker_warning("draft_recovered_after_model_failure",
             "A previously saved complete draft was recovered after bounded model retries; continuing through media, TTS and rendering.",
             {"reason": str(exc)[:300], "qa_memo_available": isinstance(qa_note, dict)})
-        print("ARTICLE1_DRAFT_RETAINED_WITH_WARNINGS_CONTINUING_TO_RENDER:", flush=True)
+        print("CONSTITUTION_DRAFT_RETAINED_WITH_WARNINGS_CONTINUING_TO_RENDER:", flush=True)
     article = str(script.get("article_number") or script.get("article") or "")
     if not article: raise RuntimeError("Constitution provision number is missing from the generated episode.")
     article_prefix = f"article{article}"

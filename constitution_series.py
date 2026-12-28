@@ -328,6 +328,7 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
     """Review meaning in context; keep non-critical uncertainty open instead of rejecting it."""
     # A wording/phrase/line mismatch alone is NEVER a defect; only a material meaning change is.
     # Semantic review is never by exact-word, exact-line, phrase-overlap or verbatim-sentence matching.
+    # Judge the meaning and intended point of the whole passage, not an isolated line or its literal wording.
     batches = _build_claim_validation_batches(draft, research, 4)
     semantic, passage_findings, issues, unsupported, corrections, followups = [], [], [], [], [], []
     for batch in batches:

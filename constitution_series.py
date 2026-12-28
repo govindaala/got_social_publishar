@@ -620,8 +620,8 @@ def _is_bill_date_vs_act_commencement_false_positive(item):
     compact = re.sub(r"[^a-z0-9]+", " ", text)
     has_bill_context = "objects and reasons" in compact or "statement of objects" in compact
     has_commencement_context = "commencement" in compact or "come into force" in compact
-    has_october_date = bool(re.search(r"october\\s+1\\s*,?\\s*1956", compact))
-    has_november_date = bool(re.search(r"november\\s+1\\s*,?\\s*1956", compact))
+    has_october_date = bool(re.search(r"october\s+1\s*,?\s*1956", compact))
+    has_november_date = bool(re.search(r"november\s+1\s*,?\s*1956", compact))
     return has_bill_context and has_commencement_context and has_october_date and has_november_date
 
 

@@ -116,18 +116,44 @@ def build_source_media_plan(script, research):
             prompt, f"ARTICLE1_SOURCE_MEDIA_PLAN_{batch_index}_OF_{len(narration_batches)}",
             task="visual"
         )
-        scenes = plan.get("scenes")
+        scenes = plan.get("scenes") if isinstance(plan, dict) else None
         if not isinstance(scenes, list) or not scenes:
-            raise RuntimeError(f"Gemini source-media plan batch {batch_index} did not contain scenes.")
+            record_worker_warning("media_plan_schema", "Gemini media plan batch had no usable scenes; generated a source-search fallback from the narration segment.", {"batch": batch_index})
+            scenes = [{
+                "visual_description": script_context.get("title") or "Indian Constitution official archival records",
+                "shots": [{
+                    "asset_type": "image",
+                    "search_queries": ["Indian Constitution Article 1 official government document", "Constitution of India archival official text"],
+                    "fallback_queries": ["India Code Constitution of India PDF", "Legislative Department Constitution of India Article 1"],
+                    "script_text": narration_part,
+                    "visual_description": "Official Constitution of India text or relevant original archival record",
+                    "duration_seconds": 8,
+                    "motion": "slow pan"
+                }]
+            }]
         models.append(model)
         all_scenes.extend(scenes)
         print("ARTICLE1_MEDIA_PLAN_BATCH_COMPLETE:",
               f"{batch_index}/{len(narration_batches)}", "scenes=", len(scenes), flush=True)
     for n, scene in enumerate(all_scenes, 1):
+        if not isinstance(scene, dict):
+            record_worker_warning("media_scene_schema", "Malformed media scene replaced with a source-search fallback.", {"scene": n})
+            scene = {"visual_description": script_context.get("title") or "Indian Constitution", "shots": []}
+            all_scenes[n - 1] = scene
         scene["scene_no"] = n
         shots = scene.get("shots")
         if not isinstance(shots, list) or not shots:
-            raise RuntimeError(f"Scene {n} has no shots.")
+            record_worker_warning("media_shot_schema", "Scene had no usable shots; a source-search fallback shot was added.", {"scene": n})
+            scene["shots"] = [{
+                "asset_type": "image",
+                "search_queries": [str(scene.get("visual_description") or script_context.get("title") or "Indian Constitution official document")],
+                "fallback_queries": ["India Code Constitution of India", "Legislative Department Constitution of India"],
+                "script_text": "",
+                "visual_description": str(scene.get("visual_description") or "Official Constitution source"),
+                "duration_seconds": 8,
+                "motion": "slow pan"
+            }]
+            shots = scene["shots"]
         for j, shot in enumerate(shots, 1):
             shot["shot_id"] = f"{n:02d}{chr(64+j)}"
             shot["asset_type"] = shot.get("asset_type") if shot.get("asset_type") in {"image", "video"} else "image"

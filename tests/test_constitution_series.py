@@ -44,7 +44,9 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("cycle = first_cycle + review_attempt", source)
         self.assertIn("if not queries:", source)
         self.assertIn("no genuinely new follow-up", source)
-        self.assertIn("legal evidence gap remains blocked", source)
+        self.assertIn("_research_review_decision", source)
+        self.assertIn("material legal blocker remains", source)
+        self.assertIn("Non-blocking retrieval gaps and document-date distinctions are retained as warnings.", source)
 
     def test_research_query_deduplication_blocks_exact_and_near_duplicates(self):
         from constitution_series import _filter_unseen_queries

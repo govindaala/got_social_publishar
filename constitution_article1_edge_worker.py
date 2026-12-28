@@ -428,6 +428,6 @@ if __name__ == "__main__":
     try: run()
     except Exception as exc:
         OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / f"{article_prefix}_worker_failure.txt").write_text(type(exc).__name__ + ": " + str(exc), encoding="utf-8")
+        (OUT / "constitution_worker_failure.txt").write_text(type(exc).__name__ + ": " + str(exc), encoding="utf-8")
         print("CONSTITUTION_EDGE_WORKER_FAILED:", type(exc).__name__, str(exc), file=sys.stderr, flush=True)
         raise

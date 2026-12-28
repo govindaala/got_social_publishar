@@ -269,7 +269,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
 
     def test_qa_exhaustion_retains_draft_instead_of_raising(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
-        self.assertIn('record_validation_warning("qa_correction_limit_reached"', source)
+        self.assertIn('_record_validation_warning("qa_correction_limit_reached"', source)
         self.assertIn('"retained_with_warnings"', source)
         self.assertNotIn('raise RuntimeError(f"Article {article} failed after {max_correction_rounds}', source)
 

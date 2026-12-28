@@ -225,6 +225,15 @@ def run():
     if article != "1": raise RuntimeError("Fresh Article 1 invariant failed: " + article)
     write_json("article1_research.json", research)
     write_json("article1_approved_script.json", script)
+    if not str(script.get("narration") or "").strip():
+        record_worker_warning("narration_missing", "No usable narration was returned after bounded writer/QA recovery; research and draft shell retained for continuation.")
+        write_json("article1_retained_draft_needs_review.json", script)
+        write_json("article1_worker_result.json", {
+            "status": "draft_retained_incomplete", "article": "1", "rendered": False,
+            "published": False, "reason": "narration_missing",
+            "qa_status": (script.get("final_qa") or {}).get("verdict", "not_available")
+        })
+        return
     plan = build_source_media_plan(script, research)
     script["visual_plan"] = plan
     write_json("article1_source_media_plan.json", plan)

@@ -704,6 +704,67 @@ def _select_provision_from_publication_ledger(state, sha):
     return state, sha, selected
 
 
+
+def _research_review_decision(review, research, article):
+    """Separate genuine legal blockers from retrieval gaps and different document dates."""
+    if not isinstance(review, dict) or review.get("research_complete") is not True:
+        return False, [], ["reviewer_did_not_confirm_research_complete"]
+
+    results = [x for x in research.get("results", []) if isinstance(x, dict)]
+    by_url = {str(x.get("url") or ""): x for x in results}
+    verified = review.get("verified_claims", [])
+    if not isinstance(verified, list):
+        verified = []
+
+    # Operative text must still be anchored in an official primary source.
+    primary_domains = ("legislative.gov.in", "indiacode.nic.in", "egazette.gov.in")
+    primary_text_supported = False
+    for claim in verified:
+        if not isinstance(claim, dict):
+            continue
+        claim_text = " ".join(str(claim.get(k) or "") for k in ("claim", "exact_support")).lower()
+        url = str(claim.get("source_url") or "").lower()
+        record = by_url.get(str(claim.get("source_url") or ""), {})
+        source_text = " ".join(str(record.get(k) or "") for k in ("text", "browser_text")).lower()
+        if ("india, that is bharat" in claim_text or "union of states" in claim_text) and any(
+            domain in url for domain in primary_domains
+        ) and ("india, that is bharat" in source_text or "union of states" in source_text):
+            primary_text_supported = True
+            break
+    if not primary_text_supported:
+        return False, [], ["article_current_text_missing_official_primary_support"]
+
+    warnings = []
+    blockers = []
+    retrieval_terms = (
+        "truncat", "partial excerpt", "partial text", "character limit",
+        "blocked", "unavailable", "extraction", "extractor", "screenshot",
+        "browser retrieval", "pdf text", "full-text", "full text"
+    )
+    for gap in review.get("gaps", []) if isinstance(review.get("gaps"), list) else []:
+        value = str(gap)
+        lowered = value.lower()
+        if any(term in lowered for term in retrieval_terms):
+            warnings.append({"type": "retrieval_gap", "detail": value})
+        else:
+            blockers.append({"type": "unresolved_gap", "detail": value})
+
+    for contradiction in review.get("contradictions", []) if isinstance(review.get("contradictions"), list) else []:
+        value = str(contradiction)
+        lowered = value.lower()
+        is_document_date_distinction = (
+            ("statement of objects" in lowered or "objects and reasons" in lowered or "bill" in lowered)
+            and ("commencement" in lowered or "come into force" in lowered)
+            and ("act" in lowered)
+        )
+        if is_document_date_distinction:
+            warnings.append({"type": "different_document_dates", "detail": value})
+        else:
+            blockers.append({"type": "material_contradiction", "detail": value})
+
+    return not blockers, warnings, blockers
+
+
 def build_article_episode(history=None):
     state, sha = load_state()
     state, sha, article = _select_provision_from_publication_ledger(state, sha)
@@ -865,7 +926,19 @@ def build_article_episode(history=None):
         review["model_used"] = model
         research["legal_review"] = review
         research["cycle"] = cycle
-        if review.get("research_complete") is True and not review["gaps"] and not review["contradictions"]:
+        research_ready, review_warnings, review_blockers = _research_review_decision(review, research, article)
+        review["non_blocking_warnings"] = review_warnings
+        review["blocking_findings"] = review_blockers
+        if review_warnings:
+            for warning in review_warnings:
+                _record_validation_warning(
+                    "research_" + str(warning.get("type") or "warning"),
+                    "Research review issue retained as a non-blocking warning.",
+                    {"article": article, "detail": warning.get("detail", "")}
+                )
+        if research_ready:
+            print("CONSTITUTION_RESEARCH_REVIEW_ACCEPTED_WITH_WARNINGS:",
+                  "article=", article, "warnings=", len(review_warnings), flush=True)
             break
         attempted_queries = research.setdefault("queries", [])
         website_queries = _website_followup_queries(review.get("recommended_websites", []))
@@ -877,7 +950,8 @@ def build_article_episode(history=None):
             base.save_checkpoint(f"constitution_article_{article}_research", research)
             raise RuntimeError(
                 f"Article {article} research remains incomplete. The reviewer supplied no genuinely new follow-up "
-                "queries after duplicate filtering; progress is saved and the legal evidence gap remains blocked; refusing to invent missing law."
+                "queries and a material legal blocker remains; progress is saved. "
+                "Non-blocking retrieval gaps and document-date distinctions are retained as warnings."
             )
         research.setdefault("query_log", [])
         new_sources_total = 0

@@ -310,7 +310,11 @@ def _build_claim_validation_batches(draft, research, max_claims=4):
         batches.append({"batch_id": f"claims-{len(batches)+1:03d}",
                         "article_context": {"title": str(draft.get("title") or "")[:240],
                                             "topic": str(draft.get("topic") or "")[:240],
-                                            "learning_objective": str(draft.get("learning_objective") or "")[:500]},
+                                            "learning_objective": str(draft.get("learning_objective") or "")[:500],
+                                            "editorial_intent": str(draft.get("editorial_intent") or draft.get("narrative_intent") or "")[:500],
+                                            "tone": str(draft.get("tone") or "")[:160],
+                                            "narrative_opening": " ".join(sentences[:2])[:900],
+                                            "narrative_closing": " ".join(sentences[-2:])[:900]},
                         "claims": group, "relevant_evidence": evidence})
     ids = [c["claim_id"] for b in batches for c in b["claims"]]
     if ids != [c["claim_id"] for c in claims] or len(ids) != len(set(ids)):

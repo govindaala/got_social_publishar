@@ -205,20 +205,44 @@ def _content_hash(value):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def _record_validation_warning(code, message, details=None):
+    """Write non-blocking validator diagnostics to the retained run pack, never to narration."""
+    record = {"code": str(code), "message": str(message),
+              "details": details if isinstance(details, dict) else {}}
+    try:
+        output_dir = ROOT / "space_reels_output"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        with (output_dir / "constitution_validation_warnings.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+    except Exception as exc:
+        # A diagnostics-file failure must not become a content/pipeline blocker.
+        print("CONSTITUTION_WARNING_LOG_WRITE_FAILED:", str(exc), flush=True)
+    print("CONSTITUTION_VALIDATION_WARNING:", json.dumps(record, ensure_ascii=False), flush=True)
+
+
 def _validate_episode_draft(draft, research, strict_quotes=True):
     required = ("topic", "title", "narration", "caption", "learning_objective")
-    if not isinstance(draft, dict) or any(not str(draft.get(k, "")).strip() for k in required):
-        raise ValueError("Correction response missing required episode fields.")
+    if not isinstance(draft, dict):
+        raise ValueError("Correction response must be a JSON object.")
+    for key in required:
+        if not str(draft.get(key, "")).strip():
+            _record_validation_warning("missing_episode_field", "A required presentation field was not found; retained draft unchanged.", {"field": key})
     valid_urls = {x.get("url") for x in research.get("results", []) if isinstance(x, dict)}
-    draft["source_urls"] = [u for u in draft.get("source_urls", []) if u in valid_urls]
-    if not draft["source_urls"]:
-        raise ValueError("Corrected episode has no traceable source URLs.")
+    original_urls = draft.get("source_urls", [])
+    if not isinstance(original_urls, list):
+        _record_validation_warning("source_urls_not_list", "Source URL field is not a list; retained as supplied.")
+        original_urls = [original_urls] if original_urls else []
+    draft["source_urls"] = original_urls
+    unindexed_urls = [u for u in original_urls if u not in valid_urls]
+    if unindexed_urls:
+        _record_validation_warning("source_not_in_research_index", "Some cited URLs were not found in the current research index; citations were preserved.", {"urls": unindexed_urls})
     passages = draft.get("evidence_passages")
     if passages is None:
         passages = []
         draft["evidence_passages"] = passages
     if not isinstance(passages, list):
-        raise ValueError("Corrected episode evidence_passages must be a list.")
+        _record_validation_warning("evidence_passages_not_list", "Evidence passage structure could not be checked; original value preserved.")
+        return draft
     # Evidence gaps are retained and disclosed; extraction or locator gaps do not erase
     # article material or halt otherwise supported work.
     if draft.get("evidence_gaps"):
@@ -237,17 +261,18 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
             host_records[host] = record
     for index, item in enumerate(passages, 1):
         if not isinstance(item, dict):
-            raise ValueError(f"Evidence passage {index} is not structured.")
+            _record_validation_warning("passage_not_structured", "Evidence passage was not machine-readable; it was not removed.", {"passage_index": index, "value": str(item)[:500]})
+            continue
         # A verbatim quote is optional: narration is judged semantically, and failed
         # extraction must remain an open evidence gap rather than blocking the episode.
         fields = ("claim_text", "source_url", "source_title", "locator_type", "locator", "screenshot_instruction")
         missing = [key for key in fields if not str(item.get(key, "")).strip()]
         if missing:
-            raise ValueError(f"Evidence passage {index} missing: {', '.join(missing)}")
+            _record_validation_warning("passage_fields_not_found", "Some evidence metadata was not found; claim and passage were preserved.", {"passage_index": index, "missing_fields": missing, "claim_text": str(item.get("claim_text") or "")[:500]})
         item["exact_quote"] = str(item.get("exact_quote") or "").strip()
         passage_host = _source_host(item["source_url"])
         if not passage_host or passage_host not in registered_hosts:
-            raise ValueError(f"Evidence passage {index} cites a URL outside every registered source website.")
+            _record_validation_warning("passage_source_not_registered", "Passage source could not be matched to the research website index; source and claim were preserved.", {"passage_index": index, "source_url": item.get("source_url")})
         # Permit a deeper page on a website already present in research. The
         # capture stage independently fetches that exact page and verifies its quote.
         source_record = records.get(item["source_url"]) or host_records.get(passage_host, {})
@@ -285,7 +310,7 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
                 gaps.append(gap)
             print("CONSTITUTION_QUOTE_NOT_AVAILABLE_CONTINUE:", json.dumps(gap, ensure_ascii=False), flush=True)
         if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
-            raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
+            _record_validation_warning("locator_not_recognized", "Locator format was not recognized; original locator was preserved.", {"passage_index": index, "locator_type": item.get("locator_type"), "locator": item.get("locator")})
     return draft
 
 

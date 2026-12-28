@@ -1216,8 +1216,9 @@
     {
       "cycle": 6,
       "query": "site:main.sci.gov.in site:main.sci.gov.in \"Special Reference No. 1 of 1959\" Primary judgment document for In re Berubari Union (1960).",
-      "status": "started",
-      "new_source_count": 0
+      "status": "no_new_sources",
+      "new_source_count": 0,
+      "returned_source_count": 10
     }
   ],
   "cycle": 5,

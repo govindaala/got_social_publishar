@@ -278,8 +278,8 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn('record_worker_warning("media_plan_schema"', source)
         self.assertIn('record_worker_warning("media_shot_schema"', source)
         self.assertIn('record_worker_warning("media_shot_invalid"', source)
-        self.assertNotIn("did not contain scenes.")", source)
-        self.assertNotIn("has no shots.")", source)
+        self.assertNotIn("did not contain scenes.", source)
+        self.assertNotIn("has no shots.", source)
 
     def test_unapproved_qa_is_recorded_as_retained_not_approved(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")

@@ -333,5 +333,26 @@ class Article1PipelineWarningOnlyRegression(unittest.TestCase):
         self.assertEqual(blockers, [])
 
 
+class Article1RecoveredDraftRenderRegression(unittest.TestCase):
+    def test_bounded_model_failure_recovery_does_not_return_before_render(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = source.index("except RuntimeError as exc:")
+        end = source.index('article = str(script.get("article_number")', start)
+        recovery = source[start:end]
+        self.assertIn("constitution_article_1_content_v", recovery)
+        self.assertIn("draft_recovered_after_model_failure", recovery)
+        self.assertIn("CONTINUING_TO_RENDER", recovery)
+        self.assertNotIn("return", recovery)
+        self.assertIn("asyncio.run(make_edge_voice", source)
+        self.assertIn("video = base.render(script, media, audio)", source)
+        self.assertIn("video = convert_to_portrait(video)", source)
+
+    def test_render_result_keeps_qa_state_and_warning_count(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('"qa_approved": final_qa.get("approved") is True', source)
+        self.assertIn('"qa_verdict": final_qa.get("verdict", "not_available")', source)
+        self.assertIn('"validation_warning_count": warning_count', source)
+
+
 if __name__ == "__main__":
     unittest.main()

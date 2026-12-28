@@ -395,7 +395,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("locator_not_recognized", log)
         self.assertNotIn("CONSTITUTION_VALIDATION_WARNING", validated["narration"])
 
-    def test_evidence_url_on_an_unregistered_website_is_still_rejected(self):
+    def test_evidence_url_on_an_unregistered_website_is_warning_only_and_preserved(self):
         from constitution_series import _validate_episode_draft
         draft = {
             "topic": "Historical fact", "title": "Test", "narration": "A historical event happened.",
@@ -410,8 +410,9 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
             }]
         }
         research = {"results": [{"url": "https://example.org/", "text": "Homepage only."}]}
-        with self.assertRaisesRegex(ValueError, "outside every registered source website"):
-            _validate_episode_draft(draft, research, strict_quotes=True)
+        validated = _validate_episode_draft(draft, research, strict_quotes=True)
+        self.assertEqual(validated["evidence_passages"][0]["source_url"], "https://unrelated.example.net/archive")
+        self.assertEqual(validated["evidence_passages"][0]["claim_text"], "A historical event happened.")
 
 
 

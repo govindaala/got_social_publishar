@@ -903,7 +903,8 @@
     "\"In re Berubari Union\" site:main.sci.gov.in filetype:pdf",
     "\"18th September 1949\" \"Draft Article 1\" site:sansad.in filetype:pdf",
     "site:main.sci.gov.in site:main.sci.gov.in \"Berubari Union\" Full text of In re Berubari Union (1960).",
-    "site:elibrary.sansad.in \"18 September 1949\" \"India, that is Bharat, shall be a Union of States\" \"Draft Article 1\""
+    "site:elibrary.sansad.in \"18 September 1949\" \"India, that is Bharat, shall be a Union of States\" \"Draft Article 1\"",
+    "\"Special Reference No. 1 of 1959\" \"Berubari\" site:sci.gov.in filetype:pdf"
   ],
   "query_log": [
     {
@@ -1017,6 +1018,12 @@
       "status": "completed",
       "new_source_count": 8,
       "returned_source_count": 10
+    },
+    {
+      "cycle": 6,
+      "query": "\"Special Reference No. 1 of 1959\" \"Berubari\" site:sci.gov.in filetype:pdf",
+      "status": "started",
+      "new_source_count": 0
     }
   ],
   "cycle": 5,

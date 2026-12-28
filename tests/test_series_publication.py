@@ -29,6 +29,27 @@ class PublicationLedgerTests(unittest.TestCase):
         self.assertEqual(action["action"], "next_article")
         self.assertEqual(action["article"], "2")
 
+    def test_rendered_unpublished_part_continues_same_article(self):
+        progress = {"current_article":"1","completed_articles":[],
+                    "rendered_episodes":[{"article":"1","episode_id":"article-1-part-1","article_complete":False}]}
+        action = choose_next_action(None, progress, self.registry)
+        self.assertEqual(action["action"], "continue_article")
+        self.assertEqual(action["article"], "1")
+
+    def test_rendered_complete_article_advances_without_social_publish(self):
+        progress = {"current_article":"1","completed_articles":["1"],
+                    "rendered_episodes":[{"article":"1","episode_id":"article-1-part-2","article_complete":True}]}
+        action = choose_next_action(None, progress, self.registry)
+        self.assertEqual(action["action"], "next_article")
+        self.assertEqual(action["article"], "2")
+
+    def test_unrendered_qa_complete_work_is_resumed_not_skipped(self):
+        progress = {"current_article":"1","article_status":"qa_complete",
+                    "episodes":[{"article":"1","status":"qa_approved"}]}
+        action = choose_next_action(None, progress, self.registry)
+        self.assertEqual(action["action"], "resume_progress")
+        self.assertEqual(action["article"], "1")
+
     def test_manifest_cannot_override_incomplete_qa_progress(self):
         latest = {"platform":"instagram","media_id":"ig3","article_number":"1","article_complete":True}
         action = choose_next_action(latest, {"current_article":"1","completed_articles":[]}, self.registry)

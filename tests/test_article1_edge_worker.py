@@ -291,3 +291,29 @@ class Article1EdgeWorkerContract(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_missing_original_media_does_not_return_before_tts_and_render(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = source.index('if not media:')
+        end = source.index('missing=[]', start)
+        block = source[start:end]
+        self.assertIn('record_worker_warning("original_media_not_found"', block)
+        self.assertNotIn("return", block)
+        self.assertIn("video = base.render(script, media, audio)", source)
+        self.assertIn("convert_to_portrait(video)", source)
+
+    def test_research_review_decision_is_warning_only(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        ready, warnings, blockers = namespace["_research_review_decision"](
+            {"research_complete": False, "gaps": ["missing source"], "contradictions": ["conflict"]},
+            {"results": []}, "1"
+        )
+        self.assertTrue(ready)
+        self.assertGreaterEqual(len(warnings), 3)
+        self.assertEqual(blockers, [])

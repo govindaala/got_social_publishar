@@ -315,7 +315,10 @@ def run():
     try:
         research, script = constitution_series.build_article_episode([])
     except Exception as exc:
-        # Recover only when a complete, narration-bearing Article 1 checkpoint exists.
+        current_state, _ = constitution_series.load_state()
+        requested_article = str(current_state.get("current_article") or requested_article)
+        article_prefix = f"article{requested_article}"
+        # Recover only when a complete, narration-bearing Constitution checkpoint exists.
         # This covers model/network/QA exceptions after the draft was safely checkpointed;
         # with no complete draft, preserve the original technical failure.
         # Keep the best corrected draft and QA memo instead of discarding it.
@@ -372,7 +375,7 @@ def run():
         record_worker_warning("narration_missing", "No usable narration was returned after bounded writer/QA recovery; research and draft shell retained for continuation.")
         write_json(f"{article_prefix}_retained_draft_needs_review.json", script)
         write_json(f"{article_prefix}_worker_result.json", {
-            "status": "draft_retained_incomplete", "article": "1", "rendered": False,
+            "status": "draft_retained_incomplete", "article": article, "rendered": False,
             "published": False, "reason": "narration_missing",
             "qa_status": (script.get("final_qa") or {}).get("verdict", "not_available")
         })
@@ -412,7 +415,7 @@ def run():
     final_qa = script.get("final_qa") if isinstance(script.get("final_qa"), dict) else {}
     warning_file = OUT / "constitution_validation_warnings.jsonl"
     warning_count = sum(1 for line in warning_file.read_text(encoding="utf-8").splitlines() if line.strip()) if warning_file.is_file() else 0
-    write_json(f"{article_prefix}_worker_result.json", {"status":"rendered","article":"1","video":str(video),
+    write_json(f"{article_prefix}_worker_result.json", {"status":"rendered","article":article,"video":str(video),
         "media_count":len(media),"voice":VOICE,"published":False,
         "qa_approved": final_qa.get("approved") is True,
         "qa_verdict": final_qa.get("verdict", "not_available"),
@@ -425,6 +428,6 @@ if __name__ == "__main__":
     try: run()
     except Exception as exc:
         OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / f"{article_prefix}_worker_failure.txt").write_text(type(exc).__name__ + ": " + str(exc), encoding="utf-8")
+        (OUT / "constitution_worker_failure.txt").write_text(type(exc).__name__ + ": " + str(exc), encoding="utf-8")
         print("CONSTITUTION_EDGE_WORKER_FAILED:", type(exc).__name__, str(exc), file=sys.stderr, flush=True)
         raise

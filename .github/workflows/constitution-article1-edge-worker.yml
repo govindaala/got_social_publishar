@@ -117,7 +117,6 @@ jobs:
           candidates = sorted(root.glob("article*_approved_script.json")) + sorted(root.glob("article*_script_for_render.json")) + sorted(root.glob("article*_retained_draft_needs_review.json"))
           script_path = next((candidate for candidate in candidates if candidate.is_file()), None)
           if script_path is None:
-          if not script_path.is_file():
               raise SystemExit("No complete Constitution script artifact exists; Facebook publishing is impossible.")
           script = json.loads(script_path.read_text(encoding="utf-8"))
           if not isinstance(script.get("final_qa"), dict) or script["final_qa"].get("approved") is not True:

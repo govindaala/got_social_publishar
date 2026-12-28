@@ -199,11 +199,17 @@ def run():
         # Keep the best corrected draft and QA memo instead of discarding it.
         research = base.load_checkpoint("constitution_article_1_research") or {}
         script = None
-        for cycle in range(4, 0, -1):
-            candidate = base.load_checkpoint(f"constitution_article_1_content_v{cycle:02d}")
-            if isinstance(candidate, dict) and candidate.get("narration"):
-                script = candidate
-                break
+        # The episode checkpoint is updated after each accepted writer correction,
+        # so prefer it over the per-QA-cycle snapshots (which may be one revision older).
+        latest_episode = base.load_checkpoint("constitution_article_1_episode")
+        if isinstance(latest_episode, dict) and str(latest_episode.get("narration") or "").strip():
+            script = latest_episode
+        if script is None:
+            for cycle in range(4, 0, -1):
+                candidate = base.load_checkpoint(f"constitution_article_1_content_v{cycle:02d}")
+                if isinstance(candidate, dict) and candidate.get("narration"):
+                    script = candidate
+                    break
         qa_note = None
         for cycle in range(4, 0, -1):
             candidate = base.load_checkpoint(f"constitution_article_1_qa_note_{cycle:02d}")

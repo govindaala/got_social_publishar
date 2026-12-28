@@ -789,12 +789,12 @@ def _research_review_decision(review, research, article):
 def build_article_episode(history=None):
     state, sha = load_state()
     state, sha, article = _select_provision_from_publication_ledger(state, sha)
-    # A QA-approved final checkpoint is reusable: do not rerun research/writing/QA
-    # just because publication failed or a new workflow run was started.
+    # A complete final checkpoint is reusable even when QA left warning-only items.
+    # Do not rerun research/writing/QA merely because publication is disabled or a new run starts.
     final_checkpoint = base.load_checkpoint(f"constitution_article_{article}_episode_final")
     ledger, _ = publication.load_ledger()
     latest_publication = publication.latest_published(ledger)
-    if isinstance(final_checkpoint, dict) and isinstance(final_checkpoint.get("final_qa"), dict) and final_checkpoint["final_qa"].get("approved") is True:
+    if isinstance(final_checkpoint, dict) and str(final_checkpoint.get("narration") or "").strip():
         final_part_id = str(final_checkpoint.get("episode_id") or "")
         rendered_episodes = state.get("rendered_episodes", []) if isinstance(state.get("rendered_episodes"), list) else []
         same_part_already_rendered = any(

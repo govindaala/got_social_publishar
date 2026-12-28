@@ -86,10 +86,14 @@ def build_source_media_plan(script, research):
             + "\\nNARRATION SEGMENT: " + narration_part
             + "\\nCOMPACT VERIFIED SOURCE DIGEST: " + json.dumps(digest, ensure_ascii=False)
         )
-        plan, model = base._generate_json(
-            prompt, f"ARTICLE1_SOURCE_MEDIA_PLAN_{batch_index}_OF_{len(narration_batches)}",
-            task="visual"
-        )
+        try:
+            plan, model = base._generate_json(
+                prompt, f"ARTICLE1_SOURCE_MEDIA_PLAN_{batch_index}_OF_{len(narration_batches)}",
+                task="visual"
+            )
+        except Exception as exc:
+            record_worker_warning("media_plan_model_unavailable", "Media-plan model request failed after bounded retries; use original-source search fallback.", {"batch": batch_index, "error": type(exc).__name__, "detail": str(exc)[:300]})
+            plan, model = {}, "local_source_search_fallback"
         scenes = plan.get("scenes") if isinstance(plan, dict) else None
         if not isinstance(scenes, list) or not scenes:
             record_worker_warning("media_plan_schema", "Gemini media plan batch had no usable scenes; generated a source-search fallback from the narration segment.", {"batch": batch_index})
@@ -237,7 +241,11 @@ def run():
     plan = build_source_media_plan(script, research)
     script["visual_plan"] = plan
     write_json("article1_source_media_plan.json", plan)
-    media = base.collect_media_for_scenes(script, research)
+    try:
+        media = base.collect_media_for_scenes(script, research)
+    except Exception as exc:
+        record_worker_warning("media_collection_failed", "Original-media retrieval raised an error; continue with neutral renderer fallbacks and retain the diagnostic.", {"error": type(exc).__name__, "detail": str(exc)[:300]})
+        media = []
     write_json("article1_media_manifest.json", media)
     if not media:
         record_worker_warning(

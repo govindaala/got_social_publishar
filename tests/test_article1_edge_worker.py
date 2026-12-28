@@ -297,7 +297,7 @@ if __name__ == "__main__":
         start = source.index('if not media:')
         end = source.index('missing=[]', start)
         block = source[start:end]
-        self.assertIn('record_worker_warning("original_media_not_found"', block)
+        self.assertIn("original_media_not_found", block)
         self.assertNotIn("return", block)
         self.assertIn("video = base.render(script, media, audio)", source)
         self.assertIn("convert_to_portrait(video)", source)

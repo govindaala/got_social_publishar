@@ -364,6 +364,37 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertEqual(validated["evidence_gaps"][0]["type"], "quote_extraction_unavailable")
         self.assertEqual(passage["claim_text"], "संविधान सभा में इस विषय पर चर्चा हुई।")
 
+    def test_unmatched_evidence_metadata_is_warning_only_and_preserved(self):
+        import os
+        from pathlib import Path
+        from constitution_series import _validate_episode_draft
+        log_path = Path("space_reels_output/constitution_validation_warnings.jsonl")
+        if log_path.exists():
+            log_path.unlink()
+        draft = {
+            "topic": "History", "title": "Debate", "narration": "The debate mattered.",
+            "caption": "Context", "learning_objective": "Understand context",
+            "source_urls": ["https://unknown.example/source"],
+            "evidence_passages": [{
+                "claim_text": "The debate mattered.",
+                "source_url": "https://unknown.example/source",
+                "source_title": "Unindexed source",
+                "exact_quote": "",
+                "locator_type": "unknown_format",
+                "locator": "Somewhere in the source",
+                "screenshot_instruction": "Capture the source"
+            }]
+        }
+        validated = _validate_episode_draft(draft, {"results": []})
+        self.assertEqual(validated["source_urls"], ["https://unknown.example/source"])
+        self.assertEqual(validated["evidence_passages"][0]["claim_text"], "The debate mattered.")
+        self.assertEqual(validated["evidence_passages"][0]["locator_type"], "unknown_format")
+        self.assertTrue(log_path.exists())
+        log = log_path.read_text(encoding="utf-8")
+        self.assertIn("passage_source_not_registered", log)
+        self.assertIn("locator_not_recognized", log)
+        self.assertNotIn("CONSTITUTION_VALIDATION_WARNING", validated["narration"])
+
     def test_evidence_url_on_an_unregistered_website_is_still_rejected(self):
         from constitution_series import _validate_episode_draft
         draft = {

@@ -290,9 +290,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertNotIn('raise RuntimeError(f"Article {article} failed after {max_correction_rounds}', source)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
+class Article1PipelineWarningOnlyRegression(unittest.TestCase):
     def test_missing_original_media_does_not_return_before_tts_and_render(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         start = source.index('if not media:')
@@ -318,3 +316,7 @@ if __name__ == "__main__":
         self.assertTrue(ready)
         self.assertGreaterEqual(len(warnings), 3)
         self.assertEqual(blockers, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

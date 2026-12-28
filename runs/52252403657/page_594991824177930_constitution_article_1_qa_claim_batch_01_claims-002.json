@@ -1,0 +1,112 @@
+{
+  "batch": {
+    "batch_id": "claims-002",
+    "article_context": {
+      "title": "अनुच्छेद 1(1): 'इंडिया, अर्थात भारत' और 'राज्यों का संघ' का ऐतिहासिक सच",
+      "topic": "Constitution of India - Article 1 (Part 1)",
+      "learning_objective": "अनुच्छेद 1(1) का अर्थ समझना: 'India, that is Bharat, shall be a Union of States' — इस नामकरण और 'Federation' के स्थान पर 'Union' शब्द चुनने के पीछे संविधान सभा के ऐतिहासिक तर्क और डॉ. बी.आर. आंबेडकर का दृष्टिकोण।",
+      "editorial_intent": "",
+      "tone": "",
+      "narrative_opening": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+      "narrative_closing": "और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था? इन सभी सवालों के जवाब हम संविधान शिक्षा श्रृंखला के अगले अध्याय में समझेंगे।"
+    },
+    "claims": [
+      {
+        "claim_id": "narration-1",
+        "claim_text": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?"
+      },
+      {
+        "claim_id": "narration-2",
+        "claim_text": "पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है? अनुच्छेद 1 का पहला खंड यानी Clause (1) कहता है: 'India, that is Bharat, shall be a Union of States' — यानी 'इंडिया, अर्थात भारत, राज्यों का संघ होगा।' लेकिन क्या आपने कभी सोचा कि हमारे संविधान निर्माताओं ने देश का नाम और राजनीतिक ढांचा तय करने के लिए सबसे पहला अनुच्छेद ही क्यों चुना?"
+      },
+      {
+        "claim_id": "narration-3",
+        "claim_text": "अनुच्छेद 1 का पहला खंड यानी Clause (1) कहता है: 'India, that is Bharat, shall be a Union of States' — यानी 'इंडिया, अर्थात भारत, राज्यों का संघ होगा।' लेकिन क्या आपने कभी सोचा कि हमारे संविधान निर्माताओं ने देश का नाम और राजनीतिक ढांचा तय करने के लिए सबसे पहला अनुच्छेद ही क्यों चुना?",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है? अनुच्छेद 1 का पहला खंड यानी Clause (1) कहता है: 'India, that is Bharat, shall be a Union of States' — यानी 'इंडिया, अर्थात भारत, राज्यों का संघ होगा।' लेकिन क्या आपने कभी सोचा कि हमारे संविधान निर्माताओं ने देश का नाम और राजनीतिक ढांचा तय करने के लिए सबसे पहला अनुच्छेद ही क्यों चुना? मौलिक अधिकार, नागरिकता, राष्ट्रपति या संसद — इन सभी महत्वपूर्ण विषयों से भी पहले उन्होंने इस एक पंक्ति को क्यों स्थापित किया?"
+      },
+      {
+        "claim_id": "narration-4",
+        "claim_text": "मौलिक अधिकार, नागरिकता, राष्ट्रपति या संसद — इन सभी महत्वपूर्ण विषयों से भी पहले उन्होंने इस एक पंक्ति को क्यों स्थापित किया?",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "अनुच्छेद 1 का पहला खंड यानी Clause (1) कहता है: 'India, that is Bharat, shall be a Union of States' — यानी 'इंडिया, अर्थात भारत, राज्यों का संघ होगा।' लेकिन क्या आपने कभी सोचा कि हमारे संविधान निर्माताओं ने देश का नाम और राजनीतिक ढांचा तय करने के लिए सबसे पहला अनुच्छेद ही क्यों चुना? मौलिक अधिकार, नागरिकता, राष्ट्रपति या संसद — इन सभी महत्वपूर्ण विषयों से भी पहले उन्होंने इस एक पंक्ति को क्यों स्थापित किया? नमस्कार दोस्तों, संविधान शिक्षा श्रृंखला के इस पहले अध्याय में, हम भारत के संविधान के अनुच्छेद 1(1) के उस ऐतिहासिक और कानूनी रहस्य को समझेंगे, जिसने हमारे देश की पहचान और उसकी अखंडता की नींव रखी।"
+      }
+    ],
+    "relevant_evidence": []
+  },
+  "result": {
+    "semantic_claim_findings": [
+      {
+        "claim_id": "narration-1",
+        "claim_text": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Valid rhetorical opening and introductory narrative framing for the article.",
+        "actor_match": "true",
+        "action_match": "true",
+        "target_match": "true",
+        "date_number_match": "true",
+        "negation_causation_match": "true"
+      },
+      {
+        "claim_id": "narration-2",
+        "claim_text": "पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Valid rhetorical question leading into the discussion of Article 1.",
+        "actor_match": "true",
+        "action_match": "true",
+        "target_match": "true",
+        "date_number_match": "true",
+        "negation_causation_match": "true"
+      },
+      {
+        "claim_id": "narration-3",
+        "claim_text": "अनुच्छेद 1 का पहला खंड यानी Clause (1) कहता है: 'India, that is Bharat, shall be a Union of States' — यानी 'इंडिया, अर्थात भारत, राज्यों का संघ होगा।' लेकिन क्या आपने कभी सोचा कि हमारे संविधान निर्माताओं ने देश का नाम और राजनीतिक ढांचा तय करने के लिए सबसे पहला अनुच्छेद ही क्यों चुना?",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Accurately quotes Article 1(1) of the Constitution of India with valid translation and context.",
+        "actor_match": "true",
+        "action_match": "true",
+        "target_match": "true",
+        "date_number_match": "true",
+        "negation_causation_match": "true"
+      },
+      {
+        "claim_id": "narration-4",
+        "claim_text": "मौलिक अधिकार, नागरिकता, राष्ट्रपति या संसद — इन सभी महत्वपूर्ण विषयों से भी पहले उन्होंने इस एक पंक्ति को क्यों स्थापित किया?",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Factually accurate structural observation comparing the placement of Article 1 relative to other parts of the Constitution.",
+        "actor_match": "true",
+        "action_match": "true",
+        "target_match": "true",
+        "date_number_match": "true",
+        "negation_causation_match": "true"
+      }
+    ],
+    "evidence_passage_findings": [],
+    "issues": [],
+    "unsupported_claims": [],
+    "corrections_required": [],
+    "followup_exa_queries": [],
+    "approved": true
+  },
+  "model_used": "gemini-3.5-flash"
+}

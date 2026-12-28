@@ -342,7 +342,7 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         end = source.index('article = str(script.get("article_number")', start)
         recovery = source[start:end]
         self.assertIn('base.load_checkpoint(f"constitution_article_{requested_article}_episode")', recovery)
-        self.assertIn("constitution_article_1_content_v", recovery)
+        self.assertIn("constitution_article_{requested_article}_content_v", recovery)
         self.assertIn("draft_recovered_after_model_failure", recovery)
         self.assertIn("CONTINUING_TO_RENDER", recovery)
         self.assertNotIn("return", recovery)

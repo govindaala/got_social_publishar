@@ -292,7 +292,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn('qa_no_claims', series)
         self.assertIn('narration_missing', worker)
         self.assertIn('draft_retained_incomplete', worker)
-        self.assertIn('article1_retained_draft_needs_review.json', worker)
+        self.assertIn('f"{article_prefix}_retained_draft_needs_review.json"', worker)
 
     def test_unapproved_qa_is_recorded_as_retained_not_approved(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
@@ -341,7 +341,7 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         start = source.index("except Exception as exc:", source.index("def run():"))
         end = source.index('article = str(script.get("article_number")', start)
         recovery = source[start:end]
-        self.assertIn('base.load_checkpoint("constitution_article_1_episode")', recovery)
+        self.assertIn('base.load_checkpoint(f"constitution_article_{requested_article}_episode")', recovery)
         self.assertIn("constitution_article_1_content_v", recovery)
         self.assertIn("draft_recovered_after_model_failure", recovery)
         self.assertIn("CONTINUING_TO_RENDER", recovery)
@@ -408,10 +408,10 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
     def test_unapproved_draft_is_not_mislabeled_as_approved_script(self):
         worker = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('if final_qa_state.get("approved") is True:', worker)
-        self.assertIn('write_json("article1_script_for_render.json", script)', worker)
+        self.assertIn('write_json(f"{article_prefix}_script_for_render.json", script)', worker)
         workflow = (ROOT / ".github/workflows/constitution-article1-edge-worker.yml").read_text(encoding="utf-8")
-        self.assertIn('root / "article1_script_for_render.json"', workflow)
-        self.assertIn('root / "article1_retained_draft_needs_review.json"', workflow)
+        self.assertIn('root.glob("article*_script_for_render.json")', workflow)
+        self.assertIn('root.glob("article*_retained_draft_needs_review.json")', workflow)
         self.assertIn('inputs.publish == true', workflow)
 
     def test_render_result_keeps_qa_state_and_warning_count(self):
@@ -433,7 +433,7 @@ class Article1SpeedAndMediaRegression(unittest.TestCase):
     def test_media_filter_does_not_gate_on_license_metadata_or_text_match(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         start = source.index("def _image_candidate_rejection(")
-        end = source.index("\\n\\ndef _download_media", start)
+        end = source.index("\n\ndef _download_media", start)
         function = source[start:end]
         self.assertNotIn("license", function.lower())
         self.assertNotIn("no_textual_topic_match", function)

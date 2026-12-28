@@ -25,11 +25,40 @@ def record_worker_warning(code, message, details=None):
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
     print("ARTICLE1_VALIDATION_WARNING:", json.dumps(record, ensure_ascii=False), flush=True)
 
+def _hindi_spoken_number(value, year=False):
+    number = int(value)
+    if year and 1800 <= number <= 1999:
+        century, remainder = divmod(number, 100)
+        return num2words(century, lang="hi") + " सौ" + ((" " + num2words(remainder, lang="hi")) if remainder else "")
+    if year and 2000 <= number <= 2099:
+        remainder = number - 2000
+        return "दो हज़ार" + ((" " + num2words(remainder, lang="hi")) if remainder else "")
+    return num2words(number, lang="hi")
+
+
 def hindi_speech_text(text):
-    def convert(match):
-        try: return num2words(int(match.group(0)), lang="hi")
+    value = str(text or "")
+    months = {
+        1:"जनवरी", 2:"फ़रवरी", 3:"मार्च", 4:"अप्रैल", 5:"मई", 6:"जून",
+        7:"जुलाई", 8:"अगस्त", 9:"सितंबर", 10:"अक्टूबर", 11:"नवंबर", 12:"दिसंबर"
+    }
+    def convert_date(match):
+        day, month, year = (int(x) for x in match.groups())
+        if not 1 <= day <= 31 or month not in months:
+            return match.group(0)
+        return (_hindi_spoken_number(day) + " " + months[month] + " "
+                + _hindi_spoken_number(year, year=True))
+    value = re.sub(r"(?<!\\d)(\\d{1,2})[./-](\\d{1,2})[./-](\\d{4})(?!\\d)", convert_date, value)
+    def convert_year(match):
+        number = int(match.group(0))
+        return _hindi_spoken_number(number, year=True) if 1800 <= number <= 2099 else match.group(0)
+    value = re.sub(r"(?<!\\d)(?:18|19|20)\\d{2}(?!\\d)", convert_year, value)
+    def convert_number(match):
+        try: return _hindi_spoken_number(match.group(0))
         except Exception: return match.group(0)
-    return re.sub(r"(?<![\w])\d{1,9}(?![\w])", convert, str(text or ""))
+    # Do not leave Hindi ordinal suffixes such as 42वाँ as Arabic numerals.
+    return re.sub(r"(?<![0-9A-Za-z])\\d{1,9}(?![0-9A-Za-z])", convert_number, value)
+
 
 def _split_narration_into_batches(text, max_batches=3):
     """Split narration at sentence boundaries into at most three balanced, lossless batches."""

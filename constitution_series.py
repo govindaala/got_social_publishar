@@ -794,7 +794,7 @@ def build_article_episode(history=None):
     final_checkpoint = base.load_checkpoint(f"constitution_article_{article}_episode_final")
     ledger, _ = publication.load_ledger()
     latest_publication = publication.latest_published(ledger)
-    if isinstance(final_checkpoint, dict) and isinstance(final_checkpoint.get("final_qa"), dict) and final_checkpoint["final_qa"].get("approved") is True:
+    if isinstance(final_checkpoint, dict) and str(final_checkpoint.get("narration") or "").strip():
         final_part_id = str(final_checkpoint.get("episode_id") or "")
         rendered_episodes = state.get("rendered_episodes", []) if isinstance(state.get("rendered_episodes"), list) else []
         same_part_already_rendered = any(

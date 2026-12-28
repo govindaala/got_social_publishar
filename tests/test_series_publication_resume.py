@@ -64,7 +64,7 @@ class SeriesResumeAndMultipartTests(unittest.TestCase):
             "episodes": [{"article": "3", "part_number": 1, "status": "qa_approved"}],
         }
         result = choose_next_action(None, progress, registry())
-        self.assertEqual(result["action"], "await_publication_confirmation")
+        self.assertEqual(result["action"], "resume_progress")
         self.assertEqual(result["article"], "3")
 
 

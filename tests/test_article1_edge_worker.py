@@ -439,7 +439,7 @@ class ConstitutionWorkerSpeedAndProgressTests(unittest.TestCase):
     def test_media_filter_does_not_gate_on_license_text_match_or_dimensions(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         start = source.index("def _image_candidate_rejection(")
-        end = source.index("\\n\\ndef _download_media", start)
+        end = source.index("\n\ndef _download_media", start)
         function = source[start:end]
         self.assertNotIn("license", function.lower())
         self.assertNotIn("no_textual_topic_match", function)

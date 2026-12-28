@@ -48,7 +48,7 @@ def record_worker_warning(code, message, details=None):
     OUT.mkdir(parents=True, exist_ok=True)
     record = {"code": code, "message": message, "details": details or {}}
     with (OUT / "constitution_validation_warnings.jsonl").open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(record, ensure_ascii=False) + "\\n")
+        stream.write(json.dumps(record, ensure_ascii=False) + "\n")
     print("ARTICLE1_VALIDATION_WARNING:", json.dumps(record, ensure_ascii=False), flush=True)
 
 def hindi_speech_text(text):

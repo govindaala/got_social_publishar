@@ -215,5 +215,33 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertEqual(len(warnings), 1)
         self.assertEqual(blockers, [])
 
+    def test_research_gate_finds_official_article_text_anywhere_in_research_corpus(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {"re": __import__("re")}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        review = {
+            "research_complete": True,
+            "verified_claims": [{
+                "claim": "Article 1(1) states India is a Union of States.",
+                "source_url": "https://dearcolleague.in/constitution/article/1"
+            }],
+            "gaps": [],
+            "contradictions": []
+        }
+        research = {"results": [
+            {
+                "url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+                "text": "PART I THE UNION AND ITS TERRITORY 1. (1) India, that is Bharat, shall be a Union of States."
+            }
+        ]}
+        ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
+        self.assertTrue(ready)
+        self.assertEqual(warnings, [])
+        self.assertEqual(blockers, [])
+
 if __name__ == "__main__":
     unittest.main()

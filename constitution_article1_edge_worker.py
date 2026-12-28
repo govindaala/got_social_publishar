@@ -219,12 +219,9 @@ def run():
         script["review_status"] = "needs_review"
         write_json("article1_research.json", research)
         write_json("article1_retained_draft_needs_review.json", script)
-        write_json("article1_worker_result.json", {
-            "status":"retained_needs_review", "article":"1", "rendered":False,
-            "published":False, "reason":str(exc), "qa_memo":qa_note
-        })
-        print("ARTICLE1_DRAFT_RETAINED_FOR_IMPROVEMENT_NO_PUBLICATION:", flush=True)
-        return
+        # A complete recovered narration is still eligible for TTS/render. QA status
+        # remains explicitly unapproved and is carried into the run pack.
+        print("ARTICLE1_DRAFT_RETAINED_WITH_WARNINGS_CONTINUING_TO_MEDIA_TTS_RENDER:", flush=True)
     article = str(script.get("article_number") or script.get("article") or "")
     if article != "1": raise RuntimeError("Fresh Article 1 invariant failed: " + article)
     write_json("article1_research.json", research)

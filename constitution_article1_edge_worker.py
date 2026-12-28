@@ -155,6 +155,18 @@ def build_source_media_plan(script, research):
             }]
             shots = scene["shots"]
         for j, shot in enumerate(shots, 1):
+            if not isinstance(shot, dict):
+                record_worker_warning("media_shot_invalid", "Malformed media shot replaced with a source-search fallback.", {"scene": n, "shot": j})
+                shot = {
+                    "asset_type": "image",
+                    "search_queries": [str(scene.get("visual_description") or script_context.get("title") or "Indian Constitution official document")],
+                    "fallback_queries": ["India Code Constitution of India", "Legislative Department Constitution of India"],
+                    "script_text": "",
+                    "visual_description": str(scene.get("visual_description") or "Official Constitution source"),
+                    "duration_seconds": 8,
+                    "motion": "slow pan"
+                }
+                shots[j - 1] = shot
             shot["shot_id"] = f"{n:02d}{chr(64+j)}"
             shot["asset_type"] = shot.get("asset_type") if shot.get("asset_type") in {"image", "video"} else "image"
             shot["search_queries"] = [str(x).strip() for x in shot.get("search_queries", []) if str(x).strip()][:4]

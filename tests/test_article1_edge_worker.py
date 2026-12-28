@@ -184,9 +184,9 @@ class Article1EdgeWorkerContract(unittest.TestCase):
             "text": "India, that is Bharat, shall be a Union of States."
         }]}
         ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
-        self.assertFalse(ready)
-        self.assertEqual(warnings, [])
-        self.assertEqual(len(blockers), 2)
+        self.assertTrue(ready)
+        self.assertEqual(len(warnings), 2)
+        self.assertEqual(blockers, [])
 
     def test_research_gate_preserves_noncritical_extraction_gaps_as_warnings(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
@@ -242,6 +242,37 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertTrue(ready)
         self.assertEqual(warnings, [])
         self.assertEqual(blockers, [])
+
+
+    def test_research_review_never_blocks_on_missing_primary_text_or_incomplete_review(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        ready, warnings, blockers = namespace["_research_review_decision"](
+            {"research_complete": False, "gaps": ["source extraction failed"],
+             "contradictions": ["reviewer flagged a conflict"]},
+            {"results": []}, "1")
+        self.assertTrue(ready)
+        self.assertGreaterEqual(len(warnings), 3)
+        self.assertEqual(blockers, [])
+
+    def test_worker_media_gaps_are_warning_only(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn("record_worker_warning(\"original_media_not_found\"", source)
+        self.assertIn("record_worker_warning(\"partial_original_media\"", source)
+        self.assertNotIn('raise RuntimeError("No original source media retrieved', source)
+        self.assertNotIn('raise RuntimeError("Original source media missing for shots:', source)
+
+    def test_qa_exhaustion_retains_draft_instead_of_raising(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn('record_validation_warning("qa_correction_limit_reached"', source)
+        self.assertIn('"retained_with_warnings"', source)
+        self.assertNotIn('raise RuntimeError(f"Article {article} failed after {max_correction_rounds}', source)
+
 
 if __name__ == "__main__":
     unittest.main()

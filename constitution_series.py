@@ -238,10 +238,13 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
     for index, item in enumerate(passages, 1):
         if not isinstance(item, dict):
             raise ValueError(f"Evidence passage {index} is not structured.")
-        fields = ("claim_text", "source_url", "source_title", "exact_quote", "locator_type", "locator", "screenshot_instruction")
+        # A verbatim quote is optional: narration is judged semantically, and failed
+        # extraction must remain an open evidence gap rather than blocking the episode.
+        fields = ("claim_text", "source_url", "source_title", "locator_type", "locator", "screenshot_instruction")
         missing = [key for key in fields if not str(item.get(key, "")).strip()]
         if missing:
             raise ValueError(f"Evidence passage {index} missing: {', '.join(missing)}")
+        item["exact_quote"] = str(item.get("exact_quote") or "").strip()
         passage_host = _source_host(item["source_url"])
         if not passage_host or passage_host not in registered_hosts:
             raise ValueError(f"Evidence passage {index} cites a URL outside every registered source website.")
@@ -256,15 +259,31 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
         claim_types = {"operative_law", "court_holding", "historical_event", "current_fact", "analysis_or_opinion"}
         if item.get("claim_type") not in claim_types:
             item["claim_type"] = "unclassified"
-        quote_diagnostic = _quote_match_diagnostics(source_record, item["exact_quote"])
-        item["quote_verification"] = quote_diagnostic
-        if not quote_diagnostic["matched"]:
-            # Retrieval/extraction mismatches are diagnostics, not a reason to discard an article.
-            print("CONSTITUTION_QUOTE_WARNING:", json.dumps({
-                "passage_index": index, "claim_type": item["claim_type"],
-                "source_title": item["source_title"], "source_url": item["source_url"],
-                "exact_quote": item["exact_quote"], "diagnostic": quote_diagnostic
-            }, ensure_ascii=False), flush=True)
+        if item["exact_quote"]:
+            quote_diagnostic = _quote_match_diagnostics(source_record, item["exact_quote"])
+            item["quote_verification"] = quote_diagnostic
+            if not quote_diagnostic["matched"]:
+                # Quote mismatch is a diagnostic only; semantic claim review remains separate.
+                print("CONSTITUTION_QUOTE_WARNING:", json.dumps({
+                    "passage_index": index, "claim_type": item["claim_type"],
+                    "source_title": item["source_title"], "source_url": item["source_url"],
+                    "exact_quote": item["exact_quote"], "diagnostic": quote_diagnostic
+                }, ensure_ascii=False), flush=True)
+        else:
+            item["quote_verification"] = {
+                "matched": False, "status": "NEEDS_REVIEW",
+                "reason": "No verbatim excerpt was retrievable; preserve the claim and its source for later verification."
+            }
+            gaps = draft.setdefault("evidence_gaps", [])
+            gap = {
+                "passage_index": index, "source_url": item["source_url"],
+                "type": "quote_extraction_unavailable",
+                "status": "NEEDS_REVIEW",
+                "note": "Verbatim quote could not be extracted. Do not invent or delete the claim; continue with semantic review and retain this gap."
+            }
+            if gap not in gaps:
+                gaps.append(gap)
+            print("CONSTITUTION_QUOTE_NOT_AVAILABLE_CONTINUE:", json.dumps(gap, ensure_ascii=False), flush=True)
         if item["locator_type"] not in {"pdf_page", "html_heading_or_paragraph", "book_page"}:
             raise ValueError(f"Evidence passage {index} has an unsupported locator_type.")
     return draft
@@ -917,7 +936,7 @@ def build_article_episode(history=None):
           "Return JSON: topic,title,narration,caption,hashtags,seo_keywords,source_urls,learning_objective,covered_dimensions,"
           "remaining_learning_objectives,article_complete,source_notes,evidence_passages. There is NO fixed word limit, minimum length, maximum length, sentence limit or forced runtime. " +
           "EVIDENCE POLICY: research sources and factual/legal verification are required, but screenshots are illustrative supporting visuals, not a mandatory proof clip for every narrated point. evidence_passages may be an empty array. Supply concise, high-value passages only for important legal text, disputed claims, key dates or especially useful historical records. Never invent a quote or locator. "
-          "For operative_law use the relevant Constitution/Act/Gazette primary text. For court_holding use the actual judgment, not a news summary. For historical_event (including Constituent Assembly proceedings, dates, debate outcomes and votes), prioritize original Constituent Assembly Debates and official parliamentary archives; if genuinely unavailable, use at least TWO independent reputable historical/news/academic sources. Do not demand a court judgment for a historical event. For current_fact use an appropriate reliable source; for analysis_or_opinion label it clearly and do not present it as fact. Wikipedia may be one of two secondary sources only if its specific inline reference links are independently retrieved and verified. Never use Wikipedia alone to prove a claim. Each item must contain claim_type, claim_text (the exact narration sentence or a concise verbatim claim), source_url (copied from supplied research), source_title, exact_quote (one SINGLE CONTIGUOUS, VERBATIM excerpt copied character-for-character from one supplied source text field; it must appear as one uninterrupted substring after whitespace normalization. Do not combine separate sentences or distant passages, do not paraphrase, do not add ellipses (... or …), and do not stitch together text from browser_text and text. Keep the quote short enough to verify but include the complete exact wording), locator_type (pdf_page, html_heading_or_paragraph, or book_page), locator (exact PDF page number / heading and paragraph / printed page number when known), and screenshot_instruction (what visible passage must be captured). Use the original source page, not a search result, website logo, ad, social preview or generated illustration. Use the closest relevant source passage and locator available. Quote matching is a diagnostic aid: minor extraction, punctuation, spacing, paraphrase or transcription differences must not block an otherwise supported article. Mark uncertain wording in source_notes; keep production moving when the source supports the underlying point. Return evidence_gaps as an array too. " +
+          "For operative_law use the relevant Constitution/Act/Gazette primary text. For court_holding use the actual judgment, not a news summary. For historical_event (including Constituent Assembly proceedings, dates, debate outcomes and votes), prioritize original Constituent Assembly Debates and official parliamentary archives; if genuinely unavailable, use at least TWO independent reputable historical/news/academic sources. Do not demand a court judgment for a historical event. For current_fact use an appropriate reliable source; for analysis_or_opinion label it clearly and do not present it as fact. Wikipedia may be one of two secondary sources only if its specific inline reference links are independently retrieved and verified. Never use Wikipedia alone to prove a claim. Each item must contain claim_type, claim_text (the exact narration sentence or a concise verbatim claim), source_url (copied from supplied research), source_title, exact_quote (OPTIONAL: if an exact contiguous verbatim excerpt is actually available in the supplied source text, copy it exactly; never invent or reconstruct it. If extraction is blocked, partial, or unavailable, use an empty string and explain the gap in evidence_gaps; this must not block semantic review or remove the claim), locator_type (pdf_page, html_heading_or_paragraph, or book_page), locator (exact PDF page number / heading and paragraph / printed page number when known), and screenshot_instruction (what visible passage must be captured). Use the original source page, not a search result, website logo, ad, social preview or generated illustration. Use the closest relevant source passage and locator available. Quote matching is a diagnostic aid: minor extraction, punctuation, spacing, paraphrase or transcription differences must not block an otherwise supported article. Mark uncertain wording in source_notes; keep production moving when the source supports the underlying point. Return evidence_gaps as an array too. " +
           "Write as long as needed for complete, clear understanding; explain every legal term in plain Hindi, use step-by-step examples and context, " +
           "and never omit important detail merely to make the episode shorter. If the Article needs multiple episodes, split by distinct learning objectives " +
           "and clearly state what remains for later episodes. Avoid padding and repetition; completeness and clarity determine length. "

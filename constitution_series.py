@@ -328,7 +328,7 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
         prompt = (f"Independent constitutional editorial and fact review, Article {article}, {batch['batch_id']}. "
           "Read each claim in the context of the article title, topic, learning objective and surrounding narration. "
           "The writer may use emotional emphasis, storytelling, analogy, synthesis, rhetorical framing and natural Hindi. "
-          "Judge the meaning and intended point of the whole passage, not an isolated line or its literal wording. "
+          "SEMANTIC VALIDATION IS MANDATORY: judge the meaning and intended point of the whole passage, not an isolated line or its literal wording. "
           "Do NOT demand that narration copy a source sentence, use the same vocabulary, or preserve the source's sentence order. "
           "Faithful paraphrase, translation, synonyms and stylistic restructuring are acceptable. A wording/phrase/line mismatch "
           "alone is NEVER a defect and must NEVER be marked UNSUPPORTED or REJECTED. "

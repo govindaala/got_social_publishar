@@ -121,6 +121,8 @@ class Article1EdgeWorkerContract(unittest.TestCase):
     def test_claim_qa_uses_article_context_and_preserves_noncritical_gaps(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn('"article_context": {"title":', source)
+        self.assertIn('"narrative_opening":', source)
+        self.assertIn('"narrative_closing":', source)
         self.assertIn('"narrative_context": context', source)
         self.assertIn("Judge the meaning and intended point of the whole passage", source)
         self.assertIn("A wording/phrase/line mismatch alone is NEVER a defect", source)

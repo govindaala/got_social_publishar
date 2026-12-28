@@ -1193,6 +1193,7 @@ def build_article_episode(history=None):
         _record_validation_warning("qa_loop_exhausted", "QA loop ended without formal approval; latest complete draft retained.", {"article": article})
         qa = {"approved": False, "verdict": "retained_with_warnings", "issues": []}
     draft["final_qa"] = {**qa, "model_used": qa_model}
+    qa_ledger_status = "qa_approved" if draft["final_qa"].get("approved") is True else "retained_with_warnings"
     draft["research_scope"] = f"भारतीय संविधान — अनुच्छेद {article}"
     draft["article_number"] = article
     draft["article_complete"] = bool(draft.get("article_complete")) and not draft.get("remaining_learning_objectives")
@@ -1227,7 +1228,7 @@ def build_article_episode(history=None):
     if matching_entry:
         part_number = int(matching_entry.get("part_number") or 1)
         matching_entry.update({"content_sha256": draft_hash, "part_number": part_number,
-                               "status": "qa_approved"})
+                               "status": qa_ledger_status})
     else:
         part_number = max([int(x.get("part_number") or 0) for x in existing_entries] or [0]) + 1
         state["episodes"].append({
@@ -1235,7 +1236,7 @@ def build_article_episode(history=None):
             "episode_id": f"article-{article}-part-{part_number}",
             "title": draft["title"], "learning_objective": draft["learning_objective"],
             "source_urls": draft["source_urls"], "content_sha256": draft_hash,
-            "status": "qa_approved", "created_at": datetime.now(timezone.utc).isoformat()
+            "status": qa_ledger_status, "created_at": datetime.now(timezone.utc).isoformat()
         })
     draft["part_number"] = part_number
     draft["episode_id"] = f"article-{article}-part-{part_number}"
@@ -1256,5 +1257,5 @@ def build_article_episode(history=None):
     state["draft_episode"] = None
     base.save_checkpoint(f"constitution_article_{article}_episode_final", draft)
     save_state(state, sha)
-    print(f"CONSTITUTION_ARTICLE_{article}_EPISODE_QA_APPROVED; ARTICLE_STATUS:", state["article_status"], flush=True)
+    print(f"CONSTITUTION_ARTICLE_{article}_EPISODE_PROCESSED; QA_STATUS:", qa_ledger_status, "ARTICLE_STATUS:", state["article_status"], flush=True)
     return research, draft

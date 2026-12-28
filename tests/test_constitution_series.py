@@ -11,7 +11,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         ast.parse(source)
         self.assertIn("build_article_episode", source)
         self.assertIn("followup_exa_queries", source)
-        self.assertIn("CONSTITUTION_ARTICLE_INDEPENDENT_QA", source)
+        self.assertIn("CONSTITUTION_ARTICLE_QA_CLAIM_BATCH", source)
 
     def test_processor_uses_selected_article_without_article_one_guard(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")

@@ -322,6 +322,7 @@ def _build_claim_validation_batches(draft, research, max_claims=4):
 
 def _run_batched_claim_qa(draft, research, article, qa_cycle):
     """Review meaning in context; keep non-critical uncertainty open instead of rejecting it."""
+    # A wording/phrase/line mismatch alone is NEVER a defect; only a material meaning change is.
     batches = _build_claim_validation_batches(draft, research, 4)
     semantic, passage_findings, issues, unsupported, corrections, followups = [], [], [], [], [], []
     for batch in batches:

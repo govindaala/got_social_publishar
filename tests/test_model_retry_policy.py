@@ -39,20 +39,43 @@ class ModelRetryPolicyTests(unittest.TestCase):
         self.assertEqual(sleep.call_count, 5)
         self.assertTrue(all(call.args[0] == 10 for call in sleep.call_args_list))
 
-    def test_hard_quota_or_billing_exhaustion_stops_without_repeated_retries(self):
+    def test_hard_quota_skips_model_without_retries_and_falls_back_sequentially(self):
         class QuotaError(RuntimeError):
             code = 429
-        failed = MagicMock()
-        failed.models.generate_content.side_effect = QuotaError(
+        flash = MagicMock()
+        flash.models.generate_content.side_effect = QuotaError(
             "429 RESOURCE_EXHAUSTED: You exceeded your current quota; check your plan and billing details."
         )
+        lite = MagicMock()
+        lite.models.generate_content.return_value.text = '{"ok": true}'
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
-             patch.object(pipeline, "_gemini_client", return_value=failed), \
+             patch.object(pipeline, "_gemini_client", side_effect=[flash, lite]), \
              patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()), \
              patch.object(pipeline.time, "sleep") as sleep:
-            with self.assertRaisesRegex(RuntimeError, "Hard quota/billing exhaustion"):
-                pipeline._generate_json("test", "HARD_QUOTA", "legal_research")
-        self.assertEqual(failed.models.generate_content.call_count, 1)
+            value, model = pipeline._generate_json("test", "HARD_QUOTA_FALLBACK", "legal_research")
+        self.assertEqual(value, {"ok": True})
+        self.assertEqual(model, "gemini-3.5-flash-lite")
+        self.assertEqual(flash.models.generate_content.call_count, 1)
+        self.assertEqual(lite.models.generate_content.call_count, 1)
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_hard_quota_on_all_models_stops_after_one_request_per_model(self):
+        class QuotaError(RuntimeError):
+            code = 429
+        flash = MagicMock()
+        lite = MagicMock()
+        for client in (flash, lite):
+            client.models.generate_content.side_effect = QuotaError(
+                "429 RESOURCE_EXHAUSTED: You exceeded your current quota; check your plan and billing details."
+            )
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
+             patch.object(pipeline, "_gemini_client", side_effect=[flash, lite]), \
+             patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()), \
+             patch.object(pipeline.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, "Hard quota exhausted for"):
+                pipeline._generate_json("test", "ALL_HARD_QUOTA", "legal_research")
+        self.assertEqual(flash.models.generate_content.call_count, 1)
+        self.assertEqual(lite.models.generate_content.call_count, 1)
         self.assertEqual(sleep.call_count, 0)
 
     def test_switches_to_second_model_after_three_failures_on_first(self):

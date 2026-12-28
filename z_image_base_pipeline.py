@@ -228,6 +228,7 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
     if not os.getenv("GEMINI_API_KEY", "").strip():
         raise RuntimeError("GEMINI_API_KEY is missing; both configured routes use Gemini.")
     routes = _model_routes(task)
+    hard_quota_models = []
     print(f"MODEL_{label}_CYCLE_START:", 1, "task", task, "models",
           ",".join(model for _, model in routes), flush=True)
     for route_index, (provider, model) in enumerate(routes):
@@ -269,12 +270,14 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                 print(f"MODEL_{label}_FAILED:", model, "attempt", attempt,
                       "of 3", "status", status, type(exc).__name__, error_text[:220], flush=True)
                 if hard_quota:
+                    # A daily/project quota is terminal for this model, not for the
+                    # whole workflow. Do not hammer it; move directly to the next
+                    # configured Gemini route (Flash Lite) while keeping requests
+                    # strictly sequential.
+                    hard_quota_models.append(model)
                     print(f"MODEL_{label}_HARD_QUOTA_STOP:", model,
-                          "billing/quota exhaustion is not retried repeatedly", flush=True)
-                    raise RuntimeError(
-                        f"Hard quota/billing exhaustion for {model}; stop retries and preserve checkpoints. "
-                        + error_text[:300]
-                    ) from exc
+                          "skip remaining attempts; switch to next configured model", flush=True)
+                    break
                 if status == 429 or "429" in error_text or "RESOURCE_EXHAUSTED" in error_text.upper():
                     print(f"MODEL_{label}_429_RETRY_POLICY:", model,
                           "wait_seconds=10; retry_after_current_response=true", flush=True)
@@ -289,10 +292,14 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                         except Exception as close_exc:
                             print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
                                   str(close_exc)[:160], flush=True)
-        print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
+        print(f"MODEL_{label}_SWITCHING_MODEL:", model,
+              "after hard quota exhaustion" if model in hard_quota_models else "after 3 attempts",
+              flush=True)
+    quota_note = (" Hard quota exhausted for: " + ", ".join(hard_quota_models) + "."
+                  if hard_quota_models else "")
     raise RuntimeError(
-        f"All configured model routes failed for {label}/{task}; three attempts per model were exhausted. "
-        "Completed checkpoints are preserved."
+        f"All configured model routes failed for {label}/{task}; three attempts per available model were exhausted."
+        + quota_note + " Completed checkpoints are preserved."
     )
 
 def review_research(research: dict):

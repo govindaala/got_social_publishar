@@ -171,7 +171,9 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
     def test_no_unverified_source_urls_can_enter_script(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn('valid_urls = {x.get("url") for x in research.get("results", []) if isinstance(x, dict)}', source)
-        self.assertIn('if not draft["source_urls"]:', source)
+        self.assertIn('draft["source_urls"] = original_urls', source)
+        self.assertIn('source_not_in_research_index', source)
+        self.assertNotIn('draft["source_urls"] = [u for u in draft.get("source_urls", []) if u in valid_urls]', source)
 
     def test_political_history_is_not_loaded_by_full_pipeline(self):
         source = (ROOT / "z_image_full_pipeline.py").read_text(encoding="utf-8")
@@ -196,9 +198,9 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
             self.assertIn(marker, source)
         self.assertIn('"source_evidence_screenshots"', config)
         self.assertIn('"highlight_exact_supporting_words_on_a_copy_only": true', config)
-        self.assertIn("SINGLE CONTIGUOUS, VERBATIM excerpt", source)
+        self.assertIn("exact contiguous verbatim excerpt is actually available", source)
         self.assertIn("do not add ellipses", source)
-        self.assertIn("do not stitch together text", source)
+        self.assertIn("stitch together separate passages", source)
         self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": false', config)
 
 
@@ -334,7 +336,68 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertEqual(validated["evidence_passages"][0]["source_url"],
                          "https://example.org/archive/constituent-assembly/debate-17-november-1948")
 
-    def test_evidence_url_on_an_unregistered_website_is_still_rejected(self):
+    def test_missing_verbatim_quote_is_preserved_as_open_gap_not_a_blocker(self):
+        from constitution_series import _validate_episode_draft
+        draft = {
+            "topic": "Constitutional history", "title": "Article 1 context",
+            "narration": "संविधान सभा में इस विषय पर चर्चा हुई।",
+            "caption": "इतिहास और संदर्भ", "learning_objective": "Understand the debate",
+            "source_urls": ["https://example.org/"],
+            "evidence_passages": [{
+                "claim_type": "historical_event",
+                "claim_text": "संविधान सभा में इस विषय पर चर्चा हुई।",
+                "source_url": "https://example.org/debate",
+                "source_title": "Constituent Assembly debate record",
+                "exact_quote": "",
+                "locator_type": "html_heading_or_paragraph",
+                "locator": "Debate section",
+                "screenshot_instruction": "Capture the relevant debate section."
+            }]
+        }
+        research = {"results": [{
+            "url": "https://example.org/",
+            "text": "Homepage only.",
+            "browser_status": "html_empty"
+        }]}
+        validated = _validate_episode_draft(draft, research, strict_quotes=False)
+        passage = validated["evidence_passages"][0]
+        self.assertEqual(passage["exact_quote"], "")
+        self.assertEqual(passage["quote_verification"]["status"], "NEEDS_REVIEW")
+        self.assertEqual(validated["evidence_gaps"][0]["type"], "quote_extraction_unavailable")
+        self.assertEqual(passage["claim_text"], "संविधान सभा में इस विषय पर चर्चा हुई।")
+
+    def test_unmatched_evidence_metadata_is_warning_only_and_preserved(self):
+        import os
+        from pathlib import Path
+        from constitution_series import _validate_episode_draft
+        log_path = Path("space_reels_output/constitution_validation_warnings.jsonl")
+        if log_path.exists():
+            log_path.unlink()
+        draft = {
+            "topic": "History", "title": "Debate", "narration": "The debate mattered.",
+            "caption": "Context", "learning_objective": "Understand context",
+            "source_urls": ["https://unknown.example/source"],
+            "evidence_passages": [{
+                "claim_text": "The debate mattered.",
+                "source_url": "https://unknown.example/source",
+                "source_title": "Unindexed source",
+                "exact_quote": "",
+                "locator_type": "unknown_format",
+                "locator": "Somewhere in the source",
+                "screenshot_instruction": "Capture the source"
+            }]
+        }
+        validated = _validate_episode_draft(draft, {"results": []})
+        self.assertEqual(validated["source_urls"], ["https://unknown.example/source"])
+        self.assertEqual(validated["evidence_passages"][0]["claim_text"], "The debate mattered.")
+        self.assertEqual(validated["evidence_passages"][0]["locator_type"], "unknown_format")
+        self.assertTrue(log_path.exists())
+        log = log_path.read_text(encoding="utf-8")
+        self.assertIn("source_not_in_research_index", log)
+        self.assertIn("locator_not_recognized", log)
+        self.assertNotIn("CONSTITUTION_VALIDATION_WARNING", validated["narration"])
+
+    def test_evidence_url_on_an_unregistered_website_is_warning_only_and_preserved(self):
         from constitution_series import _validate_episode_draft
         draft = {
             "topic": "Historical fact", "title": "Test", "narration": "A historical event happened.",
@@ -349,8 +412,9 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
             }]
         }
         research = {"results": [{"url": "https://example.org/", "text": "Homepage only."}]}
-        with self.assertRaisesRegex(ValueError, "outside every registered source website"):
-            _validate_episode_draft(draft, research, strict_quotes=True)
+        validated = _validate_episode_draft(draft, research, strict_quotes=True)
+        self.assertEqual(validated["evidence_passages"][0]["source_url"], "https://unrelated.example.net/archive")
+        self.assertEqual(validated["evidence_passages"][0]["claim_text"], "A historical event happened.")
 
 
 

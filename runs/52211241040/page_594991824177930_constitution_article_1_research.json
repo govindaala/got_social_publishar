@@ -789,6 +789,102 @@
       "browser_status": "pdf_extracted",
       "browser_page_count": 46,
       "fetched_url": "https://elibrary.sansad.in/server/api/core/bitstreams/8a929dfb-aafa-4be9-85b6-629fc95ecabe/content"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/e28a9efd-6d8b-4b41-bb6e-c3c3f3a482ba",
+      "published_date": "1990-01-01T00:00:00.000Z",
+      "text": "The Constitution of India \n\n PM Speeches - 1041 ; \n\n Document Name \n\nBHARAT KA SAMVIDHAN 1990\n\n Copyright \n\nPublic\n\n Type \n\n Subtype \n\nNon Fiction\n\n Extent \n\n547\n\n Subtype Nonfiction \n\nOthers\n\n Abstract/Annotation \n\n Title \n\nThe Constitution of India \n\n Title (Hindi) \n\nभारत का संविधान\n\n Title (Transliteration) \n\nBharat ka samvidhan\n\n Accession Number \n\n Session Number \n\n URI \n\nhttps://elibrary.sansad.in/handle/123456789/73074\n\n Call Number \n\n Subject/Keywords \n\n ISO Language \n\nBilingual-(English-Hindi)\n\n Regional Language \n\n Other Languages \n\n Author \n\nIndia.Ministry of Law and Justice\n\n Edition \n\n2nd ed.\n\n Year of Publication \n\n01-jan-1990\n\n Publisher \n\nLok Sabha Shachivalaya\n\n Publisher Place \n\nNew Delhi\n\n Series \n\n Pages \n\n299p\n\n Received From \n\nName of the Section\n\n Section \n\nPublication Unit\n\n Currency \n\nRupees\n\n Price \n\n45\n\n Remarks \n\n Branch \n\n File Number \n\n item.page.provenance \n\n item.page.coverage.spatial \n\n Date \n\n item.page.date.created \n\n Available Date \n\n14-nov-2024\n\n item.page.identifier.citation \n\n item.page.description.statementofresponsibility \n\n Ministry \n\n item.page.rights.license \n\n RFC 3066 Language \n\n Advisor \n\n Committee Name \n\n Editor \n\n Illustrator \n\n Members \n\n Other Contributor \n\n Questioner Name \n\n item.page.coverage.temporal \n\n Creator \n\n Accession Date \n\n14-nov-2024\n\n Answer Date \n\n Assent Date \n\n Copyright Date \n\n Date \n\n Debate Date \n\n Introduction LS \n\n Introduction RS \n\n Laying LS \n\n Laying RS \n\n Notification Date \n\n Passing LS \n\n Passing RS \n\n PM Collection Date \n\n Submission Date \n\n Updated Date \n\n Branch Name \n\n Category \n\n Legislative Council \n\n Organisation \n\n Provenance Description \n\n Publisher Description \n\n Sponsorship \n\n Status \n\n Table of Contents \n\n Description URI \n\n Version \n\n Medium \n\n MIME Type \n\n Bill Number \n\n B Number \n\n CS Number \n\n Flipbook \n\n Gov Doc \n\n GSR Number \n\n ISBN \n\n ISMN \n\n ISSN \n\n Issue Number \n\n Issue Number \n\n Keyword \n\n LAD Number \n\n Lok Sabha Number \n\n LT Number \n\n Minister's Name \n\n Notification Number \n\n Other Identifier \n\n Part and Section \n\n Question Number \n\n Question Type \n\n Reference Number \n\n Report Number \n\n Serial Number \n\n SICI \n\n Slug \n\n SO Number \n\n SR Number \n\n Volume \n\n Year \n\n Year of Publication \n\n Year Range \n\n YouTube URL \n\n item.page.language \n\n Legislative Body \n\n item.page.relation.department \n\n Has Part \n\n Has Version \n\n Is Based On \n\n Is Format Of \n\n Is Part Of \n\n Is Referenced By \n\n Is Replaced By \n\n Is Version Of \n\n Replaces \n\n Requires \n\n Relation URI \n\n Relation \n\n Rights Holder \n\n Rights URI \n\n Source URI \n\n Source \n\n Subject Classification \n\n DDC \n\n LCC \n\n LCSH \n\n MeSH \n\n Other Subject \n\n Alternative Title \n\n Bill Type \n\n Debate Type \n\n item.page.type.type \n\n item.pagedcterms.abstract \n\n item.pagedcterms.accessRights \n\n item.pagedcterms.accrualMethod \n\n item.pagedcterms.accrualPeriodicity \n\n item.pagedcterms.accrualPolicy \n\n item.pagedcterms.alternative \n\n item.pagedcterms.audience \n\n item.pagedcterms.available \n\n item.pagedcterms.bibliographicCitation \n\n item.pagedcterms.conformsTo \n\n item.pagedcterms.contributor \n\n item.pagedcterms.coverage \n\n item.pagedcterms.created \n\n item.pagedcterms.creator \n\n item.pagedcterms.date \n\n item.pagedcterms.dateAccepted \n\n item.pagedcterms.dateCopyrighted \n\n item.pagedcterms.dateSubmitted \n\n item.pagedcterms.description \n\n item.pagedcterms.educationLevel \n\n item.pagedcterms.extent \n\n item.pagedcterms.format \n\n item.pagedcterms.hasFormat \n\n item.pagedcterms.hasPart \n\n item.pagedcterms.hasVersion \n\n item.",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/e28a9efd-6d8b-4b41-bb6e-c3c3f3a482ba"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/collections/2ed20617-04a0-4634-80c4-3cfc351fb155",
+      "published_date": null,
+      "text": "Constituent Assembly of India (Legislative) (1947-1949)\n\nConstituent Assembly of India (Legislative) (1947-1949)\n\nThe debates of six sessions of Constituent Assembly-Legislative held from 17 November, 1947 to 24 December, 1949 are part of this collection. 169 debate dates are part of this collection for browsing and sorting by Session Number, Date and also searchable by any “word/phrase” appearing in the text.\n\n### Collection’s items \n\nDate Title Type View\n\n 23-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 22-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 21-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 20-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 19-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 18-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 16-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 15-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 14-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 13-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 12-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 11-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 8-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 7-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 6-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 5-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 4-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 1-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 30-Nov-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 29-Nov-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/collections/2ed20617-04a0-4634-80c4-3cfc351fb155"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/7bfdc301-4c48-4fad-ae21-d4a27ac2749a/full",
+      "published_date": null,
+      "text": "Constituent Assembly Debates: Vol. 2\n\nConstituent Assembly Debates: Vol. 2\n\n| dc.date.accessioned | 2025-03-24T04:21:11Z | |\n| --- | --- | --- |\n| dc.date.available | 2025-03-24T04:21:11Z | |\n| dc.date.issued | 2014 | en |\n| dc.date.year | 2014 | en |\n| dc.identifier.uri | https://elibrary.sansad.in/handle/123456789/1473952 | |\n| dc.language.iso | English | en |\n| dc.title | Constituent Assembly Debates: Vol. 2 | en |\n| dc.type | Books | en |",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/7bfdc301-4c48-4fad-ae21-d4a27ac2749a/full"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/38f514ad-e4e3-4954-bd30-4b94edc10d5a/full",
+      "published_date": null,
+      "text": "Constituent Assembly Draft Making Debates (Hindi)\n\nConstituent Assembly Draft Making Debates (Hindi)\n\n| dc.date.accessioned | 2024-11-10T03:36:23Z | |\n| --- | --- | --- |\n| dc.date.available | 2024-11-10T03:36:23Z | |\n| dc.date.issued | 1949-11-22 | |\n| dc.identifier.uri | https://elibrary.sansad.in/handle/123456789/60880 | |\n| dc.language.iso | Hindi | en_US |\n| dc.title | Constituent Assembly Draft Making Debates (Hindi) | en_US |\n| dc.type | Historical Debates | en_US |\n\n Name: \n: cad_22-11-1949_hindi.pdf \n\n Size: \n: 405.52 KB\n\n Format: \n: Adobe Portable Document Format \n\n Description: \n Download \n\n View online",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/38f514ad-e4e3-4954-bd30-4b94edc10d5a/full"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/503fe39b-62db-4ef4-82c1-7dd56a2c5e99/full",
+      "published_date": null,
+      "text": "Constituent Assembly of India (Legislative) Debates\n\nConstituent Assembly of India (Legislative) Debates\n\n| dc.date.accessioned | 2024-11-06T11:04:12Z | |\n| --- | --- | --- |\n| dc.date.available | 2024-11-06T11:04:12Z | |\n| dc.date.issued | 1949-03-05 | |\n| dc.identifier.sessionnumber | IV | en_US |\n| dc.identifier.uri | https://elibrary.sansad.in/handle/123456789/55013 | |\n| dc.language.iso | Original | en_US |\n| dc.title | Constituent Assembly of India (Legislative) Debates | en_US |\n| dc.type | Historical Debates | en_US |\n\n Name: \n: cald_04_05-03-1949.pdf \n\n Size: \n: 16.74 MB\n\n Format: \n: Adobe Portable Document Format \n\n Description: \n Download \n\n View online",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/503fe39b-62db-4ef4-82c1-7dd56a2c5e99/full"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/d27e8631-9287-4163-9b5a-cebfd2c2cad4/full",
+      "published_date": null,
+      "text": "Constituent Assembly of India (Legislative) Debates\n\nConstituent Assembly of India (Legislative) Debates\n\n| dc.date.accessioned | 2024-11-06T11:01:10Z | |\n| --- | --- | --- |\n| dc.date.available | 2024-11-06T11:01:10Z | |\n| dc.date.issued | 1949-12-17 | |\n| dc.identifier.sessionnumber | VI | en_US |\n| dc.identifier.uri | https://elibrary.sansad.in/handle/123456789/54898 | |\n| dc.language.iso | Original | en_US |\n| dc.title | Constituent Assembly of India (Legislative) Debates | en_US |\n| dc.type | Historical Debates | en_US |\n\n Name: \n: cald_06_17-12-1949.pdf \n\n Size: \n: 10.9 MB\n\n Format: \n: Adobe Portable Document Format \n\n Description: \n Download \n\n View online",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/d27e8631-9287-4163-9b5a-cebfd2c2cad4/full"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/68b7cd7d-9641-41f4-ae1f-b1a30fe8f0fb",
+      "published_date": null,
+      "text": "Constituent Assembly Draft Making Debates\n\n Document Name \n\n Type \n\n Subtype \n\n Extent \n\n Subtype Nonfiction \n\n Abstract/Annotation \n\n Title \n\nConstituent Assembly Draft Making Debates\n\n Title (Hindi) \n\n Title (Transliteration) \n\n Accession Number \n\n Session Number \n\n URI \n\nhttps://elibrary.sansad.in/handle/123456789/60673\n\n Call Number \n\n Subject/Keywords \n\n ISO Language \n\nEnglish\n\n Regional Language \n\n Other Languages \n\n Author \n\n Edition \n\n Year of Publication \n\n19-nov-1949\n\n Publisher \n\n Publisher Place \n\n Series \n\n Pages \n\n Received From \n\n Section \n\n Currency \n\n Price \n\n Remarks \n\n Branch \n\n File Number \n\n item.page.provenance \n\n item.page.coverage.spatial \n\n Date \n\n item.page.date.created \n\n Available Date \n\n10-nov-2024\n\n item.page.identifier.citation \n\n item.page.description.statementofresponsibility \n\n Ministry \n\n item.page.rights.license \n\n RFC 3066 Language \n\n Advisor \n\n Committee Name \n\n Editor \n\n Illustrator \n\n Members \n\n Other Contributor \n\n Questioner Name \n\n item.page.coverage.temporal \n\n Creator \n\n Accession Date \n\n10-nov-2024\n\n Answer Date \n\n Assent Date \n\n Copyright Date \n\n Date \n\n Debate Date \n\n Introduction LS \n\n Introduction RS \n\n Laying LS \n\n Laying RS \n\n Notification Date \n\n Passing LS \n\n Passing RS \n\n PM Collection Date \n\n Submission Date \n\n Updated Date \n\n Branch Name \n\n Category \n\n Legislative Council \n\n Organisation \n\n Provenance Description \n\n Publisher Description \n\n Sponsorship \n\n Status \n\n Table of Contents \n\n Description URI \n\n Version \n\n Medium \n\n MIME Type \n\n Bill Number \n\n B Number \n\n CS Number \n\n Flipbook \n\n Gov Doc \n\n GSR Number \n\n ISBN \n\n ISMN \n\n ISSN \n\n Issue Number \n\n Issue Number \n\n Keyword \n\n LAD Number \n\n Lok Sabha Number \n\n LT Number \n\n Minister's Name \n\n Notification Number \n\n Other Identifier \n\n Part and Section \n\n Question Number \n\n Question Type \n\n Reference Number \n\n Report Number \n\n Serial Number \n\n SICI \n\n Slug \n\n SO Number \n\n SR Number \n\n Volume \n\n Year \n\n Year of Publication \n\n Year Range \n\n YouTube URL \n\n item.page.language \n\n Legislative Body \n\n item.page.relation.department \n\n Has Part \n\n Has Version \n\n Is Based On \n\n Is Format Of \n\n Is Part Of \n\n Is Referenced By \n\n Is Replaced By \n\n Is Version Of \n\n Replaces \n\n Requires \n\n Relation URI \n\n Relation \n\n Rights Holder \n\n Rights URI \n\n Source URI \n\n Source \n\n Subject Classification \n\n DDC \n\n LCC \n\n LCSH \n\n MeSH \n\n Other Subject \n\n Alternative Title \n\n Bill Type \n\n Debate Type \n\n item.page.type.type \n\n item.pagedcterms.abstract \n\n item.pagedcterms.accessRights \n\n item.pagedcterms.accrualMethod \n\n item.pagedcterms.accrualPeriodicity \n\n item.pagedcterms.accrualPolicy \n\n item.pagedcterms.alternative \n\n item.pagedcterms.audience \n\n item.pagedcterms.available \n\n item.pagedcterms.bibliographicCitation \n\n item.pagedcterms.conformsTo \n\n item.pagedcterms.contributor \n\n item.pagedcterms.coverage \n\n item.pagedcterms.created \n\n item.pagedcterms.creator \n\n item.pagedcterms.date \n\n item.pagedcterms.dateAccepted \n\n item.pagedcterms.dateCopyrighted \n\n item.pagedcterms.dateSubmitted \n\n item.pagedcterms.description \n\n item.pagedcterms.educationLevel \n\n item.pagedcterms.extent \n\n item.pagedcterms.format \n\n item.pagedcterms.hasFormat \n\n item.pagedcterms.hasPart \n\n item.pagedcterms.hasVersion \n\n item.pagedcterms.instructionalMethod \n\n item.pagedcterms.isFormatOf \n\n item.pagedcterms.isPartOf \n\n item.pagedcterms.isReferencedBy \n\n item.pagedcterms.isReplacedBy \n\n item.pagedcterms.isRequiredBy \n\n item.pagedcterms.issued \n\n item.pagedcterms.isVersionOf \n\n item",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/68b7cd7d-9641-41f4-ae1f-b1a30fe8f0fb"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/535e3448-b311-4140-9357-860c04b474aa",
+      "published_date": null,
+      "text": "Constituent Assembly Draft Making Debates\n\n Document Name \n\n Type \n\nHistorical Debates\n\n Subtype \n\n Extent \n\n Subtype Nonfiction \n\n Abstract/Annotation \n\n Title \n\nConstituent Assembly Draft Making Debates\n\n Title (Hindi) \n\n Title (Transliteration) \n\n Accession Number \n\n Session Number \n\n URI \n\nhttps://elibrary.sansad.in/handle/123456789/60735\n\n Call Number \n\n Subject/Keywords \n\n ISO Language \n\nEnglish\n\n Regional Language \n\n Other Languages \n\n Author \n\n Edition \n\n Year of Publication \n\n26-nov-1949\n\n Publisher \n\n Publisher Place \n\n Series \n\n Pages \n\n Received From \n\n Section \n\n Currency \n\n Price \n\n Remarks \n\n Branch \n\n File Number \n\n item.page.provenance \n\n item.page.coverage.spatial \n\n Date \n\n item.page.date.created \n\n Available Date \n\n10-nov-2024\n\n item.page.identifier.citation \n\n item.page.description.statementofresponsibility \n\n Ministry \n\n item.page.rights.license \n\n RFC 3066 Language \n\n Advisor \n\n Committee Name \n\n Editor \n\n Illustrator \n\n Members \n\n Other Contributor \n\n Questioner Name \n\n item.page.coverage.temporal \n\n Creator \n\n Accession Date \n\n10-nov-2024\n\n Answer Date \n\n Assent Date \n\n Copyright Date \n\n Date \n\n Debate Date \n\n Introduction LS \n\n Introduction RS \n\n Laying LS \n\n Laying RS \n\n Notification Date \n\n Passing LS \n\n Passing RS \n\n PM Collection Date \n\n Submission Date \n\n Updated Date \n\n Branch Name \n\n Category \n\n Legislative Council \n\n Organisation \n\n Provenance Description \n\n Publisher Description \n\n Sponsorship \n\n Status \n\n Table of Contents \n\n Description URI \n\n Version \n\n Medium \n\n MIME Type \n\n Bill Number \n\n B Number \n\n CS Number \n\n Flipbook \n\n Gov Doc \n\n GSR Number \n\n ISBN \n\n ISMN \n\n ISSN \n\n Issue Number \n\n Issue Number \n\n Keyword \n\n LAD Number \n\n Lok Sabha Number \n\n LT Number \n\n Minister's Name \n\n Notification Number \n\n Other Identifier \n\n Part and Section \n\n Question Number \n\n Question Type \n\n Reference Number \n\n Report Number \n\n Serial Number \n\n SICI \n\n Slug \n\n SO Number \n\n SR Number \n\n Volume \n\n Year \n\n Year of Publication \n\n Year Range \n\n YouTube URL \n\n item.page.language \n\n Legislative Body \n\n item.page.relation.department \n\n Has Part \n\n Has Version \n\n Is Based On \n\n Is Format Of \n\n Is Part Of \n\n Is Referenced By \n\n Is Replaced By \n\n Is Version Of \n\n Replaces \n\n Requires \n\n Relation URI \n\n Relation \n\n Rights Holder \n\n Rights URI \n\n Source URI \n\n Source \n\n Subject Classification \n\n DDC \n\n LCC \n\n LCSH \n\n MeSH \n\n Other Subject \n\n Alternative Title \n\n Bill Type \n\n Debate Type \n\n item.page.type.type \n\n item.pagedcterms.abstract \n\n item.pagedcterms.accessRights \n\n item.pagedcterms.accrualMethod \n\n item.pagedcterms.accrualPeriodicity \n\n item.pagedcterms.accrualPolicy \n\n item.pagedcterms.alternative \n\n item.pagedcterms.audience \n\n item.pagedcterms.available \n\n item.pagedcterms.bibliographicCitation \n\n item.pagedcterms.conformsTo \n\n item.pagedcterms.contributor \n\n item.pagedcterms.coverage \n\n item.pagedcterms.created \n\n item.pagedcterms.creator \n\n item.pagedcterms.date \n\n item.pagedcterms.dateAccepted \n\n item.pagedcterms.dateCopyrighted \n\n item.pagedcterms.dateSubmitted \n\n item.pagedcterms.description \n\n item.pagedcterms.educationLevel \n\n item.pagedcterms.extent \n\n item.pagedcterms.format \n\n item.pagedcterms.hasFormat \n\n item.pagedcterms.hasPart \n\n item.pagedcterms.hasVersion \n\n item.pagedcterms.instructionalMethod \n\n item.pagedcterms.isFormatOf \n\n item.pagedcterms.isPartOf \n\n item.pagedcterms.isReferencedBy \n\n item.pagedcterms.isReplacedBy \n\n item.pagedcterms.isRequiredBy \n\n item.pagedcterms.issued \n\n item.pagedcterms",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/535e3448-b311-4140-9357-860c04b474aa"
     }
   ],
   "queries": [
@@ -918,8 +1014,9 @@
     {
       "cycle": 6,
       "query": "site:elibrary.sansad.in \"18 September 1949\" \"India, that is Bharat, shall be a Union of States\" \"Draft Article 1\"",
-      "status": "started",
-      "new_source_count": 0
+      "status": "completed",
+      "new_source_count": 8,
+      "returned_source_count": 10
     }
   ],
   "cycle": 5,

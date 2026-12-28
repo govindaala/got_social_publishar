@@ -12,34 +12,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = base.OUT
 VOICE = "hi-IN-MadhurNeural"
 
-# Sequential requests: wait for each response (or the 60-second SDK timeout),
-# then retry failures after the base layer's 10-second delay.
-_original_generate_json = base._generate_json
-def _generate_json_forever(prompt, label, task="visual"):
-    attempt = 0
-    while True:
-        attempt += 1
-        try:
-            return _original_generate_json(prompt, label, task=task)
-        except Exception as exc:
-            print("MODEL_RETRY_WITHOUT_TOTAL_LIMIT:", label, attempt, type(exc).__name__, str(exc)[:240], flush=True)
-            time.sleep(10)
-
-base._generate_json = _generate_json_forever
-
-_original_exa_search = constitution_series.exa_search
-def _exa_search_forever(query, cycle):
-    attempt = 0
-    while True:
-        attempt += 1
-        try:
-            return _original_exa_search(query, cycle)
-        except Exception as exc:
-            print("EXA_RETRY_WITHOUT_TOTAL_LIMIT:", cycle, attempt, type(exc).__name__, str(exc)[:240], flush=True)
-            time.sleep(10)
-
-constitution_series.exa_search = _exa_search_forever
-
+# Gemini and Exa use their own bounded, sequential retry policies. Do not wrap them in
+# unbounded loops: hard quota/billing exhaustion must not be hammered repeatedly.
 def write_json(name, value):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")

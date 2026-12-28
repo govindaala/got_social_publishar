@@ -98,6 +98,8 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("default: false", workflow)
         self.assertIn("inputs.publish == true", workflow)
         self.assertIn("public publishing is blocked", workflow)
+        self.assertIn("ARTICLE1_QA_WARNING_ONLY", workflow)
+        self.assertNotIn('raise SystemExit("Article 1 QA approval is absent', workflow)
         self.assertIn("if: always()", workflow)
         self.assertIn("actions/upload-artifact@v4", workflow)
         self.assertIn("EXA_AI: ${{ secrets.EXA_AI }}", workflow)

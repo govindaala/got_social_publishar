@@ -245,15 +245,10 @@ def run():
     media = base.collect_media_for_scenes(script, research)
     write_json("article1_media_manifest.json", media)
     if not media:
-        record_worker_warning("original_media_not_found", "No original media was retrieved; research, script and voice are retained, while video rendering is marked incomplete.")
-        audio = OUT / "article1_edge_hindi.mp3"
-        asyncio.run(make_edge_voice(str(script.get("narration") or ""), audio))
-        write_json("script.json", script)
-        write_json("article1_worker_result.json", {
-            "status": "voice_ready_media_missing", "article": "1", "rendered": False,
-            "published": False, "voice": VOICE, "media_count": 0
-        })
-        return
+        record_worker_warning(
+            "original_media_not_found",
+            "No original source media was retrieved; continue to render with the renderer's neutral visual fallback rather than stopping the pipeline."
+        )
     missing=[]
     for scene in plan["scenes"]:
         number=int(scene["scene_no"])

@@ -347,6 +347,25 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         self.assertIn("video = base.render(script, media, audio)", source)
         self.assertIn("video = convert_to_portrait(video)", source)
 
+    def test_recovery_covers_upstream_exceptions_but_requires_narration(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = source.index("except Exception as exc:")
+        end = source.index('article = str(script.get("article_number")', start)
+        recovery = source[start:end]
+        self.assertIn('if not str(script.get("narration") or "").strip():', recovery)
+        self.assertIn("raise RuntimeError(", recovery)
+        self.assertIn("draft_recovered_after_model_failure", recovery)
+        self.assertNotIn('if "failed after" not in str(exc).lower():', recovery)
+
+    def test_audio_validator_diagnostics_are_provider_neutral(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        start = source.index("def validate_audio(")
+        end = source.index("def create_gemini_editing_plan(", start)
+        validator = source[start:end]
+        self.assertIn("Narration audio is missing or empty.", validator)
+        self.assertIn("Narration audio has no decodable audio stream.", validator)
+        self.assertNotIn("Chatterbox", validator)
+
     def test_render_result_keeps_qa_state_and_warning_count(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('"qa_approved": final_qa.get("approved") is True', source)

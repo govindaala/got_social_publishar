@@ -15,7 +15,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("collect_media_for_scenes", source)
         self.assertIn("base.render", source)
         self.assertIn("convert_to_portrait", source)
-        self.assertIn("article1_retained_draft_needs_review.json", source)
+        self.assertIn('f"{article_prefix}_retained_draft_needs_review.json"', source)
         self.assertIn("retained_for_improvement", source)
 
     def test_research_and_gemini_retries_are_bounded_sequentially(self):
@@ -93,7 +93,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
 
     def test_fresh_article_one_and_facebook_only_target_are_explicit(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
-        self.assertIn('article != "1"', source)
+        self.assertNotIn('article != "1"', source)
         self.assertIn('"594991824177930"', source)
         self.assertIn('"instagram":False', source.replace(" ", ""))
 
@@ -341,8 +341,8 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         start = source.index("except Exception as exc:", source.index("def run():"))
         end = source.index('article = str(script.get("article_number")', start)
         recovery = source[start:end]
-        self.assertIn('base.load_checkpoint("constitution_article_1_episode")', recovery)
-        self.assertIn("constitution_article_1_content_v", recovery)
+        self.assertIn('base.load_checkpoint(f"constitution_article_{requested_article}_episode")', recovery)
+        self.assertIn("constitution_article_{requested_article}_content_v", recovery)
         self.assertIn("draft_recovered_after_model_failure", recovery)
         self.assertIn("CONTINUING_TO_RENDER", recovery)
         self.assertNotIn("return", recovery)
@@ -410,8 +410,8 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         self.assertIn('if final_qa_state.get("approved") is True:', worker)
         self.assertIn('write_json("article1_script_for_render.json", script)', worker)
         workflow = (ROOT / ".github/workflows/constitution-article1-edge-worker.yml").read_text(encoding="utf-8")
-        self.assertIn('root / "article1_script_for_render.json"', workflow)
-        self.assertIn('root / "article1_retained_draft_needs_review.json"', workflow)
+        self.assertIn('root.glob("article*_script_for_render.json")', workflow)
+        self.assertIn('root.glob("article*_retained_draft_needs_review.json")', workflow)
         self.assertIn('inputs.publish == true', workflow)
 
     def test_render_result_keeps_qa_state_and_warning_count(self):
@@ -423,3 +423,25 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ConstitutionWorkerSpeedAndProgressTests(unittest.TestCase):
+    def test_edge_tts_rate_is_1_2x(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('rate="+20%"', source)
+        self.assertIn('"playback_rate":"1.2x"', source)
+
+    def test_worker_persists_render_completion_for_resume_controller(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn("constitution_series.record_rendered_episode(script)", source)
+        series = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn("def record_rendered_episode(script):", series)
+
+    def test_media_filter_does_not_gate_on_license_text_match_or_dimensions(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        start = source.index("def _image_candidate_rejection(")
+        end = source.index("\\n\\ndef _download_media", start)
+        function = source[start:end]
+        self.assertNotIn("license", function.lower())
+        self.assertNotIn("no_textual_topic_match", function)
+        self.assertNotIn("image_dimensions_below_content_threshold", function)
+        self.assertIn("decorative_or_advertising_asset", function)

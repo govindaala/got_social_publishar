@@ -78,7 +78,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertTrue(all(len(e["retrieved_text_excerpt"]) <= 2400
                             for b in batches for e in b["relevant_evidence"]))
 
-    def test_claim_qa_missing_findings_fail_closed(self):
+    def test_claim_qa_missing_findings_remain_open_warnings(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn("Missing batch finding; preserved as an open review item.", source)
         self.assertIn("Missing passage finding; retained for follow-up, not treated as false.", source)
@@ -158,10 +158,10 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
         self.assertTrue(ready)
         self.assertEqual(len(warnings), 1)
-        self.assertEqual(warnings[0]["type"], "different_document_dates")
+        self.assertEqual(warnings[0]["type"], "reviewer_contradiction_to_check")
         self.assertEqual(blockers, [])
 
-    def test_research_gate_keeps_material_contradictions_blocking(self):
+    def test_research_gate_records_material_contradictions_as_warnings(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
         node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)

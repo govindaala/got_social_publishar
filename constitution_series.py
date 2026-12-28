@@ -213,7 +213,7 @@ def _record_validation_warning(code, message, details=None):
         output_dir = ROOT / "space_reels_output"
         output_dir.mkdir(parents=True, exist_ok=True)
         with (output_dir / "constitution_validation_warnings.jsonl").open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
     except Exception as exc:
         # A diagnostics-file failure must not become a content/pipeline blocker.
         print("CONSTITUTION_WARNING_LOG_WRITE_FAILED:", str(exc), flush=True)

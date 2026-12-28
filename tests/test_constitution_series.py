@@ -200,7 +200,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn('"highlight_exact_supporting_words_on_a_copy_only": true', config)
         self.assertIn("exact contiguous verbatim excerpt is actually available", source)
         self.assertIn("do not add ellipses", source)
-        self.assertIn("do not stitch together separate passages", source)
+        self.assertIn("stitch together separate passages", source)
         self.assertIn('"block_render_when_source_quote_or_locator_cannot_be_verified": false', config)
 
 

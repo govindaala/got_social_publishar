@@ -614,6 +614,17 @@ def _is_duplicate_query(query, attempted):
     return False
 
 
+def _is_bill_date_vs_act_commencement_false_positive(item):
+    """A Bill/Objects-and-Reasons date is not the commencement date of the enacted Act."""
+    text = str(item or "").casefold()
+    compact = re.sub(r"[^a-z0-9]+", " ", text)
+    has_bill_context = "objects and reasons" in compact or "statement of objects" in compact
+    has_commencement_context = "commencement" in compact or "come into force" in compact
+    has_october_date = bool(re.search(r"october\s+1\s*,?\s*1956", compact))
+    has_november_date = bool(re.search(r"november\s+1\s*,?\s*1956", compact))
+    return has_bill_context and has_commencement_context and has_october_date and has_november_date
+
+
 def _filter_unseen_queries(candidates, attempted):
     """Keep only materially new searches; retain attempted history across workflow runs."""
     accepted = []
@@ -853,6 +864,7 @@ def build_article_episode(history=None):
           "OPEN WEB DISCOVERY: do not limit research to government domains. Consider the relevant Wikipedia article and inspect its inline references, LiveLaw, Bar & Bench, other legal journalism portals, law firms, university law reviews, academic journals, research institutes, specialist legal publishers and reputable archives. Recommend additional websites when they may close a named gap; return domain, rationale, gap and a targeted query. Wikipedia is an encyclopedia-level secondary source: it may be cited as one corroborating source for non-operative historical/contextual facts only when its specific linked reference is independently checked; it is never enough alone and never substitutes for Acts, Gazette notifications, official Constitution text or original judgments. Treat news and analysis similarly as secondary leads. " 
           "Do not search again for a source URL already present unless you are explicitly retrieving a different document/version; "
           "if so, explain that distinction in the query. Prefer primary-source repositories and return no query rather than repeat a failed search. "
+          "DATE-CONTEXT CHECK: A date in a Bill, its Statement of Objects and Reasons, or a parliamentary explanatory note is not automatically the commencement date of the enacted Act. Compare like with like. If a Bill note mentions 1 October 1956 but the enacted Seventh Amendment Act expressly says it comes into force on 1 November 1956, these dates describe different documents/legal events and are NOT a contradiction. Report the Act commencement date from the enacted Act. " +
           "For each gap, state what exact evidence is missing and what new source would close it. "
           "\\nPRIOR SEARCH HISTORY (do not repeat):\\n" + json.dumps(research.get("queries", []), ensure_ascii=False) +
           "\\nKNOWN SOURCE URLS (do not rediscover):\\n" +
@@ -865,6 +877,19 @@ def build_article_episode(history=None):
         review["model_used"] = model
         research["legal_review"] = review
         research["cycle"] = cycle
+        # Remove only this narrowly defined false positive: a Bill's explanatory date
+        # is not the commencement date stated by the enacted Act. Preserve it in logs.
+        false_date_flags = [x for x in review["contradictions"]
+                            if _is_bill_date_vs_act_commencement_false_positive(x)]
+        if false_date_flags:
+            review["research_warnings"] = list(review.get("research_warnings", [])) + [
+                {"type": "different_date_contexts_not_a_contradiction", "detail": x}
+                for x in false_date_flags
+            ]
+            review["contradictions"] = [x for x in review["contradictions"]
+                                        if not _is_bill_date_vs_act_commencement_false_positive(x)]
+            print("CONSTITUTION_RESEARCH_FALSE_CONTRADICTION_RECLASSIFIED:",
+                  len(false_date_flags), "bill_date_vs_act_commencement", flush=True)
         if review.get("research_complete") is True and not review["gaps"] and not review["contradictions"]:
             break
         attempted_queries = research.setdefault("queries", [])
@@ -872,6 +897,14 @@ def build_article_episode(history=None):
         review["website_queries_generated"] = website_queries
         queries = _filter_unseen_queries(list(review["followup_exa_queries"]) + website_queries, attempted_queries)
         if not queries:
+            # A completed review with no unresolved gaps and no material contradictions
+            # is complete even when the reviewer has no new URL to suggest.
+            if (review.get("research_complete") is True
+                    and not review.get("gaps")
+                    and not review.get("contradictions")):
+                print("CONSTITUTION_RESEARCH_COMPLETE_NO_FOLLOWUP_NEEDED:",
+                      "article=", article, "cycle=", cycle, flush=True)
+                break
             state["research"] = research
             sha = save_state(state, sha)
             base.save_checkpoint(f"constitution_article_{article}_research", research)

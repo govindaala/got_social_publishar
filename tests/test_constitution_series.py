@@ -46,6 +46,19 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("no genuinely new follow-up", source)
         self.assertIn("legal evidence gap remains blocked", source)
 
+    def test_bill_explanatory_date_is_not_confused_with_act_commencement(self):
+        from constitution_series import _is_bill_date_vs_act_commencement_false_positive
+        self.assertTrue(_is_bill_date_vs_act_commencement_false_positive(
+            "Statement of Objects and Reasons referenced October 1, 1956, "
+            "whereas Section 1(2) of the Act specifies November 1, 1956 as commencement."
+        ))
+        self.assertFalse(_is_bill_date_vs_act_commencement_false_positive(
+            "The enacted Act's commencement date is disputed: October 1, 1956 versus November 1, 1956."
+        ))
+        self.assertFalse(_is_bill_date_vs_act_commencement_false_positive(
+            "The Seventh Amendment Act came into force on November 1, 1956."
+        ))
+
     def test_research_query_deduplication_blocks_exact_and_near_duplicates(self):
         from constitution_series import _filter_unseen_queries
 

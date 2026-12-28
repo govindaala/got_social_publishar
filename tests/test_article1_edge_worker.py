@@ -53,6 +53,39 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("gemini_evidence_digest", source)
         self.assertNotIn('SOURCES AND CURRENT GAPS:\\n" + json.dumps(research, ensure_ascii=False)', source)
 
+    def test_claim_batches_are_lossless_bounded_and_source_scoped(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_build_claim_validation_batches")
+        namespace = {"re": __import__("re"), "ValueError": ValueError, "RuntimeError": RuntimeError}
+        exec(compile(ast.Module(body=[node], type_ignores=[]), "<claim-batcher>", "exec"), namespace)
+        draft = {"narration": "पहला दावा। दूसरा दावा। तीसरा दावा। चौथा दावा। पाँचवाँ दावा।",
+                 "evidence_passages": [
+                   {"claim_text": "पहला दावा", "source_url": "https://law.gov.in/a"},
+                   {"claim_text": "तीसरा दावा", "source_url": "https://law.gov.in/b"}]}
+        research = {"results": [
+          {"url": "https://law.gov.in/a", "title": "A", "text": "A evidence " * 400},
+          {"url": "https://law.gov.in/b", "title": "B", "text": "B evidence " * 400},
+          {"url": "https://irrelevant.example/x", "title": "X", "text": "irrelevant"}]}
+        batches = namespace["_build_claim_validation_batches"](draft, research, 4)
+        claims = [c for b in batches for c in b["claims"]]
+        self.assertEqual(len(claims), 5)
+        self.assertEqual(len({c["claim_id"] for c in claims}), 5)
+        self.assertTrue(all(len(b["claims"]) <= 4 for b in batches))
+        self.assertEqual({e["url"] for b in batches for e in b["relevant_evidence"]},
+                         {"https://law.gov.in/a", "https://law.gov.in/b"})
+        self.assertTrue(all(len(e["retrieved_text_excerpt"]) <= 2400
+                            for b in batches for e in b["relevant_evidence"]))
+
+    def test_claim_qa_missing_findings_fail_closed(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn("Missing batch finding; approval withheld.", source)
+        self.assertIn("Missing passage finding; approval withheld.", source)
+        self.assertIn("CONSTITUTION_QA_CLAIM_BATCH_START", source)
+        self.assertIn("CONSTITUTION_QA_CLAIM_BATCH_COMPLETE", source)
+        self.assertIn("_run_batched_claim_qa(draft, research, article, qa_cycle)", source)
+
     def test_fresh_article_one_and_facebook_only_target_are_explicit(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('article != "1"', source)

@@ -277,7 +277,7 @@ def _build_claim_validation_batches(draft, research, max_claims=4):
     """Build lossless claim groups with surrounding narration context and linked evidence."""
     passages = draft.get("evidence_passages", []) if isinstance(draft, dict) else []
     narration = str(draft.get("narration") or "") if isinstance(draft, dict) else ""
-    sentences = [x.strip() for x in re.split(r"(?<=[।!?])\\s+|\\n+", narration) if x.strip()]
+    sentences = [x.strip() for x in re.split(r"(?<=[।!?])\s+|\n+", narration) if x.strip()]
     claims = []
     for index, p in enumerate(passages if isinstance(passages, list) else []):
         if isinstance(p, dict):
@@ -348,7 +348,7 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
           "unsupported_claims, corrections_required, followup_exa_queries, approved. Every claim_id must appear exactly once. "
           "NEEDS_REVIEW is a preserved open item, not a rejection; only material UNSUPPORTED claims or demonstrably false evidence passages "
           "prevent approval. Keep every claim and its original meaning; recommend a correction or qualification rather than deleting material.\\n"
-          "BATCH:\\n" + json.dumps(batch, ensure_ascii=False))
+          "BATCH:\n" + json.dumps(batch, ensure_ascii=False))
         print("CONSTITUTION_QA_CLAIM_BATCH_START:", batch["batch_id"], "claims=", len(batch["claims"]), flush=True)
         result, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_QA_CLAIM_BATCH", task="qa")
         result = result if isinstance(result, dict) else {}

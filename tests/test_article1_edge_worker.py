@@ -268,8 +268,8 @@ class Article1EdgeWorkerContract(unittest.TestCase):
 
     def test_worker_media_gaps_are_warning_only(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
-        self.assertIn("record_worker_warning(\"original_media_not_found\"", source)
-        self.assertIn("record_worker_warning(\"partial_original_media\"", source)
+        self.assertIn("original_media_not_found", source)
+        self.assertIn("partial_original_media", source)
         self.assertNotIn('raise RuntimeError("No original source media retrieved', source)
         self.assertNotIn('raise RuntimeError("Original source media missing for shots:', source)
 

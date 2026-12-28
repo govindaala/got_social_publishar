@@ -358,6 +358,17 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         self.assertIn("draft_recovered_after_model_failure", recovery)
         self.assertNotIn('if "failed after" not in str(exc).lower():', recovery)
 
+    def test_edge_tts_uses_bounded_timeout_and_retries(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = source.index("async def make_edge_voice(")
+        end = source.index("def convert_to_portrait(", start)
+        tts = source[start:end]
+        self.assertIn("asyncio.wait_for(", tts)
+        self.assertIn("timeout=180", tts)
+        self.assertIn("for attempt in range(1, 4)", tts)
+        self.assertIn("await asyncio.sleep(10)", tts)
+        self.assertIn("failed after three bounded attempts", tts)
+
     def test_audio_validator_diagnostics_are_provider_neutral(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         start = source.index("def validate_audio(")

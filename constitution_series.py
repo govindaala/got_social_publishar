@@ -223,10 +223,21 @@ def _record_validation_warning(code, message, details=None):
 def _validate_episode_draft(draft, research, strict_quotes=True):
     required = ("topic", "title", "narration", "caption", "learning_objective")
     if not isinstance(draft, dict):
-        raise ValueError("Correction response must be a JSON object.")
+        _record_validation_warning("episode_draft_schema", "Writer response was not a JSON object; retained an empty draft shell for recovery.", {"received_type": type(draft).__name__})
+        draft = {}
+    article = str(draft.get("article_number") or research.get("article") or "1")
+    defaults = {
+        "topic": "भारतीय संविधान",
+        "title": f"भारतीय संविधान — अनुच्छेद {article}",
+        "caption": f"भारतीय संविधान — अनुच्छेद {article}",
+        "learning_objective": "अनुच्छेद के पाठ, अर्थ और नागरिक जीवन पर प्रभाव को समझना",
+        "narration": ""
+    }
     for key in required:
         if not str(draft.get(key, "")).strip():
-            _record_validation_warning("missing_episode_field", "A required presentation field was not found; retained draft unchanged.", {"field": key})
+            _record_validation_warning("missing_episode_field", "A required presentation field was not found; a safe placeholder was added where possible.", {"field": key})
+            if key != "narration":
+                draft[key] = defaults[key]
     valid_urls = {x.get("url") for x in research.get("results", []) if isinstance(x, dict)}
     original_urls = draft.get("source_urls", [])
     if not isinstance(original_urls, list):
@@ -339,7 +350,8 @@ def _build_claim_validation_batches(draft, research, max_claims=4):
                            "passage_index": None, "claim_type": "narration_claim",
                            "narrative_context": " ".join(sentences[max(0, n-2):min(len(sentences), n+1)])})
     if not claims:
-        raise ValueError("Claim validation cannot proceed without claims.")
+        _record_validation_warning("qa_no_claims", "No narration/evidence claims were available for semantic QA; preserve the draft and continue recovery.", {})
+        return []
     by_url = {str(x.get("url") or ""): x for x in research.get("results", []) if isinstance(x, dict)}
     batches = []
     for start_index in range(0, len(claims), max_claims):
@@ -375,6 +387,12 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
     # Judge the meaning and intended point of the whole passage, not an isolated line or its literal wording.
     batches = _build_claim_validation_batches(draft, research, 4)
     semantic, passage_findings, issues, unsupported, corrections, followups = [], [], [], [], [], []
+    if not batches:
+        return {"approved": False, "issues": ["No narration or evidence claims were available for QA; draft retained for recovery."],
+                "unsupported_claims": [], "corrections_required": [],
+                "semantic_claim_findings": [], "evidence_passage_findings": [],
+                "followup_exa_queries": [], "verdict": "retained_incomplete_draft",
+                "claim_batch_count": 0, "claim_count": 0}, "no_claims"
     for batch in batches:
         prompt = (f"Independent constitutional editorial and fact review, Article {article}, {batch['batch_id']}. "
           "Read each claim in the context of the article title, topic, learning objective and surrounding narration. "

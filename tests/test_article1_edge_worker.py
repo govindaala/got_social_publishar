@@ -130,5 +130,90 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("supported_with_open_review_items", source)
         self.assertIn("CONSTITUTION_EVIDENCE_GAPS_PRESERVED", source)
 
+
+    def test_research_gate_allows_bill_statement_and_act_commencement_dates(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {"re": __import__("re")}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        review = {
+            "research_complete": True,
+            "verified_claims": [{
+                "claim": "India, that is Bharat, shall be a Union of States.",
+                "exact_support": "India, that is Bharat, shall be a Union of States.",
+                "source_url": "https://www.legislative.gov.in/constitution.pdf"
+            }],
+            "gaps": [],
+            "contradictions": [
+                "Statement of Objects and Reasons for the Constitution (Seventh Amendment) Bill, 1956 referenced October 1, 1956, whereas Section 1(2) of the Constitution (Seventh Amendment) Act, 1956 specified November 1, 1956 as the commencement date."
+            ]
+        }
+        research = {"results": [{
+            "url": "https://www.legislative.gov.in/constitution.pdf",
+            "text": "India, that is Bharat, shall be a Union of States."
+        }]}
+        ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
+        self.assertTrue(ready)
+        self.assertEqual(len(warnings), 1)
+        self.assertEqual(warnings[0]["type"], "different_document_dates")
+        self.assertEqual(blockers, [])
+
+    def test_research_gate_keeps_material_contradictions_blocking(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {"re": __import__("re")}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        review = {
+            "research_complete": True,
+            "verified_claims": [{
+                "claim": "India, that is Bharat, shall be a Union of States.",
+                "exact_support": "India, that is Bharat, shall be a Union of States.",
+                "source_url": "https://www.legislative.gov.in/constitution.pdf"
+            }],
+            "gaps": ["The official current text of Article 1 is missing."],
+            "contradictions": ["The source says Article 1(1) names India as a Union of Territories."]
+        }
+        research = {"results": [{
+            "url": "https://www.legislative.gov.in/constitution.pdf",
+            "text": "India, that is Bharat, shall be a Union of States."
+        }]}
+        ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
+        self.assertFalse(ready)
+        self.assertEqual(warnings, [])
+        self.assertEqual(len(blockers), 2)
+
+    def test_research_gate_preserves_noncritical_extraction_gaps_as_warnings(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {"re": __import__("re")}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        review = {
+            "research_complete": True,
+            "verified_claims": [{
+                "claim": "India, that is Bharat, shall be a Union of States.",
+                "exact_support": "India, that is Bharat, shall be a Union of States.",
+                "source_url": "https://www.legislative.gov.in/constitution.pdf"
+            }],
+            "gaps": ["Some judgment PDF text is truncated due to extraction limits."],
+            "contradictions": []
+        }
+        research = {"results": [{
+            "url": "https://www.legislative.gov.in/constitution.pdf",
+            "text": "India, that is Bharat, shall be a Union of States."
+        }]}
+        ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
+        self.assertTrue(ready)
+        self.assertEqual(len(warnings), 1)
+        self.assertEqual(blockers, [])
+
 if __name__ == "__main__":
     unittest.main()

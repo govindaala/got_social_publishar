@@ -350,7 +350,7 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
 
     def test_recovery_covers_upstream_exceptions_but_requires_narration(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
-        start = source.index("except Exception as exc:")
+        start = source.index("except Exception as exc:", source.index("def run():"))
         end = source.index('article = str(script.get("article_number")', start)
         recovery = source[start:end]
         self.assertIn('if not str(script.get("narration") or "").strip():', recovery)

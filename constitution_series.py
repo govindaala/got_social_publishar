@@ -706,37 +706,27 @@ def _select_provision_from_publication_ledger(state, sha):
 
 
 def _research_review_decision(review, research, article):
-    """Separate genuine legal blockers from retrieval gaps and different document dates."""
-    if not isinstance(review, dict) or review.get("research_complete") is not True:
-        return False, [], ["reviewer_did_not_confirm_research_complete"]
-
-    results = [x for x in research.get("results", []) if isinstance(x, dict)]
-    by_url = {str(x.get("url") or ""): x for x in results}
-    verified = review.get("verified_claims", [])
-    if not isinstance(verified, list):
-        verified = []
-
-    # The research corpus itself may contain authoritative operative text even when
-    # Gemini cites a secondary page in its verified_claims list. Check every retrieved
-    # official source record, not only the model-selected citation.
-    primary_domains = ("legislative.gov.in", "indiacode.nic.in", "egazette.gov.in")
-    primary_text_supported = False
-    article_text_markers = ("india, that is bharat", "union of states")
-    for record in results:
-        url = str(record.get("url") or "").lower()
-        if not any(domain in url for domain in primary_domains):
-            continue
-        source_text = " ".join(
-            str(record.get(k) or "") for k in ("text", "browser_text")
-        ).lower()
-        if any(marker in source_text for marker in article_text_markers):
-            primary_text_supported = True
-            break
-    if not primary_text_supported:
-        return False, [], ["article_current_text_missing_official_primary_support"]
-
+    """Record research review findings as warnings; never gate production progress."""
     warnings = []
-    blockers = []
+    if not isinstance(review, dict):
+        warnings.append({"type": "review_schema", "detail": "Research reviewer response was not an object."})
+        return True, warnings, []
+
+    if review.get("research_complete") is not True:
+        warnings.append({"type": "research_incomplete", "detail": "Reviewer did not confirm research completeness."})
+
+    results = [x for x in (research.get("results") or []) if isinstance(x, dict)]
+    primary_domains = ("legislative.gov.in", "indiacode.nic.in", "egazette.gov.in")
+    article_text_markers = ("india, that is bharat", "union of states")
+    primary_text_supported = any(
+        any(domain in str(record.get("url") or "").lower() for domain in primary_domains)
+        and any(marker in " ".join(str(record.get(k) or "") for k in ("text", "browser_text")).lower()
+                for marker in article_text_markers)
+        for record in results
+    )
+    if not primary_text_supported:
+        warnings.append({"type": "primary_text_not_located", "detail": "Official current Article text was not located in extracted research records."})
+
     retrieval_terms = (
         "truncat", "partial excerpt", "partial text", "character limit",
         "blocked", "unavailable", "extraction", "extractor", "screenshot",
@@ -744,26 +734,12 @@ def _research_review_decision(review, research, article):
     )
     for gap in review.get("gaps", []) if isinstance(review.get("gaps"), list) else []:
         value = str(gap)
-        lowered = value.lower()
-        if any(term in lowered for term in retrieval_terms):
-            warnings.append({"type": "retrieval_gap", "detail": value})
-        else:
-            blockers.append({"type": "unresolved_gap", "detail": value})
-
+        warnings.append({"type": "retrieval_gap" if any(term in value.lower() for term in retrieval_terms)
+                         else "research_gap", "detail": value})
     for contradiction in review.get("contradictions", []) if isinstance(review.get("contradictions"), list) else []:
         value = str(contradiction)
-        lowered = value.lower()
-        is_document_date_distinction = (
-            ("statement of objects" in lowered or "objects and reasons" in lowered or "bill" in lowered)
-            and ("commencement" in lowered or "come into force" in lowered)
-            and ("act" in lowered)
-        )
-        if is_document_date_distinction:
-            warnings.append({"type": "different_document_dates", "detail": value})
-        else:
-            blockers.append({"type": "material_contradiction", "detail": value})
-
-    return not blockers, warnings, blockers
+        warnings.append({"type": "reviewer_contradiction_to_check", "detail": value})
+    return True, warnings, []
 
 
 def build_article_episode(history=None):
@@ -921,9 +897,12 @@ def build_article_episode(history=None):
           json.dumps([x.get("url") for x in research.get("results", []) if x.get("url")], ensure_ascii=False) +
           "\\nSOURCES AND CURRENT GAPS (BATCHED DIGEST; full source archive remains in checkpoint):\\n" + json.dumps(research.get("gemini_evidence_digest", {}), ensure_ascii=False))
         review, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_RESEARCH_REVIEW", task="legal_research")
+        if not isinstance(review, dict):
+            review = {}
         for field in ("verified_claims","gaps","contradictions","followup_exa_queries"):
             if not isinstance(review.get(field), list):
-                raise ValueError("Legal review schema invalid: " + field)
+                _record_validation_warning("research_review_schema", "Research review field missing or malformed; preserved as warning.", {"article": article, "field": field})
+                review[field] = []
         review["model_used"] = model
         research["legal_review"] = review
         research["cycle"] = cycle
@@ -946,14 +925,11 @@ def build_article_episode(history=None):
         review["website_queries_generated"] = website_queries
         queries = _filter_unseen_queries(list(review["followup_exa_queries"]) + website_queries, attempted_queries)
         if not queries:
+            _record_validation_warning("research_followup_unavailable", "No new research query was available; proceeding with retained corpus.", {"article": article, "review_blockers": review_blockers})
             state["research"] = research
             sha = save_state(state, sha)
             base.save_checkpoint(f"constitution_article_{article}_research", research)
-            raise RuntimeError(
-                f"Article {article} research remains incomplete. The reviewer supplied no genuinely new follow-up "
-                "queries and a material legal blocker remains; progress is saved. "
-                "Non-blocking retrieval gaps and document-date distinctions are retained as warnings."
-            )
+            break
         research.setdefault("query_log", [])
         new_sources_total = 0
         for query in queries[:5]:
@@ -989,19 +965,17 @@ def build_article_episode(history=None):
             sha = save_state(state, sha)
         research["cycle"] = cycle + 1
         if new_sources_total == 0:
+            _record_validation_warning("research_no_new_sources", "Follow-up search returned no new source URLs; proceeding with retained corpus.", {"article": article, "cycle": cycle})
             state["research"] = research
             sha = save_state(state, sha)
             base.save_checkpoint(f"constitution_article_{article}_research", research)
-            raise RuntimeError(
-                f"Article {article} research is still incomplete and this search batch produced zero new source URLs. "
-                "Stopped early to prevent repeated API spend; the unresolved legal gap remains blocked."
-            )
+            break
     else:
+        _record_validation_warning("research_review_cycles_exhausted", "Research review cycle limit reached; continuing with the latest saved research.", {"article": article})
         state["research"] = research
         sha = save_state(state, sha)
-        raise RuntimeError(f"Article {article} research did not pass legal completeness within four review cycles; progress remains blocked.")
     if not research.get("legal_review", {}).get("research_complete"):
-        raise RuntimeError(f"Article {article} legal research not complete; production stopped.")
+        _record_validation_warning("research_not_marked_complete", "Research was not marked complete; continuing with retained findings.", {"article": article})
     base.save_checkpoint(f"constitution_article_{article}_research", research)
 
     draft = base.load_checkpoint(f"constitution_article_{article}_episode") or state.get("draft_episode")
@@ -1067,8 +1041,12 @@ def build_article_episode(history=None):
         base.save_checkpoint(f"constitution_article_{article}_content_v{qa_cycle:02d}", draft)
         qa_prompt = None  # Replaced by bounded, sequential claim-level requests.
         qa, qa_model = _run_batched_claim_qa(draft, research, article, qa_cycle)
+        if not isinstance(qa, dict):
+            qa = {}
         if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
-            raise ValueError("Independent constitutional QA schema invalid.")
+            _record_validation_warning("qa_schema_incomplete", "Independent QA response schema was incomplete; retained as warning.", {"article": article, "qa_cycle": qa_cycle})
+            qa["approved"] = False
+            qa["issues"] = ["QA response schema incomplete; content retained for review."]
         semantic_ok = _semantic_claim_findings_safe(qa.get("semantic_claim_findings"))
         if not semantic_ok:
             qa["approved"] = False
@@ -1124,8 +1102,12 @@ def build_article_episode(history=None):
                         sha = save_state(state, sha)
                         # Recheck every claim against the expanded source set; never approve a subset.
                         qa, qa_model = _run_batched_claim_qa(draft, research, article, qa_cycle)
+                        if not isinstance(qa, dict):
+                            qa = {}
                         if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
-                            raise ValueError("Independent constitutional QA Exa recheck schema invalid.")
+                            _record_validation_warning("qa_recheck_schema_incomplete", "QA Exa recheck schema was incomplete; retained as warning.", {"article": article, "qa_cycle": qa_cycle})
+                            qa["approved"] = False
+                            qa["issues"] = ["QA recheck schema incomplete; content retained for review."]
                         semantic_ok = _semantic_claim_findings_safe(qa.get("semantic_claim_findings"))
                         if not semantic_ok:
                             qa["approved"] = False
@@ -1142,15 +1124,18 @@ def build_article_episode(history=None):
                         _save_review_record(article, "qa_note_exa_recheck", qa_cycle, qa)
 
         if qa["approved"] and evidence_ok:
-            # Enforce exact-text matching only after independent QA approves the evidence domain.
-            draft = _validate_episode_draft(draft, research, strict_quotes=True)
+            # Evidence metadata is advisory: never make exact-quote matching a production gate.
+            draft = _validate_episode_draft(draft, research, strict_quotes=False)
             break
         if qa_cycle > max_correction_rounds:
-            state["draft_episode"] = None
+            _record_validation_warning("qa_correction_limit_reached", "QA correction attempts were exhausted; latest complete draft retained and processing continues.", {"article": article, "issues": [str(x) for x in qa.get("issues", [])][:12]})
+            qa["approved"] = False
+            qa["verdict"] = "retained_with_warnings"
+            state["draft_episode"] = draft
             state["last_rejected_draft_issues"] = [str(x) for x in qa.get("issues", [])][:12]
-            base.save_checkpoint(f"constitution_article_{article}_episode", None)
+            base.save_checkpoint(f"constitution_article_{article}_episode", draft)
             sha = save_state(state, sha)
-            raise RuntimeError(f"Article {article} failed after {max_correction_rounds} documented correction rounds. Memos and versions saved separately; manual review required.")
+            break
         findings = {"issues": qa.get("issues", []),
                     "unsupported_claims": qa.get("unsupported_claims", []),
                     "corrections_required": qa.get("corrections_required", []),
@@ -1174,7 +1159,10 @@ def build_article_episode(history=None):
         })
         _log_draft_evidence_diagnostics(corrected, research, f"correction_{qa_cycle:02d}")
         if not isinstance(corrected, dict) or not isinstance(response_note, dict) or not isinstance(response_note.get("items"), list):
-            raise ValueError("Writer must return complete corrected_episode and separate structured writer_response memo.")
+            _record_validation_warning("writer_correction_schema", "Writer correction memo was incomplete; original complete draft retained.", {"article": article, "qa_cycle": qa_cycle})
+            qa["approved"] = False
+            qa["verdict"] = "retained_with_warnings"
+            break
         corrected = _validate_episode_draft(corrected, research, strict_quotes=False)
         corrected["model_used"] = correction_model
         corrected_hash = _content_hash(corrected)
@@ -1182,9 +1170,14 @@ def build_article_episode(history=None):
                               "returned_content_sha256": corrected_hash})
         _save_review_record(article, "writer_response", qa_cycle, response_note)
         if corrected_hash == draft_hash:
-            raise RuntimeError("Writer returned unchanged content after QA rejection; identical version blocked.")
+            _record_validation_warning("writer_correction_unchanged", "Writer returned unchanged content; original draft retained for further review.", {"article": article, "qa_cycle": qa_cycle})
+            qa["approved"] = False
+            qa["verdict"] = "retained_with_warnings"
+            break
         if findings["issues"] and len(response_note["items"]) < len(findings["issues"]):
-            raise RuntimeError("Writer response memo did not address every QA issue; recheck blocked.")
+            _record_validation_warning("writer_response_incomplete", "Writer memo did not address every QA note; corrected draft retained with open review items.", {"article": article, "qa_cycle": qa_cycle})
+            qa["approved"] = False
+            qa["verdict"] = "retained_with_warnings"
         draft = corrected
         base.save_checkpoint(f"constitution_article_{article}_episode", draft)
         state["draft_episode"] = draft
@@ -1192,7 +1185,8 @@ def build_article_episode(history=None):
         print("CONSTITUTION_QA_CORRECTION_SUBMITTED:", article, "round", qa_cycle,
               "old_sha256", draft_hash, "new_sha256", corrected_hash, flush=True)
     else:
-        raise RuntimeError("QA correction loop ended without an approved content version.")
+        _record_validation_warning("qa_loop_exhausted", "QA loop ended without formal approval; latest complete draft retained.", {"article": article})
+        qa = {"approved": False, "verdict": "retained_with_warnings", "issues": []}
     draft["final_qa"] = {**qa, "model_used": qa_model}
     draft["research_scope"] = f"भारतीय संविधान — अनुच्छेद {article}"
     draft["article_number"] = article

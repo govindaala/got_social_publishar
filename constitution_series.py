@@ -898,7 +898,9 @@ def build_article_episode(history=None):
         draft = _validate_episode_draft(draft, research, strict_quotes=False)
         draft_hash = _content_hash(draft)
         base.save_checkpoint(f"constitution_article_{article}_content_v{qa_cycle:02d}", draft)
-        qa_prompt = None  # Replaced by bounded, sequential claim-level requests.\n        qa, qa_model = _run_batched_claim_qa(draft, research, article, qa_cycle)\n        if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
+        qa_prompt = None  # Replaced by bounded, sequential claim-level requests.
+        qa, qa_model = _run_batched_claim_qa(draft, research, article, qa_cycle)
+        if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
             raise ValueError("Independent constitutional QA schema invalid.")
         semantic_ok = _semantic_claim_findings_safe(qa.get("semantic_claim_findings"))
         if not semantic_ok:
@@ -953,7 +955,9 @@ def build_article_episode(history=None):
                         base.save_checkpoint(f"constitution_article_{article}_research", research)
                         state["research"] = research
                         sha = save_state(state, sha)
-                        # Recheck every claim against the expanded source set; never approve a subset.\n                        qa, qa_model = _run_batched_claim_qa(draft, research, article, qa_cycle)\n                        if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
+                        # Recheck every claim against the expanded source set; never approve a subset.
+                        qa, qa_model = _run_batched_claim_qa(draft, research, article, qa_cycle)
+                        if not isinstance(qa.get("approved"), bool) or not isinstance(qa.get("issues"), list):
                             raise ValueError("Independent constitutional QA Exa recheck schema invalid.")
                         semantic_ok = _semantic_claim_findings_safe(qa.get("semantic_claim_findings"))
                         if not semantic_ok:

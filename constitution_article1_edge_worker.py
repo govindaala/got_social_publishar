@@ -48,16 +48,16 @@ def hindi_speech_text(text):
             return match.group(0)
         return (_hindi_spoken_number(day) + " " + months[month] + " "
                 + _hindi_spoken_number(year, year=True))
-    value = re.sub(r"(?<!\\d)(\\d{1,2})[./-](\\d{1,2})[./-](\\d{4})(?!\\d)", convert_date, value)
+    value = re.sub(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?!\d)", convert_date, value)
     def convert_year(match):
         number = int(match.group(0))
         return _hindi_spoken_number(number, year=True) if 1800 <= number <= 2099 else match.group(0)
-    value = re.sub(r"(?<!\\d)(?:18|19|20)\\d{2}(?!\\d)", convert_year, value)
+    value = re.sub(r"(?<!\d)(?:18|19|20)\d{2}(?!\d)", convert_year, value)
     def convert_number(match):
         try: return _hindi_spoken_number(match.group(0))
         except Exception: return match.group(0)
     # Do not leave Hindi ordinal suffixes such as 42वाँ as Arabic numerals.
-    return re.sub(r"(?<![0-9A-Za-z])\\d{1,9}(?![0-9A-Za-z])", convert_number, value)
+    return re.sub(r"(?<![0-9A-Za-z])\d{1,9}(?![0-9A-Za-z])", convert_number, value)
 
 
 def _split_narration_into_batches(text, max_batches=3):

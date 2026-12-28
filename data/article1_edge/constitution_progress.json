@@ -9,7 +9,7 @@
   "article_coverage_by_provision": {},
   "research_cycles": 0,
   "draft_episode": null,
-  "last_updated": "2026-12-28T02:54:20.482352+00:00",
+  "last_updated": "2026-12-28T02:54:29.949654+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -1022,7 +1022,8 @@
       "\"18th September 1949\" \"Draft Article 1\" site:sansad.in filetype:pdf",
       "site:main.sci.gov.in site:main.sci.gov.in \"Berubari Union\" Full text of In re Berubari Union (1960).",
       "site:elibrary.sansad.in \"18 September 1949\" \"India, that is Bharat, shall be a Union of States\" \"Draft Article 1\"",
-      "\"Special Reference No. 1 of 1959\" \"Berubari\" site:sci.gov.in filetype:pdf"
+      "\"Special Reference No. 1 of 1959\" \"Berubari\" site:sci.gov.in filetype:pdf",
+      "site:elibrary.sansad.in site:elibrary.sansad.in \"18 September 1949\" \"Draft Article 1\" Missing full verbatim transcript of the 18 September 1949 Constituent Assembly adoption vote on Draft Article 1."
     ],
     "query_log": [
       {
@@ -1143,6 +1144,12 @@
         "status": "completed",
         "new_source_count": 10,
         "returned_source_count": 10
+      },
+      {
+        "cycle": 6,
+        "query": "site:elibrary.sansad.in site:elibrary.sansad.in \"18 September 1949\" \"Draft Article 1\" Missing full verbatim transcript of the 18 September 1949 Constituent Assembly adoption vote on Draft Article 1.",
+        "status": "started",
+        "new_source_count": 0
       }
     ],
     "cycle": 5,

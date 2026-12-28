@@ -318,7 +318,7 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
           "official records or two independent reputable secondary sources; current facts need reliable "
           "sources; opinions must be labelled. Retrieval failure is not proof of falsity. Missing evidence "
           "is NEEDS_REVIEW, never approval. Return JSON with one semantic_claim_findings item per claim_id "
-          "(claim_id, claim_text, source_url, status SUPPORTED/NEEDS_REVIEW/UNSUPPORTED, concise_reason, "
+          "(claim_id, claim_text, source_url, statuses SUPPORTED / NEEDS_REVIEW / UNSUPPORTED; status SUPPORTED/NEEDS_REVIEW/UNSUPPORTED, concise_reason, "
           "actor_match, action_match, target_match, date_number_match, negation_causation_match), one "
           "evidence_passage_findings item per passage_index (index, approved, status VERIFIED/REJECTED, notes), "
           "issues, unsupported_claims, corrections_required, followup_exa_queries, approved. Every claim_id "

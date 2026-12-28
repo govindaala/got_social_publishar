@@ -281,6 +281,15 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertNotIn("did not contain scenes.", source)
         self.assertNotIn("has no shots.", source)
 
+    def test_malformed_draft_and_empty_narration_are_retained_as_partial_results(self):
+        series = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        worker = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('episode_draft_schema', series)
+        self.assertIn('qa_no_claims', series)
+        self.assertIn('narration_missing', worker)
+        self.assertIn('draft_retained_incomplete', worker)
+        self.assertIn('article1_retained_draft_needs_review.json', worker)
+
     def test_unapproved_qa_is_recorded_as_retained_not_approved(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn('qa_ledger_status = "qa_approved" if draft["final_qa"].get("approved") is True else "retained_with_warnings"', source)

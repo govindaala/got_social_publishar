@@ -529,7 +529,12 @@ def _build_gemini_evidence_digest(research, article, cycle):
     """Summarize all retained sources in at most three sequential, bounded Gemini requests."""
     records = [x for x in research.get("results", []) if isinstance(x, dict)]
     if not records:
-        raise RuntimeError("Cannot build Gemini evidence digest without retained source records.")
+        _record_validation_warning("empty_research_corpus", "No extracted research records were available for the Gemini evidence digest; continue with an empty digest and preserve the research warning.", {"article": str(article), "cycle": cycle})
+        return {
+            "article": str(article), "cycle": cycle, "source_count": 0,
+            "source_registry": [], "batches": [],
+            "retained_research_checkpoint": f"constitution_article_{article}_research"
+        }
     groups = [records[i::3] for i in range(min(3, len(records)))]
     partials = []
     for batch_no, group in enumerate(groups, 1):

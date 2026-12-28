@@ -197,23 +197,6 @@ def choose_next_action(latest, progress, registry, skipped_articles=None):
         return {"action": "next_article", "article": active_ids[next_index], "based_on": last_rendered,
                 "reason": "A newer local render completed the current Article; advance to the next Article."}
 
-    rendered = progress.get("rendered_episodes", []) if isinstance(progress.get("rendered_episodes"), list) else []
-    last_rendered = next((item for item in reversed(rendered)
-                          if isinstance(item, dict) and str(item.get("article")) == current), None)
-    latest_episode_id = str(latest.get("episode_id") or "") if isinstance(latest, dict) else ""
-    if last_rendered and str(last_rendered.get("episode_id") or "") != latest_episode_id:
-        if current not in set(map(str, progress.get("completed_articles", []))):
-            return {"action": "continue_article", "article": current, "based_on": last_rendered,
-                    "reason": "A newer local render exists than the latest publication; continue this Article with its next Part."}
-        try:
-            next_index = active_ids.index(current) + 1
-        except ValueError:
-            raise RuntimeError("Rendered provision is omitted or not active in the current registry.")
-        if next_index >= len(active_ids):
-            return {"action": "series_complete", "article": current, "based_on": last_rendered}
-        return {"action": "next_article", "article": active_ids[next_index], "based_on": last_rendered,
-                "reason": "A newer local render completed the current Article; advance to the next Article."}
-
     if latest is None:
         rendered = progress.get("rendered_episodes", []) if isinstance(progress.get("rendered_episodes"), list) else []
         last_rendered = next((item for item in reversed(rendered)

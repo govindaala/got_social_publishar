@@ -44,6 +44,13 @@ def write_json(name, value):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
 
+def record_worker_warning(code, message, details=None):
+    OUT.mkdir(parents=True, exist_ok=True)
+    record = {"code": code, "message": message, "details": details or {}}
+    with (OUT / "constitution_validation_warnings.jsonl").open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(record, ensure_ascii=False) + "\\n")
+    print("ARTICLE1_VALIDATION_WARNING:", json.dumps(record, ensure_ascii=False), flush=True)
+
 def hindi_speech_text(text):
     def convert(match):
         try: return num2words(int(match.group(0)), lang="hi")
@@ -211,7 +218,16 @@ def run():
     write_json("article1_source_media_plan.json", plan)
     media = base.collect_media_for_scenes(script, research)
     write_json("article1_media_manifest.json", media)
-    if not media: raise RuntimeError("No original source media retrieved; diagnostics retained.")
+    if not media:
+        record_worker_warning("original_media_not_found", "No original media was retrieved; research, script and voice are retained, while video rendering is marked incomplete.")
+        audio = OUT / "article1_edge_hindi.mp3"
+        asyncio.run(make_edge_voice(str(script.get("narration") or ""), audio))
+        write_json("script.json", script)
+        write_json("article1_worker_result.json", {
+            "status": "voice_ready_media_missing", "article": "1", "rendered": False,
+            "published": False, "voice": VOICE, "media_count": 0
+        })
+        return
     missing=[]
     for scene in plan["scenes"]:
         number=int(scene["scene_no"])
@@ -223,7 +239,7 @@ def run():
             if not items: missing.append(f"{number}/{shot_id}")
     if missing:
         write_json("article1_media_gaps.json", {"missing_shots":missing,"policy":"retain; do not invent replacement visuals"})
-        raise RuntimeError("Original source media missing for shots: " + ", ".join(missing))
+        record_worker_warning("partial_original_media", "Some planned shots have no original source media; continue with available original assets.", {"missing_shots": missing, "available_media_count": len(media)})
     audio = OUT / "article1_edge_hindi.mp3"
     asyncio.run(make_edge_voice(str(script.get("narration") or ""), audio))
     video = base.render(script, media, audio)

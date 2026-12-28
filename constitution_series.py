@@ -311,7 +311,7 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
     semantic, passage_findings, issues, unsupported, corrections, followups = [], [], [], [], [], []
     for batch in batches:
         prompt = (f"Independent constitutional fact-check, Article {article}, {batch['batch_id']}. "
-          "Validate ONLY these 1-4 claims against supplied retrieved source text. Accept paraphrase, "
+          "CRITICAL DOMAIN SEPARATION: distinguish operative_law, court_holding, historical_event, current_fact and analysis_or_opinion. For historical_event, prioritize original Constituent Assembly Debates; if unavailable require two independent reputable historical/news/academic sources. Do not demand a court judgment for a historical event. SEMANTIC PARAPHRASE RULE: SEMANTIC VALIDATION IS MANDATORY; never by exact-word, exact-line, phrase-overlap or verbatim-sentence matching. A paraphrase or synonym mismatch alone must NEVER cause rejection. Examples: गोडसे ने गांधी की हत्या की; गोडसे ने गांधी का वध किया; गांधी ने गोडसे की हत्या की. Check actor_match, target_match and negation_causation_match. Validate ONLY these 1-4 claims against supplied retrieved source text. Accept paraphrase, "
           "translation and synonyms only when actor, action, target, date, number, negation, causation "
           "and legal effect remain equivalent. Direct quotations alone require exact wording. Operative "
           "law requires primary legal text; court holdings require judgments; historical events require "

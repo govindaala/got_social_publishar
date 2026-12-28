@@ -334,6 +334,36 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertEqual(validated["evidence_passages"][0]["source_url"],
                          "https://example.org/archive/constituent-assembly/debate-17-november-1948")
 
+    def test_missing_verbatim_quote_is_preserved_as_open_gap_not_a_blocker(self):
+        from constitution_series import _validate_episode_draft
+        draft = {
+            "topic": "Constitutional history", "title": "Article 1 context",
+            "narration": "संविधान सभा में इस विषय पर चर्चा हुई।",
+            "caption": "इतिहास और संदर्भ", "learning_objective": "Understand the debate",
+            "source_urls": ["https://example.org/"],
+            "evidence_passages": [{
+                "claim_type": "historical_event",
+                "claim_text": "संविधान सभा में इस विषय पर चर्चा हुई।",
+                "source_url": "https://example.org/debate",
+                "source_title": "Constituent Assembly debate record",
+                "exact_quote": "",
+                "locator_type": "html_heading_or_paragraph",
+                "locator": "Debate section",
+                "screenshot_instruction": "Capture the relevant debate section."
+            }]
+        }
+        research = {"results": [{
+            "url": "https://example.org/",
+            "text": "Homepage only.",
+            "browser_status": "html_empty"
+        }]}
+        validated = _validate_episode_draft(draft, research, strict_quotes=False)
+        passage = validated["evidence_passages"][0]
+        self.assertEqual(passage["exact_quote"], "")
+        self.assertEqual(passage["quote_verification"]["status"], "NEEDS_REVIEW")
+        self.assertEqual(validated["evidence_gaps"][0]["type"], "quote_extraction_unavailable")
+        self.assertEqual(passage["claim_text"], "संविधान सभा में इस विषय पर चर्चा हुई।")
+
     def test_evidence_url_on_an_unregistered_website_is_still_rejected(self):
         from constitution_series import _validate_episode_draft
         draft = {

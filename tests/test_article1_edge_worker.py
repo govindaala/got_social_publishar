@@ -316,6 +316,23 @@ class Article1PipelineWarningOnlyRegression(unittest.TestCase):
         self.assertIn("video = base.render(script, media, audio)", source)
         self.assertIn("convert_to_portrait(video)", source)
 
+    def test_recovered_complete_draft_continues_to_tts_and_render(self):
+        worker = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = worker.index('except RuntimeError as exc:')
+        end = worker.index('article = str(script.get("article_number")', start)
+        recovery = worker[start:end]
+        self.assertIn('article1_retained_draft_needs_review.json', recovery)
+        self.assertIn('CONTINUING_TO_MEDIA_TTS_RENDER', recovery)
+        self.assertNotIn('return', recovery)
+        self.assertIn('asyncio.run(make_edge_voice', worker)
+        self.assertIn('video = base.render(script, media, audio)', worker)
+
+    def test_explicit_facebook_publish_can_use_retained_draft(self):
+        workflow = (ROOT / ".github/workflows/constitution-article1-edge-worker.yml").read_text(encoding="utf-8")
+        self.assertIn('script_path = root / "article1_retained_draft_needs_review.json"', workflow)
+        self.assertIn('inputs.publish == true', workflow)
+        self.assertIn('ARTICLE1_QA_WARNING_ONLY', workflow)
+
     def test_research_review_decision_is_warning_only(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         tree = ast.parse(source)

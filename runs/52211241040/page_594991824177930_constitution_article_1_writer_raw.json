@@ -1,0 +1,69 @@
+{
+  "article": "1",
+  "model_used": "gemini-3.5-flash-lite",
+  "draft": {
+    "topic": "Article 1 of the Constitution of India - Part 1: Name and 'Union of States'",
+    "title": "संविधान का अनुच्छेद 1 (भाग 1): 'इंडिया, यानी भारत' और 'राज्यों का संघ' का ऐतिहासिक अर्थ",
+    "narration": "नमस्ते दोस्तों! आज हम भारतीय संविधान के सबसे पहले और अत्यंत महत्वपूर्ण अनुच्छेद—अनुच्छेद 1 (Article 1)—पर चर्चा करने जा रहे हैं। जब संविधान सभा के सदस्य नई दिल्ली के कॉन्स्टिट्यूशन हॉल में बैठे थे, तो उनके सामने सबसे पहला और बुनियादी सवाल यह था: इस नए स्वतंत्र राष्ट्र का नाम क्या होगा, और इसका ढांचा यानी स्ट्रक्चर कैसा होगा?\n\nसंविधान का अनुच्छेद 1 इन दो बड़े सवालों का जवाब देता है। आइए इसके पहले खंड यानी क्लॉज (1) के सटीक शब्दों को सुनते हैं: 'India, that is Bharat, shall be a Union of States।' यानी, 'इंडिया, यानी भारत, राज्यों का संघ होगा।'\n\nगौर कीजिए इन शब्दों पर। यहाँ दो नाम एक साथ रखे गए हैं—'India' और 'Bharat'। यह कोई साधारण इत्तेफाक नहीं था। संविधान सभा में इस बात पर लंबी और गहरी चर्चा हुई थी कि हमारे देश का नाम आधुनिक अंतरराष्ट्रीय पहचान से जुड़ा 'India' होना चाहिए या हमारी प्राचीन हजारों साल पुरानी सांस्कृतिक और ऐतिहासिक परंपरा को समेटने वाला 'Bharat'। हमारे संविधान निर्माताओं ने दोनों को जोड़कर एक अनूठा सेतु बना दिया।\n\nअब ज़रा इसके दूसरे हिस्से को समझें: 'Union of States' यानी 'राज्यों का संघ'। डॉ. भीमराव अंबेडकर और ड्राफ्टिंग कमेटी ने यहाँ 'Federation' (संघीय व्यवस्था) शब्द की जगह 'Union' शब्द क्यों चुना? इसके पीछे एक बहुत बड़ा ऐतिहासिक कारण और दूरदर्शिता थी। अमेरिका जैसे देशों में राज्य आपस में समझौता करके एक महासंघ बनाते हैं, जहाँ राज्यों को केंद्र से अलग होने का अधिकार होता है। लेकिन भारत में ऐसा नहीं है। डॉ. अंबेडकर ने संविधान सभा में स्पष्ट किया था कि भारत का संघ किसी समझौते का परिणाम नहीं है, और किसी भी राज्य को इस संघ से अलग होने का कानूनी अधिकार नहीं है। भारत एक 'अविनाशयी संघ' है, जिसके राज्य भले ही पुनर्गठित किए जा सकते हैं, लेकिन देश की अखंडता अटूट है।\n\nयही कारण है कि अनुच्छेद 1 हमारे पूरे देश की नींव रखता है। लेकिन यह कहानी यहीं खत्म नहीं होती। इस अनुच्छेद में राज्यों की सूचियों, केंद्र शासित प्रदेशों और अधिग्रहित क्षेत्रों (Acquired territories) का भी जिक्र है, और इसके साथ जुड़ा है एक लंबा संशोधन और न्यायिक इतिहास। उस पर हम बात करेंगे अपने अगले भाग में!",
+    "caption": "जानिए भारतीय संविधान के अनुच्छेद 1 के पहले खंड—'इंडिया, यानी भारत, राज्यों का संघ होगा'—का गहरा ऐतिहासिक और कानूनी अर्थ। संविधान सभा की बहसों और डॉ. बी.आर. अंबेडकर के दृष्टिकोण के साथ।",
+    "hashtags": [
+      "#IndianConstitution",
+      "#Article1",
+      "#ConstitutionOfIndia",
+      "#IndianPolity",
+      "#Bharat",
+      "#LawEducation",
+      "#Samvidhan"
+    ],
+    "seo_keywords": [
+      "Article 1 of Constitution of India",
+      "India that is Bharat",
+      "Union of States",
+      "Constituent Assembly debates Article 1",
+      "Dr BR Ambedkar Constitution",
+      "भारतीय संविधान अनुच्छेद 1"
+    ],
+    "source_urls": [
+      "https://dearcolleague.in/constitution/article/1",
+      "https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf",
+      "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf"
+    ],
+    "learning_objective": "Explain Article 1 clause (1) ('India, that is Bharat, shall be a Union of States'), the historical naming debate in the Constituent Assembly, and why Dr. B.R. Ambedkar insisted on 'Union of States' rather than a federation.",
+    "covered_dimensions": [
+      "official_current_text",
+      "clause_explanation",
+      "historical_background",
+      "source_traceability"
+    ],
+    "remaining_learning_objectives": [
+      "Explain Article 1 clauses (2) and (3) detailing state territories, Union territories, and acquired territories.",
+      "Examine the verified amendment history of Article 1 including the Constitution (Seventh Amendment) Act, 1956.",
+      "Analyze relevant Supreme Court interpretations and case law such as In re Berubari Union (1960) and R.C. Poudyal v. Union of India (1993)."
+    ],
+    "article_complete": false,
+    "source_notes": "Article 1(1) text and Constituent Assembly proceedings verified through official parliamentary archives and secondary records.",
+    "evidence_passages": [
+      {
+        "claim_type": "operative_law",
+        "claim_text": "India, that is Bharat, shall be a Union of States.",
+        "source_url": "https://dearcolleague.in/constitution/article/1",
+        "source_title": "Article 1 of the Constitution of India — Name and territory of the Union | Dear Colleague",
+        "exact_key_passages": "(1) India, that is, Bharat, shall be a Union of States.",
+        "locator_type": "html_heading_or_paragraph",
+        "locator": "Paragraph 1",
+        "screenshot_instruction": "Capture the text of Article 1(1) showing 'India, that is, Bharat, shall be a Union of States.'"
+      },
+      {
+        "claim_type": "historical_event",
+        "claim_text": "Dr. B.R. Ambedkar introduced the Draft Constitution settled by the Drafting Committee on November 4, 1948.",
+        "source_url": "https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf",
+        "source_title": "Constituent Assembly Debates, Official Report, Vol. VII",
+        "exact_key_passages": "The Honourable Dr. B. R. Ambedkar (Bombay : General): Mr. President, Sir, I introduce the Draft Constitution as settled by the Drafting Committee and move that it be taken into consideration.",
+        "locator_type": "pdf_page",
+        "locator": "Page 1",
+        "screenshot_instruction": "Capture Dr. Ambedkar introducing the Draft Constitution in the Constituent Assembly."
+      }
+    ]
+  },
+  "research_source_count": 104
+}

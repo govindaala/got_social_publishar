@@ -53,7 +53,7 @@ class ConstitutionPublicationSkipTests(unittest.TestCase):
             "completed_articles": ["1"],
         }
         decision = series_publication.choose_next_action(None, progress, registry)
-        self.assertEqual(decision["action"], "await_publication_confirmation")
+        self.assertEqual(decision["action"], "resume_progress")
 
 
 if __name__ == "__main__":

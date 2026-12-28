@@ -415,7 +415,7 @@ def run():
     final_qa = script.get("final_qa") if isinstance(script.get("final_qa"), dict) else {}
     warning_file = OUT / "constitution_validation_warnings.jsonl"
     warning_count = sum(1 for line in warning_file.read_text(encoding="utf-8").splitlines() if line.strip()) if warning_file.is_file() else 0
-    write_json(f"{article_prefix}_worker_result.json", {"status":"rendered","article":"1","video":str(video),
+    write_json(f"{article_prefix}_worker_result.json", {"status":"rendered","article":article,"video":str(video),
         "media_count":len(media),"voice":VOICE,"published":False,
         "qa_approved": final_qa.get("approved") is True,
         "qa_verdict": final_qa.get("verdict", "not_available"),

@@ -544,7 +544,7 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 
 def _image_candidate_rejection(url: str, title: str = "", description: str = "",
                                query: str = "", width: int = 0, height: int = 0) -> str | None:
-    """Reject decorative, advertising, low-information and off-topic image candidates."""
+    """Skip only obvious decorative/ad assets; do not gate media on rights or descriptive metadata."""
     from urllib.parse import urlparse
     url_text = str(url or "").casefold()
     label = (str(title or "") + " " + str(description or "")).casefold()
@@ -560,22 +560,6 @@ def _image_candidate_rejection(url: str, title: str = "", description: str = "",
     host = urlparse(url_text).netloc
     if any(term in host for term in ("doubleclick", "googlesyndication", "adservice", "adserver")):
         return "advertising_host"
-    if width and height:
-        ratio = width / max(1, height)
-        if width < 320 or height < 180:
-            return "image_dimensions_below_content_threshold"
-        if ratio > 3.2 or ratio < 0.30:
-            return "banner_or_strip_aspect_ratio"
-    if query:
-        query_terms = _terms(query)
-        label_terms = _terms(str(title or "") + " " + str(description or ""))
-        meaningful = {x for x in query_terms if len(x) >= 4}
-        if meaningful:
-            if not label_terms:
-                return "missing_descriptive_image_label"
-            overlap = len(meaningful & label_terms) / len(meaningful)
-            if not (meaningful & label_terms) or overlap < 0.10:
-                return "no_textual_topic_match"
     return None
 
 

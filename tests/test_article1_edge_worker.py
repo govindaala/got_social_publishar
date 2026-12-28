@@ -269,6 +269,19 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertNotIn('raise RuntimeError("No original source media retrieved', source)
         self.assertNotIn('raise RuntimeError("Original source media missing for shots:', source)
 
+    def test_media_plan_schema_uses_original_source_search_fallback(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('record_worker_warning("media_plan_schema"', source)
+        self.assertIn('record_worker_warning("media_shot_schema"', source)
+        self.assertNotIn("did not contain scenes.")", source)
+        self.assertNotIn("has no shots.")", source)
+
+    def test_unapproved_qa_is_recorded_as_retained_not_approved(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn('qa_ledger_status = "qa_approved" if draft["final_qa"].get("approved") is True else "retained_with_warnings"', source)
+        self.assertIn('"status": qa_ledger_status', source)
+        self.assertIn('QA_STATUS:', source)
+
     def test_qa_exhaustion_retains_draft_instead_of_raising(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn('_record_validation_warning("qa_correction_limit_reached"', source)

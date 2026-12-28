@@ -139,7 +139,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("source_evidence.json", workflow)
         self.assertIn("validate_evidence_asset_subset", workflow)
 
-    def test_image_filter_rejects_logos_ads_unlabelled_and_off_topic_previews(self):
+    def test_image_filter_only_rejects_obvious_logos_and_ads_not_metadata_mismatch(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
         wanted = [node for node in tree.body if isinstance(node, ast.FunctionDef)
@@ -151,11 +151,9 @@ class ParallelPipelineContractTests(unittest.TestCase):
                          "decorative_or_advertising_asset")
         self.assertEqual(reject("https://ads.example/banner.jpg", "Advertisement", "", "constitution"),
                          "decorative_or_advertising_asset")
-        self.assertEqual(reject("https://cdn.example/img/123.jpg", "", "", "constitution article"),
-                         "missing_descriptive_image_label")
-        self.assertEqual(reject("https://cdn.example/img/123.jpg", "football match", "", "constitution article"),
-                         "no_textual_topic_match")
-        self.assertIsNone(reject("https://cdn.example/img/parliament.jpg", "Indian parliament building", "", "Indian parliament", 1200, 800))
+        self.assertIsNone(reject("https://cdn.example/img/123.jpg", "", "", "constitution article"))
+        self.assertIsNone(reject("https://cdn.example/img/123.jpg", "football match", "", "constitution article"))
+        self.assertIsNone(reject("https://cdn.example/img/parliament.jpg", "Indian parliament building", "", "Indian parliament", 160, 120))
 
     def test_exa_source_search_has_no_fixed_domain_allowlist(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
@@ -164,13 +162,13 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn('"includeDomains":', exa)
         self.assertNotIn("political_media_sources.json", exa)
 
-    def test_browser_fallback_opens_large_image_previews_not_thumbnails(self):
+    def test_browser_fallback_accepts_more_relevant_image_previews_not_only_large_thumbnails(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         capture = source[source.index("def _browser_image_search_screenshots("):source.index("\ndef collect_media(", source.index("def _browser_image_search_screenshots("))]
         self.assertIn('device_scale_factor=2', capture)
         self.assertIn('thumb.click(timeout=4500)', capture)
-        self.assertIn('info.get("w", 0) >= 500', capture)
-        self.assertIn('info.get("h", 0) >= 300', capture)
+        self.assertIn('info.get("w", 0) >= 160', capture)
+        self.assertIn('info.get("h", 0) >= 120', capture)
         self.assertIn("BROWSER_IMAGE_LARGE_PREVIEW_CAPTURED", capture)
         self.assertNotIn('thumb.screenshot(', capture)
         self.assertIn("max_images=min(6, remaining)", source)

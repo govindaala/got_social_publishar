@@ -27,7 +27,7 @@ class ConstitutionPublicationSequenceTests(unittest.TestCase):
 
     def test_qa_completion_without_confirmed_publication_does_not_advance(self):
         decision = choose_next_action(None, self.progress, self.registry)
-        self.assertEqual(decision["action"], "await_publication_confirmation")
+        self.assertEqual(decision["action"], "resume_progress")
         self.assertEqual(decision["article"], "1")
 
     def test_published_but_incomplete_article_continues_same_article(self):

@@ -339,6 +339,7 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         start = source.index("except RuntimeError as exc:")
         end = source.index('article = str(script.get("article_number")', start)
         recovery = source[start:end]
+        self.assertIn('base.load_checkpoint("constitution_article_1_episode")', recovery)
         self.assertIn("constitution_article_1_content_v", recovery)
         self.assertIn("draft_recovered_after_model_failure", recovery)
         self.assertIn("CONTINUING_TO_RENDER", recovery)

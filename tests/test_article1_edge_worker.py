@@ -336,7 +336,7 @@ class Article1PipelineWarningOnlyRegression(unittest.TestCase):
 class Article1RecoveredDraftRenderRegression(unittest.TestCase):
     def test_bounded_model_failure_recovery_does_not_return_before_render(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
-        start = source.index("except RuntimeError as exc:")
+        start = source.index("except Exception as exc:")
         end = source.index('article = str(script.get("article_number")', start)
         recovery = source[start:end]
         self.assertIn('base.load_checkpoint("constitution_article_1_episode")', recovery)

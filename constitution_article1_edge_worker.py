@@ -4,7 +4,6 @@ from __future__ import annotations
 import asyncio, json, re, subprocess, sys, time
 from pathlib import Path
 import edge_tts
-from num2words import num2words
 import constitution_series
 import z_image_base_pipeline as base
 
@@ -25,39 +24,112 @@ def record_worker_warning(code, message, details=None):
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
     print("ARTICLE1_VALIDATION_WARNING:", json.dumps(record, ensure_ascii=False), flush=True)
 
-def _hindi_spoken_number(value, year=False):
-    number = int(value)
-    if year and 1800 <= number <= 1999:
-        century, remainder = divmod(number, 100)
-        return num2words(century, lang="hi") + " सौ" + ((" " + num2words(remainder, lang="hi")) if remainder else "")
-    if year and 2000 <= number <= 2099:
-        remainder = number - 2000
-        return "दो हज़ार" + ((" " + num2words(remainder, lang="hi")) if remainder else "")
-    return num2words(number, lang="hi")
+# Convert numeric forms only in the private TTS copy. The article/script and
+# on-screen text remain untouched so pronunciation fixes cannot alter facts.
+_HINDI_SMALL_NUMBERS = [
+    "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
+    "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह",
+    "अठारह", "उन्नीस", "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस",
+    "छब्बीस", "सत्ताईस", "अट्ठाईस", "उनतीस", "तीस", "इकतीस", "बत्तीस",
+    "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस",
+    "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चवालीस", "पैंतालीस",
+    "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास", "पचास", "इक्यावन",
+    "बावन", "तिरपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन",
+    "उनसठ", "साठ", "इकसठ", "बासठ", "तिरसठ", "चौंसठ", "पैंसठ",
+    "छियासठ", "सड़सठ", "अड़सठ", "उनहत्तर", "सत्तर", "इकहत्तर",
+    "बहत्तर", "तिहत्तर", "चौहत्तर", "पचहत्तर", "छिहत्तर", "सतहत्तर",
+    "अठहत्तर", "उन्नासी", "अस्सी", "इक्यासी", "बयासी", "तिरासी",
+    "चौरासी", "पचासी", "छियासी", "सत्तासी", "अट्ठासी", "नवासी",
+    "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे", "पचानवे",
+    "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे",
+]
+
+def hindi_number_to_words(number):
+    number = int(number)
+    if number < 0:
+        return "माइनस " + hindi_number_to_words(-number)
+    if number < 100:
+        return _HINDI_SMALL_NUMBERS[number]
+    if number < 1000:
+        hundreds, remainder = divmod(number, 100)
+        prefix = hindi_number_to_words(hundreds) + " सौ"
+        return prefix if not remainder else prefix + " " + hindi_number_to_words(remainder)
+    if number < 10000:
+        thousands, remainder = divmod(number, 1000)
+        prefix = hindi_number_to_words(thousands) + " हज़ार"
+        return prefix if not remainder else prefix + " " + hindi_number_to_words(remainder)
+    return str(number)
+
+def hindi_year_to_words(year):
+    year = int(year)
+    if 1000 <= year <= 1999:
+        century, remainder = divmod(year, 100)
+        prefix = hindi_number_to_words(century) + " सौ"
+        return prefix if not remainder else prefix + " " + hindi_number_to_words(remainder)
+    if 2000 <= year <= 2099:
+        remainder = year - 2000
+        return "दो हज़ार" if not remainder else "दो हज़ार " + hindi_number_to_words(remainder)
+    return hindi_number_to_words(year)
+
+def normalize_hindi_tts_numbers(value):
+    text = str(value or "")
+    # Normalize Devanagari digits before applying the same rules as ASCII digits.
+    devanagari_digits = "०१२३४५६७८९"
+    text = text.translate(str.maketrans(devanagari_digits, "0123456789"))
+    months = (
+        "जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|"
+        "अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर"
+    )
+    # Full dates first: day is cardinal, year is spoken in Indian year style.
+    text = re.sub(
+        rf"(?<!\d)(\d{{1,2}})\s+({months})\s+(\d{{4}})(?!\d)",
+        lambda m: hindi_number_to_words(m.group(1)) + " " + m.group(2) + " " + hindi_year_to_words(m.group(3)),
+        text,
+        flags=re.IGNORECASE,
+    )
+    # Numeric dates such as 17/11/1949 become an unambiguous spoken date.
+    text = re.sub(
+        r"(?<!\d)(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?!\d)",
+        lambda m: hindi_number_to_words(m.group(1)) + " " + {"1":"जनवरी","2":"फरवरी","3":"मार्च","4":"अप्रैल","5":"मई","6":"जून","7":"जुलाई","8":"अगस्त","9":"सितंबर","10":"अक्टूबर","11":"नवंबर","12":"दिसंबर"}.get(str(int(m.group(2))), hindi_number_to_words(m.group(2))) + " " + hindi_year_to_words(m.group(3)),
+        text,
+    )
+    # Ordinals and legal alphanumeric labels need context-aware readings.
+    text = re.sub(
+        r"(?<!\w)(\d+)(वाँ|वां|वीं|वा|वाँ|मा)(?!\w)",
+        lambda m: hindi_number_to_words(m.group(1)) + {"वाँ":"वाँ","वां":"वाँ","वीं":"वीं","वा":"वाँ","मा":"वाँ"}[m.group(2)],
+        text,
+    )
+    text = re.sub(
+        r"(?<!\w)(\d+)\s*([A-Za-z])(?!\w)",
+        lambda m: hindi_number_to_words(m.group(1)) + " " + {"A":"ए","B":"बी","C":"सी","D":"डी","E":"ई","F":"एफ","a":"ए","b":"बी","c":"सी","d":"डी","e":"ई","f":"एफ"}.get(m.group(2), m.group(2)),
+        text,
+    )
+    # Numeric ranges and percentages are spoken naturally in Hindi.
+    text = re.sub(
+        r"(?<!\d)(\d+)\s*[–—-]\s*(\d+)(?!\d)",
+        lambda m: hindi_number_to_words(m.group(1)) + " से " + hindi_number_to_words(m.group(2)),
+        text,
+    )
+    text = re.sub(
+        r"(?<!\d)(\d{4})(?!\d)",
+        lambda m: hindi_year_to_words(m.group(1)) if 1000 <= int(m.group(1)) <= 2099 else m.group(1),
+        text,
+    )
+    text = re.sub(
+        r"(?<!\d)(\d+)(?:\s*)%",
+        lambda m: hindi_number_to_words(m.group(1)) + " प्रतिशत",
+        text,
+    )
+    text = re.sub(
+        r"(?<!\w)(\d+)(?!\w)",
+        lambda m: hindi_number_to_words(m.group(1)),
+        text,
+    )
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def hindi_speech_text(text):
-    value = str(text or "")
-    months = {
-        1:"जनवरी", 2:"फ़रवरी", 3:"मार्च", 4:"अप्रैल", 5:"मई", 6:"जून",
-        7:"जुलाई", 8:"अगस्त", 9:"सितंबर", 10:"अक्टूबर", 11:"नवंबर", 12:"दिसंबर"
-    }
-    def convert_date(match):
-        day, month, year = (int(x) for x in match.groups())
-        if not 1 <= day <= 31 or month not in months:
-            return match.group(0)
-        return (_hindi_spoken_number(day) + " " + months[month] + " "
-                + _hindi_spoken_number(year, year=True))
-    value = re.sub(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?!\d)", convert_date, value)
-    def convert_year(match):
-        number = int(match.group(0))
-        return _hindi_spoken_number(number, year=True) if 1800 <= number <= 2099 else match.group(0)
-    value = re.sub(r"(?<!\d)(?:18|19|20)\d{2}(?!\d)", convert_year, value)
-    def convert_number(match):
-        try: return _hindi_spoken_number(match.group(0))
-        except Exception: return match.group(0)
-    # Do not leave Hindi ordinal suffixes such as 42वाँ as Arabic numerals.
-    return re.sub(r"(?<![0-9A-Za-z])\d{1,9}(?![0-9A-Za-z])", convert_number, value)
+    return normalize_hindi_tts_numbers(text)
 
 
 def _split_narration_into_batches(text, max_batches=3):

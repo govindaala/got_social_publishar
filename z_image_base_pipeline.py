@@ -582,15 +582,11 @@ def _download_media(url: str, destination: Path, media_type: str, max_bytes: int
                     if total > max_bytes:
                         raise ValueError(f"media exceeds {max_bytes} byte safety limit")
                     handle.write(chunk)
-        if total < 8_000:
-            raise ValueError("downloaded media is too small")
         if media_type == "image":
             from PIL import Image
             with Image.open(temp) as image:
                 image.verify()
             with Image.open(temp) as image:
-                if image.width < 160 or image.height < 120:
-                    raise ValueError("image dimensions are too small")
                 dimensions = [image.width, image.height]
                 ext = (image.format or "").lower()
                 ext = {"jpeg": ".jpg", "png": ".png", "webp": ".webp", "gif": ".gif"}.get(ext, "")

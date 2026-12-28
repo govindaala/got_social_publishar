@@ -192,9 +192,10 @@ def run():
     print("ARTICLE1_FRESH_WORKER_START", flush=True)
     try:
         research, script = constitution_series.build_article_episode([])
-    except RuntimeError as exc:
-        if "failed after" not in str(exc).lower():
-            raise
+    except Exception as exc:
+        # Recover only when a complete, narration-bearing Article 1 checkpoint exists.
+        # This covers model/network/QA exceptions after the draft was safely checkpointed;
+        # with no complete draft, preserve the original technical failure.
         # Keep the best corrected draft and QA memo instead of discarding it.
         research = base.load_checkpoint("constitution_article_1_research") or {}
         script = None
@@ -211,6 +212,8 @@ def run():
                 break
         if not isinstance(script, dict):
             raise
+        if not str(script.get("narration") or "").strip():
+            raise RuntimeError("A recoverable checkpoint exists but contains no complete narration; preserving the original failure: " + type(exc).__name__ + ": " + str(exc)) from exc
         script["article_number"] = "1"
         script["final_qa"] = {"approved": False, "verdict": "retained_for_improvement",
                               "issues": (qa_note or {}).get("issues", []),

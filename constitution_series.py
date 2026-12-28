@@ -924,7 +924,8 @@ def build_article_episode(history=None):
         if research_ready:
             print("CONSTITUTION_RESEARCH_REVIEW_ACCEPTED_WITH_WARNINGS:",
                   "article=", article, "warnings=", len(review_warnings), flush=True)
-            break
+            if not review_warnings:
+                break
         attempted_queries = research.setdefault("queries", [])
         website_queries = _website_followup_queries(review.get("recommended_websites", []))
         review["website_queries_generated"] = website_queries

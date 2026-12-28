@@ -270,6 +270,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn("original_media_not_found", source)
         self.assertIn("partial_original_media", source)
+        self.assertIn('record_worker_warning("media_collection_failed"', source)
         self.assertNotIn('raise RuntimeError("No original source media retrieved', source)
         self.assertNotIn('raise RuntimeError("Original source media missing for shots:', source)
 

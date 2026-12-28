@@ -934,7 +934,7 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
                         thumbnails = page.locator("img").all()
                         inspected = 0
                         for thumb in thumbnails:
-                            if len(captured) >= max_images or inspected >= 18:
+                            if len(captured) >= max_images or inspected >= 30:
                                 break
                             try:
                                 meta = thumb.evaluate("""el => ({
@@ -945,8 +945,8 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
                                     visible: !!(el.offsetWidth || el.offsetHeight)
                                 })""")
                                 src = str(meta.get("src") or "")
-                                if (not meta.get("visible") or meta.get("w", 0) < 120
-                                        or meta.get("h", 0) < 90
+                                if (not meta.get("visible") or meta.get("w", 0) < 80
+                                        or meta.get("h", 0) < 60
                                         or any(x in src.lower() for x in ("logo", "favicon", "avatar", "sprite", "icon"))):
                                     continue
                                 inspected += 1
@@ -975,9 +975,9 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
                                             info.get("src", ""), info.get("alt", ""), "", query,
                                             int(info.get("w", 0)), int(info.get("h", 0)))
                                         if (info.get("visible") and not reject
-                                                and info.get("w", 0) >= 500
-                                                and info.get("h", 0) >= 300
-                                                and info.get("rw", 0) >= 260 and info.get("rh", 0) >= 180
+                                                and info.get("w", 0) >= 160
+                                                and info.get("h", 0) >= 120
+                                                and info.get("rw", 0) >= 100 and info.get("rh", 0) >= 80
                                                 and area > best_area):
                                             best, best_area, best_meta = candidate, area, info
                                     except Exception:
@@ -997,13 +997,13 @@ def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: 
                                 raw = best.screenshot(type="jpeg", quality=94, timeout=15000)
                                 with Image.open(io.BytesIO(raw)) as im:
                                     im = im.convert("RGB")
-                                    if im.width < 500 or im.height < 300:
+                                    if im.width < 160 or im.height < 120:
                                         continue
                                     destination = output_dir / f"browser_search_{len(captured)+1:02d}.jpg"
                                     im.save(destination, format="JPEG", quality=94, optimize=True)
                                     width, height = im.size
                                 payload = destination.read_bytes()
-                                if len(payload) < 12000:
+                                if len(payload) < 8000:
                                     destination.unlink(missing_ok=True)
                                     continue
                                 seen.add(identity)

@@ -255,7 +255,14 @@ def run():
     article = str(script.get("article_number") or script.get("article") or "")
     if article != "1": raise RuntimeError("Fresh Article 1 invariant failed: " + article)
     write_json("article1_research.json", research)
-    write_json("article1_approved_script.json", script)
+    final_qa_state = script.get("final_qa") if isinstance(script.get("final_qa"), dict) else {}
+    if final_qa_state.get("approved") is True:
+        write_json("article1_approved_script.json", script)
+    else:
+        # Do not label a draft as approved; keep a separate renderable copy for
+        # the explicit user opt-in publishing step, with its QA warning intact.
+        write_json("article1_retained_draft_needs_review.json", script)
+        write_json("article1_script_for_render.json", script)
     if not str(script.get("narration") or "").strip():
         record_worker_warning("narration_missing", "No usable narration was returned after bounded writer/QA recovery; research and draft shell retained for continuation.")
         write_json("article1_retained_draft_needs_review.json", script)

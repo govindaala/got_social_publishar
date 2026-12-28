@@ -163,10 +163,28 @@ def build_source_media_plan(script, research):
 async def make_edge_voice(text, target):
     spoken = hindi_speech_text(text)
     if not spoken.strip(): raise RuntimeError("Narration is empty.")
-    await edge_tts.Communicate(spoken, VOICE, rate="-5%", volume="+0%", pitch="-2Hz").save(str(target))
-    if not target.is_file() or target.stat().st_size < 1000: raise RuntimeError("Edge TTS output is missing or empty.")
-    write_json("edge_tts_manifest.json", {"provider":"Microsoft Edge TTS","voice":VOICE,"source_text":text,
-        "spoken_text":spoken,"audio_file":str(target.relative_to(ROOT)),"bytes":target.stat().st_size})
+    target = Path(target)
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            await asyncio.wait_for(
+                edge_tts.Communicate(spoken, VOICE, rate="-5%", volume="+0%", pitch="-2Hz").save(str(target)),
+                timeout=180
+            )
+            if not target.is_file() or target.stat().st_size < 1000:
+                raise RuntimeError("Edge TTS output is missing or empty.")
+            write_json("edge_tts_manifest.json", {"provider":"Microsoft Edge TTS","voice":VOICE,"source_text":text,
+                "spoken_text":spoken,"audio_file":str(target.relative_to(ROOT)),"bytes":target.stat().st_size,
+                "attempts":attempt})
+            return
+        except Exception as exc:
+            last_error = exc
+            print("EDGE_TTS_RETRY:", attempt, type(exc).__name__, str(exc)[:240], flush=True)
+            if target.exists():
+                target.unlink()
+            if attempt < 3:
+                await asyncio.sleep(10)
+    raise RuntimeError("Microsoft Edge TTS failed after three bounded attempts.") from last_error
 
 def convert_to_portrait(video):
     temp = video.with_name("final_space_reel_portrait.tmp.mp4")

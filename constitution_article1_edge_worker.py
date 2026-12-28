@@ -266,8 +266,12 @@ def run():
     video = base.render(script, media, audio)
     video = convert_to_portrait(video)
     write_json("script.json", script)
+    final_qa = script.get("final_qa") if isinstance(script.get("final_qa"), dict) else {}
     write_json("article1_worker_result.json", {"status":"rendered","article":"1","video":str(video),
         "media_count":len(media),"voice":VOICE,"published":False,
+        "qa_approved": final_qa.get("approved") is True,
+        "qa_verdict": final_qa.get("verdict", "not_available"),
+        "validation_warning_count": sum(1 for line in (OUT / "constitution_validation_warnings.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()) if (OUT / "constitution_validation_warnings.jsonl").is_file() else 0,
         "facebook_target":{"name":"न्यायिक ज्ञान न्यूज","page_id":"594991824177930"},"instagram":False,
         "dimensions":"1080x1920"})
     print("ARTICLE1_EDGE_WORKER_RENDERED:", video, flush=True)

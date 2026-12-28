@@ -259,9 +259,23 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                 response = getattr(exc, "response", None)
                 status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
                           or getattr(exc, "status_code", None) or getattr(exc, "status", None))
+                error_text = str(exc)
+                lowered_error = error_text.lower()
+                hard_quota = any(marker in lowered_error for marker in (
+                    "insufficient_quota", "insufficient quota", "billing", "payment required",
+                    "exceeded your current quota", "quota has been exhausted",
+                    "daily quota exhausted", "per-day limit"
+                ))
                 print(f"MODEL_{label}_FAILED:", model, "attempt", attempt,
-                      "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
-                if status == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc).upper():
+                      "of 3", "status", status, type(exc).__name__, error_text[:220], flush=True)
+                if hard_quota:
+                    print(f"MODEL_{label}_HARD_QUOTA_STOP:", model,
+                          "billing/quota exhaustion is not retried repeatedly", flush=True)
+                    raise RuntimeError(
+                        f"Hard quota/billing exhaustion for {model}; stop retries and preserve checkpoints. "
+                        + error_text[:300]
+                    ) from exc
+                if status == 429 or "429" in error_text or "RESOURCE_EXHAUSTED" in error_text.upper():
                     print(f"MODEL_{label}_429_RETRY_POLICY:", model,
                           "wait_seconds=10; retry_after_current_response=true", flush=True)
                 if attempt < 3 or route_index < len(routes) - 1:

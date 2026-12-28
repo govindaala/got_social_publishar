@@ -22,12 +22,12 @@ class ModelRetryPolicyTests(unittest.TestCase):
         self.assertEqual(models, ["gemini-3.5-flash"] * 3 + ["gemini-3.5-flash-lite"] * 3)
         self.assertEqual(sleep.call_count, 5)
 
-    def test_429_quota_response_is_retried_after_ten_seconds(self):
+    def test_transient_429_is_retried_after_ten_seconds(self):
         class QuotaError(RuntimeError):
             code = 429
         failed = MagicMock()
         failed.models.generate_content.side_effect = QuotaError(
-            "429 RESOURCE_EXHAUSTED: You exceeded your current quota; check your plan and billing details."
+            "429 RESOURCE_EXHAUSTED: temporary rate limit; retry after ten seconds."
         )
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
              patch.object(pipeline, "_gemini_client", return_value=failed), \
@@ -38,6 +38,22 @@ class ModelRetryPolicyTests(unittest.TestCase):
         self.assertEqual(failed.models.generate_content.call_count, 6)
         self.assertEqual(sleep.call_count, 5)
         self.assertTrue(all(call.args[0] == 10 for call in sleep.call_args_list))
+
+    def test_hard_quota_or_billing_exhaustion_stops_without_repeated_retries(self):
+        class QuotaError(RuntimeError):
+            code = 429
+        failed = MagicMock()
+        failed.models.generate_content.side_effect = QuotaError(
+            "429 RESOURCE_EXHAUSTED: You exceeded your current quota; check your plan and billing details."
+        )
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
+             patch.object(pipeline, "_gemini_client", return_value=failed), \
+             patch.object(pipeline, "run_with_heartbeat", side_effect=lambda call, **kwargs: call()), \
+             patch.object(pipeline.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, "Hard quota/billing exhaustion"):
+                pipeline._generate_json("test", "HARD_QUOTA", "legal_research")
+        self.assertEqual(failed.models.generate_content.call_count, 1)
+        self.assertEqual(sleep.call_count, 0)
 
     def test_switches_to_second_model_after_three_failures_on_first(self):
         failed = MagicMock()
@@ -63,11 +79,14 @@ class ModelRetryPolicyTests(unittest.TestCase):
         self.assertEqual(options.retry_options.attempts, 1)
 
 
-    def test_article1_worker_retries_sequentially_without_quota_stop(self):
+    def test_article1_worker_uses_bounded_base_retries_without_unbounded_wrappers(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
-        self.assertNotIn("except base.GeminiQuotaExhausted:", source)
-        self.assertIn("_original_generate_json(prompt, label, task=task)", source)
-        self.assertIn("time.sleep(10)", source)
+        base = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        self.assertNotIn("_generate_json_forever", source)
+        self.assertNotIn("_exa_search_forever", source)
+        self.assertIn("for attempt in range(1, 4)", base)
+        self.assertIn("time.sleep(10)", base)
+        self.assertIn("HARD_QUOTA_STOP", base)
 
 
 class GeminiOnlyRoutingTests(unittest.TestCase):

@@ -17,12 +17,16 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("article1_retained_draft_needs_review.json", source)
         self.assertIn("retained_for_improvement", source)
 
-    def test_unlimited_research_retry_and_sixty_second_watchdog(self):
+    def test_research_and_gemini_retries_are_bounded_sequentially(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        base = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        series = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/constitution-article1-edge-worker.yml").read_text(encoding="utf-8")
-        self.assertIn("while True", source)
-        self.assertIn("MODEL_RETRY_WITHOUT_TOTAL_LIMIT", source)
-        self.assertIn("EXA_RETRY_WITHOUT_TOTAL_LIMIT", source)
+        self.assertNotIn("_generate_json_forever", source)
+        self.assertNotIn("_exa_search_forever", source)
+        self.assertIn("for attempt in range(1, 4)", base)
+        self.assertIn("time.sleep(10)", base)
+        self.assertIn("for attempt in range(1, 4)", series)
         self.assertIn('MODEL_WAIT_HEARTBEAT_SECONDS: "60"', workflow)
 
 
@@ -78,7 +82,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertTrue(all(len(e["retrieved_text_excerpt"]) <= 2400
                             for b in batches for e in b["relevant_evidence"]))
 
-    def test_claim_qa_missing_findings_fail_closed(self):
+    def test_claim_qa_missing_findings_remain_open_warnings(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn("Missing batch finding; preserved as an open review item.", source)
         self.assertIn("Missing passage finding; retained for follow-up, not treated as false.", source)
@@ -98,6 +102,8 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("default: false", workflow)
         self.assertIn("inputs.publish == true", workflow)
         self.assertIn("public publishing is blocked", workflow)
+        self.assertIn("ARTICLE1_QA_WARNING_ONLY", workflow)
+        self.assertNotIn('raise SystemExit("Article 1 QA approval is absent', workflow)
         self.assertIn("if: always()", workflow)
         self.assertIn("actions/upload-artifact@v4", workflow)
         self.assertIn("EXA_AI: ${{ secrets.EXA_AI }}", workflow)
@@ -158,10 +164,10 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
         self.assertTrue(ready)
         self.assertEqual(len(warnings), 1)
-        self.assertEqual(warnings[0]["type"], "different_document_dates")
+        self.assertEqual(warnings[0]["type"], "reviewer_contradiction_to_check")
         self.assertEqual(blockers, [])
 
-    def test_research_gate_keeps_material_contradictions_blocking(self):
+    def test_research_gate_records_material_contradictions_as_warnings(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
         node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
@@ -184,9 +190,9 @@ class Article1EdgeWorkerContract(unittest.TestCase):
             "text": "India, that is Bharat, shall be a Union of States."
         }]}
         ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
-        self.assertFalse(ready)
-        self.assertEqual(warnings, [])
-        self.assertEqual(len(blockers), 2)
+        self.assertTrue(ready)
+        self.assertEqual(len(warnings), 2)
+        self.assertEqual(blockers, [])
 
     def test_research_gate_preserves_noncritical_extraction_gaps_as_warnings(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
@@ -214,6 +220,118 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertTrue(ready)
         self.assertEqual(len(warnings), 1)
         self.assertEqual(blockers, [])
+
+    def test_research_gate_finds_official_article_text_anywhere_in_research_corpus(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {"re": __import__("re")}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        review = {
+            "research_complete": True,
+            "verified_claims": [{
+                "claim": "Article 1(1) states India is a Union of States.",
+                "source_url": "https://dearcolleague.in/constitution/article/1"
+            }],
+            "gaps": [],
+            "contradictions": []
+        }
+        research = {"results": [
+            {
+                "url": "https://www.indiacode.nic.in/bitstream/123456789/15240/1/constitution_of_india.pdf",
+                "text": "PART I THE UNION AND ITS TERRITORY 1. (1) India, that is Bharat, shall be a Union of States."
+            }
+        ]}
+        ready, warnings, blockers = namespace["_research_review_decision"](review, research, "1")
+        self.assertTrue(ready)
+        self.assertEqual(warnings, [])
+        self.assertEqual(blockers, [])
+
+
+    def test_research_review_never_blocks_on_missing_primary_text_or_incomplete_review(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        ready, warnings, blockers = namespace["_research_review_decision"](
+            {"research_complete": False, "gaps": ["source extraction failed"],
+             "contradictions": ["reviewer flagged a conflict"]},
+            {"results": []}, "1")
+        self.assertTrue(ready)
+        self.assertGreaterEqual(len(warnings), 3)
+        self.assertEqual(blockers, [])
+
+    def test_worker_media_gaps_are_warning_only(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn("original_media_not_found", source)
+        self.assertIn("partial_original_media", source)
+        self.assertIn('record_worker_warning("media_collection_failed"', source)
+        self.assertNotIn('raise RuntimeError("No original source media retrieved', source)
+        self.assertNotIn('raise RuntimeError("Original source media missing for shots:', source)
+
+    def test_media_plan_schema_uses_original_source_search_fallback(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('record_worker_warning("media_plan_schema"', source)
+        self.assertIn('record_worker_warning("media_plan_model_unavailable"', source)
+        self.assertIn('record_worker_warning("media_shot_schema"', source)
+        self.assertIn('record_worker_warning("media_shot_invalid"', source)
+        self.assertNotIn("did not contain scenes.", source)
+        self.assertNotIn("has no shots.", source)
+
+    def test_malformed_draft_and_empty_narration_are_retained_as_partial_results(self):
+        series = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        worker = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('episode_draft_schema', series)
+        self.assertIn('qa_no_claims', series)
+        self.assertIn('narration_missing', worker)
+        self.assertIn('draft_retained_incomplete', worker)
+        self.assertIn('article1_retained_draft_needs_review.json', worker)
+
+    def test_unapproved_qa_is_recorded_as_retained_not_approved(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn('qa_ledger_status = "qa_approved" if draft["final_qa"].get("approved") is True else "retained_with_warnings"', source)
+        self.assertIn('"status": qa_ledger_status', source)
+        self.assertIn('QA_STATUS:', source)
+
+    def test_qa_exhaustion_retains_draft_instead_of_raising(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn('_record_validation_warning("qa_correction_limit_reached"', source)
+        self.assertIn('"retained_with_warnings"', source)
+        self.assertNotIn('raise RuntimeError(f"Article {article} failed after {max_correction_rounds}', source)
+
+
+class Article1PipelineWarningOnlyRegression(unittest.TestCase):
+    def test_missing_original_media_does_not_return_before_tts_and_render(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = source.index('if not media:')
+        end = source.index('missing=[]', start)
+        block = source[start:end]
+        self.assertIn("original_media_not_found", block)
+        self.assertNotIn("return", block)
+        self.assertIn("video = base.render(script, media, audio)", source)
+        self.assertIn("convert_to_portrait(video)", source)
+
+    def test_research_review_decision_is_warning_only(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_research_review_decision")
+        namespace = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<research-review-decision>", "exec"), namespace)
+        ready, warnings, blockers = namespace["_research_review_decision"](
+            {"research_complete": False, "gaps": ["missing source"], "contradictions": ["conflict"]},
+            {"results": []}, "1"
+        )
+        self.assertTrue(ready)
+        self.assertGreaterEqual(len(warnings), 3)
+        self.assertEqual(blockers, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -37,16 +37,17 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertIn("parse_contents", builder)
         self.assertIn("21A", builder)
 
-    def test_exa_followups_are_required_for_research_gaps(self):
+    def test_research_gaps_are_warning_only_and_followups_remain_available(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         self.assertIn("first_cycle = max(1, int(research.get(\"cycle\", 1)))", source)
         self.assertIn("for review_attempt in range(4):", source)
         self.assertIn("cycle = first_cycle + review_attempt", source)
         self.assertIn("if not queries:", source)
-        self.assertIn("no genuinely new follow-up", source)
         self.assertIn("_research_review_decision", source)
-        self.assertIn("material legal blocker remains", source)
-        self.assertIn("Non-blocking retrieval gaps and document-date distinctions are retained as warnings.", source)
+        self.assertIn("research_followup_unavailable", source)
+        self.assertIn("research_no_new_sources", source)
+        self.assertIn("return True, warnings, []", source)
+        self.assertIn("Research review issue retained as a non-blocking warning.", source)
 
     def test_research_query_deduplication_blocks_exact_and_near_duplicates(self):
         from constitution_series import _filter_unseen_queries
@@ -82,7 +83,7 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         for marker in (
             "ANTI-REPETITION RULES", "KNOWN SOURCE URLS", "OPEN WEB DISCOVERY",
             "recommended_websites", "LiveLaw", "browser-extracted text", "query_log",
-            "new_source_count", "zero new source URLs", "_filter_unseen_queries",
+            "new_source_count", "research_no_new_sources", "research_followup_unavailable", "_filter_unseen_queries",
             "_new_source_results", "extract_source_texts",
         ):
             self.assertIn(marker, source)

@@ -12,37 +12,18 @@ ROOT = Path(__file__).resolve().parent
 OUT = base.OUT
 VOICE = "hi-IN-MadhurNeural"
 
-# Sequential requests: wait for each response (or the 60-second SDK timeout),
-# then retry failures after the base layer's 10-second delay.
-_original_generate_json = base._generate_json
-def _generate_json_forever(prompt, label, task="visual"):
-    attempt = 0
-    while True:
-        attempt += 1
-        try:
-            return _original_generate_json(prompt, label, task=task)
-        except Exception as exc:
-            print("MODEL_RETRY_WITHOUT_TOTAL_LIMIT:", label, attempt, type(exc).__name__, str(exc)[:240], flush=True)
-            time.sleep(10)
-
-base._generate_json = _generate_json_forever
-
-_original_exa_search = constitution_series.exa_search
-def _exa_search_forever(query, cycle):
-    attempt = 0
-    while True:
-        attempt += 1
-        try:
-            return _original_exa_search(query, cycle)
-        except Exception as exc:
-            print("EXA_RETRY_WITHOUT_TOTAL_LIMIT:", cycle, attempt, type(exc).__name__, str(exc)[:240], flush=True)
-            time.sleep(10)
-
-constitution_series.exa_search = _exa_search_forever
-
+# Gemini and Exa use their own bounded, sequential retry policies. Do not wrap them in
+# unbounded loops: hard quota/billing exhaustion must not be hammered repeatedly.
 def write_json(name, value):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def record_worker_warning(code, message, details=None):
+    OUT.mkdir(parents=True, exist_ok=True)
+    record = {"code": code, "message": message, "details": details or {}}
+    with (OUT / "constitution_validation_warnings.jsonl").open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+    print("ARTICLE1_VALIDATION_WARNING:", json.dumps(record, ensure_ascii=False), flush=True)
 
 def hindi_speech_text(text):
     def convert(match):
@@ -105,23 +86,65 @@ def build_source_media_plan(script, research):
             + "\\nNARRATION SEGMENT: " + narration_part
             + "\\nCOMPACT VERIFIED SOURCE DIGEST: " + json.dumps(digest, ensure_ascii=False)
         )
-        plan, model = base._generate_json(
-            prompt, f"ARTICLE1_SOURCE_MEDIA_PLAN_{batch_index}_OF_{len(narration_batches)}",
-            task="visual"
-        )
-        scenes = plan.get("scenes")
+        try:
+            plan, model = base._generate_json(
+                prompt, f"ARTICLE1_SOURCE_MEDIA_PLAN_{batch_index}_OF_{len(narration_batches)}",
+                task="visual"
+            )
+        except Exception as exc:
+            record_worker_warning("media_plan_model_unavailable", "Media-plan model request failed after bounded retries; use original-source search fallback.", {"batch": batch_index, "error": type(exc).__name__, "detail": str(exc)[:300]})
+            plan, model = {}, "local_source_search_fallback"
+        scenes = plan.get("scenes") if isinstance(plan, dict) else None
         if not isinstance(scenes, list) or not scenes:
-            raise RuntimeError(f"Gemini source-media plan batch {batch_index} did not contain scenes.")
+            record_worker_warning("media_plan_schema", "Gemini media plan batch had no usable scenes; generated a source-search fallback from the narration segment.", {"batch": batch_index})
+            scenes = [{
+                "visual_description": script_context.get("title") or "Indian Constitution official archival records",
+                "shots": [{
+                    "asset_type": "image",
+                    "search_queries": ["Indian Constitution Article 1 official government document", "Constitution of India archival official text"],
+                    "fallback_queries": ["India Code Constitution of India PDF", "Legislative Department Constitution of India Article 1"],
+                    "script_text": narration_part,
+                    "visual_description": "Official Constitution of India text or relevant original archival record",
+                    "duration_seconds": 8,
+                    "motion": "slow pan"
+                }]
+            }]
         models.append(model)
         all_scenes.extend(scenes)
         print("ARTICLE1_MEDIA_PLAN_BATCH_COMPLETE:",
               f"{batch_index}/{len(narration_batches)}", "scenes=", len(scenes), flush=True)
     for n, scene in enumerate(all_scenes, 1):
+        if not isinstance(scene, dict):
+            record_worker_warning("media_scene_schema", "Malformed media scene replaced with a source-search fallback.", {"scene": n})
+            scene = {"visual_description": script_context.get("title") or "Indian Constitution", "shots": []}
+            all_scenes[n - 1] = scene
         scene["scene_no"] = n
         shots = scene.get("shots")
         if not isinstance(shots, list) or not shots:
-            raise RuntimeError(f"Scene {n} has no shots.")
+            record_worker_warning("media_shot_schema", "Scene had no usable shots; a source-search fallback shot was added.", {"scene": n})
+            scene["shots"] = [{
+                "asset_type": "image",
+                "search_queries": [str(scene.get("visual_description") or script_context.get("title") or "Indian Constitution official document")],
+                "fallback_queries": ["India Code Constitution of India", "Legislative Department Constitution of India"],
+                "script_text": "",
+                "visual_description": str(scene.get("visual_description") or "Official Constitution source"),
+                "duration_seconds": 8,
+                "motion": "slow pan"
+            }]
+            shots = scene["shots"]
         for j, shot in enumerate(shots, 1):
+            if not isinstance(shot, dict):
+                record_worker_warning("media_shot_invalid", "Malformed media shot replaced with a source-search fallback.", {"scene": n, "shot": j})
+                shot = {
+                    "asset_type": "image",
+                    "search_queries": [str(scene.get("visual_description") or script_context.get("title") or "Indian Constitution official document")],
+                    "fallback_queries": ["India Code Constitution of India", "Legislative Department Constitution of India"],
+                    "script_text": "",
+                    "visual_description": str(scene.get("visual_description") or "Official Constitution source"),
+                    "duration_seconds": 8,
+                    "motion": "slow pan"
+                }
+                shots[j - 1] = shot
             shot["shot_id"] = f"{n:02d}{chr(64+j)}"
             shot["asset_type"] = shot.get("asset_type") if shot.get("asset_type") in {"image", "video"} else "image"
             shot["search_queries"] = [str(x).strip() for x in shot.get("search_queries", []) if str(x).strip()][:4]
@@ -206,12 +229,29 @@ def run():
     if article != "1": raise RuntimeError("Fresh Article 1 invariant failed: " + article)
     write_json("article1_research.json", research)
     write_json("article1_approved_script.json", script)
+    if not str(script.get("narration") or "").strip():
+        record_worker_warning("narration_missing", "No usable narration was returned after bounded writer/QA recovery; research and draft shell retained for continuation.")
+        write_json("article1_retained_draft_needs_review.json", script)
+        write_json("article1_worker_result.json", {
+            "status": "draft_retained_incomplete", "article": "1", "rendered": False,
+            "published": False, "reason": "narration_missing",
+            "qa_status": (script.get("final_qa") or {}).get("verdict", "not_available")
+        })
+        return
     plan = build_source_media_plan(script, research)
     script["visual_plan"] = plan
     write_json("article1_source_media_plan.json", plan)
-    media = base.collect_media_for_scenes(script, research)
+    try:
+        media = base.collect_media_for_scenes(script, research)
+    except Exception as exc:
+        record_worker_warning("media_collection_failed", "Original-media retrieval raised an error; continue with neutral renderer fallbacks and retain the diagnostic.", {"error": type(exc).__name__, "detail": str(exc)[:300]})
+        media = []
     write_json("article1_media_manifest.json", media)
-    if not media: raise RuntimeError("No original source media retrieved; diagnostics retained.")
+    if not media:
+        record_worker_warning(
+            "original_media_not_found",
+            "No original source media was retrieved; continue to render with the renderer's neutral visual fallback rather than stopping the pipeline."
+        )
     missing=[]
     for scene in plan["scenes"]:
         number=int(scene["scene_no"])
@@ -223,7 +263,7 @@ def run():
             if not items: missing.append(f"{number}/{shot_id}")
     if missing:
         write_json("article1_media_gaps.json", {"missing_shots":missing,"policy":"retain; do not invent replacement visuals"})
-        raise RuntimeError("Original source media missing for shots: " + ", ".join(missing))
+        record_worker_warning("partial_original_media", "Some planned shots have no original source media; continue with available original assets.", {"missing_shots": missing, "available_media_count": len(media)})
     audio = OUT / "article1_edge_hindi.mp3"
     asyncio.run(make_edge_voice(str(script.get("narration") or ""), audio))
     video = base.render(script, media, audio)

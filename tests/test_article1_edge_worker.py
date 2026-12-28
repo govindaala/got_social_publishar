@@ -15,7 +15,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("collect_media_for_scenes", source)
         self.assertIn("base.render", source)
         self.assertIn("convert_to_portrait", source)
-        self.assertIn("article1_retained_draft_needs_review.json", source)
+        self.assertIn('f"{article_prefix}_retained_draft_needs_review.json"', source)
         self.assertIn("retained_for_improvement", source)
 
     def test_research_and_gemini_retries_are_bounded_sequentially(self):
@@ -93,7 +93,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
 
     def test_fresh_article_one_and_facebook_only_target_are_explicit(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
-        self.assertIn('article != "1"', source)
+        self.assertNotIn('article != "1"', source)
         self.assertIn('"594991824177930"', source)
         self.assertIn('"instagram":False', source.replace(" ", ""))
 
@@ -423,3 +423,25 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class Article1SpeedAndMediaRegression(unittest.TestCase):
+    def test_edge_voice_is_synthesized_at_1_2x(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('rate="+20%"', source)
+        self.assertIn('"playback_rate":"1.2x"', source)
+
+    def test_media_filter_does_not_gate_on_license_metadata_or_text_match(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        start = source.index("def _image_candidate_rejection(")
+        end = source.index("\\n\\ndef _download_media", start)
+        function = source[start:end]
+        self.assertNotIn("license", function.lower())
+        self.assertNotIn("no_textual_topic_match", function)
+        self.assertNotIn("image_dimensions_below_content_threshold", function)
+        self.assertIn("decorative_or_advertising_asset", function)
+
+    def test_render_completion_is_persisted_before_next_episode(self):
+        series = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        worker = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn("def record_rendered_episode(script):", series)
+        self.assertIn("record_rendered_episode(script)", worker)

@@ -17,12 +17,16 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("article1_retained_draft_needs_review.json", source)
         self.assertIn("retained_for_improvement", source)
 
-    def test_unlimited_research_retry_and_sixty_second_watchdog(self):
+    def test_research_and_gemini_retries_are_bounded_sequentially(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        base = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        series = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/constitution-article1-edge-worker.yml").read_text(encoding="utf-8")
-        self.assertIn("while True", source)
-        self.assertIn("MODEL_RETRY_WITHOUT_TOTAL_LIMIT", source)
-        self.assertIn("EXA_RETRY_WITHOUT_TOTAL_LIMIT", source)
+        self.assertNotIn("_generate_json_forever", source)
+        self.assertNotIn("_exa_search_forever", source)
+        self.assertIn("for attempt in range(1, 4)", base)
+        self.assertIn("time.sleep(10)", base)
+        self.assertIn("for attempt in range(1, 4)", series)
         self.assertIn('MODEL_WAIT_HEARTBEAT_SECONDS: "60"', workflow)
 
 

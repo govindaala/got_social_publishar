@@ -4,7 +4,6 @@ from __future__ import annotations
 import asyncio, json, re, subprocess, sys, time
 from pathlib import Path
 import edge_tts
-from num2words import num2words
 import constitution_series
 import z_image_base_pipeline as base
 
@@ -25,11 +24,113 @@ def record_worker_warning(code, message, details=None):
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
     print("ARTICLE1_VALIDATION_WARNING:", json.dumps(record, ensure_ascii=False), flush=True)
 
+# Convert numeric forms only in the private TTS copy. The article/script and
+# on-screen text remain untouched so pronunciation fixes cannot alter facts.
+_HINDI_SMALL_NUMBERS = [
+    "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
+    "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह",
+    "अठारह", "उन्नीस", "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस",
+    "छब्बीस", "सत्ताईस", "अट्ठाईस", "उनतीस", "तीस", "इकतीस", "बत्तीस",
+    "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस",
+    "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चवालीस", "पैंतालीस",
+    "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास", "पचास", "इक्यावन",
+    "बावन", "तिरपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन",
+    "उनसठ", "साठ", "इकसठ", "बासठ", "तिरसठ", "चौंसठ", "पैंसठ",
+    "छियासठ", "सड़सठ", "अड़सठ", "उनहत्तर", "सत्तर", "इकहत्तर",
+    "बहत्तर", "तिहत्तर", "चौहत्तर", "पचहत्तर", "छिहत्तर", "सतहत्तर",
+    "अठहत्तर", "उन्नासी", "अस्सी", "इक्यासी", "बयासी", "तिरासी",
+    "चौरासी", "पचासी", "छियासी", "सत्तासी", "अट्ठासी", "नवासी",
+    "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे", "पचानवे",
+    "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे",
+]
+
+def hindi_number_to_words(number):
+    number = int(number)
+    if number < 0:
+        return "माइनस " + hindi_number_to_words(-number)
+    if number < 100:
+        return _HINDI_SMALL_NUMBERS[number]
+    if number < 1000:
+        hundreds, remainder = divmod(number, 100)
+        prefix = hindi_number_to_words(hundreds) + " सौ"
+        return prefix if not remainder else prefix + " " + hindi_number_to_words(remainder)
+    if number < 10000:
+        thousands, remainder = divmod(number, 1000)
+        prefix = hindi_number_to_words(thousands) + " हज़ार"
+        return prefix if not remainder else prefix + " " + hindi_number_to_words(remainder)
+    return str(number)
+
+def hindi_year_to_words(year):
+    year = int(year)
+    if 1000 <= year <= 1999:
+        century, remainder = divmod(year, 100)
+        prefix = hindi_number_to_words(century) + " सौ"
+        return prefix if not remainder else prefix + " " + hindi_number_to_words(remainder)
+    if 2000 <= year <= 2099:
+        remainder = year - 2000
+        return "दो हज़ार" if not remainder else "दो हज़ार " + hindi_number_to_words(remainder)
+    return hindi_number_to_words(year)
+
+def normalize_hindi_tts_numbers(value):
+    text = str(value or "")
+    # Normalize Devanagari digits before applying the same rules as ASCII digits.
+    devanagari_digits = "०१२३४५६७८९"
+    text = text.translate(str.maketrans(devanagari_digits, "0123456789"))
+    months = (
+        "जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|"
+        "अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर"
+    )
+    # Full dates first: day is cardinal, year is spoken in Indian year style.
+    text = re.sub(
+        rf"(?<!\d)(\d{{1,2}})\s+({months})\s+(\d{{4}})(?!\d)",
+        lambda m: hindi_number_to_words(m.group(1)) + " " + m.group(2) + " " + hindi_year_to_words(m.group(3)),
+        text,
+        flags=re.IGNORECASE,
+    )
+    # Numeric dates such as 17/11/1949 become an unambiguous spoken date.
+    text = re.sub(
+        r"(?<!\d)(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?!\d)",
+        lambda m: hindi_number_to_words(m.group(1)) + " " + {"1":"जनवरी","2":"फरवरी","3":"मार्च","4":"अप्रैल","5":"मई","6":"जून","7":"जुलाई","8":"अगस्त","9":"सितंबर","10":"अक्टूबर","11":"नवंबर","12":"दिसंबर"}.get(str(int(m.group(2))), hindi_number_to_words(m.group(2))) + " " + hindi_year_to_words(m.group(3)),
+        text,
+    )
+    # Ordinals and legal alphanumeric labels need context-aware readings.
+    text = re.sub(
+        r"(?<!\w)(\d+)(वाँ|वां|वीं|वा|वाँ|मा)(?!\w)",
+        lambda m: hindi_number_to_words(m.group(1)) + {"वाँ":"वाँ","वां":"वाँ","वीं":"वीं","वा":"वाँ","मा":"वाँ"}[m.group(2)],
+        text,
+    )
+    text = re.sub(
+        r"(?<!\w)(\d+)\s*([A-Za-z])(?!\w)",
+        lambda m: hindi_number_to_words(m.group(1)) + " " + {"A":"ए","B":"बी","C":"सी","D":"डी","E":"ई","F":"एफ","a":"ए","b":"बी","c":"सी","d":"डी","e":"ई","f":"एफ"}.get(m.group(2), m.group(2)),
+        text,
+    )
+    # Numeric ranges and percentages are spoken naturally in Hindi.
+    text = re.sub(
+        r"(?<!\d)(\d+)\s*[–—-]\s*(\d+)(?!\d)",
+        lambda m: hindi_number_to_words(m.group(1)) + " से " + hindi_number_to_words(m.group(2)),
+        text,
+    )
+    text = re.sub(
+        r"(?<!\d)(\d{4})(?!\d)",
+        lambda m: hindi_year_to_words(m.group(1)) if 1000 <= int(m.group(1)) <= 2099 else m.group(1),
+        text,
+    )
+    text = re.sub(
+        r"(?<!\d)(\d+)(?:\s*)%",
+        lambda m: hindi_number_to_words(m.group(1)) + " प्रतिशत",
+        text,
+    )
+    text = re.sub(
+        r"(?<!\w)(\d+)(?!\w)",
+        lambda m: hindi_number_to_words(m.group(1)),
+        text,
+    )
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def hindi_speech_text(text):
-    def convert(match):
-        try: return num2words(int(match.group(0)), lang="hi")
-        except Exception: return match.group(0)
-    return re.sub(r"(?<![\w])\d{1,9}(?![\w])", convert, str(text or ""))
+    return normalize_hindi_tts_numbers(text)
+
 
 def _split_narration_into_batches(text, max_batches=3):
     """Split narration at sentence boundaries into at most three balanced, lossless batches."""
@@ -163,10 +264,28 @@ def build_source_media_plan(script, research):
 async def make_edge_voice(text, target):
     spoken = hindi_speech_text(text)
     if not spoken.strip(): raise RuntimeError("Narration is empty.")
-    await edge_tts.Communicate(spoken, VOICE, rate="-5%", volume="+0%", pitch="-2Hz").save(str(target))
-    if not target.is_file() or target.stat().st_size < 1000: raise RuntimeError("Edge TTS output is missing or empty.")
-    write_json("edge_tts_manifest.json", {"provider":"Microsoft Edge TTS","voice":VOICE,"source_text":text,
-        "spoken_text":spoken,"audio_file":str(target.relative_to(ROOT)),"bytes":target.stat().st_size})
+    target = Path(target)
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            await asyncio.wait_for(
+                edge_tts.Communicate(spoken, VOICE, rate="-5%", volume="+0%", pitch="-2Hz").save(str(target)),
+                timeout=180
+            )
+            if not target.is_file() or target.stat().st_size < 1000:
+                raise RuntimeError("Edge TTS output is missing or empty.")
+            write_json("edge_tts_manifest.json", {"provider":"Microsoft Edge TTS","voice":VOICE,"source_text":text,
+                "spoken_text":spoken,"audio_file":str(target.relative_to(ROOT)),"bytes":target.stat().st_size,
+                "attempts":attempt})
+            return
+        except Exception as exc:
+            last_error = exc
+            print("EDGE_TTS_RETRY:", attempt, type(exc).__name__, str(exc)[:240], flush=True)
+            if target.exists():
+                target.unlink()
+            if attempt < 3:
+                await asyncio.sleep(10)
+    raise RuntimeError("Microsoft Edge TTS failed after three bounded attempts.") from last_error
 
 def convert_to_portrait(video):
     temp = video.with_name("final_space_reel_portrait.tmp.mp4")
@@ -192,17 +311,24 @@ def run():
     print("ARTICLE1_FRESH_WORKER_START", flush=True)
     try:
         research, script = constitution_series.build_article_episode([])
-    except RuntimeError as exc:
-        if "failed after" not in str(exc).lower():
-            raise
+    except Exception as exc:
+        # Recover only when a complete, narration-bearing Article 1 checkpoint exists.
+        # This covers model/network/QA exceptions after the draft was safely checkpointed;
+        # with no complete draft, preserve the original technical failure.
         # Keep the best corrected draft and QA memo instead of discarding it.
         research = base.load_checkpoint("constitution_article_1_research") or {}
         script = None
-        for cycle in range(4, 0, -1):
-            candidate = base.load_checkpoint(f"constitution_article_1_content_v{cycle:02d}")
-            if isinstance(candidate, dict) and candidate.get("narration"):
-                script = candidate
-                break
+        # The episode checkpoint is updated after each accepted writer correction,
+        # so prefer it over the per-QA-cycle snapshots (which may be one revision older).
+        latest_episode = base.load_checkpoint("constitution_article_1_episode")
+        if isinstance(latest_episode, dict) and str(latest_episode.get("narration") or "").strip():
+            script = latest_episode
+        if script is None:
+            for cycle in range(4, 0, -1):
+                candidate = base.load_checkpoint(f"constitution_article_1_content_v{cycle:02d}")
+                if isinstance(candidate, dict) and candidate.get("narration"):
+                    script = candidate
+                    break
         qa_note = None
         for cycle in range(4, 0, -1):
             candidate = base.load_checkpoint(f"constitution_article_1_qa_note_{cycle:02d}")
@@ -211,6 +337,8 @@ def run():
                 break
         if not isinstance(script, dict):
             raise
+        if not str(script.get("narration") or "").strip():
+            raise RuntimeError("A recoverable checkpoint exists but contains no complete narration; preserving the original failure: " + type(exc).__name__ + ": " + str(exc)) from exc
         script["article_number"] = "1"
         script["final_qa"] = {"approved": False, "verdict": "retained_for_improvement",
                               "issues": (qa_note or {}).get("issues", []),
@@ -219,16 +347,23 @@ def run():
         script["review_status"] = "needs_review"
         write_json("article1_research.json", research)
         write_json("article1_retained_draft_needs_review.json", script)
-        write_json("article1_worker_result.json", {
-            "status":"retained_needs_review", "article":"1", "rendered":False,
-            "published":False, "reason":str(exc), "qa_memo":qa_note
-        })
-        print("ARTICLE1_DRAFT_RETAINED_FOR_IMPROVEMENT_NO_PUBLICATION:", flush=True)
-        return
+        # A complete recovered narration remains eligible for media, Edge TTS and
+        # rendering. Its QA state is preserved as a warning, never upgraded to approved.
+        record_worker_warning("draft_recovered_after_model_failure",
+            "A previously saved complete draft was recovered after bounded model retries; continuing through media, TTS and rendering.",
+            {"reason": str(exc)[:300], "qa_memo_available": isinstance(qa_note, dict)})
+        print("ARTICLE1_DRAFT_RETAINED_WITH_WARNINGS_CONTINUING_TO_RENDER:", flush=True)
     article = str(script.get("article_number") or script.get("article") or "")
     if article != "1": raise RuntimeError("Fresh Article 1 invariant failed: " + article)
     write_json("article1_research.json", research)
-    write_json("article1_approved_script.json", script)
+    final_qa_state = script.get("final_qa") if isinstance(script.get("final_qa"), dict) else {}
+    if final_qa_state.get("approved") is True:
+        write_json("article1_approved_script.json", script)
+    else:
+        # Do not label a draft as approved; keep a separate renderable copy for
+        # the explicit user opt-in publishing step, with its QA warning intact.
+        write_json("article1_retained_draft_needs_review.json", script)
+        write_json("article1_script_for_render.json", script)
     if not str(script.get("narration") or "").strip():
         record_worker_warning("narration_missing", "No usable narration was returned after bounded writer/QA recovery; research and draft shell retained for continuation.")
         write_json("article1_retained_draft_needs_review.json", script)
@@ -269,8 +404,14 @@ def run():
     video = base.render(script, media, audio)
     video = convert_to_portrait(video)
     write_json("script.json", script)
+    final_qa = script.get("final_qa") if isinstance(script.get("final_qa"), dict) else {}
+    warning_file = OUT / "constitution_validation_warnings.jsonl"
+    warning_count = sum(1 for line in warning_file.read_text(encoding="utf-8").splitlines() if line.strip()) if warning_file.is_file() else 0
     write_json("article1_worker_result.json", {"status":"rendered","article":"1","video":str(video),
         "media_count":len(media),"voice":VOICE,"published":False,
+        "qa_approved": final_qa.get("approved") is True,
+        "qa_verdict": final_qa.get("verdict", "not_available"),
+        "validation_warning_count": warning_count,
         "facebook_target":{"name":"न्यायिक ज्ञान न्यूज","page_id":"594991824177930"},"instagram":False,
         "dimensions":"1080x1920"})
     print("ARTICLE1_EDGE_WORKER_RENDERED:", video, flush=True)

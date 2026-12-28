@@ -1,4 +1,5 @@
 import ast
+import re
 import unittest
 from pathlib import Path
 
@@ -101,7 +102,8 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("default: false", workflow)
         self.assertIn("inputs.publish == true", workflow)
-        self.assertIn("public publishing is blocked", workflow)
+        self.assertIn("No complete Article 1 script artifact exists; Facebook publishing is impossible.", workflow)
+        self.assertIn("Final MP4 missing or too small; Facebook upload refused.", workflow)
         self.assertIn("ARTICLE1_QA_WARNING_ONLY", workflow)
         self.assertNotIn('raise SystemExit("Article 1 QA approval is absent', workflow)
         self.assertIn("if: always()", workflow)
@@ -331,6 +333,92 @@ class Article1PipelineWarningOnlyRegression(unittest.TestCase):
         self.assertTrue(ready)
         self.assertGreaterEqual(len(warnings), 3)
         self.assertEqual(blockers, [])
+
+
+class Article1RecoveredDraftRenderRegression(unittest.TestCase):
+    def test_bounded_model_failure_recovery_does_not_return_before_render(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = source.index("except Exception as exc:", source.index("def run():"))
+        end = source.index('article = str(script.get("article_number")', start)
+        recovery = source[start:end]
+        self.assertIn('base.load_checkpoint("constitution_article_1_episode")', recovery)
+        self.assertIn("constitution_article_1_content_v", recovery)
+        self.assertIn("draft_recovered_after_model_failure", recovery)
+        self.assertIn("CONTINUING_TO_RENDER", recovery)
+        self.assertNotIn("return", recovery)
+        self.assertIn("asyncio.run(make_edge_voice", source)
+        self.assertIn("video = base.render(script, media, audio)", source)
+        self.assertIn("video = convert_to_portrait(video)", source)
+
+    def test_recovery_covers_upstream_exceptions_but_requires_narration(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = source.index("except Exception as exc:", source.index("def run():"))
+        end = source.index('article = str(script.get("article_number")', start)
+        recovery = source[start:end]
+        self.assertIn('if not str(script.get("narration") or "").strip():', recovery)
+        self.assertIn("raise RuntimeError(", recovery)
+        self.assertIn("draft_recovered_after_model_failure", recovery)
+        self.assertNotIn('if "failed after" not in str(exc).lower():', recovery)
+
+    def test_hindi_speech_text_normalizes_dates_years_ordinals_ranges_and_devanagari_digits(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        names = {"_HINDI_SMALL_NUMBERS", "hindi_number_to_words", "hindi_year_to_words",
+                 "normalize_hindi_tts_numbers", "hindi_speech_text"}
+        nodes = [
+            node for node in tree.body
+            if (isinstance(node, ast.FunctionDef) and node.name in names)
+            or (isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name) and target.id == "_HINDI_SMALL_NUMBERS"
+                for target in node.targets))
+        ]
+        namespace = {"re": re}
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), "<hindi-speech>", "exec"), namespace)
+        normalize = namespace["normalize_hindi_tts_numbers"]
+        speak = namespace["hindi_speech_text"]
+        self.assertEqual(normalize("17 नवंबर 1949"), "सत्रह नवंबर उन्नीस सौ उनचास")
+        self.assertEqual(normalize("1993"), "उन्नीस सौ तिरानवे")
+        self.assertEqual(normalize("35वाँ संशोधन"), "पैंतीसवाँ संशोधन")
+        self.assertEqual(normalize("अनुच्छेद 2A"), "अनुच्छेद दो ए")
+        self.assertEqual(normalize("धारा 1–5"), "धारा एक से पाँच")
+        self.assertEqual(normalize("17/11/1949"), "सत्रह नवंबर उन्नीस सौ उनचास")
+        self.assertEqual(normalize("वर्ष २०२६"), "वर्ष दो हज़ार छब्बीस")
+        self.assertEqual(speak("26/11/1949"), "छब्बीस नवंबर उन्नीस सौ उनचास")
+
+    def test_edge_tts_uses_bounded_timeout_and_retries(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        start = source.index("async def make_edge_voice(")
+        end = source.index("def convert_to_portrait(", start)
+        tts = source[start:end]
+        self.assertIn("asyncio.wait_for(", tts)
+        self.assertIn("timeout=180", tts)
+        self.assertIn("for attempt in range(1, 4)", tts)
+        self.assertIn("await asyncio.sleep(10)", tts)
+        self.assertIn("failed after three bounded attempts", tts)
+
+    def test_audio_validator_diagnostics_are_provider_neutral(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        start = source.index("def validate_audio(")
+        end = source.index("def create_gemini_editing_plan(", start)
+        validator = source[start:end]
+        self.assertIn("Narration audio is missing or empty.", validator)
+        self.assertIn("Narration audio has no decodable audio stream.", validator)
+        self.assertNotIn("Chatterbox", validator)
+
+    def test_unapproved_draft_is_not_mislabeled_as_approved_script(self):
+        worker = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('if final_qa_state.get("approved") is True:', worker)
+        self.assertIn('write_json("article1_script_for_render.json", script)', worker)
+        workflow = (ROOT / ".github/workflows/constitution-article1-edge-worker.yml").read_text(encoding="utf-8")
+        self.assertIn('root / "article1_script_for_render.json"', workflow)
+        self.assertIn('root / "article1_retained_draft_needs_review.json"', workflow)
+        self.assertIn('inputs.publish == true', workflow)
+
+    def test_render_result_keeps_qa_state_and_warning_count(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('"qa_approved": final_qa.get("approved") is True', source)
+        self.assertIn('"qa_verdict": final_qa.get("verdict", "not_available")', source)
+        self.assertIn('"validation_warning_count": warning_count', source)
 
 
 if __name__ == "__main__":

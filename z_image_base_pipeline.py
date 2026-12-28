@@ -1638,12 +1638,12 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
 
 def validate_audio(path: Path):
     if not path.is_file() or path.stat().st_size < 1000:
-        raise RuntimeError("Chatterbox WAV is missing or empty.")
+        raise RuntimeError("Narration audio is missing or empty.")
     import subprocess
     info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)], text=True))
     streams = [x for x in info.get("streams", []) if x.get("codec_type") == "audio"]
     if not streams:
-        raise RuntimeError("Chatterbox output has no audio stream.")
+        raise RuntimeError("Narration audio has no decodable audio stream.")
     return streams[0]
 
 

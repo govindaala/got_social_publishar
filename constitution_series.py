@@ -716,19 +716,20 @@ def _research_review_decision(review, research, article):
     if not isinstance(verified, list):
         verified = []
 
-    # Operative text must still be anchored in an official primary source.
+    # The research corpus itself may contain authoritative operative text even when
+    # Gemini cites a secondary page in its verified_claims list. Check every retrieved
+    # official source record, not only the model-selected citation.
     primary_domains = ("legislative.gov.in", "indiacode.nic.in", "egazette.gov.in")
     primary_text_supported = False
-    for claim in verified:
-        if not isinstance(claim, dict):
+    article_text_markers = ("india, that is bharat", "union of states")
+    for record in results:
+        url = str(record.get("url") or "").lower()
+        if not any(domain in url for domain in primary_domains):
             continue
-        claim_text = " ".join(str(claim.get(k) or "") for k in ("claim", "exact_support")).lower()
-        url = str(claim.get("source_url") or "").lower()
-        record = by_url.get(str(claim.get("source_url") or ""), {})
-        source_text = " ".join(str(record.get(k) or "") for k in ("text", "browser_text")).lower()
-        if ("india, that is bharat" in claim_text or "union of states" in claim_text) and any(
-            domain in url for domain in primary_domains
-        ) and ("india, that is bharat" in source_text or "union of states" in source_text):
+        source_text = " ".join(
+            str(record.get(k) or "") for k in ("text", "browser_text")
+        ).lower()
+        if any(marker in source_text for marker in article_text_markers):
             primary_text_supported = True
             break
     if not primary_text_supported:

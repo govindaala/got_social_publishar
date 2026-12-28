@@ -375,7 +375,7 @@ def run():
         record_worker_warning("narration_missing", "No usable narration was returned after bounded writer/QA recovery; research and draft shell retained for continuation.")
         write_json(f"{article_prefix}_retained_draft_needs_review.json", script)
         write_json(f"{article_prefix}_worker_result.json", {
-            "status": "draft_retained_incomplete", "article": "1", "rendered": False,
+            "status": "draft_retained_incomplete", "article": article, "rendered": False,
             "published": False, "reason": "narration_missing",
             "qa_status": (script.get("final_qa") or {}).get("verdict", "not_available")
         })

@@ -181,10 +181,23 @@ def choose_next_action(latest, progress, registry, skipped_articles=None):
                 "reason": "Explicit quality-test skip; no social publication is claimed."}
 
     if latest is None:
-        if current in approved_articles or str(progress.get("article_status")) in {"complete", "qa_complete", "awaiting_publication"}:
-            return {"action": "await_publication_confirmation", "article": current,
-                    "reason": "QA-complete work exists but no confirmed Meta media ID exists."}
-        return {"action": "resume_progress", "article": current}
+        rendered = progress.get("rendered_episodes", []) if isinstance(progress.get("rendered_episodes"), list) else []
+        last_rendered = next((item for item in reversed(rendered)
+                              if isinstance(item, dict) and str(item.get("article")) == current), None)
+        if last_rendered:
+            if current not in set(map(str, progress.get("completed_articles", []))):
+                return {"action": "continue_article", "article": current, "based_on": last_rendered,
+                        "reason": "The previous Part rendered successfully; continue this Article with its next Part."}
+            try:
+                next_index = active_ids.index(current) + 1
+            except ValueError:
+                raise RuntimeError("Rendered provision is omitted or not active in the current registry.")
+            if next_index >= len(active_ids):
+                return {"action": "series_complete", "article": current, "based_on": last_rendered}
+            return {"action": "next_article", "article": active_ids[next_index], "based_on": last_rendered,
+                    "reason": "The current Article is complete and its final Part rendered; advance to the next Article."}
+        return {"action": "resume_progress", "article": current,
+                "reason": "No completed render is recorded; resume the saved Part and finish its render first."}
 
     published_article = str(latest.get("article_number") or current)
     if published_article not in {str(x["id"]) for x in sequence}:

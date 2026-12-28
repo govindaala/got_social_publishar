@@ -219,12 +219,12 @@ def run():
         script["review_status"] = "needs_review"
         write_json("article1_research.json", research)
         write_json("article1_retained_draft_needs_review.json", script)
-        write_json("article1_worker_result.json", {
-            "status":"retained_needs_review", "article":"1", "rendered":False,
-            "published":False, "reason":str(exc), "qa_memo":qa_note
-        })
-        print("ARTICLE1_DRAFT_RETAINED_FOR_IMPROVEMENT_NO_PUBLICATION:", flush=True)
-        return
+        # A complete recovered narration remains eligible for media, Edge TTS and
+        # rendering. Its QA state is preserved as a warning, never upgraded to approved.
+        record_worker_warning("draft_recovered_after_model_failure",
+            "A previously saved complete draft was recovered after bounded model retries; continuing through media, TTS and rendering.",
+            {"reason": str(exc)[:300], "qa_memo_available": isinstance(qa_note, dict)})
+        print("ARTICLE1_DRAFT_RETAINED_WITH_WARNINGS_CONTINUING_TO_RENDER:", flush=True)
     article = str(script.get("article_number") or script.get("article") or "")
     if article != "1": raise RuntimeError("Fresh Article 1 invariant failed: " + article)
     write_json("article1_research.json", research)
@@ -269,8 +269,14 @@ def run():
     video = base.render(script, media, audio)
     video = convert_to_portrait(video)
     write_json("script.json", script)
+    final_qa = script.get("final_qa") if isinstance(script.get("final_qa"), dict) else {}
+    warning_file = OUT / "constitution_validation_warnings.jsonl"
+    warning_count = sum(1 for line in warning_file.read_text(encoding="utf-8").splitlines() if line.strip()) if warning_file.is_file() else 0
     write_json("article1_worker_result.json", {"status":"rendered","article":"1","video":str(video),
         "media_count":len(media),"voice":VOICE,"published":False,
+        "qa_approved": final_qa.get("approved") is True,
+        "qa_verdict": final_qa.get("verdict", "not_available"),
+        "validation_warning_count": warning_count,
         "facebook_target":{"name":"न्यायिक ज्ञान न्यूज","page_id":"594991824177930"},"instagram":False,
         "dimensions":"1080x1920"})
     print("ARTICLE1_EDGE_WORKER_RENDERED:", video, flush=True)

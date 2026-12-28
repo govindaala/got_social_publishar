@@ -162,13 +162,13 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn('"includeDomains":', exa)
         self.assertNotIn("political_media_sources.json", exa)
 
-    def test_browser_fallback_opens_large_image_previews_not_thumbnails(self):
+    def test_browser_fallback_accepts_more_relevant_image_previews_not_only_large_thumbnails(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
         capture = source[source.index("def _browser_image_search_screenshots("):source.index("\ndef collect_media(", source.index("def _browser_image_search_screenshots("))]
         self.assertIn('device_scale_factor=2', capture)
         self.assertIn('thumb.click(timeout=4500)', capture)
-        self.assertIn('info.get("w", 0) >= 500', capture)
-        self.assertIn('info.get("h", 0) >= 300', capture)
+        self.assertIn('info.get("w", 0) >= 160', capture)
+        self.assertIn('info.get("h", 0) >= 120', capture)
         self.assertIn("BROWSER_IMAGE_LARGE_PREVIEW_CAPTURED", capture)
         self.assertNotIn('thumb.screenshot(', capture)
         self.assertIn("max_images=min(6, remaining)", source)

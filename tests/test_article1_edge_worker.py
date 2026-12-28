@@ -378,6 +378,15 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         self.assertIn("Narration audio has no decodable audio stream.", validator)
         self.assertNotIn("Chatterbox", validator)
 
+    def test_unapproved_draft_is_not_mislabeled_as_approved_script(self):
+        worker = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('if final_qa_state.get("approved") is True:', worker)
+        self.assertIn('write_json("article1_script_for_render.json", script)', worker)
+        workflow = (ROOT / ".github/workflows/constitution-article1-edge-worker.yml").read_text(encoding="utf-8")
+        self.assertIn('root / "article1_script_for_render.json"', workflow)
+        self.assertIn('root / "article1_retained_draft_needs_review.json"', workflow)
+        self.assertIn('inputs.publish == true', workflow)
+
     def test_render_result_keeps_qa_state_and_warning_count(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('"qa_approved": final_qa.get("approved") is True', source)

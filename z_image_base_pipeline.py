@@ -544,22 +544,13 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 
 def _image_candidate_rejection(url: str, title: str = "", description: str = "",
                                query: str = "", width: int = 0, height: int = 0) -> str | None:
-    """Skip only obvious decorative/ad assets; metadata relevance and size are not hard gates."""
-    from urllib.parse import urlparse
-    url_text = str(url or "").casefold()
-    label = (str(title or "") + " " + str(description or "")).casefold()
-    combined = url_text + " " + label
-    blocked = (
-        "logo", "logotype", "favicon", "sprite", "avatar", "icon", "brandmark",
-        "advert", "advertisement", "adserver", "doubleclick", "googlesyndication",
-        "adsystem", "tracking-pixel", "pixel.gif", "promo-banner", "cookie-banner",
-        "masthead", "site-header", "social-share", "newsletter", "sponsor",
-    )
-    if any(term in combined for term in blocked):
-        return "decorative_or_advertising_asset"
-    host = urlparse(url_text).netloc
-    if any(term in host for term in ("doubleclick", "googlesyndication", "adservice", "adserver")):
-        return "advertising_host"
+    """Do not reject public media based on branding, topic-word or license metadata.
+
+    Retrieval still requires a public HTTP(S) URL and a decodable image/video file;
+    private/archive-restricted files and technical download limits remain respected.
+    License/attribution metadata is retained when a provider supplies it, but it is
+    not used as an automated discovery gate.
+    """
     return None
 
 
@@ -694,7 +685,15 @@ def _archive_results(query: str, media_type: str) -> list[dict]:
 def _openverse_results(query: str) -> list[dict]:
     payload = get_json("https://api.openverse.org/v1/images/", params={"q": query, "page_size": 20})
     return [
-        {"url": x.get("url"), "title": x.get("title", ""), "description": x.get("title", "")}
+        {
+            "url": x.get("url"),
+            "title": x.get("title", ""),
+            "description": x.get("title", ""),
+            "license": x.get("license", ""),
+            "creator": x.get("creator", ""),
+            "attribution": x.get("attribution", ""),
+            "source_page_url": x.get("foreign_landing_url", "")
+        }
         for x in payload.get("results", []) if x.get("url")
     ]
 

@@ -1023,7 +1023,8 @@ def build_article_episode(history=None):
           + "\\nPRIOR INDEPENDENT QA REJECTIONS (must correct; do not repeat): " + json.dumps(state.get("last_rejected_draft_issues", []), ensure_ascii=False)
           + "\\nPREVIOUSLY COVERED DIMENSIONS: " + json.dumps(state.get("article_coverage", []), ensure_ascii=False)
           + "\\nPREVIOUS EPISODES: " + json.dumps([{"title":x.get("title"),"learning_objective":x.get("learning_objective")} for x in state.get("episodes",[])], ensure_ascii=False)
-          + "\\nRESEARCH REVIEW WARNINGS (editorial hints only; verify before correcting; do not copy into narration):\\n" + json.dumps({"gaps": (research.get("legal_review") or {}).get("gaps", []), "contradictions": (research.get("legal_review") or {}).get("contradictions", [])}, ensure_ascii=False)\n          + "\\nVERIFIED RESEARCH (BATCHED EVIDENCE DIGEST):\\n" + json.dumps(research.get("gemini_evidence_digest", {}), ensure_ascii=False))
+          + "\\nRESEARCH REVIEW WARNINGS (editorial hints only; verify before correcting; do not copy into narration):\\n" + json.dumps({"gaps": (research.get("legal_review") or {}).get("gaps", []), "contradictions": (research.get("legal_review") or {}).get("contradictions", [])}, ensure_ascii=False)
+          + "\\nVERIFIED RESEARCH (BATCHED EVIDENCE DIGEST):\\n" + json.dumps(research.get("gemini_evidence_digest", {}), ensure_ascii=False))
         draft, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_WRITER", task="narration")
         # Preserve the raw response before validation so failures remain diagnosable.
         base.save_checkpoint(f"constitution_article_{article}_writer_raw", {

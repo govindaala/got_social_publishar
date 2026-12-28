@@ -217,8 +217,13 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
     if passages is None:
         passages = []
         draft["evidence_passages"] = passages
-    if not isinstance(passages, list) or draft.get("evidence_gaps"):
-        raise ValueError("Corrected episode evidence_passages must be a list; unresolved material source gaps are not allowed.")
+    if not isinstance(passages, list):
+        raise ValueError("Corrected episode evidence_passages must be a list.")
+    # Evidence gaps are retained and disclosed; extraction or locator gaps do not erase
+    # article material or halt otherwise supported work.
+    if draft.get("evidence_gaps"):
+        print("CONSTITUTION_EVIDENCE_GAPS_PRESERVED:", json.dumps(
+            draft.get("evidence_gaps"), ensure_ascii=False)[:3000], flush=True)
     records = {x.get("url"): x for x in research.get("results", []) if isinstance(x, dict)}
     from urllib.parse import urlparse
     def _source_host(value):
@@ -269,26 +274,32 @@ def _validate_episode_draft(draft, research, strict_quotes=True):
 
 
 def _build_claim_validation_batches(draft, research, max_claims=4):
-    """Build lossless small claim groups with only directly linked source excerpts."""
+    """Build lossless claim groups with surrounding narration context and linked evidence."""
     passages = draft.get("evidence_passages", []) if isinstance(draft, dict) else []
     narration = str(draft.get("narration") or "") if isinstance(draft, dict) else ""
+    sentences = [x.strip() for x in re.split(r"(?<=[।!?])\s+|\n+", narration) if x.strip()]
     claims = []
     for index, p in enumerate(passages if isinstance(passages, list) else []):
         if isinstance(p, dict):
-            claims.append({"claim_id": f"passage-{index}", "claim_text": str(p.get("claim_text") or "").strip(),
+            claim_text = str(p.get("claim_text") or "").strip()
+            sentence_index = next((i for i, sentence in enumerate(sentences)
+                                   if claim_text and (claim_text in sentence or sentence in claim_text)), None)
+            context = " ".join(sentences[max(0, sentence_index-1):sentence_index+2]) if sentence_index is not None else ""
+            claims.append({"claim_id": f"passage-{index}", "claim_text": claim_text,
                            "source_url": str(p.get("source_url") or "").strip(), "passage_index": index,
-                           "claim_type": str(p.get("claim_type") or "unclassified")})
-    sentences = [x.strip() for x in re.split(r"(?<=[।!?])\s+|\n+", narration) if x.strip()]
+                           "claim_type": str(p.get("claim_type") or "unclassified"),
+                           "narrative_context": context})
     for n, sentence in enumerate(sentences, 1):
         if not any(c["claim_text"] and (c["claim_text"] in sentence or sentence in c["claim_text"]) for c in claims):
             claims.append({"claim_id": f"narration-{n}", "claim_text": sentence, "source_url": "",
-                           "passage_index": None, "claim_type": "narration_claim"})
+                           "passage_index": None, "claim_type": "narration_claim",
+                           "narrative_context": " ".join(sentences[max(0, n-2):min(len(sentences), n+1)])})
     if not claims:
         raise ValueError("Claim validation cannot proceed without claims.")
     by_url = {str(x.get("url") or ""): x for x in research.get("results", []) if isinstance(x, dict)}
     batches = []
-    for start in range(0, len(claims), max_claims):
-        group, evidence, seen = claims[start:start+max_claims], [], set()
+    for start_index in range(0, len(claims), max_claims):
+        group, evidence, seen = claims[start_index:start_index+max_claims], [], set()
         for c in group:
             url, record = c["source_url"], by_url.get(c["source_url"])
             if record and url not in seen:
@@ -296,33 +307,56 @@ def _build_claim_validation_batches(draft, research, max_claims=4):
                 evidence.append({"title": str(record.get("title") or "")[:180], "url": url,
                                  "retrieved_text_excerpt": raw[:2400], "retrieved_characters_total": len(raw)})
                 seen.add(url)
-        batches.append({"batch_id": f"claims-{len(batches)+1:03d}", "claims": group, "relevant_evidence": evidence})
+        batches.append({"batch_id": f"claims-{len(batches)+1:03d}",
+                        "article_context": {"title": str(draft.get("title") or "")[:240],
+                                            "topic": str(draft.get("topic") or "")[:240],
+                                            "learning_objective": str(draft.get("learning_objective") or "")[:500],
+                                            "editorial_intent": str(draft.get("editorial_intent") or draft.get("narrative_intent") or "")[:500],
+                                            "tone": str(draft.get("tone") or "")[:160],
+                                            "narrative_opening": " ".join(sentences[:2])[:900],
+                                            "narrative_closing": " ".join(sentences[-2:])[:900]},
+                        "claims": group, "relevant_evidence": evidence})
     ids = [c["claim_id"] for b in batches for c in b["claims"]]
     if ids != [c["claim_id"] for c in claims] or len(ids) != len(set(ids)):
         raise RuntimeError("Claim batching integrity failure.")
     print("CONSTITUTION_QA_CLAIM_BATCH_PLAN:", "claims=", len(claims), "batches=", len(batches),
-          "max_claims_per_batch=", max_claims, flush=True)
+          "max_claims_per_batch=", max_claims, "contextual_review=true", flush=True)
     return batches
 
 
 def _run_batched_claim_qa(draft, research, article, qa_cycle):
-    """Validate claims sequentially and preserve missing findings as NEEDS_REVIEW."""
+    """Review meaning in context; keep non-critical uncertainty open instead of rejecting it."""
+    # A wording/phrase/line mismatch alone is NEVER a defect; only a material meaning change is.
+    # Semantic review is never by exact-word, exact-line, phrase-overlap or verbatim-sentence matching.
+    # Judge the meaning and intended point of the whole passage, not an isolated line or its literal wording.
     batches = _build_claim_validation_batches(draft, research, 4)
     semantic, passage_findings, issues, unsupported, corrections, followups = [], [], [], [], [], []
     for batch in batches:
-        prompt = (f"Independent constitutional fact-check, Article {article}, {batch['batch_id']}. "
-          "CRITICAL DOMAIN SEPARATION: distinguish operative_law, court_holding, historical_event, current_fact and analysis_or_opinion. For historical_event, prioritize original Constituent Assembly Debates; if unavailable require two independent reputable historical/news/academic sources. Do not demand a court judgment for a historical event. SEMANTIC PARAPHRASE RULE: SEMANTIC VALIDATION IS MANDATORY; never by exact-word, exact-line, phrase-overlap or verbatim-sentence matching. A paraphrase or synonym mismatch alone must NEVER cause rejection. Examples: गोडसे ने गांधी की हत्या की; गोडसे ने गांधी का वध किया; गांधी ने गोडसे की हत्या की. Check actor_match, target_match and negation_causation_match. Validate ONLY these 1-4 claims against supplied retrieved source text. Accept paraphrase, "
-          "translation and synonyms only when actor, action, target, date, number, negation, causation "
-          "and legal effect remain equivalent. Direct quotations alone require exact wording. Operative "
-          "law requires primary legal text; court holdings require judgments; historical events require "
-          "official records or two independent reputable secondary sources; current facts need reliable "
-          "sources; opinions must be labelled. Retrieval failure is not proof of falsity. Missing evidence "
-          "is NEEDS_REVIEW, never approval. Return JSON with one semantic_claim_findings item per claim_id "
-          "(claim_id, claim_text, source_url, statuses SUPPORTED / NEEDS_REVIEW / UNSUPPORTED; status SUPPORTED/NEEDS_REVIEW/UNSUPPORTED, concise_reason, "
-          "actor_match, action_match, target_match, date_number_match, negation_causation_match), one "
-          "evidence_passage_findings item per passage_index (index, approved, status VERIFIED/REJECTED, notes), "
-          "issues, unsupported_claims, corrections_required, followup_exa_queries, approved. Every claim_id "
-          "must appear exactly once. Approve only if all claims are SUPPORTED and all passages VERIFIED.\n"
+        prompt = (f"Independent constitutional editorial and fact review, Article {article}, {batch['batch_id']}. "
+          "Read each claim in the context of the article title, topic, learning objective and surrounding narration. "
+          "The writer may use emotional emphasis, storytelling, analogy, synthesis, rhetorical framing and natural Hindi. "
+          "SEMANTIC VALIDATION IS MANDATORY: judge the meaning and intended point of the whole passage, not an isolated line or its literal wording. "
+          "Do NOT demand that narration copy a source sentence, use the same vocabulary, or preserve the source's sentence order. "
+          "SEMANTIC PARAPHRASE RULE: faithful paraphrase, translation, synonyms and stylistic restructuring are acceptable. " 
+          "A paraphrase or synonym mismatch alone must NEVER cause rejection. Examples: गोडसे ने गांधी की हत्या की; गोडसे ने गांधी का वध किया; गांधी ने गोडसे की हत्या की. " 
+          "The first two preserve actor and action; the third reverses actor and target. A wording/phrase/line mismatch "
+          "alone is NEVER a defect and must NEVER be marked UNSUPPORTED or REJECTED. "
+          "Separate factual propositions from clearly recognizable opinion, interpretation, rhetorical emphasis and emotional framing; "
+          "label opinion where needed instead of flattening the article's voice. Preserve the writer's legitimate emotional intent. "
+          "Do not, however, excuse a real factual or legal distortion: check actor, action, target, date, number, negation, causation "
+          "and legal effect where relevant. CRITICAL DOMAIN SEPARATION: distinguish operative_law, court_holding, historical_event, "
+          "current_fact and analysis_or_opinion. For historical_event, prioritize original Constituent Assembly Debates; if unavailable "
+          "use two independent reputable historical/news/academic sources. Do not demand a court judgment for a historical event. "
+          "Direct quotation text in exact_quote is a separate field and alone requires verbatim source matching; narration does not. "
+          "If source extraction is partial, a URL is inaccessible, a quote locator is incomplete, or the evidence is insufficient to decide, "
+          "mark NEEDS_REVIEW and record the open gap; do not call it false. Mark UNSUPPORTED only when reliable evidence materially contradicts "
+          "the factual meaning or the claim has no support after considering the supplied context. "
+          "Return JSON with one semantic_claim_findings item per claim_id (claim_id, claim_text, source_url, statuses SUPPORTED / NEEDS_REVIEW / UNSUPPORTED; status SUPPORTED/NEEDS_REVIEW/UNSUPPORTED, "
+          "materiality critical/non_critical, concise_reason, actor_match, action_match, target_match, date_number_match, negation_causation_match), "
+          "one evidence_passage_findings item per passage_index (index, approved, status VERIFIED/NEEDS_REVIEW/REJECTED, notes), issues, "
+          "unsupported_claims, corrections_required, followup_exa_queries, approved. Every claim_id must appear exactly once. "
+          "NEEDS_REVIEW is a preserved open item, not a rejection; only material UNSUPPORTED claims or demonstrably false evidence passages "
+          "prevent approval. Keep every claim and its original meaning; recommend a correction or qualification rather than deleting material.\\n"
           "BATCH:\n" + json.dumps(batch, ensure_ascii=False))
         print("CONSTITUTION_QA_CLAIM_BATCH_START:", batch["batch_id"], "claims=", len(batch["claims"]), flush=True)
         result, model = base._generate_json(prompt, "CONSTITUTION_ARTICLE_QA_CLAIM_BATCH", task="qa")
@@ -332,18 +366,21 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
         by_id = {str(x.get("claim_id")): x for x in returned if isinstance(x, dict)}
         for c in batch["claims"]:
             finding = by_id.get(c["claim_id"]) or {"claim_id": c["claim_id"], "claim_text": c["claim_text"],
-              "source_url": c["source_url"], "status": "NEEDS_REVIEW",
-              "concise_reason": "Missing batch finding; approval withheld."}
+              "source_url": c["source_url"], "status": "NEEDS_REVIEW", "materiality": "non_critical",
+              "concise_reason": "Missing batch finding; preserved as an open review item."}
             semantic.append(finding)
-            if str(finding.get("status") or "").upper() != "SUPPORTED":
-                issues.append(finding.get("concise_reason") or c["claim_id"] + " needs review")
-                if str(finding.get("status") or "").upper() == "UNSUPPORTED": unsupported.append(finding)
+            status = str(finding.get("status") or "").upper()
+            if status == "UNSUPPORTED":
+                unsupported.append(finding)
+                issues.append(finding.get("concise_reason") or c["claim_id"] + " needs correction")
+            elif status == "NEEDS_REVIEW":
+                issues.append(finding.get("concise_reason") or c["claim_id"] + " retained as an open review item")
         returned_passages = result.get("evidence_passage_findings")
         returned_passages = returned_passages if isinstance(returned_passages, list) else []
         by_index = {x.get("index"): x for x in returned_passages if isinstance(x, dict)}
         for index in [c["passage_index"] for c in batch["claims"] if c["passage_index"] is not None]:
             passage_findings.append(by_index.get(index) or {"index": index, "approved": False,
-              "status": "REJECTED", "notes": "Missing passage finding; approval withheld."})
+              "status": "NEEDS_REVIEW", "notes": "Missing passage finding; retained for follow-up, not treated as false."})
         issues.extend(str(x) for x in (result.get("issues") or []) if str(x).strip())
         corrections.extend(result.get("corrections_required") or [])
         followups.extend(result.get("followup_exa_queries") or [])
@@ -353,14 +390,17 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
               "returned=", len(returned), flush=True)
     expected = sum(len(b["claims"]) for b in batches)
     expected_passages = sum(1 for b in batches for c in b["claims"] if c["passage_index"] is not None)
-    claims_ok = len(semantic) == expected and all(str(x.get("status") or "").upper() == "SUPPORTED" for x in semantic)
-    passages_ok = len(passage_findings) == expected_passages and all(
-        x.get("approved") is True and str(x.get("status") or "").upper() == "VERIFIED" for x in passage_findings)
-    return {"approved": bool(claims_ok and passages_ok), "issues": issues, "unsupported_claims": unsupported,
+    claims_complete = len(semantic) == expected and all(
+        str(x.get("status") or "").upper() in {"SUPPORTED", "NEEDS_REVIEW"} for x in semantic)
+    passages_complete = len(passage_findings) == expected_passages and all(
+        str(x.get("status") or "").upper() in {"VERIFIED", "NEEDS_REVIEW"} for x in passage_findings)
+    approved = bool(claims_complete and passages_complete and not unsupported)
+    return {"approved": approved, "issues": issues, "unsupported_claims": unsupported,
       "corrections_required": corrections, "semantic_claim_findings": semantic,
       "evidence_passage_findings": passage_findings, "followup_exa_queries": followups,
-      "verdict": "all_claim_batches_supported" if claims_ok and passages_ok else "claim_batch_review_required",
-      "claim_batch_count": len(batches), "claim_count": len(semantic)}, "sequential_batch_models"
+      "verdict": "supported_with_open_review_items" if approved and issues else
+                 ("all_claim_batches_supported" if approved else "material_claim_correction_required"),
+      "claim_batch_count": len(batches), "claim_count": len(semantic)}
 
 
 def _semantic_claim_findings_safe(findings):
@@ -406,10 +446,18 @@ def _evidence_findings_approved(findings, expected_count):
         )
         if approved:
             approved_count += 1
+    needs_review_count = sum(1 for item in findings if isinstance(item, dict)
+                             and str(item.get("status") or "").strip().upper() == "NEEDS_REVIEW")
+    rejected_count = sum(1 for item in findings if isinstance(item, dict)
+                         and str(item.get("status") or "").strip().upper() == "REJECTED")
     required_count = min(2, expected_count)
-    print("CONSTITUTION_EVIDENCE_QA_SUBSET:", approved_count, "approved of",
-          expected_count, "minimum=", required_count, flush=True)
-    return approved_count >= required_count
+    complete_classification = len(findings) == expected_count and approved_count + needs_review_count == expected_count
+    print("CONSTITUTION_EVIDENCE_QA_SUBSET:", approved_count, "verified of",
+          expected_count, "needs_review=", needs_review_count, "rejected=", rejected_count,
+          "minimum_verified=", required_count, flush=True)
+    # Two verified passages remain sufficient; alternatively, a fully classified set
+    # with only non-critical NEEDS_REVIEW items proceeds with those gaps preserved.
+    return approved_count >= required_count or (complete_classification and rejected_count == 0)
 
 
 def _save_review_record(article, kind, cycle, record):

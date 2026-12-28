@@ -98,6 +98,18 @@ class ConstitutionSeriesContractTests(unittest.TestCase):
         self.assertTrue(_evidence_findings_approved(findings, 5))
         self.assertFalse(_evidence_findings_approved(findings[:1], 5))
 
+    def test_noncritical_evidence_gaps_remain_open_without_blocking(self):
+        from constitution_series import _evidence_findings_approved
+        findings = [
+            {"index": 0, "approved": False, "status": "NEEDS_REVIEW", "notes": "PDF extraction partial"},
+            {"index": 1, "approved": True, "status": "VERIFIED"},
+            {"index": 2, "approved": False, "status": "NEEDS_REVIEW", "notes": "Locator needs follow-up"},
+        ]
+        self.assertTrue(_evidence_findings_approved(findings, 3))
+        self.assertFalse(_evidence_findings_approved([
+            {"index": 0, "approved": False, "status": "REJECTED"},
+        ], 1))
+
     def test_quote_matching_normalizes_whitespace_only(self):
         from constitution_series import _normalized_quote_text
         quote = "Article 2\nThe Parliament may by law admit"

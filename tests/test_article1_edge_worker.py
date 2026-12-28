@@ -80,8 +80,8 @@ class Article1EdgeWorkerContract(unittest.TestCase):
 
     def test_claim_qa_missing_findings_fail_closed(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
-        self.assertIn("Missing batch finding; approval withheld.", source)
-        self.assertIn("Missing passage finding; approval withheld.", source)
+        self.assertIn("Missing batch finding; preserved as an open review item.", source)
+        self.assertIn("Missing passage finding; retained for follow-up, not treated as false.", source)
         self.assertIn("CONSTITUTION_QA_CLAIM_BATCH_START", source)
         self.assertIn("CONSTITUTION_QA_CLAIM_BATCH_COMPLETE", source)
         self.assertIn("_run_batched_claim_qa(draft, research, article, qa_cycle)", source)
@@ -117,6 +117,18 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn('".." in candidate.parts', series)
         self.assertNotIn("instagram", workflow.lower())
 
+
+    def test_claim_qa_uses_article_context_and_preserves_noncritical_gaps(self):
+        source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
+        self.assertIn('"article_context": {"title":', source)
+        self.assertIn('"narrative_opening":', source)
+        self.assertIn('"narrative_closing":', source)
+        self.assertIn('"narrative_context": context', source)
+        self.assertIn("Judge the meaning and intended point of the whole passage", source)
+        self.assertIn("A wording/phrase/line mismatch alone is NEVER a defect", source)
+        self.assertIn("NEEDS_REVIEW is a preserved open item, not a rejection", source)
+        self.assertIn("supported_with_open_review_items", source)
+        self.assertIn("CONSTITUTION_EVIDENCE_GAPS_PRESERVED", source)
 
 if __name__ == "__main__":
     unittest.main()

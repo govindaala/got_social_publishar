@@ -360,7 +360,7 @@ def _run_batched_claim_qa(draft, research, article, qa_cycle):
       "corrections_required": corrections, "semantic_claim_findings": semantic,
       "evidence_passage_findings": passage_findings, "followup_exa_queries": followups,
       "verdict": "all_claim_batches_supported" if claims_ok and passages_ok else "claim_batch_review_required",
-      "claim_batch_count": len(batches), "claim_count": len(semantic)}
+      "claim_batch_count": len(batches), "claim_count": len(semantic)}, "sequential_batch_models"
 
 
 def _semantic_claim_findings_safe(findings):

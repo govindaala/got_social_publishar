@@ -102,7 +102,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("default: false", workflow)
         self.assertIn("inputs.publish == true", workflow)
-        self.assertIn("No complete Article 1 script artifact exists; Facebook publishing is impossible.", workflow)
+        self.assertIn("No complete Constitution script artifact exists; Facebook publishing is impossible.", workflow)
         self.assertIn("Final MP4 missing or too small; Facebook upload refused.", workflow)
         self.assertIn("ARTICLE1_QA_WARNING_ONLY", workflow)
         self.assertNotIn('raise SystemExit("Article 1 QA approval is absent', workflow)
@@ -292,7 +292,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn('qa_no_claims', series)
         self.assertIn('narration_missing', worker)
         self.assertIn('draft_retained_incomplete', worker)
-        self.assertIn('article1_retained_draft_needs_review.json', worker)
+        self.assertIn('f"{article_prefix}_retained_draft_needs_review.json"', worker)
 
     def test_unapproved_qa_is_recorded_as_retained_not_approved(self):
         source = (ROOT / "constitution_series.py").read_text(encoding="utf-8")
@@ -408,7 +408,7 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
     def test_unapproved_draft_is_not_mislabeled_as_approved_script(self):
         worker = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('if final_qa_state.get("approved") is True:', worker)
-        self.assertIn('write_json("article1_script_for_render.json", script)', worker)
+        self.assertIn('write_json(f"{article_prefix}_script_for_render.json", script)', worker)
         workflow = (ROOT / ".github/workflows/constitution-article1-edge-worker.yml").read_text(encoding="utf-8")
         self.assertIn('root.glob("article*_script_for_render.json")', workflow)
         self.assertIn('root.glob("article*_retained_draft_needs_review.json")', workflow)

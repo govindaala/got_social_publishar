@@ -273,6 +273,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('record_worker_warning("media_plan_schema"', source)
         self.assertIn('record_worker_warning("media_shot_schema"', source)
+        self.assertIn('record_worker_warning("media_shot_invalid"', source)
         self.assertNotIn("did not contain scenes.")", source)
         self.assertNotIn("has no shots.")", source)
 

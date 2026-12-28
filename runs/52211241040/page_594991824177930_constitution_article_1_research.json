@@ -991,6 +991,78 @@
       "source_type": "judicial_primary_candidate",
       "browser_text": "",
       "browser_status": "blocked_unsafe_url"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/browse/title?scope=2ed20617-04a0-4634-80c4-3cfc351fb155",
+      "published_date": null,
+      "text": "Digital Library :: Browsing Constituent Assembly of India (Legislative) (1947-1949) by Title \n\n Historical Debates - 5218 ; \n\n Parliamentary Documents - 110059 ; \n\n Publications - 21837 ; \n\n PM Speeches - 1041 ; \n\n### Exploring Constituent Assembly of India (Legislative) (1947-1949) by Title \n\nDate Title Type View\n\n 29-Nov-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 6-Apr-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 10-Feb-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 25-Feb-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 29-Mar-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 7-Dec-1947 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 22-Aug-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 17-Feb-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 7-Feb-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 5-Dec-1947 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 24-Feb-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 13-Feb-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 4-Mar-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 16-Feb-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 9-Feb-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 31-Aug-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 8-Apr-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 21-Mar-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 6-Dec-1949 Constituent Assembly of India (Legislative) Debates Historical Debates View \n\n 17-Aug-1948 Constituent Assembly of India (Legislative) Debates Historical Debates View",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/browse/title?scope=2ed20617-04a0-4634-80c4-3cfc351fb155"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/2d3a08b6-8bac-472e-93db-63d1025a71f8/full",
+      "published_date": null,
+      "text": "Constituent Assembly of India (Legislative) Debates\n\nConstituent Assembly of India (Legislative) Debates\n\n| dc.date.accessioned | 2024-11-06T11:01:19Z | |\n| --- | --- | --- |\n| dc.date.available | 2024-11-06T11:01:19Z | |\n| dc.date.issued | 1949-12-01 | |\n| dc.identifier.sessionnumber | VI | en_US |\n| dc.identifier.uri | https://elibrary.sansad.in/handle/123456789/54904 | |\n| dc.language.iso | Original | en_US |\n| dc.title | Constituent Assembly of India (Legislative) Debates | en_US |\n| dc.type | Historical Debates | en_US |",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/2d3a08b6-8bac-472e-93db-63d1025a71f8/full"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/browse/title?scope=2ed20617-04a0-4634-80c4-3cfc351fb155&view=table",
+      "published_date": null,
+      "text": "Digital Library :: Browsing Constituent Assembly of India (Legislative) (1947-1949) by Title \n\n Historical Debates - 5218 ; \n\n Parliamentary Documents - 110059 ; \n\n Publications - 21837 ; \n\n PM Speeches - 1041 ; \n\n### Exploring Constituent Assembly of India (Legislative) (1947-1949) by Title \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1949-11-30) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-02-26) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-08-23) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1947-12-06) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1949-03-05) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-09-01) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1949-12-07) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-04-07) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-03-30) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-02-18) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1949-02-25) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-02-17) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1949-04-09) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-08-18) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-02-11) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1947-12-08) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1949-02-08) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-02-14) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1948-02-10) \n\nHistorical Debates Constituent Assembly of India (Legislative) Debates\n\n (1949-03-22)",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/browse/title?scope=2ed20617-04a0-4634-80c4-3cfc351fb155&view=table"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/c77e24c5-35b8-4856-a1ac-a148548a3261/full",
+      "published_date": null,
+      "text": "Constituent Assembly of India (Legislative) Debates\n\nConstituent Assembly of India (Legislative) Debates\n\n| dc.date.accessioned | 2024-11-06T11:01:49Z | |\n| --- | --- | --- |\n| dc.date.available | 2024-11-06T11:01:49Z | |\n| dc.date.issued | 1949-12-09 | |\n| dc.identifier.sessionnumber | VI | en_US |\n| dc.identifier.uri | https://elibrary.sansad.in/handle/123456789/54920 | |\n| dc.language.iso | Original | en_US |\n| dc.title | Constituent Assembly of India (Legislative) Debates | en_US |\n| dc.type | Historical Debates | en_US |\n\n Name: \n: cald_06_09-12-1949.pdf \n\n Size: \n: 42.91 MB\n\n Format: \n: Adobe Portable Document Format \n\n Description: \n Download \n\n View online",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/c77e24c5-35b8-4856-a1ac-a148548a3261/full"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/05867867-6d26-4d41-96da-1ef1b15a5751/full",
+      "published_date": null,
+      "text": "Constituent Assembly of India (Legislative) Debates\n\nConstituent Assembly of India (Legislative) Debates\n\n| dc.date.accessioned | 2024-11-06T11:01:41Z | |\n| --- | --- | --- |\n| dc.date.available | 2024-11-06T11:01:41Z | |\n| dc.date.issued | 1949-12-07 | |\n| dc.identifier.sessionnumber | VI | en_US |\n| dc.identifier.uri | https://elibrary.sansad.in/handle/123456789/54915 | |\n| dc.language.iso | Original | en_US |\n| dc.title | Constituent Assembly of India (Legislative) Debates | en_US |\n| dc.type | Historical Debates | en_US |",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/05867867-6d26-4d41-96da-1ef1b15a5751/full"
+    },
+    {
+      "title": "eLibrary Sansad - Digital Library for Parliamentary Resources",
+      "url": "https://elibrary.sansad.in/items/38f514ad-e4e3-4954-bd30-4b94edc10d5a",
+      "published_date": null,
+      "text": "Constituent Assembly Draft Making Debates (Hindi)\n\n Document Name \n\n Type \n\nHistorical Debates\n\n Subtype \n\n Extent \n\n Subtype Nonfiction \n\n Abstract/Annotation \n\n Title \n\nConstituent Assembly Draft Making Debates (Hindi)\n\n Title (Hindi) \n\n Title (Transliteration) \n\n Accession Number \n\n Session Number \n\n URI \n\nhttps://elibrary.sansad.in/handle/123456789/60880\n\n Call Number \n\n Subject/Keywords \n\n ISO Language \n\nHindi\n\n Regional Language \n\n Other Languages \n\n Author \n\n Edition \n\n Year of Publication \n\n22-nov-1949\n\n Publisher \n\n Publisher Place \n\n Series \n\n Pages \n\n Received From \n\n Section \n\n Currency \n\n Price \n\n Remarks \n\n Branch \n\n File Number \n\n item.page.provenance \n\n item.page.coverage.spatial \n\n Date \n\n item.page.date.created \n\n Available Date \n\n10-nov-2024\n\n item.page.identifier.citation \n\n item.page.description.statementofresponsibility \n\n Ministry \n\n item.page.rights.license \n\n RFC 3066 Language \n\n Advisor \n\n Committee Name \n\n Editor \n\n Illustrator \n\n Members \n\n Other Contributor \n\n Questioner Name \n\n item.page.coverage.temporal \n\n Creator \n\n Accession Date \n\n10-nov-2024\n\n Answer Date \n\n Assent Date \n\n Copyright Date \n\n Date \n\n Debate Date \n\n Introduction LS \n\n Introduction RS \n\n Laying LS \n\n Laying RS \n\n Notification Date \n\n Passing LS \n\n Passing RS \n\n PM Collection Date \n\n Submission Date \n\n Updated Date \n\n Branch Name \n\n Category \n\n Legislative Council \n\n Organisation \n\n Provenance Description \n\n Publisher Description \n\n Sponsorship \n\n Status \n\n Table of Contents \n\n Description URI \n\n Version \n\n Medium \n\n MIME Type \n\n Bill Number \n\n B Number \n\n CS Number \n\n Flipbook \n\n Gov Doc \n\n GSR Number \n\n ISBN \n\n ISMN \n\n ISSN \n\n Issue Number \n\n Issue Number \n\n Keyword \n\n LAD Number \n\n Lok Sabha Number \n\n LT Number \n\n Minister's Name \n\n Notification Number \n\n Other Identifier \n\n Part and Section \n\n Question Number \n\n Question Type \n\n Reference Number \n\n Report Number \n\n Serial Number \n\n SICI \n\n Slug \n\n SO Number \n\n SR Number \n\n Volume \n\n Year \n\n Year of Publication \n\n Year Range \n\n YouTube URL \n\n item.page.language \n\n Legislative Body \n\n item.page.relation.department \n\n Has Part \n\n Has Version \n\n Is Based On \n\n Is Format Of \n\n Is Part Of \n\n Is Referenced By \n\n Is Replaced By \n\n Is Version Of \n\n Replaces \n\n Requires \n\n Relation URI \n\n Relation \n\n Rights Holder \n\n Rights URI \n\n Source URI \n\n Source \n\n Subject Classification \n\n DDC \n\n LCC \n\n LCSH \n\n MeSH \n\n Other Subject \n\n Alternative Title \n\n Bill Type \n\n Debate Type \n\n item.page.type.type \n\n item.pagedcterms.abstract \n\n item.pagedcterms.accessRights \n\n item.pagedcterms.accrualMethod \n\n item.pagedcterms.accrualPeriodicity \n\n item.pagedcterms.accrualPolicy \n\n item.pagedcterms.alternative \n\n item.pagedcterms.audience \n\n item.pagedcterms.available \n\n item.pagedcterms.bibliographicCitation \n\n item.pagedcterms.conformsTo \n\n item.pagedcterms.contributor \n\n item.pagedcterms.coverage \n\n item.pagedcterms.created \n\n item.pagedcterms.creator \n\n item.pagedcterms.date \n\n item.pagedcterms.dateAccepted \n\n item.pagedcterms.dateCopyrighted \n\n item.pagedcterms.dateSubmitted \n\n item.pagedcterms.description \n\n item.pagedcterms.educationLevel \n\n item.pagedcterms.extent \n\n item.pagedcterms.format \n\n item.pagedcterms.hasFormat \n\n item.pagedcterms.hasPart \n\n item.pagedcterms.hasVersion \n\n item.pagedcterms.instructionalMethod \n\n item.pagedcterms.isFormatOf \n\n item.pagedcterms.isPartOf \n\n item.pagedcterms.isReferencedBy \n\n item.pagedcterms.isReplacedBy \n\n item.pagedcterms.isRequiredBy \n\n item.pagedcterms.issued \n\n it",
+      "source_type": "government_primary_candidate",
+      "browser_text": "",
+      "browser_status": "html_empty",
+      "jina_reader_error": "RuntimeError: Jina Reader failed after three attempts.",
+      "reader_provider": "playwright_fallback",
+      "fetched_url": "https://elibrary.sansad.in/items/38f514ad-e4e3-4954-bd30-4b94edc10d5a"
     }
   ],
   "queries": [
@@ -1136,8 +1208,9 @@
     {
       "cycle": 6,
       "query": "site:elibrary.sansad.in site:elibrary.sansad.in \"18 September 1949\" \"Draft Article 1\" Missing full verbatim transcript of the 18 September 1949 Constituent Assembly adoption vote on Draft Article 1.",
-      "status": "started",
-      "new_source_count": 0
+      "status": "completed",
+      "new_source_count": 6,
+      "returned_source_count": 10
     }
   ],
   "cycle": 5,

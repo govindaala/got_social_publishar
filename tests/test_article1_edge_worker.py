@@ -1,5 +1,7 @@
 import ast
+import re
 import unittest
+from num2words import num2words
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -358,6 +360,22 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         self.assertIn("raise RuntimeError(", recovery)
         self.assertIn("draft_recovered_after_model_failure", recovery)
         self.assertNotIn('if "failed after" not in str(exc).lower():', recovery)
+
+    def test_hindi_speech_text_normalizes_dates_years_and_ordinal_suffixes(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef)
+                 and n.name in {"_hindi_spoken_number", "hindi_speech_text"}]
+        namespace = {"num2words": num2words, "re": re}
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), "<hindi-speech>", "exec"), namespace)
+        speak = namespace["hindi_speech_text"]
+        expected_date = (num2words(26, lang="hi") + " नवंबर " + num2words(19, lang="hi")
+                         + " सौ " + num2words(49, lang="hi"))
+        self.assertEqual(speak("26/11/1949"), expected_date)
+        expected_ordinal = num2words(42, lang="hi") + "वाँ"
+        self.assertEqual(speak("42वाँ संशोधन"), expected_ordinal + " संशोधन")
+        expected_year = "दो हज़ार " + num2words(24, lang="hi")
+        self.assertEqual(speak("वर्ष 2024"), "वर्ष " + expected_year)
 
     def test_edge_tts_uses_bounded_timeout_and_retries(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")

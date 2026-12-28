@@ -102,7 +102,7 @@ class Article1EdgeWorkerContract(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("default: false", workflow)
         self.assertIn("inputs.publish == true", workflow)
-        self.assertIn("No complete Article 1 script artifact exists; Facebook publishing is impossible.", workflow)
+        self.assertIn("No complete Constitution Article script artifact exists; Facebook publishing is impossible.", workflow)
         self.assertIn("Final MP4 missing or too small; Facebook upload refused.", workflow)
         self.assertIn("ARTICLE1_QA_WARNING_ONLY", workflow)
         self.assertNotIn('raise SystemExit("Article 1 QA approval is absent', workflow)

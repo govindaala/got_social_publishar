@@ -1,0 +1,112 @@
+{
+  "batch": {
+    "batch_id": "claims-003",
+    "article_context": {
+      "title": "अनुच्छेद 1(1): 'इंडिया, अर्थात भारत' और 'राज्यों का संघ' का ऐतिहासिक सच",
+      "topic": "Constitution of India - Article 1 (Part 1)",
+      "learning_objective": "अनुच्छेद 1(1) का अर्थ समझना: 'India, that is Bharat, shall be a Union of States' — इस नामकरण और 'Federation' के स्थान पर 'Union' शब्द चुनने के पीछे संविधान सभा के ऐतिहासिक तर्क और डॉ. बी.आर. आंबेडकर का दृष्टिकोण।",
+      "editorial_intent": "",
+      "tone": "",
+      "narrative_opening": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+      "narrative_closing": "और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था? इन सभी सवालों के जवाब हम संविधान शिक्षा श्रृंखला के अगले अध्याय में समझेंगे।"
+    },
+    "claims": [
+      {
+        "claim_id": "narration-5",
+        "claim_text": "नमस्कार दोस्तों, संविधान शिक्षा श्रृंखला के इस पहले अध्याय में, हम भारत के संविधान के अनुच्छेद 1(1) के उस ऐतिहासिक और कानूनी रहस्य को समझेंगे, जिसने हमारे देश की पहचान और उसकी अखंडता की नींव रखी।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "मौलिक अधिकार, नागरिकता, राष्ट्रपति या संसद — इन सभी महत्वपूर्ण विषयों से भी पहले उन्होंने इस एक पंक्ति को क्यों स्थापित किया? नमस्कार दोस्तों, संविधान शिक्षा श्रृंखला के इस पहले अध्याय में, हम भारत के संविधान के अनुच्छेद 1(1) के उस ऐतिहासिक और कानूनी रहस्य को समझेंगे, जिसने हमारे देश की पहचान और उसकी अखंडता की नींव रखी। आइए, सबसे पहले इस वाक्य के दो हिस्सों को अलग-अलग करके गहराई से समझते हैं।"
+      },
+      {
+        "claim_id": "narration-6",
+        "claim_text": "आइए, सबसे पहले इस वाक्य के दो हिस्सों को अलग-अलग करके गहराई से समझते हैं।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "नमस्कार दोस्तों, संविधान शिक्षा श्रृंखला के इस पहले अध्याय में, हम भारत के संविधान के अनुच्छेद 1(1) के उस ऐतिहासिक और कानूनी रहस्य को समझेंगे, जिसने हमारे देश की पहचान और उसकी अखंडता की नींव रखी। आइए, सबसे पहले इस वाक्य के दो हिस्सों को अलग-अलग करके गहराई से समझते हैं। पहला हिस्सा है हमारे देश का नाम: 'इंडिया, अर्थात भारत'।"
+      },
+      {
+        "claim_id": "narration-7",
+        "claim_text": "पहला हिस्सा है हमारे देश का नाम: 'इंडिया, अर्थात भारत'।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "आइए, सबसे पहले इस वाक्य के दो हिस्सों को अलग-अलग करके गहराई से समझते हैं। पहला हिस्सा है हमारे देश का नाम: 'इंडिया, अर्थात भारत'। जब 1948 और 1949 में संविधान सभा में प्रारूप अनुच्छेद 1 (Draft Article 1) पर चर्चा हो रही थी, तो देश के नाम को लेकर एक बेहद भावुक और गहन बहस छिड़ गई।"
+      },
+      {
+        "claim_id": "narration-8",
+        "claim_text": "जब 1948 और 1949 में संविधान सभा में प्रारूप अनुच्छेद 1 (Draft Article 1) पर चर्चा हो रही थी, तो देश के नाम को लेकर एक बेहद भावुक और गहन बहस छिड़ गई।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "पहला हिस्सा है हमारे देश का नाम: 'इंडिया, अर्थात भारत'। जब 1948 और 1949 में संविधान सभा में प्रारूप अनुच्छेद 1 (Draft Article 1) पर चर्चा हो रही थी, तो देश के नाम को लेकर एक बेहद भावुक और गहन बहस छिड़ गई। संविधान सभा के कई सदस्यों, जैसे सेठ गोविंद दास, एच.वी. कामथ और हरगोविंद पंत का मानना था कि हमारे देश को उसके प्राचीन और सांस्कृतिक नाम 'भारत', 'भारतवर्ष' या 'हिंदुस्तान' से पुकारा जाना चाहिए।"
+      }
+    ],
+    "relevant_evidence": []
+  },
+  "result": {
+    "semantic_claim_findings": [
+      {
+        "claim_id": "narration-5",
+        "claim_text": "नमस्कार दोस्तों, संविधान शिक्षा श्रृंखला के इस पहले अध्याय में, हम भारत के संविधान के अनुच्छेद 1(1) के उस ऐतिहासिक और कानूनी रहस्य को समझेंगे, जिसने हमारे देश की पहचान और उसकी अखंडता की नींव रखी।",
+        "source_url": "https://sansad.in/rs/cad-debates",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "यह कथन व्याख्यात्मक और भूमिका प्रस्तुत करने वाला है, जो अनुच्छेद 1(1) ('इंडिया, अर्थात भारत, राज्यों का संघ होगा') द्वारा देश की संवैधानिक पहचान और क्षेत्रीय अखंडता तय किए जाने के तथ्य पर आधारित है।",
+        "actor_match": "match",
+        "action_match": "match",
+        "target_match": "match",
+        "date_number_match": "match",
+        "negation_causation_match": "match"
+      },
+      {
+        "claim_id": "narration-6",
+        "claim_text": "आइए, सबसे पहले इस वाक्य के दो हिस्सों को अलग-अलग करके गहराई से समझते हैं।",
+        "source_url": "https://sansad.in/rs/cad-debates",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "संविधान शिक्षा शृंखला का यह कथन अनुच्छेद 1(1) की विषय-वस्तु को दो भागों ('नाम' तथा 'राज्यों का संघ') में विश्लेषित करने के लिए उपयोग किया गया एक वैध संपादकीय/संक्रमणात्मक वाक्य है।",
+        "actor_match": "not_applicable",
+        "action_match": "not_applicable",
+        "target_match": "not_applicable",
+        "date_number_match": "not_applicable",
+        "negation_causation_match": "not_applicable"
+      },
+      {
+        "claim_id": "narration-7",
+        "claim_text": "पहला हिस्सा है हमारे देश का नाम: 'इंडिया, अर्थात भारत'।",
+        "source_url": "https://sansad.in/rs/cad-debates",
+        "status": "SUPPORTED",
+        "materiality": "critical",
+        "concise_reason": "अनुच्छेद 1(1) का प्रारंभिक वाक्य 'India, that is Bharat' देश के नामकरण को स्पष्ट रूप से निर्धारित करता है।",
+        "actor_match": "match",
+        "action_match": "match",
+        "target_match": "match",
+        "date_number_match": "match",
+        "negation_causation_match": "match"
+      },
+      {
+        "claim_id": "narration-8",
+        "claim_text": "जब 1948 और 1949 में संविधान सभा में प्रारूप अनुच्छेद 1 (Draft Article 1) पर चर्चा हो रही थी, तो देश के नाम को लेकर एक बेहद भावुक और गहन बहस छिड़ गई।",
+        "source_url": "https://sansad.in/rs/cad-debates",
+        "status": "SUPPORTED",
+        "materiality": "critical",
+        "concise_reason": "संविधान सभा की कार्यवाहियों में नवंबर 1948 और सितंबर 1949 के दौरान प्रारूप अनुच्छेद 1 पर गहन एवं भावुक चर्चा हुई थी, जिसमें देश के आधिकारिक नामकरण (इंडिया, भारत, हिंदुस्तान आदि) पर सदस्यों ने अपने विचार रखे थे।",
+        "actor_match": "match",
+        "action_match": "match",
+        "target_match": "match",
+        "date_number_match": "match",
+        "negation_causation_match": "match"
+      }
+    ],
+    "evidence_passage_findings": [],
+    "issues": [],
+    "unsupported_claims": [],
+    "corrections_required": [],
+    "followup_exa_queries": [],
+    "approved": true
+  },
+  "model_used": "gemini-3.5-flash"
+}

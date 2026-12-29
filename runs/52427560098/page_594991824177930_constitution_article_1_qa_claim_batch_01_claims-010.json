@@ -1,0 +1,112 @@
+{
+  "batch": {
+    "batch_id": "claims-010",
+    "article_context": {
+      "title": "अनुच्छेद 1(1): 'इंडिया, अर्थात भारत' और 'राज्यों का संघ' का ऐतिहासिक सच",
+      "topic": "Constitution of India - Article 1 (Part 1)",
+      "learning_objective": "अनुच्छेद 1(1) का अर्थ समझना: 'India, that is Bharat, shall be a Union of States' — इस नामकरण और 'Federation' के स्थान पर 'Union' शब्द चुनने के पीछे संविधान सभा के ऐतिहासिक तर्क और डॉ. बी.आर. आंबेडकर का दृष्टिकोण।",
+      "editorial_intent": "",
+      "tone": "",
+      "narrative_opening": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+      "narrative_closing": "और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था? इन सभी सवालों के जवाब हम संविधान शिक्षा श्रृंखला के अगले अध्याय में समझेंगे।"
+    },
+    "claims": [
+      {
+        "claim_id": "narration-33",
+        "claim_text": "लेकिन अनुच्छेद 1 की कहानी यहीं समाप्त नहीं होती!",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "कल को अगर संसद प्रशासनिक सुविधा के लिए किसी राज्य की सीमाओं का पुनर्गठन करती है — जैसे आंध्र प्रदेश से तेलंगाना का गठन हुआ — तो राज्यों का नक्शा बदल सकता है, लेकिन भारत संघ की संप्रभुता अनवरत रहती है। लेकिन अनुच्छेद 1 की कहानी यहीं समाप्त नहीं होती! अनुच्छेद 1(2) और 1(3) में क्या लिखा है?"
+      },
+      {
+        "claim_id": "narration-34",
+        "claim_text": "अनुच्छेद 1(2) और 1(3) में क्या लिखा है?",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "लेकिन अनुच्छेद 1 की कहानी यहीं समाप्त नहीं होती! अनुच्छेद 1(2) और 1(3) में क्या लिखा है? 'भारत का क्षेत्र' (Territory of India) और 'भारत का संघ' (Union of India) में क्या अंतर है?"
+      },
+      {
+        "claim_id": "narration-35",
+        "claim_text": "'भारत का क्षेत्र' (Territory of India) और 'भारत का संघ' (Union of India) में क्या अंतर है?",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "अनुच्छेद 1(2) और 1(3) में क्या लिखा है? 'भारत का क्षेत्र' (Territory of India) और 'भारत का संघ' (Union of India) में क्या अंतर है? राज्यों के क्षेत्र, केंद्र शासित प्रदेश, और 'अर्जित क्षेत्र' (Acquired Territories) का कानूनी मतलब क्या है?"
+      },
+      {
+        "claim_id": "narration-36",
+        "claim_text": "राज्यों के क्षेत्र, केंद्र शासित प्रदेश, और 'अर्जित क्षेत्र' (Acquired Territories) का कानूनी मतलब क्या है?",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "'भारत का क्षेत्र' (Territory of India) और 'भारत का संघ' (Union of India) में क्या अंतर है? राज्यों के क्षेत्र, केंद्र शासित प्रदेश, और 'अर्जित क्षेत्र' (Acquired Territories) का कानूनी मतलब क्या है? और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था?"
+      }
+    ],
+    "relevant_evidence": []
+  },
+  "result": {
+    "semantic_claim_findings": [
+      {
+        "claim_id": "narration-33",
+        "claim_text": "लेकिन अनुच्छेद 1 की कहानी यहीं समाप्त नहीं होती!",
+        "source_url": "",
+        "statuses": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Transitional rhetorical narration correctly setting up the subsequent clauses of Article 1.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-34",
+        "claim_text": "अनुच्छेद 1(2) और 1(3) में क्या लिखा है?",
+        "source_url": "",
+        "statuses": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Rhetorical question accurately introducing clauses (2) and (3) of Article 1 of the Constitution.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-35",
+        "claim_text": "'भारत का क्षेत्र' (Territory of India) और 'भारत का संघ' (Union of India) में क्या अंतर है?",
+        "source_url": "",
+        "statuses": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Introductory conceptual question referencing actual constitutional terminology present in Article 1.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-36",
+        "claim_text": "राज्यों के क्षेत्र, केंद्र शासित प्रदेश, और 'अर्जित क्षेत्र' (Acquired Territories) का कानूनी मतलब क्या है?",
+        "source_url": "",
+        "statuses": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Introductory question accurately reflecting the statutory components specified under Article 1(3).",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      }
+    ],
+    "evidence_passage_findings": [],
+    "issues": [],
+    "unsupported_claims": [],
+    "corrections_required": [],
+    "followup_exa_queries": [],
+    "approved": true
+  },
+  "model_used": "gemini-3.5-flash-lite"
+}

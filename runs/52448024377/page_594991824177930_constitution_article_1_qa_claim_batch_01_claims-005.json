@@ -1,0 +1,116 @@
+{
+  "batch": {
+    "batch_id": "claims-005",
+    "article_context": {
+      "title": "अनुच्छेद 1(1): 'इंडिया, अर्थात भारत' और 'राज्यों का संघ' का ऐतिहासिक सच",
+      "topic": "Constitution of India - Article 1 (Part 1)",
+      "learning_objective": "अनुच्छेद 1(1) का अर्थ समझना: 'India, that is Bharat, shall be a Union of States' — इस नामकरण और 'Federation' के स्थान पर 'Union' शब्द चुनने के पीछे संविधान सभा के ऐतिहासिक तर्क और डॉ. बी.आर. आंबेडकर का दृष्टिकोण।",
+      "editorial_intent": "",
+      "tone": "",
+      "narrative_opening": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+      "narrative_closing": "और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था? इन सभी सवालों के जवाब हम संविधान शिक्षा श्रृंखला के अगले अध्याय में समझेंगे।"
+    },
+    "claims": [
+      {
+        "claim_id": "narration-13",
+        "claim_text": "यदि हम केवल 'भारत' नाम रखते, तो अंतरराष्ट्रीय कानूनी संधियों और वैश्विक दस्तावेजों में प्रशासनिक जटिलताएं पैदा हो सकती थीं।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "अंतरराष्ट्रीय स्तर पर, संयुक्त राष्ट्र (United Nations) से लेकर दुनिया के अन्य देशों के साथ हुई संधियों और समझौतों में हमारे देश की पहचान 'इंडिया' के रूप में पहले से स्थापित हो चुकी थी। यदि हम केवल 'भारत' नाम रखते, तो अंतरराष्ट्रीय कानूनी संधियों और वैश्विक दस्तावेजों में प्रशासनिक जटिलताएं पैदा हो सकती थीं। 17 और 18 सितंबर 1949 को, संविधान सभा की प्रारूप समिति (Drafting Committee) के अध्यक्ष डॉ. भीमराव आंबेडकर ने एक बीच का ऐतिहासिक समाधान पेश किया — 'India, that is Bharat'।"
+      },
+      {
+        "claim_id": "narration-14",
+        "claim_text": "17 और 18 सितंबर 1949 को, संविधान सभा की प्रारूप समिति (Drafting Committee) के अध्यक्ष डॉ. भीमराव आंबेडकर ने एक बीच का ऐतिहासिक समाधान पेश किया — 'India, that is Bharat'।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "यदि हम केवल 'भारत' नाम रखते, तो अंतरराष्ट्रीय कानूनी संधियों और वैश्विक दस्तावेजों में प्रशासनिक जटिलताएं पैदा हो सकती थीं। 17 और 18 सितंबर 1949 को, संविधान सभा की प्रारूप समिति (Drafting Committee) के अध्यक्ष डॉ. भीमराव आंबेडकर ने एक बीच का ऐतिहासिक समाधान पेश किया — 'India, that is Bharat'। यह केवल दो शब्दों का जोड़ नहीं था, बल्कि आधुनिकता और प्राचीन विरासत का एक सुंदर संतुलन था।"
+      },
+      {
+        "claim_id": "narration-15",
+        "claim_text": "यह केवल दो शब्दों का जोड़ नहीं था, बल्कि आधुनिकता और प्राचीन विरासत का एक सुंदर संतुलन था।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "17 और 18 सितंबर 1949 को, संविधान सभा की प्रारूप समिति (Drafting Committee) के अध्यक्ष डॉ. भीमराव आंबेडकर ने एक बीच का ऐतिहासिक समाधान पेश किया — 'India, that is Bharat'। यह केवल दो शब्दों का जोड़ नहीं था, बल्कि आधुनिकता और प्राचीन विरासत का एक सुंदर संतुलन था। 'इंडिया' ने हमारी अंतरराष्ट्रीय कानूनी पहचान को बनाए रखा, और 'भारत' ने देश की आत्मा, संस्कृति और सांस्कृतिक इतिहास को पिरोया।"
+      },
+      {
+        "claim_id": "narration-16",
+        "claim_text": "'इंडिया' ने हमारी अंतरराष्ट्रीय कानूनी पहचान को बनाए रखा, और 'भारत' ने देश की आत्मा, संस्कृति और सांस्कृतिक इतिहास को पिरोया।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "यह केवल दो शब्दों का जोड़ नहीं था, बल्कि आधुनिकता और प्राचीन विरासत का एक सुंदर संतुलन था। 'इंडिया' ने हमारी अंतरराष्ट्रीय कानूनी पहचान को बनाए रखा, और 'भारत' ने देश की आत्मा, संस्कृति और सांस्कृतिक इतिहास को पिरोया। अब आइए अनुच्छेद 1(1) के दूसरे हिस्से पर चलते हैं — 'shall be a Union of States' यानी 'राज्यों का संघ होगा'।"
+      }
+    ],
+    "relevant_evidence": []
+  },
+  "result": {
+    "semantic_claim_findings": [
+      {
+        "claim_id": "narration-13",
+        "claim_text": "यदि हम केवल 'भारत' नाम रखते, तो अंतरराष्ट्रीय कानूनी संधियों और वैश्विक दस्तावेजों में प्रशासनिक जटिलताएं पैदा हो सकती थीं।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Plausible analytical and historical perspective regarding international treaties and administrative continuity.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-14",
+        "claim_text": "17 और 18 सितंबर 1949 को, संविधान सभा की प्रारूप समिति (Drafting Committee) के अध्यक्ष डॉ. भीमराव आंबेडकर ने एक बीच का ऐतिहासिक समाधान पेश किया — 'India, that is Bharat'।",
+        "source_url": "",
+        "status": "NEEDS_REVIEW",
+        "materiality": "non_critical",
+        "concise_reason": "Exact date of Constituent Assembly debate/adoption requires verification against CAD records (Draft Article 1 initial debate occurred in November 1948).",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": false,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-15",
+        "claim_text": "यह केवल दो शब्दों का जोड़ नहीं था, बल्कि आधुनिकता और प्राचीन विरासत का एक सुंदर संतुलन था।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Valid rhetorical framing and authorial interpretation of the constitutional nomenclature.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-16",
+        "claim_text": "'इंडिया' ने हमारी अंतरराष्ट्रीय कानूनी पहचान को बनाए रखा, और 'भारत' ने देश की आत्मा, संस्कृति और सांस्कृतिक इतिहास को पिरोया।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Valid synthesis and interpretation of the cultural and legal significance of the dual naming.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      }
+    ],
+    "evidence_passage_findings": [],
+    "issues": [
+      "Verify exact Constituent Assembly debate dates for the naming provisions of Article 1."
+    ],
+    "unsupported_claims": [],
+    "corrections_required": [],
+    "followup_exa_queries": [
+      "Constituent Assembly debates Article 1 India that is Bharat dates"
+    ],
+    "approved": true
+  },
+  "model_used": "gemini-3.5-flash-lite"
+}

@@ -149,7 +149,7 @@
     ],
     "model_used": "gemini-3.5-flash"
   },
-  "last_updated": "2026-12-29T01:48:27.433292+00:00",
+  "last_updated": "2026-12-29T01:48:38.498858+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -1318,7 +1318,8 @@
       "\"Special Reference No. 1 of 1959\" \"Berubari\" site:sci.gov.in filetype:pdf",
       "site:elibrary.sansad.in site:elibrary.sansad.in \"18 September 1949\" \"Draft Article 1\" Missing full verbatim transcript of the 18 September 1949 Constituent Assembly adoption vote on Draft Article 1.",
       "site:main.sci.gov.in site:main.sci.gov.in \"Special Reference No. 1 of 1959\" Primary judgment document for In re Berubari Union (1960).",
-      "\"In re Berubari Union\" \"1960 3 SCR 250\" \"Article 1\" site:digiscr.sci.gov.in"
+      "\"In re Berubari Union\" \"1960 3 SCR 250\" \"Article 1\" site:digiscr.sci.gov.in",
+      "\"18 September 1949\" \"Draft Article 1\" \"India, that is Bharat\" site:elibrary.sansad.in"
     ],
     "query_log": [
       {
@@ -1460,6 +1461,12 @@
         "status": "completed",
         "new_source_count": 9,
         "returned_source_count": 10
+      },
+      {
+        "cycle": 6,
+        "query": "\"18 September 1949\" \"Draft Article 1\" \"India, that is Bharat\" site:elibrary.sansad.in",
+        "status": "started",
+        "new_source_count": 0
       }
     ],
     "cycle": 5,

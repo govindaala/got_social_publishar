@@ -339,7 +339,6 @@ async def make_edge_voice(text, target):
     )
     if result.returncode != 0:
         raise RuntimeError("FFmpeg could not join Edge TTS chunks: " + (result.stderr or "")[-2500:])
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
     )
     if not temp_target.is_file() or temp_target.stat().st_size < 1000:
         raise RuntimeError("Joined Edge TTS audio is missing or empty.")

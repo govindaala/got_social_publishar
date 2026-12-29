@@ -263,10 +263,10 @@ def build_source_media_plan(script, research):
 
 def _split_hindi_narration(text, max_chars=1200):
     """Split narration at paragraph/sentence boundaries for reliable short TTS requests."""
-    paragraphs = [p.strip() for p in re.split(r"\\n\\s*\\n", text) if p.strip()]
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     sentences = []
     for paragraph in paragraphs:
-        parts = re.split(r"(?<=[।!?])\\s+", paragraph)
+        parts = re.split(r"(?<=[।!?])\s+", paragraph)
         sentences.extend(part.strip() for part in parts if part.strip())
     chunks, current = [], ""
     for sentence in sentences:

@@ -153,6 +153,7 @@ class ParallelPipelineContractTests(unittest.TestCase):
                          "decorative_or_advertising_asset")
         self.assertIsNone(reject("https://cdn.example/img/123.jpg", "", "", "constitution article"))
         self.assertIsNone(reject("https://cdn.example/img/123.jpg", "football match", "", "constitution article"))
+        self.assertIsNone(reject("https://cdn.example/img/archive.jpg", "historical photo", "all rights reserved", "constitution"))
         self.assertIsNone(reject("https://cdn.example/img/parliament.jpg", "Indian parliament building", "", "Indian parliament", 1200, 800))
 
     def test_exa_source_search_has_no_fixed_domain_allowlist(self):

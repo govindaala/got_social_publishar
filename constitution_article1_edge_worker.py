@@ -293,7 +293,9 @@ async def make_edge_voice(text, target):
         raise RuntimeError("Narration is empty.")
     target = Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    import hashlib\n    chunk_fingerprint = hashlib.sha256(spoken.encode("utf-8")).hexdigest()[:12]\n    chunk_dir = target.parent / (target.stem + "_tts_chunks_" + chunk_fingerprint)
+    import hashlib
+    chunk_fingerprint = hashlib.sha256(spoken.encode("utf-8")).hexdigest()[:12]
+    chunk_dir = target.parent / (target.stem + "_tts_chunks_" + chunk_fingerprint)
     chunk_dir.mkdir(parents=True, exist_ok=True)
     chunks = _split_hindi_narration(spoken, max_chars=1200)
     if not chunks:

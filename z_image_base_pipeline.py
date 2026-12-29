@@ -544,13 +544,14 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 
 def _image_candidate_rejection(url: str, title: str = "", description: str = "",
                                query: str = "", width: int = 0, height: int = 0) -> str | None:
-    """Do not reject public media based on branding, topic-word or license metadata.
-
-    Retrieval still requires a public HTTP(S) URL and a decodable image/video file;
-    private/archive-restricted files and technical download limits remain respected.
-    License/attribution metadata is retained when a provider supplies it, but it is
-    not used as an automated discovery gate.
-    """
+    """Reject only clear decorative logos and advertisements, not content metadata."""
+    combined = " ".join((str(url or ""), str(title or ""), str(description or ""))).lower()
+    obvious_ad_markers = (
+        "advertisement", "sponsored", "banner-ad", "ad-banner", "/ads/",
+        "logo-main", "site-logo", "brand-logo", "favicon", "wordmark",
+    )
+    if any(marker in combined for marker in obvious_ad_markers):
+        return "decorative_or_advertising_asset"
     return None
 
 

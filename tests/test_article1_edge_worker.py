@@ -391,10 +391,10 @@ class Article1RecoveredDraftRenderRegression(unittest.TestCase):
         end = source.index("def convert_to_portrait(", start)
         tts = source[start:end]
         self.assertIn("asyncio.wait_for(", tts)
-        self.assertIn("timeout=180", tts)
-        self.assertIn("for attempt in range(1, 4)", tts)
-        self.assertIn("await asyncio.sleep(10)", tts)
-        self.assertIn("failed after three bounded attempts", tts)
+        self.assertIn("timeout=120", tts)
+        self.assertIn("for attempt in range(1, 5)", tts)
+        self.assertIn("await asyncio.sleep(8 * attempt)", tts)
+        self.assertIn("after four attempts", tts)
 
     def test_audio_validator_diagnostics_are_provider_neutral(self):
         source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
@@ -428,7 +428,7 @@ class ConstitutionWorkerSpeedAndProgressTests(unittest.TestCase):
     def test_edge_tts_rate_is_1_2x(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('rate="+20%"', source)
-        self.assertIn('"playback_rate":"1.2x"', source)
+        self.assertIn('"playback_rate": "1.2x"', source)
 
     def test_worker_persists_render_completion_for_resume_controller(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")

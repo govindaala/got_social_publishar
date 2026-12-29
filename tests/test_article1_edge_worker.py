@@ -517,8 +517,10 @@ class Article1ResumeAndMediaPolicyTests(unittest.TestCase):
         exec(compile(ast.Module(body=[node], type_ignores=[]),
                      "<media-candidate-policy>", "exec"), namespace)
         reject = namespace["_image_candidate_rejection"]
-        self.assertIsNone(reject("https://example.org/logo-photo.jpg", "logo", "advertisement"))
+        self.assertEqual(reject("https://example.org/logo-photo.jpg", "logo", "advertisement"),
+                         "decorative_or_advertising_asset")
         self.assertIsNone(reject("https://example.org/archive.jpg", "historical photograph", "unknown license"))
+        self.assertIsNone(reject("https://example.org/archive.jpg", "historical photograph", "all rights reserved"))
         self.assertIn('"license": x.get("license", "")', source)
         self.assertIn('item.get("private") == "true"', source)
 

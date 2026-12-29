@@ -445,3 +445,86 @@ class ConstitutionWorkerSpeedAndProgressTests(unittest.TestCase):
         self.assertNotIn("no_textual_topic_match", function)
         self.assertNotIn("image_dimensions_below_content_threshold", function)
         self.assertIn("decorative_or_advertising_asset", function)
+
+
+class Article1ResumeAndMediaPolicyTests(unittest.TestCase):
+    def test_newer_rendered_part_wins_over_older_facebook_publication(self):
+        source = (ROOT / "series_publication.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "choose_next_action")
+        namespace = {"RuntimeError": RuntimeError}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<choose-next-action>", "exec"), namespace)
+        choose = namespace["choose_next_action"]
+        registry = {"sequence": [
+            {"id": "1", "status": "active"},
+            {"id": "2", "status": "active"},
+            {"id": "3", "status": "active"},
+        ]}
+        progress = {
+            "current_article": "1",
+            "article_status": "in_progress",
+            "episodes": [{"article": "1", "status": "retained_with_warnings"}],
+            "rendered_episodes": [{
+                "article": "1", "episode_id": "article-1-part-2",
+                "part_number": 2, "article_complete": False,
+                "rendered_at": "2026-12-28T12:00:00+00:00"
+            }]
+        }
+        older_publication = {
+            "article_number": "1", "episode_id": "article-1-part-1",
+            "article_complete": False, "published_at": "2026-12-28T10:00:00+00:00"
+        }
+        result = choose(older_publication, progress, registry)
+        self.assertEqual(result["action"], "continue_article")
+        self.assertEqual(result["article"], "1")
+        self.assertEqual(result["based_on"]["episode_id"], "article-1-part-2")
+
+    def test_newer_rendered_complete_article_advances_even_without_new_facebook_post(self):
+        source = (ROOT / "series_publication.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "choose_next_action")
+        namespace = {"RuntimeError": RuntimeError}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<choose-next-action>", "exec"), namespace)
+        registry = {"sequence": [
+            {"id": "1", "status": "active"},
+            {"id": "2", "status": "active"},
+            {"id": "3", "status": "active"},
+        ]}
+        progress = {
+            "current_article": "1",
+            "rendered_episodes": [{
+                "article": "1", "episode_id": "article-1-part-3",
+                "part_number": 3, "article_complete": True,
+                "rendered_at": "2026-12-28T12:00:00+00:00"
+            }]
+        }
+        older_publication = {"article_number": "1", "episode_id": "article-1-part-1",
+                             "article_complete": False, "published_at": "2026-12-28T10:00:00+00:00"}
+        result = namespace["choose_next_action"](older_publication, progress, registry)
+        self.assertEqual(result["action"], "next_article")
+        self.assertEqual(result["article"], "2")
+
+    def test_media_candidate_discovery_does_not_gate_on_branding_or_license_metadata(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_image_candidate_rejection")
+        namespace = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<media-candidate-policy>", "exec"), namespace)
+        reject = namespace["_image_candidate_rejection"]
+        self.assertEqual(reject("https://example.org/logo-photo.jpg", "logo", "advertisement"),
+                         "decorative_or_advertising_asset")
+        self.assertIsNone(reject("https://example.org/archive.jpg", "historical photograph", "unknown license"))
+        self.assertIsNone(reject("https://example.org/archive.jpg", "historical photograph", "all rights reserved"))
+        self.assertIn('"license": x.get("license", "")', source)
+        self.assertIn('item.get("private") == "true"', source)
+
+    def test_edge_voice_synthesis_is_explicitly_1_2x(self):
+        source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
+        self.assertIn('rate="+20%"', source)
+        self.assertIn('"playback_rate":"1.2x"', source)

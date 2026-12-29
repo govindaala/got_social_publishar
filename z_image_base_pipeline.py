@@ -544,22 +544,14 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 
 def _image_candidate_rejection(url: str, title: str = "", description: str = "",
                                query: str = "", width: int = 0, height: int = 0) -> str | None:
-    """Skip only obvious decorative/ad assets; metadata relevance and size are not hard gates."""
-    from urllib.parse import urlparse
-    url_text = str(url or "").casefold()
-    label = (str(title or "") + " " + str(description or "")).casefold()
-    combined = url_text + " " + label
-    blocked = (
-        "logo", "logotype", "favicon", "sprite", "avatar", "icon", "brandmark",
-        "advert", "advertisement", "adserver", "doubleclick", "googlesyndication",
-        "adsystem", "tracking-pixel", "pixel.gif", "promo-banner", "cookie-banner",
-        "masthead", "site-header", "social-share", "newsletter", "sponsor",
+    """Reject only clear decorative logos and advertisements, not content metadata."""
+    combined = " ".join((str(url or ""), str(title or ""), str(description or ""))).lower()
+    obvious_ad_markers = (
+        "advertisement", "sponsored", "banner-ad", "ad-banner", "/ads/",
+        "logo-main", "site-logo", "brand-logo", "favicon", "wordmark",
     )
-    if any(term in combined for term in blocked):
+    if any(marker in combined for marker in obvious_ad_markers):
         return "decorative_or_advertising_asset"
-    host = urlparse(url_text).netloc
-    if any(term in host for term in ("doubleclick", "googlesyndication", "adservice", "adserver")):
-        return "advertising_host"
     return None
 
 
@@ -694,7 +686,15 @@ def _archive_results(query: str, media_type: str) -> list[dict]:
 def _openverse_results(query: str) -> list[dict]:
     payload = get_json("https://api.openverse.org/v1/images/", params={"q": query, "page_size": 20})
     return [
-        {"url": x.get("url"), "title": x.get("title", ""), "description": x.get("title", "")}
+        {
+            "url": x.get("url"),
+            "title": x.get("title", ""),
+            "description": x.get("title", ""),
+            "license": x.get("license", ""),
+            "creator": x.get("creator", ""),
+            "attribution": x.get("attribution", ""),
+            "source_page_url": x.get("foreign_landing_url", "")
+        }
         for x in payload.get("results", []) if x.get("url")
     ]
 

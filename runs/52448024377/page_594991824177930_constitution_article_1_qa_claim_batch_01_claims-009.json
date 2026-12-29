@@ -1,0 +1,112 @@
+{
+  "batch": {
+    "batch_id": "claims-009",
+    "article_context": {
+      "title": "अनुच्छेद 1(1): 'इंडिया, अर्थात भारत' और 'राज्यों का संघ' का ऐतिहासिक सच",
+      "topic": "Constitution of India - Article 1 (Part 1)",
+      "learning_objective": "अनुच्छेद 1(1) का अर्थ समझना: 'India, that is Bharat, shall be a Union of States' — इस नामकरण और 'Federation' के स्थान पर 'Union' शब्द चुनने के पीछे संविधान सभा के ऐतिहासिक तर्क और डॉ. बी.आर. आंबेडकर का दृष्टिकोण।",
+      "editorial_intent": "",
+      "tone": "",
+      "narrative_opening": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+      "narrative_closing": "और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था? इन सभी सवालों के जवाब हम संविधान शिक्षा श्रृंखला के अगले अध्याय में समझेंगे।"
+    },
+    "claims": [
+      {
+        "claim_id": "narration-29",
+        "claim_text": "जब आप महाराष्ट्र से तमिलनाडु जाते हैं, या उत्तर प्रदेश से पश्चिम बंगाल यात्रा करते हैं, तो आप अलग-अलग देशों या संप्रभु राज्यों में प्रवेश नहीं कर रहे होते।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "एक आम नागरिक के रूप में इस कानूनी प्रावधान का आपके जीवन पर क्या असर पड़ता है? जब आप महाराष्ट्र से तमिलनाडु जाते हैं, या उत्तर प्रदेश से पश्चिम बंगाल यात्रा करते हैं, तो आप अलग-अलग देशों या संप्रभु राज्यों में प्रवेश नहीं कर रहे होते। आप केवल और केवल भारत के नागरिक रहते हैं।"
+      },
+      {
+        "claim_id": "narration-30",
+        "claim_text": "आप केवल और केवल भारत के नागरिक रहते हैं।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "जब आप महाराष्ट्र से तमिलनाडु जाते हैं, या उत्तर प्रदेश से पश्चिम बंगाल यात्रा करते हैं, तो आप अलग-अलग देशों या संप्रभु राज्यों में प्रवेश नहीं कर रहे होते। आप केवल और केवल भारत के नागरिक रहते हैं। भारत में 'एकहरी नागरिकता' (Single Citizenship) की नींव इसी अनुच्छेद 1 पर टिकी है।"
+      },
+      {
+        "claim_id": "narration-31",
+        "claim_text": "भारत में 'एकहरी नागरिकता' (Single Citizenship) की नींव इसी अनुच्छेद 1 पर टिकी है।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "आप केवल और केवल भारत के नागरिक रहते हैं। भारत में 'एकहरी नागरिकता' (Single Citizenship) की नींव इसी अनुच्छेद 1 पर टिकी है। कल को अगर संसद प्रशासनिक सुविधा के लिए किसी राज्य की सीमाओं का पुनर्गठन करती है — जैसे आंध्र प्रदेश से तेलंगाना का गठन हुआ — तो राज्यों का नक्शा बदल सकता है, लेकिन भारत संघ की संप्रभुता अनवरत रहती है।"
+      },
+      {
+        "claim_id": "narration-32",
+        "claim_text": "कल को अगर संसद प्रशासनिक सुविधा के लिए किसी राज्य की सीमाओं का पुनर्गठन करती है — जैसे आंध्र प्रदेश से तेलंगाना का गठन हुआ — तो राज्यों का नक्शा बदल सकता है, लेकिन भारत संघ की संप्रभुता अनवरत रहती है।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "भारत में 'एकहरी नागरिकता' (Single Citizenship) की नींव इसी अनुच्छेद 1 पर टिकी है। कल को अगर संसद प्रशासनिक सुविधा के लिए किसी राज्य की सीमाओं का पुनर्गठन करती है — जैसे आंध्र प्रदेश से तेलंगाना का गठन हुआ — तो राज्यों का नक्शा बदल सकता है, लेकिन भारत संघ की संप्रभुता अनवरत रहती है। लेकिन अनुच्छेद 1 की कहानी यहीं समाप्त नहीं होती!"
+      }
+    ],
+    "relevant_evidence": []
+  },
+  "result": {
+    "semantic_claim_findings": [
+      {
+        "claim_id": "narration-29",
+        "claim_text": "जब आप महाराष्ट्र से तमिलनाडु जाते हैं, या उत्तर प्रदेश से पश्चिम बंगाल यात्रा करते हैं, तो आप अलग-अलग देशों या संप्रभु राज्यों में प्रवेश नहीं कर रहे होते।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Accurately illustrates that Indian states do not possess separate sovereignty or international borders.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-30",
+        "claim_text": "आप केवल और केवल भारत के नागरिक रहते हैं।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Correctly states the Indian constitutional principle that citizens hold only single Indian citizenship across all states.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-31",
+        "claim_text": "भारत में 'एकहरी नागरिकता' (Single Citizenship) की नींव इसी अनुच्छेद 1 पर टिकी है।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Accurately reflects the constitutional link between Article 1's single integrated polity ('Union of States') and single citizenship.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-32",
+        "claim_text": "कल को अगर संसद प्रशासनिक सुविधा के लिए किसी राज्य की सीमाओं का पुनर्गठन करती है — जैसे आंध्र प्रदेश से तेलंगाना का गठन हुआ — तो राज्यों का नक्शा बदल सकता है, लेकिन भारत संघ की संप्रभुता अनवरत रहती है।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Correctly describes Parliamentary power of state reorganisation (e.g., Telangana creation in 2014) alongside the continuous sovereignty of the Union.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      }
+    ],
+    "evidence_passage_findings": [],
+    "issues": [],
+    "unsupported_claims": [],
+    "corrections_required": [],
+    "followup_exa_queries": [],
+    "approved": true
+  },
+  "model_used": "gemini-3.5-flash"
+}

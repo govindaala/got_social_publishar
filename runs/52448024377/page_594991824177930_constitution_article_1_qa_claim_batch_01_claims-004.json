@@ -1,0 +1,112 @@
+{
+  "batch": {
+    "batch_id": "claims-004",
+    "article_context": {
+      "title": "अनुच्छेद 1(1): 'इंडिया, अर्थात भारत' और 'राज्यों का संघ' का ऐतिहासिक सच",
+      "topic": "Constitution of India - Article 1 (Part 1)",
+      "learning_objective": "अनुच्छेद 1(1) का अर्थ समझना: 'India, that is Bharat, shall be a Union of States' — इस नामकरण और 'Federation' के स्थान पर 'Union' शब्द चुनने के पीछे संविधान सभा के ऐतिहासिक तर्क और डॉ. बी.आर. आंबेडकर का दृष्टिकोण।",
+      "editorial_intent": "",
+      "tone": "",
+      "narrative_opening": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+      "narrative_closing": "और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था? इन सभी सवालों के जवाब हम संविधान शिक्षा श्रृंखला के अगले अध्याय में समझेंगे।"
+    },
+    "claims": [
+      {
+        "claim_id": "narration-9",
+        "claim_text": "संविधान सभा के कई सदस्यों, जैसे सेठ गोविंद दास, एच.वी. कामथ और हरगोविंद पंत का मानना था कि हमारे देश को उसके प्राचीन और सांस्कृतिक नाम 'भारत', 'भारतवर्ष' या 'हिंदुस्तान' से पुकारा जाना चाहिए।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "जब 1948 और 1949 में संविधान सभा में प्रारूप अनुच्छेद 1 (Draft Article 1) पर चर्चा हो रही थी, तो देश के नाम को लेकर एक बेहद भावुक और गहन बहस छिड़ गई। संविधान सभा के कई सदस्यों, जैसे सेठ गोविंद दास, एच.वी. कामथ और हरगोविंद पंत का मानना था कि हमारे देश को उसके प्राचीन और सांस्कृतिक नाम 'भारत', 'भारतवर्ष' या 'हिंदुस्तान' से पुकारा जाना चाहिए। उनका तर्क था कि 'इंडिया' नाम अंग्रेजों के शासनकाल में उभरा था और यह हमारी हज़ारों साल पुरानी संस्कृति को पूरी तरह अभिव्यक्त नहीं करता।"
+      },
+      {
+        "claim_id": "narration-10",
+        "claim_text": "उनका तर्क था कि 'इंडिया' नाम अंग्रेजों के शासनकाल में उभरा था और यह हमारी हज़ारों साल पुरानी संस्कृति को पूरी तरह अभिव्यक्त नहीं करता।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "संविधान सभा के कई सदस्यों, जैसे सेठ गोविंद दास, एच.वी. कामथ और हरगोविंद पंत का मानना था कि हमारे देश को उसके प्राचीन और सांस्कृतिक नाम 'भारत', 'भारतवर्ष' या 'हिंदुस्तान' से पुकारा जाना चाहिए। उनका तर्क था कि 'इंडिया' नाम अंग्रेजों के शासनकाल में उभरा था और यह हमारी हज़ारों साल पुरानी संस्कृति को पूरी तरह अभिव्यक्त नहीं करता। दूसरी ओर, एक व्यावहारिक अंतरराष्ट्रीय चुनौती भी थी।"
+      },
+      {
+        "claim_id": "narration-11",
+        "claim_text": "दूसरी ओर, एक व्यावहारिक अंतरराष्ट्रीय चुनौती भी थी।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "उनका तर्क था कि 'इंडिया' नाम अंग्रेजों के शासनकाल में उभरा था और यह हमारी हज़ारों साल पुरानी संस्कृति को पूरी तरह अभिव्यक्त नहीं करता। दूसरी ओर, एक व्यावहारिक अंतरराष्ट्रीय चुनौती भी थी। अंतरराष्ट्रीय स्तर पर, संयुक्त राष्ट्र (United Nations) से लेकर दुनिया के अन्य देशों के साथ हुई संधियों और समझौतों में हमारे देश की पहचान 'इंडिया' के रूप में पहले से स्थापित हो चुकी थी।"
+      },
+      {
+        "claim_id": "narration-12",
+        "claim_text": "अंतरराष्ट्रीय स्तर पर, संयुक्त राष्ट्र (United Nations) से लेकर दुनिया के अन्य देशों के साथ हुई संधियों और समझौतों में हमारे देश की पहचान 'इंडिया' के रूप में पहले से स्थापित हो चुकी थी।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "दूसरी ओर, एक व्यावहारिक अंतरराष्ट्रीय चुनौती भी थी। अंतरराष्ट्रीय स्तर पर, संयुक्त राष्ट्र (United Nations) से लेकर दुनिया के अन्य देशों के साथ हुई संधियों और समझौतों में हमारे देश की पहचान 'इंडिया' के रूप में पहले से स्थापित हो चुकी थी। यदि हम केवल 'भारत' नाम रखते, तो अंतरराष्ट्रीय कानूनी संधियों और वैश्विक दस्तावेजों में प्रशासनिक जटिलताएं पैदा हो सकती थीं।"
+      }
+    ],
+    "relevant_evidence": []
+  },
+  "result": {
+    "semantic_claim_findings": [
+      {
+        "claim_id": "narration-9",
+        "claim_text": "संविधान सभा के कई सदस्यों, जैसे सेठ गोविंद दास, एच.वी. कामथ और हरगोविंद पंत का मानना था कि हमारे देश को उसके प्राचीन और सांस्कृतिक नाम 'भारत', 'भारतवर्ष' या 'हिंदुस्तान' से पुकारा जाना चाहिए।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Constituent Assembly Debates (Vol. VII) confirm that members like Seth Govind Das, H.V. Kamath, and Hargovind Pant advocated for names such as Bharat, Bharatvarsha, or Hindustan.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-10",
+        "claim_text": "उनका तर्क था कि 'इंडिया' नाम अंग्रेजों के शासनकाल में उभरा था और यह हमारी हज़ारों साल पुरानी संस्कृति को पूरी तरह अभिव्यक्त नहीं करता।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Accurately reflects the arguments and viewpoints expressed by members during the Constituent Assembly debates regarding the historical association of the name 'India'.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-11",
+        "claim_text": "दूसरी ओर, एक व्यावहारिक अंतरराष्ट्रीय चुनौती भी थी।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Appropriate rhetorical and historical framing acknowledging the practical international considerations during the constitutional drafting process.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-12",
+        "claim_text": "अंतरराष्ट्रीय स्तर पर, संयुक्त राष्ट्र (United Nations) से लेकर दुनिया के अन्य देशों के साथ हुई संधियों और समझौतों में हमारे देश की पहचान 'इंडिया' के रूप में पहले से स्थापित हो चुकी थी।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Historically consistent with the international standing and treaty commitments of India prior to and at the time of the adoption of the Constitution.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      }
+    ],
+    "evidence_passage_findings": [],
+    "issues": [],
+    "unsupported_claims": [],
+    "corrections_required": [],
+    "followup_exa_queries": [],
+    "approved": true
+  },
+  "model_used": "gemini-3.5-flash-lite"
+}

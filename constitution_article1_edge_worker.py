@@ -331,10 +331,14 @@ async def make_edge_voice(text, target):
         chunk_files.append(chunk_path)
 
     concat_list = chunk_dir / "concat.txt"
-    concat_list.write_text("".join("file '" + str(p.resolve()).replace("'", "'\\''") + "'\\n" for p in chunk_files), encoding="utf-8")
+    concat_list.write_text("".join(f"file '{p.resolve()}'\n" for p in chunk_files), encoding="utf-8")
     temp_target = target.with_name(target.stem + ".joined.tmp" + target.suffix)
-    subprocess.run(
+    result = subprocess.run(
         ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(temp_target)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True
+    )
+    if result.returncode != 0:
+        raise RuntimeError("FFmpeg could not join Edge TTS chunks: " + (result.stderr or "")[-2500:])
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
     )
     if not temp_target.is_file() or temp_target.stat().st_size < 1000:

@@ -527,4 +527,4 @@ class Article1ResumeAndMediaPolicyTests(unittest.TestCase):
     def test_edge_voice_synthesis_is_explicitly_1_2x(self):
         source = (ROOT / "constitution_article1_edge_worker.py").read_text(encoding="utf-8")
         self.assertIn('rate="+20%"', source)
-        self.assertIn('"playback_rate":"1.2x"', source)
+        self.assertIn('"playback_rate": "1.2x"', source)

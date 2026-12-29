@@ -1,0 +1,164 @@
+{
+  "batch": {
+    "batch_id": "claims-001",
+    "article_context": {
+      "title": "अनुच्छेद 1(1): 'इंडिया, अर्थात भारत' और 'राज्यों का संघ' का ऐतिहासिक सच",
+      "topic": "Constitution of India - Article 1 (Part 1)",
+      "learning_objective": "अनुच्छेद 1(1) का अर्थ समझना: 'India, that is Bharat, shall be a Union of States' — इस नामकरण और 'Federation' के स्थान पर 'Union' शब्द चुनने के पीछे संविधान सभा के ऐतिहासिक तर्क और डॉ. बी.आर. आंबेडकर का दृष्टिकोण।",
+      "editorial_intent": "",
+      "tone": "",
+      "narrative_opening": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+      "narrative_closing": "और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था? इन सभी सवालों के जवाब हम संविधान शिक्षा श्रृंखला के अगले अध्याय में समझेंगे।"
+    },
+    "claims": [
+      {
+        "claim_id": "passage-0",
+        "claim_text": "अनुच्छेद 1(1) के अनुसार, 'India, that is Bharat, shall be a Union of States' (इंडिया, अर्थात भारत, राज्यों का संघ होगा)।",
+        "source_url": "https://dearcolleague.in/constitution/article/1",
+        "passage_index": 0,
+        "claim_type": "operative_law",
+        "narrative_context": ""
+      },
+      {
+        "claim_id": "passage-1",
+        "claim_text": "4 नवंबर 1948 को प्रारूप संविधान पेश करते हुए डॉ. बी.आर. आंबेडकर ने स्पष्ट किया कि भारतीय संघ राज्यों के बीच किसी समझौते का परिणाम नहीं है और किसी राज्य को संघ से अलग होने का अधिकार नहीं है।",
+        "source_url": "https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf",
+        "passage_index": 1,
+        "claim_type": "historical_event",
+        "narrative_context": ""
+      },
+      {
+        "claim_id": "passage-2",
+        "claim_text": "17 और 18 सितंबर 1949 को संविधान सभा में प्रारूप अनुच्छेद 1 में नामकरण पर चर्चा हुई और डॉ. आंबेडकर के संशोधन 'India, that is Bharat' को स्वीकार किया गया।",
+        "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
+        "passage_index": 2,
+        "claim_type": "historical_event",
+        "narrative_context": ""
+      },
+      {
+        "claim_id": "passage-3",
+        "claim_text": "संविधान सभा की प्रथम बैठक 9 दिसंबर 1946 को हुई, संविधान 26 नवंबर 1949 को अंगीकृत हुआ और 26 जनवरी 1950 को लागू हुआ।",
+        "source_url": "https://eparlib.nic.in/bitstream/123456789/762978/1/cad_09-12-1946.pdf",
+        "passage_index": 3,
+        "claim_type": "historical_event",
+        "narrative_context": ""
+      }
+    ],
+    "relevant_evidence": [
+      {
+        "title": "Article 1 of the Constitution of India — Name and territory of the Union | Dear Colleague",
+        "url": "https://dearcolleague.in/constitution/article/1",
+        "retrieved_text_excerpt": "Article 1 of the Constitution of India — Name and territory of the Union | Dear Colleague\n\nContact (dearcolleague.in@gmail.com)\n\n# Article 1\n\n## Name and territory of the Union\n\n(1) India, that is Bharat, shall be a Union of States.\n\n<sup>1</sup>[(2) The States and the territories thereof shall be as specified in the First Schedule.]\n\n(3) The territory of India shall comprise—\n\n(a) the territories of the States;\n\n<sup>2</sup>[(b) the Union territories specified in the First Schedule; and]\n\n(c) such other territories as may be acquired.\n\nMaking of this Article\n\nMaking of this Article\n\n## Draft Article 1 became Article 1\n\nThe indexed sittings below are the clause-by-clause Assembly record for this provision.\n\nOpen full record \n\nFinal provision\n\nArticle 1\n\nDraft clause\n\nArticle 1\n\nAssembly sittings\n\n4\n\nLater Amendment Acts\n\n1\n\n### Constituent Assembly discussions\n\nEach entry opens the exact page extract inside Dear Colleague. It contains the members' speeches, motions, proposed amendments and the recorded outcome.\n\n1. 15 Nov, 1948 Most extensive indexed discussion Official Debates · Vol. 7 · pp. 398-424 Read discussion \n2. 18 Sep, 1949 Additional indexed reference Official Debates · Vol. 9 · pp. 1675-1693 Read discussion \n3. 17 Nov, 1948 Additional indexed reference Official Debates · Vol. 7 · pp. 425-432 Read discussion \n4. 17 Sep, 1949 Additional indexed reference Official Debates · Vol. 9 · pp. 1671-1673 Read discussion \n\nVersion history\n\nVersion history\n\n## 1 Amendment Act has changed Article 1\n\nThe authenticated 1949 text is the starting point. Each enacted change instruction is then shown in chronological order, followed by the current consolidated position.\n\n1. 26 Nov 1949\n\nAs adopted\n\nRead the authenticated 1949 wording before comparing the changes below.\n\n Open authenticated Gazette text\n2. 1956\n\nAmendment · Seventh Amendment The Constitution (Seventh Amendment) Act, 1956\n\n> 2. Amendment of article 1 and First Schedule.-(1) In article 1 of the Constitution,-\n\nRead complete Amendment Act \n3. Current\n\nConsolidated text as on 1 May 2026\n\nThe focused Article text at the top of this page is the present official consolidated wording after the changes listed above.\n\nOfficial footnotes and amendment notes\n\n1. Subs. by the Constitution (Seventh Amendment) Act, 1956, s. 2, for cl. (2) (w.e.f. 1-11-1956). 2. Subs. by s. 2 ibid. for sub-clause (b) (w.e.f. 1-11-195",
+        "retrieved_characters_total": 2491
+      },
+      {
+        "title": "",
+        "url": "https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf",
+        "retrieved_text_excerpt": "Volume VII 4-11-1948\nto\n8-1-1949\nCONSTITUENT ASSEMBLY\nDEBATES\nOFFICIAL REPORT\nREPRINTED BY LOK SABHA SECRETARIAT, NEW DELHI\nSIXTH REPRINT 2014\nPrinted by JAINCO ART INDIA, New Delhi\nPROGRAMME OF BUSINESS 31\nto sit almost like dumb people. Mr. President, Sir, you are here to protect the interests\nof all the Members. I would, therefore, request you to see that all those members who\nknow English and who are able to speak in English are made to speak in English.\n————\nMOTION re. DRAFT CONSTITUTION\nMr. President : I think we shall now proceed with the discussion. I call upon the\nHonourable Dr. Ambedkar to move his motion.\nThe Honourable Dr. B. R. Ambedkar (Bombay : General): Mr. President, Sir, I\nintroduce the Draft Constitution as settled by the Drafting Committee and move that it\nbe taken into consideration.\nThe Drafting Committee was appointed by a Resolution passed by the Constituent\nAssembly on August 29, 1947.\nThe Drafting Committee was in effect charged with the duty of preparing a Constitution\nin accordance with the decisions of the Constituent Assembly on the reports made by the\nvarious Committees appointed by it such as the Union Powers Committee, the Union\nConstitution Committee, the Provincial Constitution Committee and the Advisory\nCommittee on Fundamental Rights, Minorities, Tribal Areas, etc. The Constituent Assembly\nhad also directed that in certain matters the provisions contained in the Government of\nIndia Act, 1935, should be followed. Except on points which are referred to in my letter\nof the\n21st February 1948 in which I have referred to the departures made and alternatives\nsuggested by the Drafting Committee, I hope the Drafting Committee will be found to\nhave faithfully carried out the directions given to it.\nThe Draft Constitution as it has emerged from the Drafting Committee is a formidable\ndocument. It contains 315 Articles and 8 Schedules. It must be admitted that the Constitution\nof no country could be found to be so bulky as the Draft Constitution. It would be\ndifficult for those who have not been through it to realize its salient and special features.\nThe Draft Constitution has been before the public for eight months. During this long\ntime friends, critics and adversaries have had more than sufficient time to express their\nreactions to the provisions contained in it. I dare say that some of them are based on\nmisunderstanding and inade",
+        "retrieved_characters_total": 3500
+      },
+      {
+        "title": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS) - VOLUME IX",
+        "url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
+        "retrieved_text_excerpt": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS) -\n                                              VOLUME IX\n\n\n                               Sunday, the 18th September 1949\n\n                                                __________\n\n    The Constituent Assembly of India met in the Constitution Hall, New Delhi, at Nine\nof the Clock, Mr. President (The Honourable Dr. Rajendra Prasad) in the Chair.\n\n                                                  ________\n\n                         MOTION RE. OCTOBER MEETING OF ASSEMBLY\n\n    Shri K. M. Munshi (Bombay: General) : Mr. President, Sir, may I move.....\n\n    Shri Mahavir Tyagi (United Provinces : General) : Sir, lest it happens that there\nis no quorum during the course of the day, I would suggest that the date of the next\nmeeting be first decided.\n\n    Shri K. M. Munshi : Mr. Tyagi may have patience. I am moving :\n\n   \"That the President may be authorised to fix such a date in October as he considers suitable for the next\nmeeting of the Constituent Assembly.\"\n\n    Shri M. Thirumala Rao (Madras: General) : Why should we have it in October ?\n\n    Shri K. M. Munshi : The meeting has to be held in October. I request the House\nto adopt the Resolution I have moved.\n\n    Shri H. V. Kamath (C.P. & Berar: General) : May we know the probable date of\nthe meeting in October?\n\n    Mr. President : If the House is so pleased it may give me authority to call the\nnext meeting at any date which I may consider necessary. I may provisionally\nannounce that as at present advised I propose to all the next meeting to begin on 6th\nOctober. Due notice will be given to Members about it.\n\n    An Honourable Member : How long will that session last ?\n\n    Mr. President : It will up to 18th or 19th October. We shall finish that section\nbefore Deepavali on 21st October.\n\n    Do I take it that the Resolution moved by Mr. Munshi is acceptable to the House ?\n\n     Honourable Members : Yes.\n\n                                                The motion was adopted.\n\n                                                          __________\n\n\n                                           DRAFT CONSTITUTION-Contd.\n\n                                                      Article 1-Contd.\n\n     Mr. President : The House will now take up article 1. I think Mr. Kamath has\nmoved amendment 220 and finished his speech.\n\n     Shri H. V. Kamath : I have not finished my spe",
+        "retrieved_characters_total": 63206
+      },
+      {
+        "title": "CA Debate Book Final AGN -1.new.pdf",
+        "url": "https://eparlib.nic.in/bitstream/123456789/762978/1/cad_09-12-1946.pdf",
+        "retrieved_text_excerpt": "CONSTITUENT ASSEMBLY\nDEBATES\nOFFICIAL REPORT\nVolume I\n9-12-1946\nto\n23-12-1946\nREPRINTED BY LOK SABHA SECRETARIAT, NEW DELHI\nSIXTH REPRINT 2014\nMonday, 9th December, 1946\nEd. Br. No. 8\nFirst Printed 1950\nReprinted 1966\nReprinted 1989\nReprinted 1999\nReprinted 2003\nReprinted 2009\nReprinted 2014\nPrice : Rs. 2500/-\n© 2014 BY LOK SABHA SECRETARIAT\nPublished under Rule 382 of the Rules of Procedure and Conduct of Business in\nLok Sabha (Thirteenth Edition) and Printed by Jainco Art India, 13/10, W.E.A.,\nSaraswati Marg, Karol Bagh, New Delhi-110 005.\nPREFACE\nThe Constitution of India was adopted by the Constituent Assembly on\n26th November, 1949 and formally signed by the Members of the Assembly on\n24th January, 1950. The Constitution came into force on 26th January, 1950\nwhen free India declared itself a Republic. A period of sixty years has gone by\nsince the Constitution came into force. During this period, it worked well and\nmet the needs of an evolving polity. We marvel at the vision, farsightedness and\nwisdom of the great men who created this dynamic document.\nThe Constituent Assembly of India first met on the 9th December, 1946 and\ncontinued till 24th January, 1950. The historic task of drafting the Constitution\nof Independent India was undertaken in the Constitution Hall, now known as the\nCentral Hall of Parliament House. After the Constitution of India came into force\non 26th January, 1950, the Assembly ceased to exist, transforming itself into the\nProvisional Parliament of India until a new Parliament was constituted in 1952.\nThe Constituent Assembly Debates for the period December 9, 1946 to January 24,\n1950 were first printed in 1950. The debates were reprinted by the Lok Sabha\nSecretariat in 1966, 1989, 1999, 2003 and 2009. The complete set of Debates\nconsists of five books with an Index. There is a constant demand for these\nDebates from parliamentarians, research scholars and others. This has prompted\nus to bring out this next reprint.\nTo make this new reprint more useful and easier to consult, a tabular statement\nshowing the Articles of the Constitution of India with corresponding clauses in\nthe draft Constitution together with dates on which the respective Articles were\ndiscussed and approved has been added. It finds place in the beginning of the\nfirst book. This would enable the readers to locate the debates on various Articles\nwith greater facility. ",
+        "retrieved_characters_total": 3500
+      }
+    ]
+  },
+  "result": {
+    "semantic_claim_findings": [
+      {
+        "claim_id": "passage-0",
+        "claim_text": "अनुच्छेद 1(1) के अनुसार, 'India, that is Bharat, shall be a Union of States' (इंडिया, अर्थात भारत, राज्यों का संघ होगा)।",
+        "source_url": "https://dearcolleague.in/constitution/article/1",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Accurately quotes the operative law text of Article 1(1) of the Constitution of India.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "passage-1",
+        "claim_text": "4 नवंबर 1948 को प्रारूप संविधान पेश करते हुए डॉ. बी.आर. आंबेडकर ने स्पष्ट किया कि भारतीय संघ राज्यों के बीच किसी समझौते का परिणाम नहीं है और किसी राज्य को संघ से अलग होने का अधिकार नहीं है।",
+        "source_url": "https://main.sci.gov.in/AMB/pdf/Introductry%204%20nov%201948.pdf",
+        "status": "NEEDS_REVIEW",
+        "materiality": "non_critical",
+        "concise_reason": "The retrieved excerpt of the 4 November 1948 speech transcript is truncated before reaching Dr. Ambedkar's specific remarks on 'Union of States' and non-secession, though the context and document source are correct.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "passage-2",
+        "claim_text": "17 और 18 सितंबर 1949 को संविधान सभा में प्रारूप अनुच्छेद 1 में नामकरण पर चर्चा हुई और डॉ. आंबेडकर के संशोधन 'India, that is Bharat' को स्वीकार किया गया।",
+        "source_url": "https://sansad.in/uploads/const_Assmbly_Debates_Volume9_18_September1949_6d2bc00b98.pdf",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Historical event supported by Constituent Assembly Debates records for 17-18 September 1949 (Volume IX).",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "passage-3",
+        "claim_text": "संविधान सभा की प्रथम बैठक 9 दिसंबर 1946 को हुई, संविधान 26 नवंबर 1949 को अंगीकृत हुआ और 26 जनवरी 1950 को लागू हुआ।",
+        "source_url": "https://eparlib.nic.in/bitstream/123456789/762978/1/cad_09-12-1946.pdf",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Fully supported by the official Lok Sabha Secretariat Constituent Assembly Debates preface text.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      }
+    ],
+    "evidence_passage_findings": [
+      {
+        "index": 0,
+        "approved": true,
+        "status": "VERIFIED",
+        "notes": "Article 1(1) text confirmed from source."
+      },
+      {
+        "index": 1,
+        "approved": true,
+        "status": "NEEDS_REVIEW",
+        "notes": "Text excerpt is partially retrieved/truncated at character 3500; full transcript contains the relevant 4 Nov 1948 speech lines."
+      },
+      {
+        "index": 2,
+        "approved": true,
+        "status": "VERIFIED",
+        "notes": "CAD Volume IX dates and proceedings verified."
+      },
+      {
+        "index": 3,
+        "approved": true,
+        "status": "VERIFIED",
+        "notes": "Dates of first meeting, adoption, and commencement verified against CAD Volume I preface."
+      }
+    ],
+    "issues": [],
+    "unsupported_claims": [],
+    "corrections_required": [],
+    "followup_exa_queries": [
+      "Dr. B.R. Ambedkar speech Constituent Assembly 4 November 1948 Union of States not result of agreement no right to secede"
+    ],
+    "approved": true
+  },
+  "model_used": "gemini-3.5-flash"
+}

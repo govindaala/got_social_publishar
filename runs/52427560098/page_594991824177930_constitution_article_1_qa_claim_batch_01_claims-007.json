@@ -1,0 +1,112 @@
+{
+  "batch": {
+    "batch_id": "claims-007",
+    "article_context": {
+      "title": "अनुच्छेद 1(1): 'इंडिया, अर्थात भारत' और 'राज्यों का संघ' का ऐतिहासिक सच",
+      "topic": "Constitution of India - Article 1 (Part 1)",
+      "learning_objective": "अनुच्छेद 1(1) का अर्थ समझना: 'India, that is Bharat, shall be a Union of States' — इस नामकरण और 'Federation' के स्थान पर 'Union' शब्द चुनने के पीछे संविधान सभा के ऐतिहासिक तर्क और डॉ. बी.आर. आंबेडकर का दृष्टिकोण।",
+      "editorial_intent": "",
+      "tone": "",
+      "narrative_opening": "कल्पना कीजिए, आप भारत के संविधान की मूल किताब को पहली बार खोलते हैं। पहला पृष्ठ, पहला भाग और उसकी पहली ही पंक्ति... पहला शब्द क्या कहता है?",
+      "narrative_closing": "और क्या भारत सरकार अपनी किसी ज़मीन को किसी अन्य देश को सौंप सकती है, जैसा कि 1960 के बेरूबाड़ी मामले में हुआ था? इन सभी सवालों के जवाब हम संविधान शिक्षा श्रृंखला के अगले अध्याय में समझेंगे।"
+    },
+    "claims": [
+      {
+        "claim_id": "narration-21",
+        "claim_text": "डॉ. आंबेडकर ने दो मुख्य कारण बताए थे।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "4 नवंबर 1948 को, संविधान सभा के सामने प्रारूप संविधान प्रस्तुत करते हुए डॉ. बी.आर. आंबेडकर ने इसका उत्तर बेहद स्पष्ट और दूरदर्शी शब्दों में दिया था। डॉ. आंबेडकर ने दो मुख्य कारण बताए थे। पहला कारण: भारत का संघ किसी राज्यों के बीच आपस में हुए समझौते या संविदा का परिणाम नहीं है।"
+      },
+      {
+        "claim_id": "narration-22",
+        "claim_text": "पहला कारण: भारत का संघ किसी राज्यों के बीच आपस में हुए समझौते या संविदा का परिणाम नहीं है।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "डॉ. आंबेडकर ने दो मुख्य कारण बताए थे। पहला कारण: भारत का संघ किसी राज्यों के बीच आपस में हुए समझौते या संविदा का परिणाम नहीं है। उदाहरण के लिए, संयुक्त राज्य अमेरिका (USA) में 13 स्वतंत्र राज्य एक समझौते के तहत एक साथ आए और उन्होंने अमरीकी संघ का निर्माण किया।"
+      },
+      {
+        "claim_id": "narration-23",
+        "claim_text": "उदाहरण के लिए, संयुक्त राज्य अमेरिका (USA) में 13 स्वतंत्र राज्य एक समझौते के तहत एक साथ आए और उन्होंने अमरीकी संघ का निर्माण किया।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "पहला कारण: भारत का संघ किसी राज्यों के बीच आपस में हुए समझौते या संविदा का परिणाम नहीं है। उदाहरण के लिए, संयुक्त राज्य अमेरिका (USA) में 13 स्वतंत्र राज्य एक समझौते के तहत एक साथ आए और उन्होंने अमरीकी संघ का निर्माण किया। लेकिन भारत में राज्यों ने मिलकर देश नहीं बनाया; भारत पहले से ही एक अखंड देश था, जिसे प्रशासनिक संचालन की सुविधा के लिए राज्यों में विभाजित किया गया।"
+      },
+      {
+        "claim_id": "narration-24",
+        "claim_text": "लेकिन भारत में राज्यों ने मिलकर देश नहीं बनाया; भारत पहले से ही एक अखंड देश था, जिसे प्रशासनिक संचालन की सुविधा के लिए राज्यों में विभाजित किया गया।",
+        "source_url": "",
+        "passage_index": null,
+        "claim_type": "narration_claim",
+        "narrative_context": "उदाहरण के लिए, संयुक्त राज्य अमेरिका (USA) में 13 स्वतंत्र राज्य एक समझौते के तहत एक साथ आए और उन्होंने अमरीकी संघ का निर्माण किया। लेकिन भारत में राज्यों ने मिलकर देश नहीं बनाया; भारत पहले से ही एक अखंड देश था, जिसे प्रशासनिक संचालन की सुविधा के लिए राज्यों में विभाजित किया गया। दूसरा और सबसे महत्वपूर्ण कारण: क्योंकि भारत का संघ किसी समझौते से नहीं बना है, इसलिए भारत के किसी भी राज्य को संघ से अलग होने (Right to Secede) का कोई कानूनी या संवैधानिक अधिकार नहीं है।"
+      }
+    ],
+    "relevant_evidence": []
+  },
+  "result": {
+    "semantic_claim_findings": [
+      {
+        "claim_id": "narration-21",
+        "claim_text": "डॉ. आंबेडकर ने दो मुख्य कारण बताए थे।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Accurately reflects Dr. B.R. Ambedkar's Constituent Assembly speech on November 4, 1948.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-22",
+        "claim_text": "पहला कारण: भारत का संघ किसी राज्यों के बीच आपस में हुए समझौते या संविदा का परिणाम नहीं है।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "critical",
+        "concise_reason": "Matches Ambedkar's first reason in the Constituent Assembly Debates regarding the Union not being the result of an agreement among states.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-23",
+        "claim_text": "उदाहरण के लिए, संयुक्त राज्य अमेरिका (USA) में 13 स्वतंत्र राज्य एक समझौते के तहत एक साथ आए और उन्होंने अमरीकी संघ का निर्माण किया।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "non_critical",
+        "concise_reason": "Historically correct statement regarding the formation of the USA, matching Ambedkar's comparative argument.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      },
+      {
+        "claim_id": "narration-24",
+        "claim_text": "लेकिन भारत में राज्यों ने मिलकर देश नहीं बनाया; भारत पहले से ही एक अखंड देश था, जिसे प्रशासनिक संचालन की सुविधा के लिए राज्यों में विभाजित किया गया। दूसरा और सबसे महत्वपूर्ण कारण: क्योंकि भारत का संघ किसी समझौते से नहीं बना है, इसलिए भारत के किसी भी राज्य को संघ से अलग होने (Right to Secede) का कोई कानूनी या संवैधानिक अधिकार नहीं है।",
+        "source_url": "",
+        "status": "SUPPORTED",
+        "materiality": "critical",
+        "concise_reason": "Accurately represents Ambedkar's elaboration on why 'Union' was chosen and the absence of the right to secede for Indian states.",
+        "actor_match": true,
+        "action_match": true,
+        "target_match": true,
+        "date_number_match": true,
+        "negation_causation_match": true
+      }
+    ],
+    "evidence_passage_findings": [],
+    "issues": [],
+    "unsupported_claims": [],
+    "corrections_required": [],
+    "followup_exa_queries": [],
+    "approved": true
+  },
+  "model_used": "gemini-3.5-flash-lite"
+}

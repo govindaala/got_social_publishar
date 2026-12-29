@@ -261,31 +261,91 @@ def build_source_media_plan(script, research):
         "batching_policy": "up to three sequential narration segments; no full research JSON sent to media planner"
     }
 
+def _split_hindi_narration(text, max_chars=1200):
+    """Split narration at paragraph/sentence boundaries for reliable short TTS requests."""
+    paragraphs = [p.strip() for p in re.split(r"\\n\\s*\\n", text) if p.strip()]
+    sentences = []
+    for paragraph in paragraphs:
+        parts = re.split(r"(?<=[।!?])\\s+", paragraph)
+        sentences.extend(part.strip() for part in parts if part.strip())
+    chunks, current = [], ""
+    for sentence in sentences:
+        while len(sentence) > max_chars:
+            cut = max(sentence.rfind(" ", 0, max_chars), sentence.rfind(",", 0, max_chars))
+            if cut < max_chars // 2:
+                cut = max_chars
+            chunks.append(sentence[:cut].strip())
+            sentence = sentence[cut:].strip()
+        candidate = (current + " " + sentence).strip()
+        if current and len(candidate) > max_chars:
+            chunks.append(current)
+            current = sentence
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
+    return chunks
+
+
 async def make_edge_voice(text, target):
     spoken = hindi_speech_text(text)
-    if not spoken.strip(): raise RuntimeError("Narration is empty.")
+    if not spoken.strip():
+        raise RuntimeError("Narration is empty.")
     target = Path(target)
-    last_error = None
-    for attempt in range(1, 4):
-        try:
-            await asyncio.wait_for(
-                edge_tts.Communicate(spoken, VOICE, rate="+20%", volume="+0%", pitch="-2Hz").save(str(target)),
-                timeout=180
-            )
-            if not target.is_file() or target.stat().st_size < 1000:
-                raise RuntimeError("Edge TTS output is missing or empty.")
-            write_json("edge_tts_manifest.json", {"provider":"Microsoft Edge TTS","voice":VOICE,"source_text":text,
-                "spoken_text":spoken,"audio_file":str(target.relative_to(ROOT)),"bytes":target.stat().st_size,
-                "attempts":attempt,"playback_rate":"1.2x"})
-            return
-        except Exception as exc:
-            last_error = exc
-            print("EDGE_TTS_RETRY:", attempt, type(exc).__name__, str(exc)[:240], flush=True)
-            if target.exists():
-                target.unlink()
-            if attempt < 3:
-                await asyncio.sleep(10)
-    raise RuntimeError("Microsoft Edge TTS failed after three bounded attempts.") from last_error
+    target.parent.mkdir(parents=True, exist_ok=True)
+    import hashlib\n    chunk_fingerprint = hashlib.sha256(spoken.encode("utf-8")).hexdigest()[:12]\n    chunk_dir = target.parent / (target.stem + "_tts_chunks_" + chunk_fingerprint)
+    chunk_dir.mkdir(parents=True, exist_ok=True)
+    chunks = _split_hindi_narration(spoken, max_chars=1200)
+    if not chunks:
+        raise RuntimeError("Narration produced no TTS chunks.")
+    chunk_files = []
+    for index, chunk in enumerate(chunks, start=1):
+        chunk_path = chunk_dir / f"chunk_{index:04d}.mp3"
+        if chunk_path.is_file() and chunk_path.stat().st_size > 1000:
+            chunk_files.append(chunk_path)
+            print(f"EDGE_TTS_CHUNK_REUSED: {index}/{len(chunks)}", flush=True)
+            continue
+        last_error = None
+        for attempt in range(1, 5):
+            try:
+                await asyncio.wait_for(
+                    edge_tts.Communicate(chunk, VOICE, rate="+20%", volume="+0%", pitch="-2Hz").save(str(chunk_path)),
+                    timeout=120
+                )
+                if not chunk_path.is_file() or chunk_path.stat().st_size < 1000:
+                    raise RuntimeError("Edge TTS chunk is missing or empty.")
+                last_error = None
+                print(f"EDGE_TTS_CHUNK_DONE: {index}/{len(chunks)} attempt={attempt}", flush=True)
+                break
+            except Exception as exc:
+                last_error = exc
+                print("EDGE_TTS_CHUNK_RETRY:", index, len(chunks), attempt, type(exc).__name__, str(exc)[:200], flush=True)
+                if chunk_path.exists():
+                    chunk_path.unlink()
+                if attempt < 4:
+                    await asyncio.sleep(8 * attempt)
+        if last_error is not None:
+            raise RuntimeError(f"Microsoft Edge TTS failed on chunk {index}/{len(chunks)} after four attempts.") from last_error
+        chunk_files.append(chunk_path)
+
+    concat_list = chunk_dir / "concat.txt"
+    concat_list.write_text("".join("file '" + str(p.resolve()).replace("'", "'\\''") + "'\\n" for p in chunk_files), encoding="utf-8")
+    temp_target = target.with_name(target.stem + ".joined.tmp" + target.suffix)
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(temp_target)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
+    )
+    if not temp_target.is_file() or temp_target.stat().st_size < 1000:
+        raise RuntimeError("Joined Edge TTS audio is missing or empty.")
+    temp_target.replace(target)
+    write_json("edge_tts_manifest.json", {
+        "provider": "Microsoft Edge TTS", "voice": VOICE, "source_text": text,
+        "spoken_text": spoken, "audio_file": str(target.relative_to(ROOT)),
+        "bytes": target.stat().st_size, "chunk_count": len(chunks),
+        "chunk_max_chars": 1200, "playback_rate": "1.2x",
+        "chunk_files": [str(p.relative_to(ROOT)) for p in chunk_files]
+    })
+    print(f"EDGE_TTS_ALL_CHUNKS_JOINED: {len(chunks)} chunks at 1.2x", flush=True)
 
 def convert_to_portrait(video):
     temp = video.with_name("final_space_reel_portrait.tmp.mp4")

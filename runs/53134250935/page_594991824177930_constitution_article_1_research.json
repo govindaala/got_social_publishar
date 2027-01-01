@@ -1304,6 +1304,15 @@
       "browser_status": "jina_markdown_extracted",
       "reader_provider": "jina_reader",
       "fetched_url": "https://elibrary.sansad.in/items/26ecda39-05b7-4893-b652-171233dd7ff5"
+    },
+    {
+      "title": "Digital Supreme Court Reports",
+      "url": "https://digiscr.sci.gov.in/view_judgment?id=MjIxNg%3D%3D",
+      "published_date": null,
+      "text": "-- Digital Supreme Court Reports -- -- -- --\n\nFull Text Print Go Back\n\n-- Go Back -- Go Back -- --\n\n#### R.M.D.CHAMARBAUGWALLA vs. THE UNION OF INDIA\n\n| SCR Citation: | [1957] 1 S.C.R. 930 |\n| --- | --- |\n| Year/Volume: | 1957/ Volume 1 |\n| Date of Judgment: | 09 April 1957 |\n| Petitioner: | R.M.D.CHAMARBAUGWALLA |\n| Disposal Nature: | Petitions Dismissed |\n\n| Neutral Citation: | 1957 INSC 35 |\n| --- | --- |\n| Judgment Delivered by: | Hon'ble Mr. Justice T.L Venkatarama Aiyyar |\n| Respondent: | THE UNION OF INDIA |\n| Case Type: | WRIT PETITION (CIVIL)/78/1956 |\n| Order/Judgment: | Judgment |\n\n##### 1. Headnote\n\nPrize Competition - Definition - Construction - It includes competition other than of a gambling nature - Validity of enactment - Principle of severability - Application - Prize Competitions Act, (42 of 1955), SS. 2(d), 4, 5, rr. 11, J2.\n\nThe petitioners, who were promoting and conducting prize competitions in the different States of India, challenged the constitutionality of ss. 4 and 5 of the Prize Competitions Act ( 42 of 1955) and rr. II and 12 framed under s. 20 of the Act. Their contention was that 'prize competition' as defined in s. 2( d) of the Act included not merely competitions that were of a gambling nature but also those in which success depended to a substantial degree on skill and the sections and the rules violated their fundamental right to carry on business, and were unsupportable under Art. 19(6) of the Constitution, that they constituted a single inseverable enactment and, consequently, must fail entirely. On behalf of the Union of India this was controverted and it was contended that the definition, properly construed, meant and included only such competitions as were of a gambling nature, and even if that was not so, the impugned provisions, being severable in their application, were valid as regards gambling competitions.\n\n1. Keyword -- --\n\n##### 2. Case referred\n\n##### 3. Act\n\n- Prize Competitions Act, 1955 (42 of 1955)\n\n##### 4. Keyword\n\n- prize competition - definition - construction\n\n##### 5. Equivalent citation\n\n- Citation(s) 1957 AIR 628 =\n\nAbout DSCR\n\nEditorial Board\n\nContact us\n\nDisclaimer\n\n©2024 Supreme Court of India. All Rights Reserved.\n\n$(document).ready(function () { $('.relied ').hide(); $(\"#down-arrow\").click(function () { $(\".relied\").toggle(); }); }); $(document).ready(function () { $('.reliedact ').hide(); $(\"#down-arrowact\").click(function () { $(\".reliedact\").toggle(); }); }); --",
+      "source_type": "judicial_primary_candidate",
+      "browser_text": "",
+      "browser_status": "blocked_unsafe_url"
     }
   ],
   "queries": [
@@ -1513,8 +1522,9 @@
     {
       "cycle": 7,
       "query": "site:digiscr.sci.gov.in site:digiscr.sci.gov.in \"Special Reference No. 1 of 1959\" Full un-truncated text of Berubari Union judgment.",
-      "status": "started",
-      "new_source_count": 0
+      "status": "completed",
+      "new_source_count": 1,
+      "returned_source_count": 10
     }
   ],
   "cycle": 6,

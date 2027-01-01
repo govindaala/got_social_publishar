@@ -1308,7 +1308,8 @@
     "\"18 September 1949\" \"Draft Article 1\" \"India, that is Bharat\" site:elibrary.sansad.in",
     "site:digiscr.sci.gov.in \"Berubari Union\" \"Article 1\" site:digiscr.sci.gov.in Missing full un-truncated judicial text of In re Berubari Union ([1960] 3 S.C.R. 250).",
     "site:elibrary.sansad.in \"18 September 1949\" \"Draft Article 1\" \"Union of States\" site:elibrary.sansad.in Missing full verbatim transcript of the Constituent Assembly vote adopting Draft Article 1 on 18 September 1949.",
-    "site:digiscr.sci.gov.in \"Special Reference No. 1 of 1959\" \"Berubari Union\" \"1960\""
+    "site:digiscr.sci.gov.in \"Special Reference No. 1 of 1959\" \"Berubari Union\" \"1960\"",
+    "site:elibrary.sansad.in \"Hasrat Mohani\" \"Union of States\" \"Draft Article 1\""
   ],
   "query_log": [
     {
@@ -1478,6 +1479,12 @@
       "status": "completed",
       "new_source_count": 5,
       "returned_source_count": 10
+    },
+    {
+      "cycle": 7,
+      "query": "site:elibrary.sansad.in \"Hasrat Mohani\" \"Union of States\" \"Draft Article 1\"",
+      "status": "started",
+      "new_source_count": 0
     }
   ],
   "cycle": 6,

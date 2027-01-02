@@ -36,7 +36,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
-          python -m pip install playwright requests
+          python -m pip install playwright requests edge-tts pydub
           python -m playwright install --with-deps chromium
       - name: Verify cookie secret without exposing its contents
         run: |

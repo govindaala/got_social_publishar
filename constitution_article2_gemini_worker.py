@@ -89,6 +89,10 @@ def generate_research(source):
         "Every legal proposition must be linked to the supplied source URL.\nSOURCE BUNDLE:\n"
         + json.dumps({k:v for k,v in source.items() if k != "media"}, ensure_ascii=False)
     )
+    cached = base.load_checkpoint("constitution_article_2_gemini_research")
+    if isinstance(cached, dict) and str(cached.get("article_number")) == "2" and cached.get("exact_text"):
+        log("RESEARCH_CHECKPOINT_REUSED", article="2")
+        return cached
     result, model = base._generate_json(prompt, "ARTICLE2_GEMINI_RESEARCH", task="legal_research")
     result.update({"model_used": model, "source_url": SOURCE_URL, "article_number": ARTICLE})
     save("article2_research.json", result)
@@ -112,6 +116,10 @@ def generate_script(research):
         "operative text only if copied verbatim.\nRESEARCH:\n"
         + json.dumps(research, ensure_ascii=False)
     )
+    cached = base.load_checkpoint("constitution_article_2_gemini_script")
+    if isinstance(cached, dict) and str(cached.get("article_number")) == "2" and len(str(cached.get("narration") or "")) >= 1200:
+        log("SCRIPT_CHECKPOINT_REUSED", article="2")
+        return cached
     script, model = base._generate_json(prompt, "ARTICLE2_GEMINI_HINDI_SCRIPT", task="script")
     if not isinstance(script, dict) or str(script.get("article_number")) != "2":
         raise RuntimeError("Gemini script did not identify Article 2 explicitly.")
@@ -134,7 +142,13 @@ def review_script(script, research):
         "(array), article_number='2', concise_verdict. Do not invent citations.\nRESEARCH:\n"
         + json.dumps(research, ensure_ascii=False) + "\nSCRIPT:\n" + json.dumps(script, ensure_ascii=False)
     )
-    qa, model = base._generate_json(prompt, "ARTICLE2_GEMINI_FACT_REVIEW", task="qa")
+    cached = base.load_checkpoint("constitution_article_2_gemini_qa")
+    if isinstance(cached, dict) and str(cached.get("article_number") or "2") == "2" and isinstance(cached.get("approved"), bool):
+        qa = cached
+        model = str(cached.get("review_model") or "checkpoint")
+        log("QA_CHECKPOINT_REUSED", article="2")
+    else:
+        qa, model = base._generate_json(prompt, "ARTICLE2_GEMINI_FACT_REVIEW", task="qa")
     qa["review_model"] = model
     if str(qa.get("article_number") or "2") != "2":
         raise RuntimeError("QA response reviewed a different Article.")
@@ -192,7 +206,8 @@ async def make_voice(text, target):
         else: current=(current+" "+sentence).strip()
     if current: chunks.append(current)
     files=[]
-    chunk_dir=OUT/"article2_tts_chunks"; chunk_dir.mkdir(parents=True,exist_ok=True)
+    digest = hashlib.sha256(spoken.encode("utf-8")).hexdigest()[:14]
+    chunk_dir=OUT/("article2_tts_chunks_"+digest); chunk_dir.mkdir(parents=True,exist_ok=True)
     for i,chunk in enumerate(chunks,1):
         path=chunk_dir/f"chunk_{i:03d}.mp3"
         if not path.is_file() or path.stat().st_size<1000:

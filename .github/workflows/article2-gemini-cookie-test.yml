@@ -20,7 +20,7 @@ jobs:
   article2:
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
     steps:
@@ -44,7 +44,7 @@ jobs:
           echo "GEMINI_COOKIES_PRESENT"
       - name: Validate worker syntax
         run: python -m py_compile scripts/article2_gemini_cookie_worker.py
-      - name: Generate Article 2 narration and sequential Gemini video clips
+      - name: Run staged Gemini research, script, visuals, voice and GitHub render
         run: python scripts/article2_gemini_cookie_worker.py
       - name: Publish finished Article 2 Reel
         if: ${{ inputs.publish == true }}

@@ -1,0 +1,4 @@
+ARTICLE=2
+RUN_REQUEST=WAITING_FOR_USER_TRIGGER
+
+To start one public test run, change RUN_REQUEST to a new unique value and commit this file on feat/constitution-article2-gemini-worker.

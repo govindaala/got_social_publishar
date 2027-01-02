@@ -1,0 +1,141 @@
+name: Constitution Article 2 — Gemini-only Research + Hindi Video
+
+on:
+  push:
+    branches:
+      - feat/constitution-article2-gemini-worker
+    paths:
+      - RUN_ARTICLE2.txt
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: constitution-article2-gemini-worker
+  cancel-in-progress: false
+
+jobs:
+  article2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: YT_TOKEN_ID
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_HISTORY_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      GITHUB_RUN_ID: ${{ github.run_id }}
+      GITHUB_RUN_NUMBER: ${{ github.run_number }}
+      GOT_ARTICLE2_ONLY: "true"
+      GITHUB_CHECKPOINT_BRANCH: constitution-article2-gemini-checkpoints
+    steps:
+      - name: Checkout this isolated Article 2 branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU video and Hindi voice dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt edge-tts pymupdf
+      - name: Verify isolated Gemini-only configuration
+        run: |
+          test -n "$GEMINI_API_KEY"
+          python - <<'PY'
+          from pathlib import Path
+          workflow = Path(".github/workflows/constitution-article2-gemini-worker.yml").read_text(encoding="utf-8")
+          worker = Path("constitution_article2_gemini_worker.py").read_text(encoding="utf-8")
+          assert "GEMINI_API_KEY" in workflow and 'ARTICLE = "2"' in worker
+          print("ARTICLE2_GEMINI_ONLY_PREFLIGHT_OK")
+          PY
+      - name: Compile worker and run focused regression tests
+        run: |
+          python -m py_compile constitution_article2_gemini_worker.py z_image_base_pipeline.py
+          python -m unittest discover -s tests -p 'test_article2_gemini_worker.py' -v
+      - name: Research Article 2, write and review Hindi script, synthesize voice and render video
+        run: python constitution_article2_gemini_worker.py
+      - name: Publish approved Article 2 Reel to Facebook on every successful run
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: "594991824177930"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, requests
+          root = pathlib.Path("space_reels_output")
+          video = root / "final_space_reel.mp4"
+          script_path = root / "article2_script_for_render.json"
+          result_path = root / "article2_worker_result.json"
+          if not video.is_file() or video.stat().st_size < 100000:
+              raise SystemExit("Article 2 MP4 is missing or too small; publication refused.")
+          if not script_path.is_file() or not result_path.is_file():
+              raise SystemExit("Article 2 script/result evidence is missing; publication refused.")
+          script = json.loads(script_path.read_text(encoding="utf-8"))
+          result = json.loads(result_path.read_text(encoding="utf-8"))
+          if result.get("article") != "2" or result.get("qa_approved") is not True:
+              raise SystemExit("Article 2 Gemini fact review did not approve this video; publication refused.")
+          if not os.environ.get("FB_TOKEN"):
+              raise SystemExit("FB_TOKEN is missing from YT_TOKEN_ID environment.")
+          caption = str(script.get("caption") or "").strip()
+          tags = script.get("hashtags") or []
+          if tags: caption = (caption + "\n\n" + " ".join(tags)).strip()
+          if not caption: raise SystemExit("Article 2 Facebook caption is empty.")
+          api = "https://graph.facebook.com/v27.0"
+          def checked(response, label):
+              if not response.ok: raise RuntimeError(label + ": " + response.text[:1200])
+              return response.json()
+          accounts = checked(requests.get(api + "/me/accounts", params={
+              "fields":"id,name,access_token,tasks","limit":100,"access_token":os.environ["FB_TOKEN"]
+          }, timeout=(20,90)), "Facebook Page lookup")
+          matches = [x for x in accounts.get("data",[]) if str(x.get("id")) == os.environ["FB_PAGE_ID"]]
+          if len(matches) != 1: raise RuntimeError("Configured Facebook Page is not uniquely accessible.")
+          page = matches[0]
+          if str(page.get("name","")).strip() != "न्यायिक ज्ञान न्यूज":
+              raise RuntimeError("Configured Page ID resolved to an unexpected Page: " + str(page.get("name")))
+          page_token = str(page.get("access_token") or "")
+          if not page_token: raise RuntimeError("Meta did not return a Page access token.")
+          if page.get("tasks") and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in page["tasks"]):
+              raise RuntimeError("Facebook Page token lacks publishing permission.")
+          existing = checked(requests.get(api + "/" + os.environ["FB_PAGE_ID"] + "/videos", params={
+              "fields":"id,description,created_time","limit":100,"access_token":page_token
+          }, timeout=(20,90)), "Facebook duplicate lookup")
+          prior = [x for x in existing.get("data",[]) if str(x.get("description") or "").strip() == caption]
+          if prior:
+              media_id = str(prior[0].get("id") or "")
+              if not media_id: raise RuntimeError("Existing matching Reel has no media ID.")
+              print("ARTICLE2_FACEBOOK_EXISTING_REEL_REUSED:", media_id, flush=True)
+          else:
+              started = checked(requests.post(api + "/" + os.environ["FB_PAGE_ID"] + "/video_reels",
+                  data={"upload_phase":"start","access_token":page_token}, timeout=(30,180)), "Reel upload start")
+              media_id = str(started.get("video_id") or "")
+              upload_url = started.get("upload_url") or ("https://rupload.facebook.com/video-upload/v27.0/" + media_id if media_id else "")
+              if not media_id or not upload_url: raise RuntimeError("Meta did not return a Reel upload session.")
+              with video.open("rb") as stream:
+                  transfer = requests.post(upload_url, data=stream, headers={
+                      "Authorization":"OAuth " + page_token, "offset":"0",
+                      "file_size":str(video.stat().st_size), "Content-Type":"application/octet-stream"
+                  }, timeout=(30,1800))
+              if not transfer.ok: raise RuntimeError("Facebook binary upload failed: " + transfer.text[:1200])
+              checked(requests.post(api + "/" + os.environ["FB_PAGE_ID"] + "/video_reels", data={
+                  "upload_phase":"finish","video_id":media_id,"video_state":"PUBLISHED",
+                  "description":caption,"access_token":page_token
+              }, timeout=(30,1800)), "Facebook Reel publish")
+              print("ARTICLE2_FACEBOOK_REEL_PUBLISHED:", media_id, flush=True)
+          result["published"] = True
+          result["facebook_media_id"] = media_id
+          result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Retain Article 2 research, evidence, script, voice, video and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: constitution-article2-gemini-run-${{ github.run_number }}
+          path: |
+            space_reels_output/
+          if-no-files-found: warn
+          retention-days: 30

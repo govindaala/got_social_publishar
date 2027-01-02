@@ -1,7 +1,11 @@
 name: Constitution Article 2 — Gemini-only Research + Hindi Video
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - feat/constitution-article2-gemini-worker
+    paths:
+      - RUN_ARTICLE2.txt
 
 permissions:
   contents: write

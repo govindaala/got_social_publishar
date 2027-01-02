@@ -1,0 +1,70 @@
+name: Article 2 — Gemini Cookie Browser Test + Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the finished Article 2 Reel after generation
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: article2-gemini-cookie-test
+  cancel-in-progress: false
+
+jobs:
+  article2:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 90
+    env:
+      GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
+    steps:
+      - name: Check out isolated Article 2 worker branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/gemini-cookie-part2-worker
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install browser and video tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install playwright requests
+          python -m playwright install --with-deps chromium
+      - name: Verify cookie secret without exposing its contents
+        run: |
+          test -n "$GEMINI_COOKIES"
+          echo "GEMINI_COOKIES_PRESENT"
+      - name: Validate worker syntax
+        run: python -m py_compile scripts/article2_gemini_cookie_worker.py
+      - name: Generate Article 2 narration and sequential Gemini video clips
+        run: python scripts/article2_gemini_cookie_worker.py
+      - name: Publish finished Article 2 Reel
+        if: ${{ inputs.publish == true }}
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_API_KEY: ${{ secrets.SUPABASE_API_KEY }}
+          CAPTION: "भारतीय संविधान का अनुच्छेद 2: संघ में नए राज्यों का प्रवेश और स्थापना।"
+          HASHTAGS: "#IndianConstitution #Article2 #भारतीयसंविधान #Samvidhan"
+          VIDEO_PATH: space_reels_output/article2_final.mp4
+        run: python scripts/publish_reel.py
+      - name: Retain Article 2 outputs and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: article2-gemini-cookie-test-${{ github.run_number }}
+          path: |
+            space_reels_output/article2_gemini/
+            space_reels_output/article2_final.mp4
+            diagnostics/publication-result.json
+          if-no-files-found: ignore
+          retention-days: 30

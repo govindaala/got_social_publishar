@@ -42,6 +42,8 @@ jobs:
         run: |
           test -n "$GEMINI_COOKIES"
           echo "GEMINI_COOKIES_PRESENT"
+      - name: Validate worker syntax
+        run: python -m py_compile scripts/article2_gemini_cookie_worker.py
       - name: Generate Article 2 narration and sequential Gemini video clips
         run: python scripts/article2_gemini_cookie_worker.py
       - name: Publish finished Article 2 Reel

@@ -32,14 +32,16 @@ def acquire_official_source():
         pdf_path.write_bytes(response.content)
     doc = fitz.open(pdf_path)
     matches = []
+    # Prefer the page containing the operative clause, not the earlier Contents entry.
     for index, page in enumerate(doc):
         page_text = page.get_text("text")
-        if re.search(r"Admission or establishment of new States", page_text, re.I) or re.search(r"2\.\s*Admission or establishment", page_text, re.I):
+        normalized = re.sub(r"\\s+", " ", page_text)
+        if re.search(r"Parliament\\s+may\\s+by\\s+law\\s+admit\\s+into\\s+the\\s+Union", normalized, re.I):
             matches.append((index, page_text))
     if not matches:
         for index, page in enumerate(doc):
             page_text = page.get_text("text")
-            if "Parliament may by law admit into the Union" in page_text:
+            if re.search(r"Admission or establishment of new States", page_text, re.I):
                 matches.append((index, page_text))
     if not matches:
         raise RuntimeError("Article 2 operative text was not located in the official Constitution PDF.")

@@ -99,7 +99,15 @@ def main():
                          json={"expiresIn":3600}, timeout=(20,60)), "Supabase signed URL")
         raw = signed.get("signedURL") or signed.get("signedUrl")
         if not raw: raise RuntimeError("Supabase did not return a signed URL.")
-        signed_url = raw if raw.startswith("https://") else supabase + (raw if raw.startswith("/") else "/storage/v1/" + raw)
+        if raw.startswith("https://"):
+            signed_url = raw
+        elif raw.startswith("/storage/v1/"):
+            signed_url = supabase + raw
+        elif raw.startswith("/"):
+            signed_url = supabase + "/storage/v1" + raw
+        else:
+            signed_url = supabase + "/storage/v1/" + raw
+        print("SUPABASE_SIGNED_URL_PATH_NORMALIZED", "path_prefix=", signed_url.split(supabase,1)[-1].split("?",1)[0][:100], flush=True)
         probe = session.get(signed_url, stream=True, timeout=(20,90))
         if not probe.ok: raise RuntimeError(f"Signed video URL fetch test failed: HTTP {probe.status_code}")
         if not next(probe.iter_content(1024), b""): raise RuntimeError("Signed URL returned an empty file.")

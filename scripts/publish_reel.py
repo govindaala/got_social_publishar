@@ -75,6 +75,11 @@ def main():
     report = {"facebook": {"published": True, "video_id": video_id}, "instagram": {"published": False}}
     (OUT / "publication-result.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("FACEBOOK_REEL_PUBLISHED", video_id, json.dumps(finished)[:800], flush=True)
+    if os.getenv("PUBLISH_INSTAGRAM", "true").strip().lower() not in {"1", "true", "yes"}:
+        report["instagram"] = {"published": False, "skipped": "disabled for Article 2 test"}
+        (OUT / "publication-result.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print("INSTAGRAM_PUBLICATION_SKIPPED_BY_WORKFLOW", flush=True)
+        return
 
     # Instagram requires a fetchable video URL. Keep the Supabase object private and short-lived.
     storage_headers = {"apikey": key, "Authorization": "Bearer " + key}

@@ -289,8 +289,13 @@ def main():
             "इस पूरे Article 2 नैरेशन का स्वतंत्र तथ्य-जाँच करो। हर गलत/अतिरंजित/असमर्थित वाक्य उद्धृत करो, सही कानूनी स्थिति और सुधार बताओ। Article 2 बनाम Article 3, संसद की शक्ति, प्रक्रिया और उदाहरणों को विशेष रूप से जाँचो।")
         review2 = send_text_prompt(page,"FACT_CHECK_2",
             "अब अपने पिछले fact-check के आधार पर संशोधित अंतिम नैरेशन तैयार करो। अर्थ और प्रवाह बनाए रखो, गलत/असमर्थित दावे हटाओ या सावधानी से लिखो। लगभग वही विस्तार रखो। केवल पूरा संशोधित नैरेशन दो।")
-        if len(review2.strip()) < 2500:
-            raise RuntimeError("Gemini fact-check returned an unexpectedly short final narration.")
+        if len(review2.strip()) < 7000:
+            review2 = send_text_prompt(page,"SCRIPT_EXPANSION",
+                "पिछला संशोधित नैरेशन अभी पर्याप्त विस्तार में नहीं है। उसी तथ्य-जाँचे हुए नैरेशन को 1400 से 1800 हिंदी शब्दों में विस्तार दो। "
+                "हर संवैधानिक बिंदु, ऐतिहासिक संदर्भ, Article 2 और Article 3 का अंतर, प्रक्रिया, उदाहरण, सीमाएँ और निष्कर्ष शामिल रखो। "
+                "कोई नया अपुष्ट तथ्य न जोड़ो। केवल पूरा बोलने योग्य नैरेशन लौटाओ।")
+        if len(review2.strip()) < 7000:
+            raise RuntimeError("Gemini final narration remained below the required long-form length after expansion.")
         narration = review2.strip()
         save_text("article2_narration_final.txt",narration)
         log_event("ARTICLE2_SCRIPT_ACCEPTED", words=len(narration.split()), characters=len(narration))

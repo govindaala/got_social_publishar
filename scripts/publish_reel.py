@@ -31,12 +31,13 @@ def graph_post(path, **data):
 
 def main():
     token = os.getenv("FB_TOKEN", "").strip()
+    publish_instagram = os.getenv("PUBLISH_INSTAGRAM", "true").strip().lower() in {"1", "true", "yes"}
     supabase = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
     key = os.getenv("SUPABASE_API_KEY", "").strip()
     video = pathlib.Path(os.getenv("VIDEO_PATH", "input/reel.mp4"))
     caption = (os.getenv("CAPTION", "").strip() + "\n\n" + os.getenv("HASHTAGS", "").strip()).strip()
     if not token: raise RuntimeError("FB_TOKEN secret is missing.")
-    if not supabase or not key: raise RuntimeError("SUPABASE_URL or SUPABASE_API_KEY secret is missing.")
+    if publish_instagram and (not supabase or not key): raise RuntimeError("SUPABASE_URL or SUPABASE_API_KEY secret is missing.")
     if not video.is_file() or video.stat().st_size < 100_000: raise RuntimeError("Input MP4 is missing or smaller than 100 KB.")
     if not caption or len(caption) > 2200: raise RuntimeError("Caption is empty or exceeds Instagram's 2200-character limit.")
     # Resolve and validate the exact Page and its linked Instagram account before uploading.
@@ -49,14 +50,17 @@ def main():
     tasks = page.get("tasks") or []
     if tasks and not any(str(t).upper() in {"CREATE_CONTENT", "MANAGE"} for t in tasks):
         raise RuntimeError("Configured Page lacks CREATE_CONTENT/MANAGE task: " + str(tasks))
-    linked = None
-    for edge in ("instagram_business_account", "connected_instagram_account"):
-        info = graph_get("/" + PAGE_ID, page_token, fields=f"{edge}{{id,username}}").get(edge) or {}
-        if str(info.get("id", "")) == IG_ID and str(info.get("username", "")).lower() == IG_USERNAME:
-            linked = info
-            break
-    if linked is None: raise RuntimeError(f"Page is not linked to expected Instagram account @{IG_USERNAME}.")
-    print("TARGETS_CONFIRMED", page.get("name"), PAGE_ID, "@" + IG_USERNAME, IG_ID, flush=True)
+    if publish_instagram:
+        linked = None
+        for edge in ("instagram_business_account", "connected_instagram_account"):
+            info = graph_get("/" + PAGE_ID, page_token, fields=f"{edge}{{id,username}}").get(edge) or {}
+            if str(info.get("id", "")) == IG_ID and str(info.get("username", "")).lower() == IG_USERNAME:
+                linked = info
+                break
+        if linked is None: raise RuntimeError(f"Page is not linked to expected Instagram account @{IG_USERNAME}.")
+        print("TARGETS_CONFIRMED", page.get("name"), PAGE_ID, "@" + IG_USERNAME, IG_ID, flush=True)
+    else:
+        print("TARGETS_CONFIRMED_FACEBOOK_ONLY", page.get("name"), PAGE_ID, flush=True)
 
     # Facebook Reels binary upload.
     started = graph_post("/" + PAGE_ID + "/video_reels", upload_phase="start", access_token=page_token)

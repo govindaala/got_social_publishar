@@ -35,8 +35,8 @@ def acquire_official_source():
     # Prefer the page containing the operative clause, not the earlier Contents entry.
     for index, page in enumerate(doc):
         page_text = page.get_text("text")
-        normalized = re.sub(r"\\s+", " ", page_text)
-        if re.search(r"Parliament\\s+may\\s+by\\s+law\\s+admit\\s+into\\s+the\\s+Union", normalized, re.I):
+        normalized = re.sub(r"\s+", " ", page_text)
+        if re.search(r"Parliament\s+may\s+by\s+law\s+admit\s+into\s+the\s+Union", normalized, re.I):
             matches.append((index, page_text))
     if not matches:
         for index, page in enumerate(doc):

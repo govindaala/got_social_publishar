@@ -52,6 +52,7 @@ jobs:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_API_KEY: ${{ secrets.SUPABASE_API_KEY }}
+          PUBLISH_INSTAGRAM: "false"
           CAPTION: "भारतीय संविधान का अनुच्छेद 2: संघ में नए राज्यों का प्रवेश और स्थापना।"
           HASHTAGS: "#IndianConstitution #Article2 #भारतीयसंविधान #Samvidhan"
           VIDEO_PATH: space_reels_output/article2_final.mp4

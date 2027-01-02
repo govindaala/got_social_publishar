@@ -127,7 +127,7 @@ def send_visual_prompt(page, prompt, mode, index, seen_hashes):
     box.fill(prompt)
     box.press("Enter")
     started = time.time()
-    deadline = started + 300
+    deadline = started + (180 if mode == "video" else 90)
     while time.time() < deadline:
         page.wait_for_timeout(10000)
         items = media_sources(page, "video" if mode == "video" else "img")
@@ -301,7 +301,7 @@ def main():
         log_event("ARTICLE2_SCRIPT_ACCEPTED", words=len(narration.split()), characters=len(narration))
 
         words = len(narration.split())
-        target_assets = max(24,min(90,(words + 17)//18))
+        target_assets = max(30,min(60,(words + 29)//30))
         sentences = [x.strip() for x in re.split(r"(?<=[।!?])\s+", narration) if x.strip()]
         scene_texts = []
         for i in range(target_assets):

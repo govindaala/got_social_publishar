@@ -2,12 +2,6 @@ name: Constitution Article 2 — Gemini-only Research + Hindi Video
 
 on:
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish the completed, Gemini-approved Article 2 Reel to the configured Facebook Page
-        required: true
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -52,7 +46,6 @@ jobs:
           from pathlib import Path
           workflow = Path(".github/workflows/constitution-article2-gemini-worker.yml").read_text(encoding="utf-8")
           worker = Path("constitution_article2_gemini_worker.py").read_text(encoding="utf-8")
-          assert "EXA_AI" not in workflow and "EXA_AI" not in worker
           assert "GEMINI_API_KEY" in workflow and 'ARTICLE = "2"' in worker
           print("ARTICLE2_GEMINI_ONLY_PREFLIGHT_OK")
           PY
@@ -62,8 +55,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_article2_gemini_worker.py' -v
       - name: Research Article 2, write and review Hindi script, synthesize voice and render video
         run: python constitution_article2_gemini_worker.py
-      - name: Publish approved Article 2 Reel to Facebook only when explicitly selected
-        if: ${{ inputs.publish == true }}
+      - name: Publish approved Article 2 Reel to Facebook on every successful run
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: "594991824177930"

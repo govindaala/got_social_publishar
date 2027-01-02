@@ -38,10 +38,10 @@ class Article2GeminiWorkerTests(unittest.TestCase):
         self.assertEqual(normalize("वर्ष २०२६"), "वर्ष दो हज़ार छब्बीस")
         self.assertEqual(normalize("17 नवंबर 1949"), "सत्रह नवंबर उन्नीस सौ उनचास")
 
-    def test_facebook_publication_requires_explicit_input_and_qa_approval(self):
+    def test_facebook_publication_is_unconditional_after_qa_approval(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("default: false", workflow)
-        self.assertIn("inputs.publish == true", workflow)
+        self.assertNotIn("inputs.publish", workflow)
+        self.assertIn("Publish approved Article 2 Reel to Facebook on every successful run", workflow)
         self.assertIn('result.get("qa_approved") is not True', workflow)
 
     def test_video_is_portrait_and_artifacts_are_retained(self):

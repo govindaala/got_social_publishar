@@ -297,10 +297,12 @@ def main():
 
         words = len(narration.split())
         target_assets = max(24,min(90,(words + 17)//18))
-        paragraphs = [x.strip() for x in re.split(r"\n\s*\n",narration) if x.strip()]
+        sentences = [x.strip() for x in re.split(r"(?<=[।!?])\s+", narration) if x.strip()]
         scene_texts = []
         for i in range(target_assets):
-            scene_texts.append(paragraphs[i % len(paragraphs)])
+            start = (i * len(sentences)) // target_assets
+            end = max(start + 1, ((i + 1) * len(sentences)) // target_assets)
+            scene_texts.append(" ".join(sentences[start:end]))
         manifest_path = OUT / "asset_manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else []
         assets = [ROOT / x["file"] for x in manifest if (ROOT / x["file"]).is_file()]

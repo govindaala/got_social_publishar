@@ -149,7 +149,7 @@
     ],
     "model_used": "gemini-3.5-flash"
   },
-  "last_updated": "2027-01-02T13:07:38.853925+00:00",
+  "last_updated": "2027-01-02T13:07:55.396089+00:00",
   "research": {
     "article": "1",
     "results": [
@@ -1671,7 +1671,8 @@
       "site:digiscr.sci.gov.in site:digiscr.sci.gov.in \"Special Reference No. 1 of 1959\" Full un-truncated text of Berubari Union judgment.",
       "site:legislative.gov.in site:legislative.gov.in \"Constitution (Seventh Amendment) Act, 1956\" Obtaining full un-truncated gazette notifications for historical amendments.",
       "site:digiscr.sci.gov.in site:digiscr.sci.gov.in \"Special Reference No. 1 of 1959\" Verbatim SCR official transcript for Special Reference No. 1 of 1959.",
-      "\"Constitution (Seventh Amendment) Act, 1956\" \"Article 1\" site:legislative.gov.in filetype:pdf"
+      "\"Constitution (Seventh Amendment) Act, 1956\" \"Article 1\" site:legislative.gov.in filetype:pdf",
+      "site:digiscr.sci.gov.in site:digiscr.sci.gov.in \"Special Reference No. 1 of 1959\" \"Berubari\" Full text of Supreme Court advisory opinions and judgments on Article 1 territory cession."
     ],
     "query_log": [
       {
@@ -1876,6 +1877,12 @@
         "status": "completed",
         "new_source_count": 4,
         "returned_source_count": 10
+      },
+      {
+        "cycle": 9,
+        "query": "site:digiscr.sci.gov.in site:digiscr.sci.gov.in \"Special Reference No. 1 of 1959\" \"Berubari\" Full text of Supreme Court advisory opinions and judgments on Article 1 territory cession.",
+        "status": "started",
+        "new_source_count": 0
       }
     ],
     "cycle": 8,
